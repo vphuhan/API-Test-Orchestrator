@@ -1,0 +1,14 @@
+diff --git a/mealie/services/parser_services/ingredient_parser.py b/mealie/services/parser_services/ingredient_parser.py
+index 1f042f98..2f26a1ae 100644
+--- a/mealie/services/parser_services/ingredient_parser.py
++++ b/mealie/services/parser_services/ingredient_parser.py
+@@ -133,6 +133,9 @@ class NLPParser(ABCIngredientParser):
+         if ingredient.comment:
+             note_parts.append(ingredient.comment.text)
+             confidences.append(ingredient.comment.confidence)
++        if ingredient.purpose:
++            note_parts.append(ingredient.purpose.text)
++            confidences.append(ingredient.purpose.confidence)
+ 
+         # average confidence among all note parts
+         confidence = sum(confidences) / len(confidences) if confidences else 0

@@ -1,0 +1,67 @@
+diff --git a/mealie/repos/repository_generic.py b/mealie/repos/repository_generic.py
+index be7e4c9..087cf62 100644
+--- a/mealie/repos/repository_generic.py
++++ b/mealie/repos/repository_generic.py
+@@ -219,7 +219,11 @@ class RepositoryGeneric[Schema: MealieModel, Model: SqlAlchemyBase]:
+             document_data = document if isinstance(document, dict) else document.model_dump()
+             document_data_by_id[document_data["id"]] = document_data
+ 
+-        documents_to_update_query = self._query().filter(self.model.id.in_(list(document_data_by_id.keys())))
++        documents_to_update_query = (
++            self._query()
++            .filter(self.model.id.in_(list(document_data_by_id.keys())))
++            .filter_by(**self._filter_builder())
++        )
+         documents_to_update = self.session.execute(documents_to_update_query).unique().scalars().all()
+ 
+         updated_documents = []
+@@ -257,7 +261,7 @@ class RepositoryGeneric[Schema: MealieModel, Model: SqlAlchemyBase]:
+         return result_as_model
+ 
+     def delete_many(self, values: Iterable) -> list[Schema]:
+-        query = self._query().filter(self.model.id.in_(values))
++        query = self._query().filter(self.model.id.in_(values)).filter_by(**self._filter_builder())
+         results = self.session.execute(query).unique().scalars().all()
+         results_as_model = [self.schema.model_validate(result) for result in results]
+ 
+diff --git a/mealie/routes/households/controller_shopping_lists.py b/mealie/routes/households/controller_shopping_lists.py
+--- a/mealie/routes/households/controller_shopping_lists.py
++++ b/mealie/routes/households/controller_shopping_lists.py
+@@ -7,6 +7,7 @@
+ from mealie.routes._base.base_controllers import BaseCrudController
+ from mealie.routes._base.controller import controller
+ from mealie.routes._base.mixins import HttpRepo
++from mealie.repos.all_repositories import get_repositories
+ from mealie.schema.household.group_shopping_list import (
+     ShoppingListAddRecipeParams,
+     ShoppingListAddRecipeParamsBulk,
+@@ -111,6 +112,13 @@
+             self.repo,
+             self.logger,
+         )
++
++    def _assert_not_foreign_items(self, ids: list[UUID4]) -> None:
++        """Items belonging to another household are reported as not found"""
++        all_items = get_repositories(self.repos.session, group_id=None, household_id=None).group_shopping_list_item
++        for item_id in set(ids):
++            if all_items.get_one(item_id) and not self.repo.get_one(item_id):
++                raise HTTPException(status.HTTP_404_NOT_FOUND, detail={"message": "Not found."})
+ 
+     @item_router.get("", response_model=ShoppingListItemPagination)
+     def get_all(self, q: PaginationQuery = Depends()):
+@@ -134,6 +142,7 @@
+ 
+     @item_router.put("", response_model=ShoppingListItemsCollectionOut)
+     def update_many(self, data: list[ShoppingListItemUpdateBulk]):
++        self._assert_not_foreign_items([item.id for item in data])
+         items = self.service.bulk_update_items(data)
+         publish_list_item_events(self.publish_event, items)
+         return items
+@@ -144,6 +153,7 @@
+ 
+     @item_router.delete("", response_model=SuccessResponse)
+     def delete_many(self, ids: list[UUID4] = Query(None)):
++        self._assert_not_foreign_items(ids or [])
+         items = self.service.bulk_delete_items(ids)
+         publish_list_item_events(self.publish_event, items)
+         return SuccessResponse.respond()

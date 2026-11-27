@@ -1,0 +1,9 @@
+{
+ "name": "tag_dup_create_second",
+ "request": "POST /api/organizers/tags {\"name\":\"Spicy\"}",
+ "account": "alice",
+ "expect": [
+  "status < 500"
+ ],
+ "source": "INFERRED: HTTP semantics (RFC 9110 15.6: 5xx means server failure); duplicates seed tag 'Spicy' present in original data (/work/out/snapshot/alice/api_organizers_tags.json), so no prerequisite is needed; sibling category create maps duplicate to 400"
+}

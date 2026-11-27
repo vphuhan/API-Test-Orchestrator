@@ -1,0 +1,14 @@
+diff --git a/mealie/db/models/recipe/instruction.py b/mealie/db/models/recipe/instruction.py
+index 395b5db..ea0d11c 100644
+--- a/mealie/db/models/recipe/instruction.py
++++ b/mealie/db/models/recipe/instruction.py
+@@ -38,5 +38,7 @@ class RecipeInstruction(SqlAlchemyBase):
+     )
+ 
+     @auto_init()
+-    def __init__(self, ingredient_references, session, **_) -> None:
+-        self.ingredient_references = [RecipeIngredientRefLink(**ref, session=session) for ref in ingredient_references]
++    def __init__(self, session, ingredient_references=None, **_) -> None:
++        self.ingredient_references = [
++            RecipeIngredientRefLink(**ref, session=session) for ref in (ingredient_references or [])
++        ]

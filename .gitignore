@@ -1,0 +1,12 @@
+__pycache__/
+results/
+runs/
+cases/*/source/.git
+*.pyc
+.DS_Store
+.pytest_cache/
+# source của dự án đích: lấy lại bằng tools/fetch_source.sh, không đưa vào repo (53 MB)
+eval/cases/*/source/
+.claude/settings.local.json
+# khóa ký JWT của service thử trong case (fixture cục bộ): không đưa vào repo
+eval/cases/*/env/secret

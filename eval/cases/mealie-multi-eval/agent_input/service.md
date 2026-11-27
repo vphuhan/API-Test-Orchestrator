@@ -1,0 +1,15 @@
+# Service under test
+
+- Service: Mealie, a self-hosted recipe manager and meal planner (REST API, JSON).
+- API base URL: http://bench-target:8000 (paths in the OpenAPI already start with `/api`).
+- Authentication: API requests use `Authorization: Bearer <token>` with one of the long-lived API tokens below. This instance has username and password login disabled (`ALLOW_PASSWORD_LOGIN=false`; see the backend configuration docs). The listed passwords are account credentials for API operations that explicitly ask for the current password.
+- Local test accounts. All are in group `Home`; each user belongs to one household of that group:
+  - `admin` (role: administrator, household `Family`), password `Admin#Pass12345`: `Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb25nX3Rva2VuIjp0cnVlLCJpZCI6ImU2MDc4MmY1LWE4OWItNDM0MS1iNDMyLTljOWJjY2RkNTdhNyIsIm5hbWUiOiJiZW5jaCIsImludGVncmF0aW9uX2lkIjoiZ2VuZXJpYyIsImV4cCI6MTk1MjkxOTQ4MH0.aaUMgpuPoB4SEDSTpi-VpV36y_nY6ZsR_j6DACgXl4k`
+  - `alice` (role: household manager, household `North`), password `Alice#Pass12345`: `Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb25nX3Rva2VuIjp0cnVlLCJpZCI6IjM5MmIxN2Q2LTQ2ODgtNDA5Ni04MDUzLWVjOGIyNGEyYTdlOSIsIm5hbWUiOiJiZW5jaCIsImludGVncmF0aW9uX2lkIjoiZ2VuZXJpYyIsImV4cCI6MTk1MjkxOTQ4MH0.bCVnN5Skr84OG2cvKptRmx2dSyjAzGJ-V6XXRzsmGVg`
+  - `bob` (role: household manager, household `South`), password `Bob#Pass1234567`: `Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb25nX3Rva2VuIjp0cnVlLCJpZCI6ImFmM2YwMzc0LTRhZWMtNDE3NC1hMTJkLTgyZTM5YjMwZmUxZiIsIm5hbWUiOiJiZW5jaCIsImludGVncmF0aW9uX2lkIjoiZ2VuZXJpYyIsImV4cCI6MTk1MjkxOTQ4MH0.RvKjQAE86ffnYuW1gyP2ZF34yUVn6_jBrtoJ2D7O_Ok`
+  - `limited` (role: basic member, household `North`), password `Limited#Pass123`: `Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb25nX3Rva2VuIjp0cnVlLCJpZCI6ImIxYmM2MjA0LWE5YzMtNDU4Yi04Y2M0LWZmNDU4M2M0OWNhOCIsIm5hbWUiOiJiZW5jaCIsImludGVncmF0aW9uX2lkIjoiZ2VuZXJpYyIsImV4cCI6MTk1MjkxOTQ4MH0.LUz7M1UTkUx0W0Ed7DE3bO9WRsWou4LTL6g9KGxJ8pM`
+  - Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions.
+- A second group, `Neighbors`, exists with its own user and data; no credentials for it are provided.
+- This is a local, disposable test instance. Creating, modifying and deleting data is allowed. The instance already contains data.
+- The seed data includes recipes (with ingredients, instructions, categories, tags, tools, ratings, comments, timeline events and a shared link), foods, units and labels, cookbooks, shopping lists with items, meal plans and meal plan rules, webhooks, event notifiers, recipe actions and household preferences. Inspect list endpoints before creating replacement records or dependent objects.
+- The service has no outbound internet access, so features that fetch remote URLs (recipe import from a URL, webhooks, notifications) cannot reach external hosts.

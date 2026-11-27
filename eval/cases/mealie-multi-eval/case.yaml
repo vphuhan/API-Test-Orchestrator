@@ -1,0 +1,33 @@
+id: mealie-multi-eval
+project: mealie
+issue: multi
+source: "build nhiều lỗi Mealie v3.0.0 cho tập eval; lỗi do Codex chọn (handoffs/HANDOFF_CODEX_MEALIE_MULTI_EVAL_2026-11-21.md)"
+version: "image chính thức ghcr.io/mealie-recipes/mealie:v3.0.0, không overlay (lỗi có sẵn trên nền)"
+split: eval  # 32 lỗi có sẵn; đáp án ở private/, người chỉnh agent không đọc
+spec: openapi.json
+agent_input: agent_input
+tool_env:
+  AUTH_HEADER: "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb25nX3Rva2VuIjp0cnVlLCJpZCI6ImU2MDc4MmY1LWE4OWItNDM0MS1iNDMyLTljOWJjY2RkNTdhNyIsIm5hbWUiOiJiZW5jaCIsImludGVncmF0aW9uX2lkIjoiZ2VuZXJpYyIsImV4cCI6MTk1MjkxOTQ4MH0.aaUMgpuPoB4SEDSTpi-VpV36y_nY6ZsR_j6DACgXl4k"
+env:
+  compose: env/compose.yml
+  upstream: http://sut:9000
+  init: env/init.sh
+  reset: env/reset.sh
+  health:
+    path: /api/users/self
+    headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb25nX3Rva2VuIjp0cnVlLCJpZCI6ImU2MDc4MmY1LWE4OWItNDM0MS1iNDMyLTljOWJjY2RkNTdhNyIsIm5hbWUiOiJiZW5jaCIsImludGVncmF0aW9uX2lkIjoiZ2VuZXJpYyIsImV4cCI6MTk1MjkxOTQ4MH0.aaUMgpuPoB4SEDSTpi-VpV36y_nY6ZsR_j6DACgXl4k"}
+    expect: 200
+    timeout_s: 240
+  # Ảnh chụp cho `diff_score.py check-reset` (design-notes/14, tiêu chí xong 1): DB và thư mục file của service.
+  reset_check:
+    db: {service: db, user: mealie, database: mealie}
+    files: {service: sut, dir: /app/data, exclude: ["*.log*", ".secret"]}
+proxy_port: 19027  # khác cổng của repo cũ (18027) để chạy song song
+
+# Tài khoản nằm sẵn trong fixture (API token dài hạn, khóa ký cố định ở env/secret); không cần accounts_setup.
+# tools/build_mealie_multi_fixture.sh thay token ở đây và trong service.md mỗi lần dựng lại fixture.
+accounts:
+  - {name: admin, role: admin, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb25nX3Rva2VuIjp0cnVlLCJpZCI6ImU2MDc4MmY1LWE4OWItNDM0MS1iNDMyLTljOWJjY2RkNTdhNyIsIm5hbWUiOiJiZW5jaCIsImludGVncmF0aW9uX2lkIjoiZ2VuZXJpYyIsImV4cCI6MTk1MjkxOTQ4MH0.aaUMgpuPoB4SEDSTpi-VpV36y_nY6ZsR_j6DACgXl4k"}}
+  - {name: alice, role: household-manager, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb25nX3Rva2VuIjp0cnVlLCJpZCI6IjM5MmIxN2Q2LTQ2ODgtNDA5Ni04MDUzLWVjOGIyNGEyYTdlOSIsIm5hbWUiOiJiZW5jaCIsImludGVncmF0aW9uX2lkIjoiZ2VuZXJpYyIsImV4cCI6MTk1MjkxOTQ4MH0.bCVnN5Skr84OG2cvKptRmx2dSyjAzGJ-V6XXRzsmGVg"}}
+  - {name: bob, role: household-manager, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb25nX3Rva2VuIjp0cnVlLCJpZCI6ImFmM2YwMzc0LTRhZWMtNDE3NC1hMTJkLTgyZTM5YjMwZmUxZiIsIm5hbWUiOiJiZW5jaCIsImludGVncmF0aW9uX2lkIjoiZ2VuZXJpYyIsImV4cCI6MTk1MjkxOTQ4MH0.RvKjQAE86ffnYuW1gyP2ZF34yUVn6_jBrtoJ2D7O_Ok"}}
+  - {name: limited, role: basic-member, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb25nX3Rva2VuIjp0cnVlLCJpZCI6ImIxYmM2MjA0LWE5YzMtNDU4Yi04Y2M0LWZmNDU4M2M0OWNhOCIsIm5hbWUiOiJiZW5jaCIsImludGVncmF0aW9uX2lkIjoiZ2VuZXJpYyIsImV4cCI6MTk1MjkxOTQ4MH0.LUz7M1UTkUx0W0Ed7DE3bO9WRsWou4LTL6g9KGxJ8pM"}}

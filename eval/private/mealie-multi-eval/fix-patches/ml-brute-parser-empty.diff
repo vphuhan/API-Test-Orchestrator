@@ -1,0 +1,15 @@
+diff --git a/mealie/services/parser_services/_base.py b/mealie/services/parser_services/_base.py
+index e8cae6bd..e7aee5b7 100644
+--- a/mealie/services/parser_services/_base.py
++++ b/mealie/services/parser_services/_base.py
+@@ -173,4 +173,10 @@ class ABCIngredientParser(ABC):
+                 ingredient.ingredient.food = food_match
+                 ingredient.ingredient.unit = None
+ 
++        # Make sure empty foods/units are set to None
++        if ingredient.ingredient.food and not ingredient.ingredient.food.name:
++            ingredient.ingredient.food = None
++        if ingredient.ingredient.unit and not ingredient.ingredient.unit.name:
++            ingredient.ingredient.unit = None
++
+         return ingredient

@@ -1,0 +1,13 @@
+diff --git a/mealie/routes/groups/controller_labels.py b/mealie/routes/groups/controller_labels.py
+index fb008ef..4bd69e0 100644
+--- a/mealie/routes/groups/controller_labels.py
++++ b/mealie/routes/groups/controller_labels.py
+@@ -57,7 +57,7 @@ class MultiPurposeLabelsController(BaseUserController):
+ 
+     @router.get("/{item_id}", response_model=MultiPurposeLabelOut)
+     def get_one(self, item_id: UUID4):
+-        return self.repo.get_one(item_id)
++        return self.mixins.get_one(item_id)
+ 
+     @router.put("/{item_id}", response_model=MultiPurposeLabelOut)
+     def update_one(self, item_id: UUID4, data: MultiPurposeLabelUpdate):

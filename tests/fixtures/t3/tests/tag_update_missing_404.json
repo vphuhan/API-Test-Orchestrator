@@ -1,0 +1,9 @@
+{
+ "name": "tag_update_missing_404",
+ "request": "PUT /api/organizers/tags/00000000-0000-4000-8000-000000000001 {\"name\":\"claude-x\"}",
+ "account": "alice",
+ "expect": [
+  "status == 404"
+ ],
+ "source": "INFERRED: HTTP semantics; sibling category update uses HttpRepo.update_one which returns 404 for missing item"
+}

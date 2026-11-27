@@ -1,0 +1,12 @@
+# Nhóm chính eval-v1 (cho harness/run_report.py --core). Sinh bằng tools/label_eval_v1.py
+ml-purpose-parser.diff
+ml-cross-household-shopping.diff
+ml-tag-patch.diff
+ml-reference-id.diff
+ml-empty-slug.diff
+ml-invite-gate.diff
+ml-shopping-scale.diff
+ml-duplicate-name.diff
+ml-bulk-item-scope.diff
+ml-instruction-refs.diff
+ml-delete-planner-user.diff

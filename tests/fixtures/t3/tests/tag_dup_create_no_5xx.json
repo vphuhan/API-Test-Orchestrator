@@ -1,0 +1,9 @@
+{
+ "name": "tag_dup_create_no_5xx",
+ "request": "POST /api/organizers/tags {\"name\":\"claude-dup-tag\"}",
+ "account": "alice",
+ "expect": [
+  "status == 201"
+ ],
+ "source": "INFERRED: first create of a new tag should succeed"
+}

@@ -1,0 +1,58 @@
+# Mạng svc là internal: chỉ proxy benchmark nối vào được, agent không gọi thẳng service.
+networks:
+  svc:
+    internal: true
+services:
+  db:
+    image: postgres:15
+    environment: {POSTGRES_DB: mealie, POSTGRES_USER: mealie, POSTGRES_PASSWORD: mealie}
+    networks: [svc]
+  sut:
+    image: ghcr.io/mealie-recipes/mealie:v3.0.0
+    depends_on: [db]
+    environment:
+      DB_ENGINE: postgres
+      POSTGRES_USER: mealie
+      POSTGRES_PASSWORD: mealie
+      POSTGRES_SERVER: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: mealie
+      BASE_URL: http://localhost:9000
+      ALLOW_SIGNUP: "false"
+      ALLOW_PASSWORD_LOGIN: "${ALLOW_PASSWORD_LOGIN:-false}"
+      TZ: UTC
+      API_DOCS: "true"
+      LOG_LEVEL: info
+    volumes:
+      # Khóa ký JWT cố định để API token trong fixture còn hiệu lực qua các lần dựng lại.
+      - ./secret:/app/data/.secret:ro
+      # Chỉ mount các file mà fix-patches đổi (đè từng file lên package trong image).
+      - ./overlay-fixed/mealie/core/exceptions.py:/opt/mealie/lib/python3.12/site-packages/mealie/core/exceptions.py:ro
+      - ./overlay-fixed/mealie/db/models/recipe/api_extras.py:/opt/mealie/lib/python3.12/site-packages/mealie/db/models/recipe/api_extras.py:ro
+      - ./overlay-fixed/mealie/db/models/recipe/instruction.py:/opt/mealie/lib/python3.12/site-packages/mealie/db/models/recipe/instruction.py:ro
+      - ./overlay-fixed/mealie/db/models/recipe/recipe.py:/opt/mealie/lib/python3.12/site-packages/mealie/db/models/recipe/recipe.py:ro
+      - ./overlay-fixed/mealie/db/models/users/users.py:/opt/mealie/lib/python3.12/site-packages/mealie/db/models/users/users.py:ro
+      - ./overlay-fixed/mealie/repos/repository_generic.py:/opt/mealie/lib/python3.12/site-packages/mealie/repos/repository_generic.py:ro
+      - ./overlay-fixed/mealie/repos/repository_recipes.py:/opt/mealie/lib/python3.12/site-packages/mealie/repos/repository_recipes.py:ro
+      - ./overlay-fixed/mealie/routes/admin/admin_backups.py:/opt/mealie/lib/python3.12/site-packages/mealie/routes/admin/admin_backups.py:ro
+      - ./overlay-fixed/mealie/routes/groups/controller_labels.py:/opt/mealie/lib/python3.12/site-packages/mealie/routes/groups/controller_labels.py:ro
+      - ./overlay-fixed/mealie/routes/households/controller_invitations.py:/opt/mealie/lib/python3.12/site-packages/mealie/routes/households/controller_invitations.py:ro
+      - ./overlay-fixed/mealie/routes/households/controller_shopping_lists.py:/opt/mealie/lib/python3.12/site-packages/mealie/routes/households/controller_shopping_lists.py:ro
+      - ./overlay-fixed/mealie/routes/media/media_recipe.py:/opt/mealie/lib/python3.12/site-packages/mealie/routes/media/media_recipe.py:ro
+      - ./overlay-fixed/mealie/routes/organizers/controller_categories.py:/opt/mealie/lib/python3.12/site-packages/mealie/routes/organizers/controller_categories.py:ro
+      - ./overlay-fixed/mealie/routes/recipe/bulk_actions.py:/opt/mealie/lib/python3.12/site-packages/mealie/routes/recipe/bulk_actions.py:ro
+      - ./overlay-fixed/mealie/routes/recipe/recipe_crud_routes.py:/opt/mealie/lib/python3.12/site-packages/mealie/routes/recipe/recipe_crud_routes.py:ro
+      - ./overlay-fixed/mealie/routes/users/ratings.py:/opt/mealie/lib/python3.12/site-packages/mealie/routes/users/ratings.py:ro
+      - ./overlay-fixed/mealie/routes/utility_routes.py:/opt/mealie/lib/python3.12/site-packages/mealie/routes/utility_routes.py:ro
+      - ./overlay-fixed/mealie/schema/household/group_recipe_action.py:/opt/mealie/lib/python3.12/site-packages/mealie/schema/household/group_recipe_action.py:ro
+      - ./overlay-fixed/mealie/schema/recipe/recipe.py:/opt/mealie/lib/python3.12/site-packages/mealie/schema/recipe/recipe.py:ro
+      - ./overlay-fixed/mealie/schema/recipe/recipe_comments.py:/opt/mealie/lib/python3.12/site-packages/mealie/schema/recipe/recipe_comments.py:ro
+      - ./overlay-fixed/mealie/schema/recipe/recipe_ingredient.py:/opt/mealie/lib/python3.12/site-packages/mealie/schema/recipe/recipe_ingredient.py:ro
+      - ./overlay-fixed/mealie/schema/recipe/recipe_timeline_events.py:/opt/mealie/lib/python3.12/site-packages/mealie/schema/recipe/recipe_timeline_events.py:ro
+      - ./overlay-fixed/mealie/services/household_services/shopping_lists.py:/opt/mealie/lib/python3.12/site-packages/mealie/services/household_services/shopping_lists.py:ro
+      - ./overlay-fixed/mealie/services/parser_services/_base.py:/opt/mealie/lib/python3.12/site-packages/mealie/services/parser_services/_base.py:ro
+      - ./overlay-fixed/mealie/services/parser_services/ingredient_parser.py:/opt/mealie/lib/python3.12/site-packages/mealie/services/parser_services/ingredient_parser.py:ro
+      - ./overlay-fixed/mealie/services/recipe/recipe_bulk_service.py:/opt/mealie/lib/python3.12/site-packages/mealie/services/recipe/recipe_bulk_service.py:ro
+      - ./overlay-fixed/mealie/services/recipe/recipe_service.py:/opt/mealie/lib/python3.12/site-packages/mealie/services/recipe/recipe_service.py:ro
+      - ./overlay-fixed/mealie/services/scraper/cleaner.py:/opt/mealie/lib/python3.12/site-packages/mealie/services/scraper/cleaner.py:ro
+    networks: [svc]

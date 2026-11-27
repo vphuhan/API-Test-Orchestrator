@@ -1,0 +1,9 @@
+{
+ "name": "cat_dup_create_second",
+ "request": "POST /api/organizers/categories {\"name\":\"claude-dup-cat\"}",
+ "account": "alice",
+ "expect": [
+  "status < 500"
+ ],
+ "source": "INFERRED: HTTP semantics"
+}

@@ -1,0 +1,26 @@
+diff --git a/mealie/db/models/recipe/recipe.py b/mealie/db/models/recipe/recipe.py
+index 5ffebed..3d43481 100644
+--- a/mealie/db/models/recipe/recipe.py
++++ b/mealie/db/models/recipe/recipe.py
+@@ -69,7 +69,7 @@ class RecipeModel(SqlAlchemyBase, BaseMixins):
+         "User",
+         secondary=UserToRecipe.__tablename__,
+         primaryjoin="and_(RecipeModel.id==UserToRecipe.recipe_id, UserToRecipe.is_favorite==True)",
+-        back_populates="favorite_recipes",
++        viewonly=True,
+         overlaps="recipe,rated_by,rated_recipes",
+     )
+ 
+diff --git a/mealie/db/models/users/users.py b/mealie/db/models/users/users.py
+index f25bbb9..b312d57 100644
+--- a/mealie/db/models/users/users.py
++++ b/mealie/db/models/users/users.py
+@@ -103,7 +103,7 @@ class User(SqlAlchemyBase, BaseMixins):
+         "RecipeModel",
+         secondary=UserToRecipe.__tablename__,
+         primaryjoin="and_(User.id==UserToRecipe.user_id, UserToRecipe.is_favorite==True)",
+-        back_populates="favorited_by",
++        viewonly=True,
+         overlaps="recipe,rated_by,rated_recipes",
+     )
+     model_config = ConfigDict(

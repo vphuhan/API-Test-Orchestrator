@@ -1,0 +1,9 @@
+{
+ "name": "recipe_missing_slug_404",
+ "request": "GET /api/recipes/claude-no-such-recipe",
+ "account": "alice",
+ "expect": [
+  "status == 404"
+ ],
+ "source": "INFERRED: sibling baseline"
+}

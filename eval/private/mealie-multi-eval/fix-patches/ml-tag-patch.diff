@@ -1,0 +1,34 @@
+diff --git a/mealie/db/models/recipe/api_extras.py b/mealie/db/models/recipe/api_extras.py
+index 659ea062..eed2c280 100644
+--- a/mealie/db/models/recipe/api_extras.py
++++ b/mealie/db/models/recipe/api_extras.py
+@@ -9,7 +9,7 @@ def api_extras(func):
+     """Decorator function to unpack the extras into a dict; requires an "extras" column"""
+ 
+     def wrapper(*args, **kwargs):
+-        extras = kwargs.pop("extras")
++        extras = kwargs.pop("extras", None)
+ 
+         if extras is None:
+             extras = []
+diff --git a/mealie/repos/repository_recipes.py b/mealie/repos/repository_recipes.py
+index 23972d02..aa7512fd 100644
+--- a/mealie/repos/repository_recipes.py
++++ b/mealie/repos/repository_recipes.py
+@@ -201,6 +201,16 @@ class RepositoryRecipes(HouseholdRepositoryGeneric[Recipe, RecipeModel]):
+         additional_ids = self.session.execute(sa.select(model.id).filter(model.slug.in_(slugs))).scalars().all()
+         return ids + additional_ids
+ 
++    def update(self, match_value: str | int | UUID4, new_data: dict | Recipe) -> Recipe:
++        new_data = new_data if isinstance(new_data, dict) else new_data.model_dump()
++
++        # Handle explicit group_id injection for related items that require it
++        for organizer_field in ["tags", "recipe_category", "tools"]:
++            for organizer in new_data.get(organizer_field, []):
++                organizer["group_id"] = self.group_id
++
++        return super().update(match_value, new_data)
++
+     def page_all(  # type: ignore
+         self,
+         pagination: PaginationQuery,

@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""kit: bộ công cụ cho agent kiểm thử API (benchmark S2, Mode 2).
+
+Mọi lệnh ghi kết quả vào /work/out và in dòng [còn N phút] ở cuối (stderr).
+Harness có thể reset service nếu tài khoản test mất đăng nhập; khi đó dữ liệu về trạng thái ban đầu và có
+một dòng trong /work/out/_harness-events.log. Gặp 401/404 bất thường thì xem file này trước.
+"""
+import argparse
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+
+import kitcore  # noqa: E402
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="kit", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("time", help="số phút còn lại của lượt chạy")
+
+    f = sub.add_parser("finding", help="sổ phát hiện (findings.jsonl)")
+    fs = f.add_subparsers(dest="fcmd", required=True)
+    fa = fs.add_parser("add", help="ghi một phát hiện: kỳ vọng phải có nguồn ngoài code")
+    fa.add_argument("--title", required=True)
+    fa.add_argument("--code", help="vị trí trong code, dạng path:dòng")
+    fa.add_argument("--expect-from", required=True, help="docs | tests | rfc | spec | common-sense")
+    fa.add_argument("--quote", required=True, help="trích nguyên văn nguồn của kỳ vọng, hoặc lập luận ngắn nếu common-sense")
+    fa.add_argument("--expected", required=True)
+    fa.add_argument("--observed", required=True)
+    fa.add_argument("--test", help="tên kit test tái hiện phát hiện này")
+    fa.add_argument("--id")
+    fu = fs.add_parser("update")
+    fu.add_argument("id")
+    fu.add_argument("--verified", action="store_true", default=None)
+    fu.add_argument("--note")
+    fu.add_argument("--test")
+    fs.add_parser("list")
+    dn = sub.add_parser("done", help="cổng kết thúc: todo.md, decisions.tsv, phát hiện đã xác minh")
+    dn.add_argument("--task", action="store_true", help="làm theo task: kiểm mọi unit có kết luận thay cho todo.md")
+    tk = sub.add_parser("task", help="task do Dispatcher giao (/work/task/task.json)")
+    tk.add_subparsers(dest="tcmd", required=True).add_parser("show", help="in task, unit và kết luận hiện có")
+    un = sub.add_parser("unit", help="kết luận cho từng work unit của task")
+    us = un.add_subparsers(dest="ucmd", required=True).add_parser("set", help="ghi kết luận cho một unit")
+    us.add_argument("unit")
+    us.add_argument("status", choices=["passed", "defect", "inconclusive", "blocked"])
+    us.add_argument("--test", action="append", help="tên kit test hoặc scenario (lặp lại được)")
+    us.add_argument("--finding", action="append", help="id phát hiện, ví dụ F001 (lặp lại được)")
+    us.add_argument("--reason", help="mã lý do cho inconclusive và blocked")
+    us.add_argument("--note")
+    s = sub.add_parser("st-scan", help="chạy Schemathesis với cấu hình an toàn, in tóm tắt ngắn")
+    s.add_argument("--ops", help="regex path cần quét (mặc định toàn spec)")
+    s.add_argument("--exclude", help="regex path cần bỏ")
+    s.add_argument("--methods", help="danh sách method, ví dụ GET,POST")
+    s.add_argument("--allow-writes", action="store_true",
+                   help="cho phép PUT/PATCH/DELETE (chỉ khi phạm vi chỉ gồm object bạn tự tạo)")
+    s.add_argument("--allow-system", action="store_true",
+                   help="cho phép thao tác toàn hệ thống (sao lưu, khôi phục, nhập...): có thể làm treo service")
+    s.add_argument("--phases", default="examples,coverage,fuzzing")
+    s.add_argument("--mode", default="all", choices=["positive", "negative", "all"])
+    s.add_argument("--minutes", default="3", help="tối đa 6")
+    s.add_argument("--workers", help="số worker; mặc định lấy từ load-probe.json nếu có, không thì 4")
+    s.add_argument("--account", help="tên tài khoản trong /work/input/accounts.json")
+    s.add_argument("-H", "--header", action="append", help="header 'Tên: giá trị' (lặp lại được)")
+    s.add_argument("--checks", help="danh sách check, mặc định mọi check")
+    s.add_argument("--spec", help="spec khác spec gốc (ví dụ spec đã bổ sung)")
+    s.add_argument("--url", help="base URL, mặc định API_URL")
+    s.add_argument("--name", help="tên lượt quét (thư mục trong /work/out/st/)")
+    s.add_argument("--max-examples", type=int, help="số ca tối đa mỗi operation (giảm nhiễu, quét nhanh hơn)")
+    s.add_argument("--no-real-ids", action="store_true", help="không điền id thật từ values.json vào tham số path")
+    s.add_argument("--peers", default="auto", help="peers cho kiểm BOLA đọc: auto (tài khoản cùng vai trò), none, hoặc 'a,b'")
+
+    s.add_argument("--check", help="file Python chứa custom check")
+    bu = sub.add_parser("build", help="dựng object hợp lệ tối thiểu cho collection kèm chuỗi tiền đề (đọc schema POST)")
+    bu.add_argument("collection")
+    bu.add_argument("--set", action="append", help="ghi đè trường: k=v (v là JSON nếu parse được)")
+    bu.add_argument("--name", help="viết tắt của --set name=<giá trị>")
+    bu.add_argument("--with", dest="with_", action="append", help="dựng cả trường tham chiếu không bắt buộc (lặp lại được)")
+    bu.add_argument("--account")
+    bu.add_argument("--new-parents", action="store_true", help="luôn tạo tiền đề mới thay vì dùng object có sẵn")
+    bu.add_argument("--dry-run", action="store_true")
+    md = sub.add_parser("model", help="đồ thị object tất định (loại object, quan hệ, trạng thái, hành động con, tạo được "
+                                      "hay không) -> out/object-graph.md, nguyên liệu cho bước mô hình hóa")
+    md.add_argument("--max-objects", type=int, default=60)
+    su = sub.add_parser("suite", help="v3.5: biến request đã đi trong lượt thành kịch bản hồi quy chạy lại được "
+                                      "(out/scenarios/suite-*.json, snap-*.json)")
+    su.add_argument("suite_cmd", nargs="?", choices=["build", "prune", "stats"], default="build")
+    su.add_argument("--max", type=int, default=800)
+    su.add_argument("--minutes", default="2", help="prune: trần thời gian chạy lại")
+    sc = sub.add_parser("scenario", help="kịch bản nhiều bước: dựng tiền đề, lấy giá trị từ response, chờ trạng thái, kiểm")
+    scs = sc.add_subparsers(dest="scmd", required=True)
+    import ast as _ast
+    _doc = _ast.get_docstring(_ast.parse((Path(__file__).resolve().parents[1] / "lib" / "scenario.py").read_text()))
+    sca = scs.add_parser("add", help="lưu kịch bản từ file JSON rồi chạy (xem định dạng: kit scenario add --help)",
+                         description=_doc, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sca.add_argument("file")
+    scr = scs.add_parser("run")
+    scr.add_argument("name", nargs="?")
+    scr.add_argument("--all", action="store_true")
+    scs.add_parser("list")
+    # v3.1 (21/11): thăm dò tất định, xem lib/probes.py
+    for name, hlp, mins in (("partition", "phân hoạch theo trường phân loại: đọc lại sau ghi, đổi loại, biến thể enum", 3),
+                            ("actiondiff", "chạy hành động con rồi so danh sách: action nào sinh object gì", 2),
+                            ("filterprobe", "nhận diện cú pháp lọc rồi quét phép so sánh x giá trị sai kiểu", 3),
+                            ("sessionprobe", "phiên của người gọi có bị xoay khi thao tác trên tài khoản khác", 1),
+                            ("schemaprobe", "nullable nhận null, trường JSON tự do, filter boolean, tìm q theo object liên quan", 2)):
+        pp = sub.add_parser(name, help=hlp + " -> out/probes/" + name + ".md")
+        pp.add_argument("--minutes", type=float, default=mins)
+        pp.add_argument("--account")
+        pp.add_argument("--max-requests", type=int, default=1500)
+        pp.add_argument("--max-partitions", type=int, default=20)
+        pp.add_argument("--max-variants", type=int, default=6)
+        pp.add_argument("--max-actions", type=int, default=12)
+        pp.add_argument("--wait", type=float, default=4)
+        pp.add_argument("--fields-per-type", type=int, default=2)
+        pp.add_argument("--canaries", type=int, default=12)
+    lc = sub.add_parser("lifecycle", help="kiểm vòng đời ghi/sửa/xóa trên object kit tự tạo (PATCH từng trường, sai kiểu, "
+                                          "read-only, PUT, hành động con, xóa rồi đọc/sửa lại) -> out/lifecycle.md")
+    lc.add_argument("--collections", help="chỉ các collection này, phân cách bằng dấu phẩy")
+    lc.add_argument("--minutes", type=float, default=3)
+    lc.add_argument("--max-fields", type=int, default=12)
+    lc.add_argument("--account")
+    tg = sub.add_parser("st-triage", help="gom failure của st-scan và authz-matrix thành nhóm, phân loại, giao khía cạnh (mode Triage)")
+    tg.add_argument("--per-aspect", default="8", help="số nhóm tối đa giao cho mỗi khía cạnh")
+    tg.add_argument("--show", type=int, default=10)
+    tg.add_argument("--assigned", help="in nhóm được giao cho một khía cạnh kèm lệnh kit test mẫu")
+    tg.add_argument("--stats", action="store_true", help="đếm nhóm đã xác minh / đã loại / chưa xử lý / backlog theo coverage.md")
+    am = sub.add_parser("authz-matrix", help="gọi mọi GET bằng id thật với từng tài khoản và khi không xác thực; tóm tắt 5xx, thiếu xác thực, khác quyết định")
+    am.add_argument("--methods", default="GET")
+    am.add_argument("--accounts", help="danh sách tài khoản (thêm 'none' cho không xác thực), mặc định tất cả")
+    am.add_argument("--minutes", default="3")
+    am.add_argument("--workers", default="8")
+    t = sub.add_parser("test", help="một test cho một luật cụ thể: request + assertion + nguồn, chạy lại ra PASS/FAIL")
+    ts = t.add_subparsers(dest="tcmd", required=True)
+    tj = ts.add_parser("add-json", help="ghi và chạy nhiều test từ file JSON: [{name, request, account?, expect: [...], source}]")
+    tj.add_argument("file")
+    ta = ts.add_parser("add", help="lưu test rồi chạy ngay một lần")
+    ta.add_argument("pos_name", nargs="?", metavar="name", help="tên test (hoặc --name)")
+    ta.add_argument("--name")
+    ta.add_argument("--request", help="'METHOD /path [json body]', path tính từ base URL (hoặc --method, --path, --body)")
+    ta.add_argument("--method")
+    ta.add_argument("--path")
+    ta.add_argument("--body", help="body JSON (đi cùng --method, --path)")
+    ta.add_argument("--form", action="append", help="trường form multipart 'k=v' (lặp lại được)")
+    ta.add_argument("--file", action="append", help="file multipart 'trường=@png' (@png @jpg @pdf @zip @json @txt @csv "
+                                                    "@empty @big hoặc @/work/out/x.bin)")
+    ta.add_argument("--account", help="tên tài khoản trong accounts.json; mặc định tài khoản đầu tiên; 'none' = không xác thực")
+    ta.add_argument("-H", "--header", action="append", help="header thêm 'Tên: giá trị'")
+    ta.add_argument("--expect", action="append", help="assertion, ví dụ 'status == 200', 'body.total >= 1' (lặp lại được)")
+    ta.add_argument("--source", required=True, help="'SOURCED: <trích spec/service.md>', 'ASSUMED: <lý do>' hoặc "
+                                                    "'INFERRED: <lập luận từ mô hình hệ thống>'")
+    ta.add_argument("--note")
+    ta.add_argument("--url", help="base URL khác API_URL")
+    tr = ts.add_parser("run", help="chạy lại test theo tên, hoặc --all")
+    tr.add_argument("names", nargs="*")
+    tr.add_argument("--all", action="store_true")
+    ts.add_parser("list")
+    te = ts.add_parser("export", help="in lệnh curl tái hiện")
+    te.add_argument("name")
+    sub.add_parser("doctor", help="v4: kiểm nhanh chỉ đọc: service trả lời, tài khoản còn đăng nhập, sự kiện harness")
+    lp = sub.add_parser("load-probe", help="đo service chịu được bao nhiêu luồng GET đồng thời, đề xuất số song song")
+    lp.add_argument("--account", help="tên tài khoản trong /work/input/accounts.json")
+    lp.add_argument("--limit", type=int, default=40, help="số collection tối đa dùng để đo")
+    lp.add_argument("--requests", type=int, default=200, help="số request mỗi mức luồng")
+    lp.add_argument("--p95-cap-ms", type=float, default=1000, help="trần p95 tuyệt đối để một mức được tính")
+    rp = sub.add_parser("replay", help="phát lại request trong traffic theo id, 2 lần, so status")
+    rp.add_argument("ids", nargs="+")
+    for name, mod, helptext in (("surface", "surface", "trinh sát: tóm tắt spec, chụp dữ liệu, tập giá trị"),
+                                ("invariants", "invariants", "kiểm bất biến tổng quát trên traffic của lượt này")):
+        p = sub.add_parser(name, help=helptext)
+        p.set_defaults(_mod=mod)
+        p.add_argument("--max-collections", type=int, default=400)
+        p.add_argument("--details", type=int, default=3)
+        p.add_argument("--only", help="danh sách mã bất biến, ví dụ I1,I2")
+        p.add_argument("--post", action="store_true", help=argparse.SUPPRESS)  # harness dùng sau khi agent dừng
+
+    a = ap.parse_args()
+    if os.environ.get("KIT_PARSE_ONLY"):  # kiểm lệnh trong prompt/skill có đúng cú pháp (tools/check_prompt_cmds.py)
+        print("PARSE_OK")
+        return
+    try:
+        if a.cmd == "time":
+            m = kitcore.remaining_minutes()
+            print("không có deadline" if m is None else f"còn {m:.1f} phút")
+            return
+        if a.cmd == "finding":
+            import findings
+            {"add": findings.add, "update": findings.update, "list": findings.listing}[a.fcmd](a)
+        elif a.cmd == "task":
+            import task
+            task.show(a)
+        elif a.cmd == "unit":
+            import task
+            task.set_unit(a)
+        elif a.cmd == "done":
+            import done
+            done.run(a)
+        elif a.cmd == "st-scan":
+            import stscan
+            stscan.run(a)
+        elif a.cmd == "load-probe":
+            import loadprobe
+            loadprobe.run(a)
+        elif a.cmd == "replay":
+            import replay
+            replay.run(a)
+        elif a.cmd == "test":
+            import kittest
+            {"add": kittest.add, "run": kittest.run, "list": kittest.listing, "export": kittest.export,
+             "add-json": kittest.add_json}[a.tcmd](a)
+        elif a.cmd == "build":
+            import build
+            build.run(a)
+        elif a.cmd == "model":
+            import model
+            model.run(a)
+        elif a.cmd == "suite":
+            import suite
+            suite.run(a)
+        elif a.cmd == "scenario":
+            import scenario
+            {"add": scenario.add, "run": scenario.run, "list": scenario.listing}[a.scmd](a)
+        elif a.cmd in ("partition", "actiondiff", "filterprobe", "sessionprobe", "schemaprobe"):
+            import probes
+            getattr(probes, a.cmd)(a)
+        elif a.cmd == "lifecycle":
+            import lifecycle
+            lifecycle.run(a)
+        elif a.cmd == "st-triage":
+            import sttriage
+            sttriage.run(a)
+        elif a.cmd == "authz-matrix":
+            import authzmatrix
+            authzmatrix.run(a)
+        elif a.cmd == "doctor":
+            import doctor
+            doctor.run(a)
+        elif a.cmd in ("surface", "invariants"):
+            mod = __import__(a._mod)
+            mod.run(a)
+    finally:
+        if a.cmd != "time":
+            kitcore.footer()
+
+
+if __name__ == "__main__":
+    main()

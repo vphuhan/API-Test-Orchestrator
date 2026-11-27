@@ -1,0 +1,9 @@
+{
+ "name": "cat_update_missing_404",
+ "request": "PUT /api/organizers/categories/00000000-0000-4000-8000-000000000001 {\"name\":\"claude-x\"}",
+ "account": "alice",
+ "expect": [
+  "status == 404"
+ ],
+ "source": "INFERRED: HTTP semantics"
+}

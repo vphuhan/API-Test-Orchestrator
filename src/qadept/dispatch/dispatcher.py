@@ -1,0 +1,197 @@
+"""Dispatcher tuần tự của W0 (docs/features/F07-dispatcher.md, docs/tech/00-overview.md mục 2).
+
+    d = Dispatcher(ledger, backend, DispatchConfig(campaign="c1", workspace=Path("ws")))
+    d.run()          # chạy tới khi campaign kết thúc
+    d.step()         # một vòng, dùng trong test
+
+Chỉ tiến trình này ghi ledger. Mỗi lúc một session (song song để W3).
+"""
+import datetime as dt
+import json
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from ..env.backend import SessionSpec
+from ..ledger.ingest import ingest_tester
+from ..roles.tester import build_task, write_task_dir
+from . import queue
+
+ACTOR = "dispatcher"
+
+
+@dataclass
+class DispatchConfig:
+    campaign: str
+    workspace: Path
+    task_units: int = 8
+    task_budget: dict = field(default_factory=lambda: {"usd": 2.0, "minutes": 20})
+    lease_grace_minutes: float = 5.0
+    max_attempts: int = 3
+    hard_usd: float = 100.0
+    model: str = None
+    poll_seconds: float = 5.0
+
+
+def _iso(t):
+    return dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def _parse(s):
+    return dt.datetime.fromisoformat(s).timestamp()
+
+
+class Dispatcher:
+    def __init__(self, ledger, backend, config, clock=time.time):
+        self.led, self.be, self.cfg, self.clock = ledger, backend, config, clock
+        self.running = {}  # session_id -> {"handle", "task": task.json dict, "out": Path}
+        self._orphans_done = False
+
+    # ---- tiện ích
+    def _append(self, kind, payload, attempt=None):
+        return self.led.append(kind, ACTOR, payload, attempt=attempt, campaign=self.cfg.campaign)
+
+    def spent_usd(self):
+        r = self.led.one("SELECT COALESCE(SUM(s.cost_usd), 0) AS usd FROM sessions s JOIN tasks t ON s.task = t.id "
+                         "WHERE t.campaign = ?", (self.cfg.campaign,))
+        return r["usd"]
+
+    def campaign_status(self):
+        r = self.led.one("SELECT status FROM campaigns WHERE id = ?", (self.cfg.campaign,))
+        return r and r["status"]
+
+    # ---- 0. session của tiến trình trước
+    def _recover_orphans(self):
+        for t in self.led.query("SELECT * FROM tasks WHERE campaign = ? AND status = 'in_progress'", (self.cfg.campaign,)):
+            if t["session"] not in self.running:
+                self._expire(t, reason="tiến trình trước dừng giữa chừng")
+        self._orphans_done = True
+
+    # ---- 1. thu session đã xong
+    def _collect(self):
+        for sid, r in list(self.running.items()):
+            if not r["handle"].poll():
+                continue
+            del self.running[sid]
+            res = r["handle"].result()
+            self._append("session.ended", {"id": sid, "exit_code": res.exit_code, "cost_usd": res.cost_usd,
+                                           "turns": res.turns, "limited_until": res.limited_until})
+            task = r["task"]
+            ing = ingest_tester(self.led, task, r["out"], actor="ingest")
+            if ing.get("stale"):
+                continue
+            if ing["ok"]:
+                self._append("task.completed", {"id": task["task_id"], "summary": {k: ing[k] for k in
+                                                                                     ("units", "tests", "findings")}},
+                             attempt=task["attempt"])
+                self._release_unconcluded(task["task_id"])
+            else:
+                # unit giữ in_progress: task sẽ được giao lại với attempt mới, hoặc hết lượt thì thành inconclusive
+                self._append("task.failed", {"id": task["task_id"], "reason": "; ".join(ing["errors"])[:2000],
+                                             "exit_code": res.exit_code}, attempt=task["attempt"])
+
+    def _release_unconcluded(self, task_id):
+        """Task xong mà còn unit chưa kết luận: trả unit về ready để gom vào task mới."""
+        t = self.led.one("SELECT units FROM tasks WHERE id = ?", (task_id,))
+        for uid in json.loads(t["units"] or "[]"):
+            u = self.led.one("SELECT status FROM units WHERE id = ?", (uid,))
+            if u and u["status"] == "in_progress":
+                self._append("unit.status", {"id": uid, "status": "ready"})
+
+    # ---- 2. hết lease
+    def _expire(self, t, reason="hết lease"):
+        r = self.running.pop(t["session"], None)
+        if r:
+            r["handle"].kill()
+            res = r["handle"].result()
+            self._append("session.ended", {"id": t["session"], "exit_code": res.exit_code, "cost_usd": res.cost_usd,
+                                           "turns": res.turns})
+        self._append("task.lease_expired", {"id": t["id"], "reason": reason}, attempt=t["attempt"])
+
+    def _check_leases(self):
+        now = self.clock()
+        for t in self.led.query("SELECT * FROM tasks WHERE campaign = ? AND status = 'in_progress'", (self.cfg.campaign,)):
+            if t["lease_until"] and _parse(t["lease_until"]) < now:
+                self._expire(t)
+
+    # ---- 3. hết lượt thử
+    def _exhausted(self):
+        for t in self.led.query("SELECT * FROM tasks WHERE campaign = ? AND status IN ('failed', 'ready') "
+                                "AND attempt >= ?", (self.cfg.campaign, self.cfg.max_attempts)):
+            for uid in json.loads(t["units"] or "[]"):
+                u = self.led.one("SELECT status FROM units WHERE id = ?", (uid,))
+                if u and u["status"] in ("ready", "in_progress"):
+                    self._append("unit.concluded", {"id": uid, "task": t["id"], "status": "inconclusive",
+                                                    "reason_code": "session_error",
+                                                    "note": f"hết {self.cfg.max_attempts} lượt thử"},
+                                 attempt=t["attempt"])
+            self._append("task.failed", {"id": t["id"], "reason": "hết lượt thử", "exhausted": True},
+                         attempt=t["attempt"])
+
+    # ---- 5. giao việc
+    def _dispatch(self):
+        if self.running:
+            return
+        queue.make_tasks(self.led, self.cfg.campaign, self.cfg.task_units, self.cfg.task_budget, self.cfg.max_attempts)
+        t = queue.next_task(self.led, self.cfg.campaign, self.cfg.max_attempts)
+        if t is None:
+            return
+        budget = json.loads(t["budget"] or "{}")
+        if self.spent_usd() + budget.get("usd", 0) > self.cfg.hard_usd:
+            self._over_budget = True
+            return
+        n = self.led.one("SELECT COUNT(*) AS n FROM sessions")["n"]
+        sid = f"s{n + 1:04d}"
+        attempt = t["attempt"] + 1
+        lease = self.clock() + 60 * (budget.get("minutes", 20) + self.cfg.lease_grace_minutes)
+        self._append("task.leased", {"id": t["id"], "session": sid, "lease_until": _iso(lease)}, attempt=attempt)
+        for uid in json.loads(t["units"] or "[]"):
+            u = self.led.one("SELECT status FROM units WHERE id = ?", (uid,))
+            if u and u["status"] == "ready":
+                self._append("unit.status", {"id": uid, "status": "in_progress"})
+        sdir = Path(self.cfg.workspace) / "sessions" / sid
+        task = build_task(self.led, t["id"])
+        write_task_dir(sdir / "task", task)
+        (sdir / "out").mkdir(parents=True, exist_ok=True)
+        self._append("session.started", {"id": sid, "task": t["id"], "role": t["role"], "model": self.cfg.model,
+                                         "workdir": str(sdir)})
+        handle = self.be.run_session(SessionSpec(sid, t["role"], sdir / "task", sdir / "out", budget, self.cfg.model))
+        self.running[sid] = {"handle": handle, "task": task, "out": sdir / "out"}
+
+    # ---- 6. kết thúc
+    def _maybe_end(self):
+        if self.running:
+            return False
+        if getattr(self, "_over_budget", False):
+            self._append("campaign.ended", {"id": self.cfg.campaign, "status": "budget",
+                                            "spent_usd": round(self.spent_usd(), 4)})
+            return True
+        ready = self.led.one("SELECT COUNT(*) AS n FROM units WHERE status IN ('ready', 'in_progress')")["n"]
+        open_tasks = queue.next_task(self.led, self.cfg.campaign, self.cfg.max_attempts)
+        if ready == 0 and open_tasks is None:
+            self._append("campaign.ended", {"id": self.cfg.campaign, "status": "done",
+                                            "spent_usd": round(self.spent_usd(), 4)})
+            return True
+        return False
+
+    def step(self):
+        """Một vòng. Trả True khi campaign đã kết thúc."""
+        if self.campaign_status() != "running":
+            return True
+        if not self._orphans_done:
+            self._recover_orphans()
+        self._collect()
+        self._check_leases()
+        self._exhausted()
+        self._over_budget = False
+        self._dispatch()
+        return self._maybe_end()
+
+    def run(self, sleep=time.sleep, max_steps=None):
+        n = 0
+        while not self.step():
+            n += 1
+            if max_steps and n >= max_steps:
+                return False
+            sleep(self.cfg.poll_seconds)
+        return True

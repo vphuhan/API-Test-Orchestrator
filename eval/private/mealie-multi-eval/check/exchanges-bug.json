@@ -1,0 +1,3001 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/users/self",
+    "status": 200,
+    "body": null,
+    "response": {
+      "id": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+      "username": "admin",
+      "fullName": "Admin User",
+      "email": "admin@example.com",
+      "authMethod": "Mealie",
+      "admin": true,
+      "group": "Home",
+      "household": "Family",
+      "advanced": true,
+      "canInvite": true,
+      "canManage": true,
+      "canManageHousehold": true,
+      "canOrganize": true,
+      "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+      "groupSlug": "home",
+      "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+      "householdSlug": "family",
+      "tokens": [
+        {
+          "name": "bench",
+          "id": 1,
+          "createdAt": "2026-11-21T05:38:00.105331Z"
+        }
+      ],
+      "cacheKey": "1234"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/recipes?perPage=-1",
+    "status": 200,
+    "body": null,
+    "response": {
+      "page": 1,
+      "per_page": 8,
+      "total": 8,
+      "total_pages": 1,
+      "items": [
+        {
+          "id": "c70f6b94-fada-4ea6-81a7-9381f375a6a1",
+          "userId": "af3f0374-4aec-4174-a12d-82e39b30fe1f",
+          "householdId": "ba102385-cdbe-4c48-bf6a-bc71f0932177",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Tomato Toast",
+          "slug": "tomato-toast",
+          "image": null,
+          "recipeServings": 1.0,
+          "recipeYieldQuantity": 1.0,
+          "recipeYield": "1 servings",
+          "totalTime": null,
+          "prepTime": "5 minutes",
+          "cookTime": "5 minutes",
+          "performTime": null,
+          "description": "Toasted bread with tomato and olive oil.",
+          "recipeCategory": [
+            {
+              "id": "0b963eea-408e-4905-91b1-c0d176c0e00c",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Breakfast",
+              "slug": "breakfast"
+            }
+          ],
+          "tags": [
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            },
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            }
+          ],
+          "tools": [],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:57.052210+00:00",
+          "createdAt": "2026-11-21T05:37:56.948503+00:00",
+          "updatedAt": "2026-11-21T05:37:57.056282+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "0a25ba80-5087-415e-8291-2fe857b1b200",
+          "userId": "af3f0374-4aec-4174-a12d-82e39b30fe1f",
+          "householdId": "ba102385-cdbe-4c48-bf6a-bc71f0932177",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Butter Cake",
+          "slug": "butter-cake",
+          "image": null,
+          "recipeServings": 10.0,
+          "recipeYieldQuantity": 10.0,
+          "recipeYield": "10 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "50 minutes",
+          "performTime": null,
+          "description": "South household celebration cake.",
+          "recipeCategory": [
+            {
+              "id": "70dc6b91-c1c1-4ff7-994a-44d5ccd0b9b7",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Dessert",
+              "slug": "dessert"
+            }
+          ],
+          "tags": [
+            {
+              "id": "464a6822-9f46-447d-9af9-ec5c234181e9",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Family Favorite",
+              "slug": "family-favorite"
+            }
+          ],
+          "tools": [
+            {
+              "id": "486a18eb-7352-4c44-9103-c3c178d87add",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Oven",
+              "slug": "oven",
+              "householdsWithTool": []
+            },
+            {
+              "id": "9c62ab82-3bc6-4ec9-ba36-7dc45d02276b",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Stand Mixer",
+              "slug": "stand-mixer",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": 5.0,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.891108+00:00",
+          "createdAt": "2026-11-21T05:37:56.780945+00:00",
+          "updatedAt": "2026-11-21T05:37:57.387507+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "cd759ff4-9dd3-428a-ae2a-227284949f9f",
+          "userId": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+          "householdId": "2f64157d-f67d-4ce6-8816-1efefef54909",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Garlic Fried Rice",
+          "slug": "garlic-fried-rice",
+          "image": null,
+          "recipeServings": 2.0,
+          "recipeYieldQuantity": 2.0,
+          "recipeYield": "2 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "Leftover rice, quick.",
+          "recipeCategory": [
+            {
+              "id": "ac440576-b921-4de4-8f70-5449ee476428",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Side Dish",
+              "slug": "side-dish"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            },
+            {
+              "id": "5ffc44e2-7da4-4642-92a7-12f2a33601c4",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Spicy",
+              "slug": "spicy"
+            }
+          ],
+          "tools": [
+            {
+              "id": "2480dfc7-bdb4-4add-98a1-53d961f71de5",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Cast Iron Pan",
+              "slug": "cast-iron-pan",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.720861+00:00",
+          "createdAt": "2026-11-21T05:37:56.641551+00:00",
+          "updatedAt": "2026-11-21T05:37:56.723074+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "b7af3c20-584c-4e40-8e2c-c306fb8b6d1c",
+          "userId": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+          "householdId": "2f64157d-f67d-4ce6-8816-1efefef54909",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Spaghetti Pomodoro",
+          "slug": "spaghetti-pomodoro",
+          "image": null,
+          "recipeServings": 3.0,
+          "recipeYieldQuantity": 3.0,
+          "recipeYield": "3 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "North household weeknight pasta.",
+          "recipeCategory": [
+            {
+              "id": "1746c3db-8e80-4d3f-ba56-ccb6dfd719ed",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Dinner",
+              "slug": "dinner"
+            }
+          ],
+          "tags": [
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            },
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            }
+          ],
+          "tools": [],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.588305+00:00",
+          "createdAt": "2026-11-21T05:37:56.498783+00:00",
+          "updatedAt": "2026-11-21T05:37:56.590353+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "edd8eae7-0c04-4e5c-b49b-1a2ecfc6e3e9",
+          "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+          "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Crusty Bread",
+          "slug": "crusty-bread",
+          "image": null,
+          "recipeServings": 8.0,
+          "recipeYieldQuantity": 8.0,
+          "recipeYield": "8 servings",
+          "totalTime": null,
+          "prepTime": "15 minutes",
+          "cookTime": "45 minutes",
+          "performTime": null,
+          "description": "Overnight no-knead bread.",
+          "recipeCategory": [
+            {
+              "id": "ac440576-b921-4de4-8f70-5449ee476428",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Side Dish",
+              "slug": "side-dish"
+            }
+          ],
+          "tags": [
+            {
+              "id": "2b93a69a-90da-42cc-8491-efaeac641180",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Make Ahead",
+              "slug": "make-ahead"
+            }
+          ],
+          "tools": [
+            {
+              "id": "486a18eb-7352-4c44-9103-c3c178d87add",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Oven",
+              "slug": "oven",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.442711+00:00",
+          "createdAt": "2026-11-21T05:37:56.345951+00:00",
+          "updatedAt": "2026-11-21T05:37:56.445204+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "cbcbc265-f663-4f75-9b2c-9ad97e6813f6",
+          "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+          "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Garlic Butter Chicken",
+          "slug": "garlic-butter-chicken",
+          "image": null,
+          "recipeServings": 2.0,
+          "recipeYieldQuantity": 2.0,
+          "recipeYield": "2 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "Pan-seared chicken with garlic butter.",
+          "recipeCategory": [
+            {
+              "id": "1746c3db-8e80-4d3f-ba56-ccb6dfd719ed",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Dinner",
+              "slug": "dinner"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            }
+          ],
+          "tools": [
+            {
+              "id": "2480dfc7-bdb4-4add-98a1-53d961f71de5",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Cast Iron Pan",
+              "slug": "cast-iron-pan",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.277611+00:00",
+          "createdAt": "2026-11-21T05:37:56.179059+00:00",
+          "updatedAt": "2026-11-21T05:37:56.280854+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "c821eb96-69c3-47ce-bbe8-09aa9f8c55ae",
+          "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+          "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Tomato Basil Soup",
+          "slug": "tomato-basil-soup",
+          "image": null,
+          "recipeServings": 4.0,
+          "recipeYieldQuantity": 4.0,
+          "recipeYield": "4 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "30 minutes",
+          "performTime": null,
+          "description": "Simple soup from ripe tomatoes.",
+          "recipeCategory": [
+            {
+              "id": "239eabf3-9a93-4093-8e22-583d5e07d04a",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Soup",
+              "slug": "soup"
+            },
+            {
+              "id": "1746c3db-8e80-4d3f-ba56-ccb6dfd719ed",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Dinner",
+              "slug": "dinner"
+            }
+          ],
+          "tags": [
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            },
+            {
+              "id": "2b93a69a-90da-42cc-8491-efaeac641180",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Make Ahead",
+              "slug": "make-ahead"
+            }
+          ],
+          "tools": [
+            {
+              "id": "512ca785-c7b6-4b52-80c3-489e986c9d7f",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Blender",
+              "slug": "blender",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": 3.0,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.074830+00:00",
+          "createdAt": "2026-11-21T05:37:55.881871+00:00",
+          "updatedAt": "2026-11-21T05:37:57.310472+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "f31b6900-8800-4f2d-90cc-81fda9a0c547",
+          "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+          "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Fluffy Pancakes",
+          "slug": "fluffy-pancakes",
+          "image": null,
+          "recipeServings": 4.0,
+          "recipeYieldQuantity": 4.0,
+          "recipeYield": "4 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "Weekend breakfast pancakes.",
+          "recipeCategory": [
+            {
+              "id": "0b963eea-408e-4905-91b1-c0d176c0e00c",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Breakfast",
+              "slug": "breakfast"
+            }
+          ],
+          "tags": [
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            },
+            {
+              "id": "464a6822-9f46-447d-9af9-ec5c234181e9",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Family Favorite",
+              "slug": "family-favorite"
+            },
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            }
+          ],
+          "tools": [
+            {
+              "id": "9c62ab82-3bc6-4ec9-ba36-7dc45d02276b",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Stand Mixer",
+              "slug": "stand-mixer",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": 4.5,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:55.700883+00:00",
+          "createdAt": "2026-11-21T05:37:54.465436+00:00",
+          "updatedAt": "2026-11-21T05:37:57.242780+00:00",
+          "lastMade": null
+        }
+      ],
+      "next": null,
+      "previous": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/recipes/fluffy-pancakes",
+    "status": 200,
+    "body": null,
+    "response": {
+      "id": "f31b6900-8800-4f2d-90cc-81fda9a0c547",
+      "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+      "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+      "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+      "name": "Fluffy Pancakes",
+      "slug": "fluffy-pancakes",
+      "image": null,
+      "recipeServings": 4.0,
+      "recipeYieldQuantity": 4.0,
+      "recipeYield": "4 servings",
+      "totalTime": null,
+      "prepTime": "10 minutes",
+      "cookTime": "20 minutes",
+      "performTime": null,
+      "description": "Weekend breakfast pancakes.",
+      "recipeCategory": [
+        {
+          "id": "0b963eea-408e-4905-91b1-c0d176c0e00c",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Breakfast",
+          "slug": "breakfast"
+        }
+      ],
+      "tags": [
+        {
+          "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Quick",
+          "slug": "quick"
+        },
+        {
+          "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Vegetarian",
+          "slug": "vegetarian"
+        },
+        {
+          "id": "464a6822-9f46-447d-9af9-ec5c234181e9",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Family Favorite",
+          "slug": "family-favorite"
+        }
+      ],
+      "tools": [
+        {
+          "id": "9c62ab82-3bc6-4ec9-ba36-7dc45d02276b",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Stand Mixer",
+          "slug": "stand-mixer",
+          "householdsWithTool": []
+        }
+      ],
+      "rating": 4.5,
+      "orgURL": null,
+      "dateAdded": "2026-11-21",
+      "dateUpdated": "2026-11-21T05:37:55.700883Z",
+      "createdAt": "2026-11-21T05:37:54.465436Z",
+      "updatedAt": "2026-11-21T05:37:57.242780Z",
+      "lastMade": null,
+      "recipeIngredient": [
+        {
+          "quantity": 250.0,
+          "unit": {
+            "id": "e44e6c20-bb83-47d4-9fd1-ae1de9b5f268",
+            "name": "gram",
+            "pluralName": "grams",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "g",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.416636Z",
+            "updatedAt": "2026-11-21T05:37:53.416641Z"
+          },
+          "food": {
+            "id": "f6986a25-8d9e-479a-bbf7-22bf311d9b63",
+            "name": "flour",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "f5e25686-4e6f-49fe-85e8-36bc6f20389b",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Pantry",
+              "color": "#795548",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "f5e25686-4e6f-49fe-85e8-36bc6f20389b"
+            },
+            "createdAt": "2026-11-21T05:37:53.519303Z",
+            "updatedAt": "2026-11-21T05:37:53.519308Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "250 g flour",
+          "title": null,
+          "originalText": null,
+          "referenceId": "4df443dd-3343-4422-9e2a-29b4cd5da7c9"
+        },
+        {
+          "quantity": 2.0,
+          "unit": {
+            "id": "36ac0b20-6083-48bc-86ee-0599659f05ea",
+            "name": "tablespoon",
+            "pluralName": "tablespoons",
+            "description": "",
+            "extras": {},
+            "fraction": true,
+            "abbreviation": "tbsp",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.468222Z",
+            "updatedAt": "2026-11-21T05:37:53.468225Z"
+          },
+          "food": {
+            "id": "398e0644-ef02-486c-b681-02d1ff194e69",
+            "name": "sugar",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "f5e25686-4e6f-49fe-85e8-36bc6f20389b",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Pantry",
+              "color": "#795548",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "f5e25686-4e6f-49fe-85e8-36bc6f20389b"
+            },
+            "createdAt": "2026-11-21T05:37:53.545624Z",
+            "updatedAt": "2026-11-21T05:37:53.545627Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "2 tbsp sugar",
+          "title": null,
+          "originalText": null,
+          "referenceId": "3d83298b-a830-44ff-bfe6-30fd95f3f288"
+        },
+        {
+          "quantity": 1.0,
+          "unit": {
+            "id": "67eaa831-34cd-4389-8d09-773b805d5057",
+            "name": "pinch",
+            "pluralName": "pinches",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "",
+            "pluralAbbreviation": "",
+            "useAbbreviation": false,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.499412Z",
+            "updatedAt": "2026-11-21T05:37:53.499414Z"
+          },
+          "food": {
+            "id": "e48a487a-8919-4533-8299-add2b05c4393",
+            "name": "salt",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "f5e25686-4e6f-49fe-85e8-36bc6f20389b",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Pantry",
+              "color": "#795548",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "f5e25686-4e6f-49fe-85e8-36bc6f20389b"
+            },
+            "createdAt": "2026-11-21T05:37:53.557935Z",
+            "updatedAt": "2026-11-21T05:37:53.557938Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "1 pinch salt",
+          "title": null,
+          "originalText": null,
+          "referenceId": "327c27af-2b5b-4994-b4ce-dd31fe563508"
+        },
+        {
+          "quantity": 2.0,
+          "unit": {
+            "id": "9439b35a-6b5e-43ec-9df8-e5d8cea4c008",
+            "name": "piece",
+            "pluralName": "pieces",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "pc",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.489070Z",
+            "updatedAt": "2026-11-21T05:37:53.489073Z"
+          },
+          "food": {
+            "id": "10e17a1c-c4c5-472b-8cb7-bfd3a81c473d",
+            "name": "egg",
+            "pluralName": "eggs",
+            "description": "",
+            "extras": {},
+            "labelId": "4737557b-972d-4c8d-899d-d48f136c332d",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Dairy",
+              "color": "#2196F3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "4737557b-972d-4c8d-899d-d48f136c332d"
+            },
+            "createdAt": "2026-11-21T05:37:53.594337Z",
+            "updatedAt": "2026-11-21T05:37:53.594340Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "2 pc eggs",
+          "title": null,
+          "originalText": null,
+          "referenceId": "c2063274-5de1-4fea-98ba-6b61f895611a"
+        },
+        {
+          "quantity": 300.0,
+          "unit": {
+            "id": "12d105d5-d1fa-47c5-a192-7d40f8289838",
+            "name": "milliliter",
+            "pluralName": "milliliters",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "ml",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.449579Z",
+            "updatedAt": "2026-11-21T05:37:53.449581Z"
+          },
+          "food": {
+            "id": "2397a617-dc5d-42c5-8deb-03db2fdacf31",
+            "name": "milk",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "4737557b-972d-4c8d-899d-d48f136c332d",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Dairy",
+              "color": "#2196F3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "4737557b-972d-4c8d-899d-d48f136c332d"
+            },
+            "createdAt": "2026-11-21T05:37:53.583204Z",
+            "updatedAt": "2026-11-21T05:37:53.583206Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "300 ml milk",
+          "title": null,
+          "originalText": null,
+          "referenceId": "a949a39e-b5ce-413c-b4d4-af314d277181"
+        },
+        {
+          "quantity": 30.0,
+          "unit": {
+            "id": "e44e6c20-bb83-47d4-9fd1-ae1de9b5f268",
+            "name": "gram",
+            "pluralName": "grams",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "g",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.416636Z",
+            "updatedAt": "2026-11-21T05:37:53.416641Z"
+          },
+          "food": {
+            "id": "d233c4c1-d368-4be6-ad14-b27bb7bd0d0a",
+            "name": "butter",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "4737557b-972d-4c8d-899d-d48f136c332d",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Dairy",
+              "color": "#2196F3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "4737557b-972d-4c8d-899d-d48f136c332d"
+            },
+            "createdAt": "2026-11-21T05:37:53.570524Z",
+            "updatedAt": "2026-11-21T05:37:53.570526Z"
+          },
+          "note": "melted",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "30 g butter melted",
+          "title": null,
+          "originalText": null,
+          "referenceId": "4fdec232-b513-49a6-b81d-c39c26cebfe4"
+        }
+      ],
+      "recipeInstructions": [
+        {
+          "id": "d503740e-9328-48f0-b699-3572dab32f44",
+          "title": "",
+          "summary": null,
+          "text": "Whisk the dry ingredients.",
+          "ingredientReferences": []
+        },
+        {
+          "id": "f44f7987-7902-47a9-b20a-619f89fb7603",
+          "title": "",
+          "summary": null,
+          "text": "Add eggs, milk and butter; mix until smooth.",
+          "ingredientReferences": []
+        },
+        {
+          "id": "2da61e11-2d49-4692-927b-7fec162fa7a7",
+          "title": "",
+          "summary": null,
+          "text": "Cook ladlefuls on a hot pan until golden on both sides.",
+          "ingredientReferences": []
+        }
+      ],
+      "nutrition": {
+        "calories": "220",
+        "carbohydrateContent": "30",
+        "cholesterolContent": null,
+        "fatContent": null,
+        "fiberContent": null,
+        "proteinContent": "7",
+        "saturatedFatContent": null,
+        "sodiumContent": null,
+        "sugarContent": null,
+        "transFatContent": null,
+        "unsaturatedFatContent": null
+      },
+      "settings": {
+        "public": true,
+        "showNutrition": true,
+        "showAssets": true,
+        "landscapeView": false,
+        "disableComments": false,
+        "disableAmount": false,
+        "locked": false
+      },
+      "assets": [],
+      "notes": [
+        {
+          "title": "Tip",
+          "text": "Rest the batter for 10 minutes."
+        }
+      ],
+      "extras": {},
+      "comments": [
+        {
+          "recipeId": "f31b6900-8800-4f2d-90cc-81fda9a0c547",
+          "text": "Added blueberries, great result.",
+          "id": "ebb79a39-f2ea-4805-bbcb-a17051b145d8",
+          "createdAt": "2026-11-21T05:37:57.410283Z",
+          "updatedAt": "2026-11-21T05:37:57.410289Z",
+          "userId": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+          "user": {
+            "id": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+            "username": "alice",
+            "admin": false,
+            "fullName": "Alice Walker"
+          }
+        },
+        {
+          "recipeId": "f31b6900-8800-4f2d-90cc-81fda9a0c547",
+          "text": "Works with oat milk too.",
+          "id": "ef7720d2-5d83-4258-beb7-ca961d2b6830",
+          "createdAt": "2026-11-21T05:37:57.436019Z",
+          "updatedAt": "2026-11-21T05:37:57.436025Z",
+          "userId": "af3f0374-4aec-4174-a12d-82e39b30fe1f",
+          "user": {
+            "id": "af3f0374-4aec-4174-a12d-82e39b30fe1f",
+            "username": "bob",
+            "admin": false,
+            "fullName": "Bob Stone"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/recipes?perPage=-1&queryFilter=tags.id%20CONTAINS%20ALL%20%5B%2223ab800b-ccd4-4bd1-a620-40edb45223c8%22%5D",
+    "status": 200,
+    "body": null,
+    "response": {
+      "page": 1,
+      "per_page": 10,
+      "total": 10,
+      "total_pages": 1,
+      "items": [
+        {
+          "id": "c70f6b94-fada-4ea6-81a7-9381f375a6a1",
+          "userId": "af3f0374-4aec-4174-a12d-82e39b30fe1f",
+          "householdId": "ba102385-cdbe-4c48-bf6a-bc71f0932177",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Tomato Toast",
+          "slug": "tomato-toast",
+          "image": null,
+          "recipeServings": 1.0,
+          "recipeYieldQuantity": 1.0,
+          "recipeYield": "1 servings",
+          "totalTime": null,
+          "prepTime": "5 minutes",
+          "cookTime": "5 minutes",
+          "performTime": null,
+          "description": "Toasted bread with tomato and olive oil.",
+          "recipeCategory": [
+            {
+              "id": "0b963eea-408e-4905-91b1-c0d176c0e00c",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Breakfast",
+              "slug": "breakfast"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            },
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            }
+          ],
+          "tools": [],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:57.052210+00:00",
+          "createdAt": "2026-11-21T05:37:56.948503+00:00",
+          "updatedAt": "2026-11-21T05:37:57.056282+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "cd759ff4-9dd3-428a-ae2a-227284949f9f",
+          "userId": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+          "householdId": "2f64157d-f67d-4ce6-8816-1efefef54909",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Garlic Fried Rice",
+          "slug": "garlic-fried-rice",
+          "image": null,
+          "recipeServings": 2.0,
+          "recipeYieldQuantity": 2.0,
+          "recipeYield": "2 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "Leftover rice, quick.",
+          "recipeCategory": [
+            {
+              "id": "ac440576-b921-4de4-8f70-5449ee476428",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Side Dish",
+              "slug": "side-dish"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            },
+            {
+              "id": "5ffc44e2-7da4-4642-92a7-12f2a33601c4",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Spicy",
+              "slug": "spicy"
+            }
+          ],
+          "tools": [
+            {
+              "id": "2480dfc7-bdb4-4add-98a1-53d961f71de5",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Cast Iron Pan",
+              "slug": "cast-iron-pan",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.720861+00:00",
+          "createdAt": "2026-11-21T05:37:56.641551+00:00",
+          "updatedAt": "2026-11-21T05:37:56.723074+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "b7af3c20-584c-4e40-8e2c-c306fb8b6d1c",
+          "userId": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+          "householdId": "2f64157d-f67d-4ce6-8816-1efefef54909",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Spaghetti Pomodoro",
+          "slug": "spaghetti-pomodoro",
+          "image": null,
+          "recipeServings": 3.0,
+          "recipeYieldQuantity": 3.0,
+          "recipeYield": "3 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "North household weeknight pasta.",
+          "recipeCategory": [
+            {
+              "id": "1746c3db-8e80-4d3f-ba56-ccb6dfd719ed",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Dinner",
+              "slug": "dinner"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            },
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            }
+          ],
+          "tools": [],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.588305+00:00",
+          "createdAt": "2026-11-21T05:37:56.498783+00:00",
+          "updatedAt": "2026-11-21T05:37:56.590353+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "cbcbc265-f663-4f75-9b2c-9ad97e6813f6",
+          "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+          "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Garlic Butter Chicken",
+          "slug": "garlic-butter-chicken",
+          "image": null,
+          "recipeServings": 2.0,
+          "recipeYieldQuantity": 2.0,
+          "recipeYield": "2 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "Pan-seared chicken with garlic butter.",
+          "recipeCategory": [
+            {
+              "id": "1746c3db-8e80-4d3f-ba56-ccb6dfd719ed",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Dinner",
+              "slug": "dinner"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            }
+          ],
+          "tools": [
+            {
+              "id": "2480dfc7-bdb4-4add-98a1-53d961f71de5",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Cast Iron Pan",
+              "slug": "cast-iron-pan",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.277611+00:00",
+          "createdAt": "2026-11-21T05:37:56.179059+00:00",
+          "updatedAt": "2026-11-21T05:37:56.280854+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "f31b6900-8800-4f2d-90cc-81fda9a0c547",
+          "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+          "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Fluffy Pancakes",
+          "slug": "fluffy-pancakes",
+          "image": null,
+          "recipeServings": 4.0,
+          "recipeYieldQuantity": 4.0,
+          "recipeYield": "4 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "Weekend breakfast pancakes.",
+          "recipeCategory": [
+            {
+              "id": "0b963eea-408e-4905-91b1-c0d176c0e00c",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Breakfast",
+              "slug": "breakfast"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            },
+            {
+              "id": "464a6822-9f46-447d-9af9-ec5c234181e9",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Family Favorite",
+              "slug": "family-favorite"
+            },
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            }
+          ],
+          "tools": [
+            {
+              "id": "9c62ab82-3bc6-4ec9-ba36-7dc45d02276b",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Stand Mixer",
+              "slug": "stand-mixer",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": 4.5,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:55.700883+00:00",
+          "createdAt": "2026-11-21T05:37:54.465436+00:00",
+          "updatedAt": "2026-11-21T05:37:57.242780+00:00",
+          "lastMade": null
+        }
+      ],
+      "next": null,
+      "previous": null
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/recipes/fluffy-pancakes",
+    "status": 200,
+    "body": {
+      "tags": [
+        {
+          "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Quick",
+          "slug": "quick"
+        },
+        {
+          "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Vegetarian",
+          "slug": "vegetarian"
+        },
+        {
+          "id": "464a6822-9f46-447d-9af9-ec5c234181e9",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Family Favorite",
+          "slug": "family-favorite"
+        }
+      ]
+    },
+    "response": {
+      "id": "f31b6900-8800-4f2d-90cc-81fda9a0c547",
+      "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+      "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+      "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+      "name": "Fluffy Pancakes",
+      "slug": "fluffy-pancakes",
+      "image": null,
+      "recipeServings": 4.0,
+      "recipeYieldQuantity": 4.0,
+      "recipeYield": "4 servings",
+      "totalTime": null,
+      "prepTime": "10 minutes",
+      "cookTime": "20 minutes",
+      "performTime": null,
+      "description": "Weekend breakfast pancakes.",
+      "recipeCategory": [
+        {
+          "id": "0b963eea-408e-4905-91b1-c0d176c0e00c",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Breakfast",
+          "slug": "breakfast"
+        }
+      ],
+      "tags": [
+        {
+          "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Quick",
+          "slug": "quick"
+        },
+        {
+          "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Vegetarian",
+          "slug": "vegetarian"
+        },
+        {
+          "id": "464a6822-9f46-447d-9af9-ec5c234181e9",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Family Favorite",
+          "slug": "family-favorite"
+        }
+      ],
+      "tools": [
+        {
+          "id": "9c62ab82-3bc6-4ec9-ba36-7dc45d02276b",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Stand Mixer",
+          "slug": "stand-mixer",
+          "householdsWithTool": []
+        }
+      ],
+      "rating": 4.5,
+      "orgURL": null,
+      "dateAdded": "2026-11-21",
+      "dateUpdated": "2026-11-25T19:27:51.887851Z",
+      "createdAt": "2026-11-21T05:37:54.465436Z",
+      "updatedAt": "2026-11-25T19:27:51.891140Z",
+      "lastMade": null,
+      "recipeIngredient": [
+        {
+          "quantity": 250.0,
+          "unit": {
+            "id": "e44e6c20-bb83-47d4-9fd1-ae1de9b5f268",
+            "name": "gram",
+            "pluralName": "grams",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "g",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.416636Z",
+            "updatedAt": "2026-11-21T05:37:53.416641Z"
+          },
+          "food": {
+            "id": "f6986a25-8d9e-479a-bbf7-22bf311d9b63",
+            "name": "flour",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "f5e25686-4e6f-49fe-85e8-36bc6f20389b",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Pantry",
+              "color": "#795548",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "f5e25686-4e6f-49fe-85e8-36bc6f20389b"
+            },
+            "createdAt": "2026-11-21T05:37:53.519303Z",
+            "updatedAt": "2026-11-21T05:37:53.519308Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "250 g flour",
+          "title": null,
+          "originalText": null,
+          "referenceId": "4df443dd-3343-4422-9e2a-29b4cd5da7c9"
+        },
+        {
+          "quantity": 2.0,
+          "unit": {
+            "id": "36ac0b20-6083-48bc-86ee-0599659f05ea",
+            "name": "tablespoon",
+            "pluralName": "tablespoons",
+            "description": "",
+            "extras": {},
+            "fraction": true,
+            "abbreviation": "tbsp",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.468222Z",
+            "updatedAt": "2026-11-21T05:37:53.468225Z"
+          },
+          "food": {
+            "id": "398e0644-ef02-486c-b681-02d1ff194e69",
+            "name": "sugar",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "f5e25686-4e6f-49fe-85e8-36bc6f20389b",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Pantry",
+              "color": "#795548",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "f5e25686-4e6f-49fe-85e8-36bc6f20389b"
+            },
+            "createdAt": "2026-11-21T05:37:53.545624Z",
+            "updatedAt": "2026-11-21T05:37:53.545627Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "2 tbsp sugar",
+          "title": null,
+          "originalText": null,
+          "referenceId": "3d83298b-a830-44ff-bfe6-30fd95f3f288"
+        },
+        {
+          "quantity": 1.0,
+          "unit": {
+            "id": "67eaa831-34cd-4389-8d09-773b805d5057",
+            "name": "pinch",
+            "pluralName": "pinches",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "",
+            "pluralAbbreviation": "",
+            "useAbbreviation": false,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.499412Z",
+            "updatedAt": "2026-11-21T05:37:53.499414Z"
+          },
+          "food": {
+            "id": "e48a487a-8919-4533-8299-add2b05c4393",
+            "name": "salt",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "f5e25686-4e6f-49fe-85e8-36bc6f20389b",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Pantry",
+              "color": "#795548",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "f5e25686-4e6f-49fe-85e8-36bc6f20389b"
+            },
+            "createdAt": "2026-11-21T05:37:53.557935Z",
+            "updatedAt": "2026-11-21T05:37:53.557938Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "1 pinch salt",
+          "title": null,
+          "originalText": null,
+          "referenceId": "327c27af-2b5b-4994-b4ce-dd31fe563508"
+        },
+        {
+          "quantity": 2.0,
+          "unit": {
+            "id": "9439b35a-6b5e-43ec-9df8-e5d8cea4c008",
+            "name": "piece",
+            "pluralName": "pieces",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "pc",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.489070Z",
+            "updatedAt": "2026-11-21T05:37:53.489073Z"
+          },
+          "food": {
+            "id": "10e17a1c-c4c5-472b-8cb7-bfd3a81c473d",
+            "name": "egg",
+            "pluralName": "eggs",
+            "description": "",
+            "extras": {},
+            "labelId": "4737557b-972d-4c8d-899d-d48f136c332d",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Dairy",
+              "color": "#2196F3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "4737557b-972d-4c8d-899d-d48f136c332d"
+            },
+            "createdAt": "2026-11-21T05:37:53.594337Z",
+            "updatedAt": "2026-11-21T05:37:53.594340Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "2 pc eggs",
+          "title": null,
+          "originalText": null,
+          "referenceId": "c2063274-5de1-4fea-98ba-6b61f895611a"
+        },
+        {
+          "quantity": 300.0,
+          "unit": {
+            "id": "12d105d5-d1fa-47c5-a192-7d40f8289838",
+            "name": "milliliter",
+            "pluralName": "milliliters",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "ml",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.449579Z",
+            "updatedAt": "2026-11-21T05:37:53.449581Z"
+          },
+          "food": {
+            "id": "2397a617-dc5d-42c5-8deb-03db2fdacf31",
+            "name": "milk",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "4737557b-972d-4c8d-899d-d48f136c332d",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Dairy",
+              "color": "#2196F3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "4737557b-972d-4c8d-899d-d48f136c332d"
+            },
+            "createdAt": "2026-11-21T05:37:53.583204Z",
+            "updatedAt": "2026-11-21T05:37:53.583206Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "300 ml milk",
+          "title": null,
+          "originalText": null,
+          "referenceId": "a949a39e-b5ce-413c-b4d4-af314d277181"
+        },
+        {
+          "quantity": 30.0,
+          "unit": {
+            "id": "e44e6c20-bb83-47d4-9fd1-ae1de9b5f268",
+            "name": "gram",
+            "pluralName": "grams",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "g",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.416636Z",
+            "updatedAt": "2026-11-21T05:37:53.416641Z"
+          },
+          "food": {
+            "id": "d233c4c1-d368-4be6-ad14-b27bb7bd0d0a",
+            "name": "butter",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "4737557b-972d-4c8d-899d-d48f136c332d",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Dairy",
+              "color": "#2196F3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "4737557b-972d-4c8d-899d-d48f136c332d"
+            },
+            "createdAt": "2026-11-21T05:37:53.570524Z",
+            "updatedAt": "2026-11-21T05:37:53.570526Z"
+          },
+          "note": "melted",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "30 g butter melted",
+          "title": null,
+          "originalText": null,
+          "referenceId": "4fdec232-b513-49a6-b81d-c39c26cebfe4"
+        }
+      ],
+      "recipeInstructions": [
+        {
+          "id": "c4731d17-9103-437e-a68b-cb0465c7e76a",
+          "title": "",
+          "summary": null,
+          "text": "Whisk the dry ingredients.",
+          "ingredientReferences": []
+        },
+        {
+          "id": "e9f6c634-03fb-4313-bda1-ed69687fabbf",
+          "title": "",
+          "summary": null,
+          "text": "Add eggs, milk and butter; mix until smooth.",
+          "ingredientReferences": []
+        },
+        {
+          "id": "9cfbf9d7-622a-4047-819d-625f2e7d27ab",
+          "title": "",
+          "summary": null,
+          "text": "Cook ladlefuls on a hot pan until golden on both sides.",
+          "ingredientReferences": []
+        }
+      ],
+      "nutrition": {
+        "calories": "220",
+        "carbohydrateContent": "30",
+        "cholesterolContent": null,
+        "fatContent": null,
+        "fiberContent": null,
+        "proteinContent": "7",
+        "saturatedFatContent": null,
+        "sodiumContent": null,
+        "sugarContent": null,
+        "transFatContent": null,
+        "unsaturatedFatContent": null
+      },
+      "settings": {
+        "public": true,
+        "showNutrition": true,
+        "showAssets": true,
+        "landscapeView": false,
+        "disableComments": false,
+        "disableAmount": false,
+        "locked": false
+      },
+      "assets": [],
+      "notes": [
+        {
+          "title": "Tip",
+          "text": "Rest the batter for 10 minutes."
+        }
+      ],
+      "extras": {},
+      "comments": [
+        {
+          "recipeId": "f31b6900-8800-4f2d-90cc-81fda9a0c547",
+          "text": "Added blueberries, great result.",
+          "id": "ebb79a39-f2ea-4805-bbcb-a17051b145d8",
+          "createdAt": "2026-11-21T05:37:57.410283Z",
+          "updatedAt": "2026-11-21T05:37:57.410289Z",
+          "userId": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+          "user": {
+            "id": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+            "username": "alice",
+            "admin": false,
+            "fullName": "Alice Walker"
+          }
+        },
+        {
+          "recipeId": "f31b6900-8800-4f2d-90cc-81fda9a0c547",
+          "text": "Works with oat milk too.",
+          "id": "ef7720d2-5d83-4258-beb7-ca961d2b6830",
+          "createdAt": "2026-11-21T05:37:57.436019Z",
+          "updatedAt": "2026-11-21T05:37:57.436025Z",
+          "userId": "af3f0374-4aec-4174-a12d-82e39b30fe1f",
+          "user": {
+            "id": "af3f0374-4aec-4174-a12d-82e39b30fe1f",
+            "username": "bob",
+            "admin": false,
+            "fullName": "Bob Stone"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/recipes/fluffy-pancakes",
+    "status": 500,
+    "body": {
+      "tags": [
+        {
+          "name": "New Test Tag",
+          "slug": "new-test-tag"
+        }
+      ]
+    },
+    "response": {
+      "detail": {
+        "message": "Unknown Error",
+        "error": true,
+        "exception": "TypeError"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/recipes?perPage=-1&queryFilter=tags.id%20CONTAINS%20ALL%20%5B%2223ab800b-ccd4-4bd1-a620-40edb45223c8%22%2C%22addf4383-82a6-467b-a5f3-df371b11d8c3%22%5D",
+    "status": 200,
+    "body": null,
+    "response": {
+      "page": 1,
+      "per_page": 7,
+      "total": 7,
+      "total_pages": 1,
+      "items": [
+        {
+          "id": "c70f6b94-fada-4ea6-81a7-9381f375a6a1",
+          "userId": "af3f0374-4aec-4174-a12d-82e39b30fe1f",
+          "householdId": "ba102385-cdbe-4c48-bf6a-bc71f0932177",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Tomato Toast",
+          "slug": "tomato-toast",
+          "image": null,
+          "recipeServings": 1.0,
+          "recipeYieldQuantity": 1.0,
+          "recipeYield": "1 servings",
+          "totalTime": null,
+          "prepTime": "5 minutes",
+          "cookTime": "5 minutes",
+          "performTime": null,
+          "description": "Toasted bread with tomato and olive oil.",
+          "recipeCategory": [
+            {
+              "id": "0b963eea-408e-4905-91b1-c0d176c0e00c",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Breakfast",
+              "slug": "breakfast"
+            }
+          ],
+          "tags": [
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            },
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            }
+          ],
+          "tools": [],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:57.052210+00:00",
+          "createdAt": "2026-11-21T05:37:56.948503+00:00",
+          "updatedAt": "2026-11-21T05:37:57.056282+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "b7af3c20-584c-4e40-8e2c-c306fb8b6d1c",
+          "userId": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+          "householdId": "2f64157d-f67d-4ce6-8816-1efefef54909",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Spaghetti Pomodoro",
+          "slug": "spaghetti-pomodoro",
+          "image": null,
+          "recipeServings": 3.0,
+          "recipeYieldQuantity": 3.0,
+          "recipeYield": "3 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "North household weeknight pasta.",
+          "recipeCategory": [
+            {
+              "id": "1746c3db-8e80-4d3f-ba56-ccb6dfd719ed",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Dinner",
+              "slug": "dinner"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            },
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            }
+          ],
+          "tools": [],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.588305+00:00",
+          "createdAt": "2026-11-21T05:37:56.498783+00:00",
+          "updatedAt": "2026-11-21T05:37:56.590353+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "f31b6900-8800-4f2d-90cc-81fda9a0c547",
+          "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+          "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Fluffy Pancakes",
+          "slug": "fluffy-pancakes",
+          "image": null,
+          "recipeServings": 4.0,
+          "recipeYieldQuantity": 4.0,
+          "recipeYield": "4 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "Weekend breakfast pancakes.",
+          "recipeCategory": [
+            {
+              "id": "0b963eea-408e-4905-91b1-c0d176c0e00c",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Breakfast",
+              "slug": "breakfast"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            },
+            {
+              "id": "464a6822-9f46-447d-9af9-ec5c234181e9",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Family Favorite",
+              "slug": "family-favorite"
+            },
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            }
+          ],
+          "tools": [
+            {
+              "id": "9c62ab82-3bc6-4ec9-ba36-7dc45d02276b",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Stand Mixer",
+              "slug": "stand-mixer",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": 4.5,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-25T19:27:51.887851+00:00",
+          "createdAt": "2026-11-21T05:37:54.465436+00:00",
+          "updatedAt": "2026-11-25T19:27:51.891140+00:00",
+          "lastMade": null
+        }
+      ],
+      "next": null,
+      "previous": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/recipes?perPage=-1&queryFilter=lastMade%20IS%20NULL",
+    "status": 200,
+    "body": null,
+    "response": {
+      "page": 1,
+      "per_page": 8,
+      "total": 8,
+      "total_pages": 1,
+      "items": [
+        {
+          "id": "c70f6b94-fada-4ea6-81a7-9381f375a6a1",
+          "userId": "af3f0374-4aec-4174-a12d-82e39b30fe1f",
+          "householdId": "ba102385-cdbe-4c48-bf6a-bc71f0932177",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Tomato Toast",
+          "slug": "tomato-toast",
+          "image": null,
+          "recipeServings": 1.0,
+          "recipeYieldQuantity": 1.0,
+          "recipeYield": "1 servings",
+          "totalTime": null,
+          "prepTime": "5 minutes",
+          "cookTime": "5 minutes",
+          "performTime": null,
+          "description": "Toasted bread with tomato and olive oil.",
+          "recipeCategory": [
+            {
+              "id": "0b963eea-408e-4905-91b1-c0d176c0e00c",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Breakfast",
+              "slug": "breakfast"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            },
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            }
+          ],
+          "tools": [],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:57.052210+00:00",
+          "createdAt": "2026-11-21T05:37:56.948503+00:00",
+          "updatedAt": "2026-11-21T05:37:57.056282+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "0a25ba80-5087-415e-8291-2fe857b1b200",
+          "userId": "af3f0374-4aec-4174-a12d-82e39b30fe1f",
+          "householdId": "ba102385-cdbe-4c48-bf6a-bc71f0932177",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Butter Cake",
+          "slug": "butter-cake",
+          "image": null,
+          "recipeServings": 10.0,
+          "recipeYieldQuantity": 10.0,
+          "recipeYield": "10 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "50 minutes",
+          "performTime": null,
+          "description": "South household celebration cake.",
+          "recipeCategory": [
+            {
+              "id": "70dc6b91-c1c1-4ff7-994a-44d5ccd0b9b7",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Dessert",
+              "slug": "dessert"
+            }
+          ],
+          "tags": [
+            {
+              "id": "464a6822-9f46-447d-9af9-ec5c234181e9",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Family Favorite",
+              "slug": "family-favorite"
+            }
+          ],
+          "tools": [
+            {
+              "id": "486a18eb-7352-4c44-9103-c3c178d87add",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Oven",
+              "slug": "oven",
+              "householdsWithTool": []
+            },
+            {
+              "id": "9c62ab82-3bc6-4ec9-ba36-7dc45d02276b",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Stand Mixer",
+              "slug": "stand-mixer",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": 5.0,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.891108+00:00",
+          "createdAt": "2026-11-21T05:37:56.780945+00:00",
+          "updatedAt": "2026-11-21T05:37:57.387507+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "cd759ff4-9dd3-428a-ae2a-227284949f9f",
+          "userId": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+          "householdId": "2f64157d-f67d-4ce6-8816-1efefef54909",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Garlic Fried Rice",
+          "slug": "garlic-fried-rice",
+          "image": null,
+          "recipeServings": 2.0,
+          "recipeYieldQuantity": 2.0,
+          "recipeYield": "2 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "Leftover rice, quick.",
+          "recipeCategory": [
+            {
+              "id": "ac440576-b921-4de4-8f70-5449ee476428",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Side Dish",
+              "slug": "side-dish"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            },
+            {
+              "id": "5ffc44e2-7da4-4642-92a7-12f2a33601c4",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Spicy",
+              "slug": "spicy"
+            }
+          ],
+          "tools": [
+            {
+              "id": "2480dfc7-bdb4-4add-98a1-53d961f71de5",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Cast Iron Pan",
+              "slug": "cast-iron-pan",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.720861+00:00",
+          "createdAt": "2026-11-21T05:37:56.641551+00:00",
+          "updatedAt": "2026-11-21T05:37:56.723074+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "b7af3c20-584c-4e40-8e2c-c306fb8b6d1c",
+          "userId": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+          "householdId": "2f64157d-f67d-4ce6-8816-1efefef54909",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Spaghetti Pomodoro",
+          "slug": "spaghetti-pomodoro",
+          "image": null,
+          "recipeServings": 3.0,
+          "recipeYieldQuantity": 3.0,
+          "recipeYield": "3 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "North household weeknight pasta.",
+          "recipeCategory": [
+            {
+              "id": "1746c3db-8e80-4d3f-ba56-ccb6dfd719ed",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Dinner",
+              "slug": "dinner"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            },
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            }
+          ],
+          "tools": [],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.588305+00:00",
+          "createdAt": "2026-11-21T05:37:56.498783+00:00",
+          "updatedAt": "2026-11-21T05:37:56.590353+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "edd8eae7-0c04-4e5c-b49b-1a2ecfc6e3e9",
+          "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+          "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Crusty Bread",
+          "slug": "crusty-bread",
+          "image": null,
+          "recipeServings": 8.0,
+          "recipeYieldQuantity": 8.0,
+          "recipeYield": "8 servings",
+          "totalTime": null,
+          "prepTime": "15 minutes",
+          "cookTime": "45 minutes",
+          "performTime": null,
+          "description": "Overnight no-knead bread.",
+          "recipeCategory": [
+            {
+              "id": "ac440576-b921-4de4-8f70-5449ee476428",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Side Dish",
+              "slug": "side-dish"
+            }
+          ],
+          "tags": [
+            {
+              "id": "2b93a69a-90da-42cc-8491-efaeac641180",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Make Ahead",
+              "slug": "make-ahead"
+            }
+          ],
+          "tools": [
+            {
+              "id": "486a18eb-7352-4c44-9103-c3c178d87add",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Oven",
+              "slug": "oven",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.442711+00:00",
+          "createdAt": "2026-11-21T05:37:56.345951+00:00",
+          "updatedAt": "2026-11-21T05:37:56.445204+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "cbcbc265-f663-4f75-9b2c-9ad97e6813f6",
+          "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+          "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Garlic Butter Chicken",
+          "slug": "garlic-butter-chicken",
+          "image": null,
+          "recipeServings": 2.0,
+          "recipeYieldQuantity": 2.0,
+          "recipeYield": "2 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "Pan-seared chicken with garlic butter.",
+          "recipeCategory": [
+            {
+              "id": "1746c3db-8e80-4d3f-ba56-ccb6dfd719ed",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Dinner",
+              "slug": "dinner"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            }
+          ],
+          "tools": [
+            {
+              "id": "2480dfc7-bdb4-4add-98a1-53d961f71de5",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Cast Iron Pan",
+              "slug": "cast-iron-pan",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": null,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.277611+00:00",
+          "createdAt": "2026-11-21T05:37:56.179059+00:00",
+          "updatedAt": "2026-11-21T05:37:56.280854+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "c821eb96-69c3-47ce-bbe8-09aa9f8c55ae",
+          "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+          "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Tomato Basil Soup",
+          "slug": "tomato-basil-soup",
+          "image": null,
+          "recipeServings": 4.0,
+          "recipeYieldQuantity": 4.0,
+          "recipeYield": "4 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "30 minutes",
+          "performTime": null,
+          "description": "Simple soup from ripe tomatoes.",
+          "recipeCategory": [
+            {
+              "id": "239eabf3-9a93-4093-8e22-583d5e07d04a",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Soup",
+              "slug": "soup"
+            },
+            {
+              "id": "1746c3db-8e80-4d3f-ba56-ccb6dfd719ed",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Dinner",
+              "slug": "dinner"
+            }
+          ],
+          "tags": [
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            },
+            {
+              "id": "2b93a69a-90da-42cc-8491-efaeac641180",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Make Ahead",
+              "slug": "make-ahead"
+            }
+          ],
+          "tools": [
+            {
+              "id": "512ca785-c7b6-4b52-80c3-489e986c9d7f",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Blender",
+              "slug": "blender",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": 3.0,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-21T05:37:56.074830+00:00",
+          "createdAt": "2026-11-21T05:37:55.881871+00:00",
+          "updatedAt": "2026-11-21T05:37:57.310472+00:00",
+          "lastMade": null
+        },
+        {
+          "id": "f31b6900-8800-4f2d-90cc-81fda9a0c547",
+          "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+          "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Fluffy Pancakes",
+          "slug": "fluffy-pancakes",
+          "image": null,
+          "recipeServings": 4.0,
+          "recipeYieldQuantity": 4.0,
+          "recipeYield": "4 servings",
+          "totalTime": null,
+          "prepTime": "10 minutes",
+          "cookTime": "20 minutes",
+          "performTime": null,
+          "description": "Weekend breakfast pancakes.",
+          "recipeCategory": [
+            {
+              "id": "0b963eea-408e-4905-91b1-c0d176c0e00c",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Breakfast",
+              "slug": "breakfast"
+            }
+          ],
+          "tags": [
+            {
+              "id": "23ab800b-ccd4-4bd1-a620-40edb45223c8",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Quick",
+              "slug": "quick"
+            },
+            {
+              "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Vegetarian",
+              "slug": "vegetarian"
+            },
+            {
+              "id": "464a6822-9f46-447d-9af9-ec5c234181e9",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Family Favorite",
+              "slug": "family-favorite"
+            }
+          ],
+          "tools": [
+            {
+              "id": "9c62ab82-3bc6-4ec9-ba36-7dc45d02276b",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "name": "Stand Mixer",
+              "slug": "stand-mixer",
+              "householdsWithTool": []
+            }
+          ],
+          "rating": 4.5,
+          "orgURL": null,
+          "dateAdded": "2026-11-21",
+          "dateUpdated": "2026-11-25T19:27:51.887851+00:00",
+          "createdAt": "2026-11-21T05:37:54.465436+00:00",
+          "updatedAt": "2026-11-25T19:27:51.891140+00:00",
+          "lastMade": null
+        }
+      ],
+      "next": null,
+      "previous": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/parser/ingredient",
+    "status": 200,
+    "body": {
+      "ingredient": "2 cups flour, for dusting"
+    },
+    "response": {
+      "input": "2 cups flour, for dusting",
+      "confidence": {
+        "average": 0.9988063333333334,
+        "comment": 0.0,
+        "name": null,
+        "unit": 0.999932,
+        "quantity": 1.0,
+        "food": 0.996555
+      },
+      "ingredient": {
+        "quantity": 2.0,
+        "unit": {
+          "id": "9d679c45-95f3-4cea-8bc5-cd96897d8322",
+          "name": "cup",
+          "pluralName": "cups",
+          "description": "",
+          "extras": {},
+          "fraction": true,
+          "abbreviation": "c",
+          "pluralAbbreviation": "",
+          "useAbbreviation": true,
+          "aliases": [],
+          "createdAt": "2026-11-21T05:37:53.459063Z",
+          "updatedAt": "2026-11-21T05:37:53.459065Z"
+        },
+        "food": {
+          "id": "f6986a25-8d9e-479a-bbf7-22bf311d9b63",
+          "name": "flour",
+          "pluralName": null,
+          "description": "",
+          "extras": {},
+          "labelId": "f5e25686-4e6f-49fe-85e8-36bc6f20389b",
+          "aliases": [],
+          "householdsWithIngredientFood": [],
+          "label": {
+            "name": "Pantry",
+            "color": "#795548",
+            "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+            "id": "f5e25686-4e6f-49fe-85e8-36bc6f20389b"
+          },
+          "createdAt": "2026-11-21T05:37:53.519303Z",
+          "updatedAt": "2026-11-21T05:37:53.519308Z"
+        },
+        "note": "",
+        "isFood": true,
+        "disableAmount": false,
+        "display": "2 cup flour",
+        "title": "",
+        "originalText": null,
+        "referenceId": "83af975e-8f9a-4fb6-9a73-8cbc220fdc56"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/parser/ingredient",
+    "status": 200,
+    "body": {
+      "parser": "brute",
+      "ingredient": "1"
+    },
+    "response": {
+      "input": "1",
+      "confidence": {
+        "average": null,
+        "comment": null,
+        "name": null,
+        "unit": null,
+        "quantity": null,
+        "food": null
+      },
+      "ingredient": {
+        "quantity": 0.0,
+        "unit": {
+          "id": null,
+          "name": "",
+          "pluralName": null,
+          "description": "",
+          "extras": {},
+          "fraction": true,
+          "abbreviation": "",
+          "pluralAbbreviation": "",
+          "useAbbreviation": false,
+          "aliases": []
+        },
+        "food": {
+          "id": null,
+          "name": "1",
+          "pluralName": null,
+          "description": "",
+          "extras": {},
+          "labelId": null,
+          "aliases": [],
+          "householdsWithIngredientFood": []
+        },
+        "note": "",
+        "isFood": true,
+        "disableAmount": false,
+        "display": "1",
+        "title": null,
+        "originalText": null,
+        "referenceId": "8fb04650-47c1-4b2e-9a9f-7a3177659f10"
+      }
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/recipes/fluffy-pancakes",
+    "status": 500,
+    "body": {
+      "recipeIngredient": [
+        {
+          "quantity": 1,
+          "unit": null,
+          "food": null,
+          "note": "probe",
+          "disableAmount": false,
+          "display": ""
+        }
+      ]
+    },
+    "response": {
+      "detail": {
+        "message": "Unknown Error",
+        "error": true,
+        "exception": "ValidationError"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/recipes",
+    "status": 201,
+    "body": {
+      "name": "!!!"
+    },
+    "response": ""
+  },
+  {
+    "method": "POST",
+    "path": "/api/households/recipe-actions",
+    "status": 201,
+    "body": {
+      "actionType": "link",
+      "title": "Temporary probe",
+      "url": "javascript:alert(1)"
+    },
+    "response": {
+      "actionType": "link",
+      "title": "Temporary probe",
+      "url": "javascript:alert(1)",
+      "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+      "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+      "id": "95adc972-690b-4a1c-aff6-b2d3d6dc449e"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/households/invitations",
+    "status": 201,
+    "body": {
+      "uses": 2
+    },
+    "response": {
+      "token": "RHvq6rcHif94Eo0TtNCoz-30nS2rlzMG",
+      "usesLeft": 2,
+      "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+      "householdId": "2f64157d-f67d-4ce6-8816-1efefef54909"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/households/shopping/lists",
+    "status": 200,
+    "body": null,
+    "response": {
+      "page": 1,
+      "per_page": 50,
+      "total": 1,
+      "total_pages": 1,
+      "items": [
+        {
+          "name": "North Pantry",
+          "extras": {},
+          "createdAt": "2026-11-21T05:37:58.864773Z",
+          "updatedAt": "2026-11-21T05:37:59.075250Z",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "userId": "392b17d6-4688-4096-8053-ec8b24a2a7e9",
+          "id": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+          "householdId": "2f64157d-f67d-4ce6-8816-1efefef54909",
+          "recipeReferences": [],
+          "labelSettings": [
+            {
+              "shoppingListId": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+              "labelId": "dc24a475-202b-416c-a301-9a9a216fe2ab",
+              "position": 0,
+              "id": "93583927-66c5-480f-bd27-c6d9bb34e35b",
+              "label": {
+                "name": "Bakery",
+                "color": "#FF9800",
+                "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+                "id": "dc24a475-202b-416c-a301-9a9a216fe2ab"
+              }
+            },
+            {
+              "shoppingListId": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+              "labelId": "4737557b-972d-4c8d-899d-d48f136c332d",
+              "position": 1,
+              "id": "ec0d48ec-2047-4a63-8980-1a16bb21353c",
+              "label": {
+                "name": "Dairy",
+                "color": "#2196F3",
+                "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+                "id": "4737557b-972d-4c8d-899d-d48f136c332d"
+              }
+            },
+            {
+              "shoppingListId": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+              "labelId": "8377323c-92e6-4e8f-9ba4-dc2462e30e66",
+              "position": 2,
+              "id": "8730285e-9683-4348-97f2-f19065aece3a",
+              "label": {
+                "name": "Meat",
+                "color": "#F44336",
+                "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+                "id": "8377323c-92e6-4e8f-9ba4-dc2462e30e66"
+              }
+            },
+            {
+              "shoppingListId": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+              "labelId": "f5e25686-4e6f-49fe-85e8-36bc6f20389b",
+              "position": 3,
+              "id": "56a52c72-9116-4ad9-bf7e-a29f7db442af",
+              "label": {
+                "name": "Pantry",
+                "color": "#795548",
+                "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+                "id": "f5e25686-4e6f-49fe-85e8-36bc6f20389b"
+              }
+            },
+            {
+              "shoppingListId": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+              "labelId": "58c5259f-1c38-4028-941b-a6e12f701c34",
+              "position": 4,
+              "id": "a4f7b886-2b8d-4cd7-9b43-59a1962b8e8f",
+              "label": {
+                "name": "Produce",
+                "color": "#4CAF50",
+                "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+                "id": "58c5259f-1c38-4028-941b-a6e12f701c34"
+              }
+            }
+          ]
+        }
+      ],
+      "next": null,
+      "previous": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/recipes/tomato-basil-soup",
+    "status": 200,
+    "body": null,
+    "response": {
+      "id": "c821eb96-69c3-47ce-bbe8-09aa9f8c55ae",
+      "userId": "e60782f5-a89b-4341-b432-9c9bccdd57a7",
+      "householdId": "cd761156-459b-4a5a-a793-7097b6138176",
+      "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+      "name": "Tomato Basil Soup",
+      "slug": "tomato-basil-soup",
+      "image": null,
+      "recipeServings": 4.0,
+      "recipeYieldQuantity": 4.0,
+      "recipeYield": "4 servings",
+      "totalTime": null,
+      "prepTime": "10 minutes",
+      "cookTime": "30 minutes",
+      "performTime": null,
+      "description": "Simple soup from ripe tomatoes.",
+      "recipeCategory": [
+        {
+          "id": "239eabf3-9a93-4093-8e22-583d5e07d04a",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Soup",
+          "slug": "soup"
+        },
+        {
+          "id": "1746c3db-8e80-4d3f-ba56-ccb6dfd719ed",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Dinner",
+          "slug": "dinner"
+        }
+      ],
+      "tags": [
+        {
+          "id": "addf4383-82a6-467b-a5f3-df371b11d8c3",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Vegetarian",
+          "slug": "vegetarian"
+        },
+        {
+          "id": "2b93a69a-90da-42cc-8491-efaeac641180",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Make Ahead",
+          "slug": "make-ahead"
+        }
+      ],
+      "tools": [
+        {
+          "id": "512ca785-c7b6-4b52-80c3-489e986c9d7f",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "name": "Blender",
+          "slug": "blender",
+          "householdsWithTool": []
+        }
+      ],
+      "rating": 3.0,
+      "orgURL": null,
+      "dateAdded": "2026-11-21",
+      "dateUpdated": "2026-11-21T05:37:56.074830Z",
+      "createdAt": "2026-11-21T05:37:55.881871Z",
+      "updatedAt": "2026-11-21T05:37:57.310472Z",
+      "lastMade": null,
+      "recipeIngredient": [
+        {
+          "quantity": 1.0,
+          "unit": {
+            "id": "b5d2dc77-791c-4f67-af6d-a29f6c122833",
+            "name": "kilogram",
+            "pluralName": "kilograms",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "kg",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.439119Z",
+            "updatedAt": "2026-11-21T05:37:53.439122Z"
+          },
+          "food": {
+            "id": "b72a0f26-2b6a-42b3-9290-3ad8b55c45f9",
+            "name": "tomato",
+            "pluralName": "tomatoes",
+            "description": "",
+            "extras": {},
+            "labelId": "58c5259f-1c38-4028-941b-a6e12f701c34",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Produce",
+              "color": "#4CAF50",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "58c5259f-1c38-4028-941b-a6e12f701c34"
+            },
+            "createdAt": "2026-11-21T05:37:53.607504Z",
+            "updatedAt": "2026-11-21T05:37:53.607507Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "1 kg tomato",
+          "title": null,
+          "originalText": null,
+          "referenceId": "17f725a5-3642-4291-aba1-d73c768bea0b"
+        },
+        {
+          "quantity": 1.0,
+          "unit": {
+            "id": "9439b35a-6b5e-43ec-9df8-e5d8cea4c008",
+            "name": "piece",
+            "pluralName": "pieces",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "pc",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.489070Z",
+            "updatedAt": "2026-11-21T05:37:53.489073Z"
+          },
+          "food": {
+            "id": "1892317b-e163-4098-851e-96bc6db10b88",
+            "name": "onion",
+            "pluralName": "onions",
+            "description": "",
+            "extras": {},
+            "labelId": "58c5259f-1c38-4028-941b-a6e12f701c34",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Produce",
+              "color": "#4CAF50",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "58c5259f-1c38-4028-941b-a6e12f701c34"
+            },
+            "createdAt": "2026-11-21T05:37:53.619776Z",
+            "updatedAt": "2026-11-21T05:37:53.619779Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "1 pc onion",
+          "title": null,
+          "originalText": null,
+          "referenceId": "bc8f83b3-33e7-4a77-9c18-1e0d68a11d12"
+        },
+        {
+          "quantity": 2.0,
+          "unit": {
+            "id": "9439b35a-6b5e-43ec-9df8-e5d8cea4c008",
+            "name": "piece",
+            "pluralName": "pieces",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "pc",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.489070Z",
+            "updatedAt": "2026-11-21T05:37:53.489073Z"
+          },
+          "food": {
+            "id": "4a615bec-50f3-47b4-af2d-27eee0d7f70f",
+            "name": "garlic",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "58c5259f-1c38-4028-941b-a6e12f701c34",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Produce",
+              "color": "#4CAF50",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "58c5259f-1c38-4028-941b-a6e12f701c34"
+            },
+            "createdAt": "2026-11-21T05:37:53.642120Z",
+            "updatedAt": "2026-11-21T05:37:53.642127Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "2 pc garlic",
+          "title": null,
+          "originalText": null,
+          "referenceId": "52aed23a-ca0d-4a0a-b478-3fb9f08605ff"
+        },
+        {
+          "quantity": 1.0,
+          "unit": {
+            "id": "36ac0b20-6083-48bc-86ee-0599659f05ea",
+            "name": "tablespoon",
+            "pluralName": "tablespoons",
+            "description": "",
+            "extras": {},
+            "fraction": true,
+            "abbreviation": "tbsp",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.468222Z",
+            "updatedAt": "2026-11-21T05:37:53.468225Z"
+          },
+          "food": {
+            "id": "6ccb95ee-a122-4bce-9cb8-9c1fd83f0718",
+            "name": "olive oil",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "f5e25686-4e6f-49fe-85e8-36bc6f20389b",
+            "aliases": [
+              {
+                "name": "evoo"
+              }
+            ],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Pantry",
+              "color": "#795548",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "f5e25686-4e6f-49fe-85e8-36bc6f20389b"
+            },
+            "createdAt": "2026-11-21T05:37:53.683004Z",
+            "updatedAt": "2026-11-21T05:37:53.683007Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "1 tbsp olive oil",
+          "title": null,
+          "originalText": null,
+          "referenceId": "9a94923b-5749-4441-96b4-4b7cdabf3f39"
+        },
+        {
+          "quantity": 10.0,
+          "unit": {
+            "id": "e44e6c20-bb83-47d4-9fd1-ae1de9b5f268",
+            "name": "gram",
+            "pluralName": "grams",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "g",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.416636Z",
+            "updatedAt": "2026-11-21T05:37:53.416641Z"
+          },
+          "food": {
+            "id": "b9d2a33c-f7d3-4f1b-83ee-da726040797f",
+            "name": "basil",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "58c5259f-1c38-4028-941b-a6e12f701c34",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Produce",
+              "color": "#4CAF50",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "58c5259f-1c38-4028-941b-a6e12f701c34"
+            },
+            "createdAt": "2026-11-21T05:37:53.670109Z",
+            "updatedAt": "2026-11-21T05:37:53.670111Z"
+          },
+          "note": "",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "10 g basil",
+          "title": null,
+          "originalText": null,
+          "referenceId": "48176152-338d-4304-a2c1-67ed6de03e21"
+        },
+        {
+          "quantity": null,
+          "unit": null,
+          "food": null,
+          "note": "Salt to taste",
+          "isFood": true,
+          "disableAmount": false,
+          "display": "Salt to taste",
+          "title": null,
+          "originalText": null,
+          "referenceId": "dabd694c-34de-412c-80a4-ab7f667bc187"
+        }
+      ],
+      "recipeInstructions": [
+        {
+          "id": "59ec6a61-27a2-40b7-883d-2115ee72e257",
+          "title": "",
+          "summary": null,
+          "text": "Sweat onion and garlic in olive oil.",
+          "ingredientReferences": []
+        },
+        {
+          "id": "9fca60d0-115e-4918-9e2d-cf76cd2874fc",
+          "title": "",
+          "summary": null,
+          "text": "Add tomatoes and simmer 20 minutes.",
+          "ingredientReferences": []
+        },
+        {
+          "id": "54ee10f9-eebb-4480-b1e9-434a3f5600fe",
+          "title": "",
+          "summary": null,
+          "text": "Blend with basil and season.",
+          "ingredientReferences": []
+        }
+      ],
+      "nutrition": {
+        "calories": null,
+        "carbohydrateContent": null,
+        "cholesterolContent": null,
+        "fatContent": null,
+        "fiberContent": null,
+        "proteinContent": null,
+        "saturatedFatContent": null,
+        "sodiumContent": null,
+        "sugarContent": null,
+        "transFatContent": null,
+        "unsaturatedFatContent": null
+      },
+      "settings": {
+        "public": true,
+        "showNutrition": true,
+        "showAssets": true,
+        "landscapeView": false,
+        "disableComments": false,
+        "disableAmount": false,
+        "locked": false
+      },
+      "assets": [],
+      "notes": [],
+      "extras": {},
+      "comments": [
+        {
+          "recipeId": "c821eb96-69c3-47ce-bbe8-09aa9f8c55ae",
+          "text": "Could use more basil.",
+          "id": "b30577b2-23f9-4dfb-aad7-100a4d09ddf7",
+          "createdAt": "2026-11-21T05:37:57.467736Z",
+          "updatedAt": "2026-11-21T05:37:57.467742Z",
+          "userId": "b1bc6204-a9c3-458b-8cc4-ff4583c49ca8",
+          "user": {
+            "id": "b1bc6204-a9c3-458b-8cc4-ff4583c49ca8",
+            "username": "limited",
+            "admin": false,
+            "fullName": "Lee Limited"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/households/shopping/lists/2214ad06-1306-491d-b6ac-1f89fd0025f8/recipe/c821eb96-69c3-47ce-bbe8-09aa9f8c55ae",
+    "status": 500,
+    "body": {
+      "recipeIncrementQuantity": 1
+    },
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/households/shopping/items?shoppingListId=2214ad06-1306-491d-b6ac-1f89fd0025f8",
+    "status": 200,
+    "body": null,
+    "response": {
+      "page": 1,
+      "per_page": 50,
+      "total": 2,
+      "total_pages": 1,
+      "items": [
+        {
+          "quantity": 100.0,
+          "unit": {
+            "id": "e44e6c20-bb83-47d4-9fd1-ae1de9b5f268",
+            "name": "gram",
+            "pluralName": "grams",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "g",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.416636Z",
+            "updatedAt": "2026-11-21T05:37:53.416641Z"
+          },
+          "food": {
+            "id": "06af3c1e-d2cc-40c9-bab8-0b1a515f3119",
+            "name": "parmesan",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "4737557b-972d-4c8d-899d-d48f136c332d",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Dairy",
+              "color": "#2196F3",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "4737557b-972d-4c8d-899d-d48f136c332d"
+            },
+            "createdAt": "2026-11-21T05:37:53.777688Z",
+            "updatedAt": "2026-11-21T05:37:53.777693Z"
+          },
+          "note": "",
+          "isFood": false,
+          "disableAmount": true,
+          "display": "100",
+          "shoppingListId": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+          "checked": false,
+          "position": 1,
+          "foodId": "06af3c1e-d2cc-40c9-bab8-0b1a515f3119",
+          "labelId": "4737557b-972d-4c8d-899d-d48f136c332d",
+          "unitId": "e44e6c20-bb83-47d4-9fd1-ae1de9b5f268",
+          "extras": {},
+          "id": "9777001f-2055-4d6f-99ab-b1f767beff2d",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "householdId": "2f64157d-f67d-4ce6-8816-1efefef54909",
+          "label": {
+            "name": "Dairy",
+            "color": "#2196F3",
+            "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+            "id": "4737557b-972d-4c8d-899d-d48f136c332d"
+          },
+          "recipeReferences": [],
+          "createdAt": "2026-11-21T05:37:59.071895Z",
+          "updatedAt": "2026-11-21T05:37:59.071903Z"
+        },
+        {
+          "quantity": 500.0,
+          "unit": {
+            "id": "e44e6c20-bb83-47d4-9fd1-ae1de9b5f268",
+            "name": "gram",
+            "pluralName": "grams",
+            "description": "",
+            "extras": {},
+            "fraction": false,
+            "abbreviation": "g",
+            "pluralAbbreviation": "",
+            "useAbbreviation": true,
+            "aliases": [],
+            "createdAt": "2026-11-21T05:37:53.416636Z",
+            "updatedAt": "2026-11-21T05:37:53.416641Z"
+          },
+          "food": {
+            "id": "e837669e-e41c-413a-8b0f-3bb3e6725c1d",
+            "name": "spaghetti",
+            "pluralName": null,
+            "description": "",
+            "extras": {},
+            "labelId": "f5e25686-4e6f-49fe-85e8-36bc6f20389b",
+            "aliases": [],
+            "householdsWithIngredientFood": [],
+            "label": {
+              "name": "Pantry",
+              "color": "#795548",
+              "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+              "id": "f5e25686-4e6f-49fe-85e8-36bc6f20389b"
+            },
+            "createdAt": "2026-11-21T05:37:53.695842Z",
+            "updatedAt": "2026-11-21T05:37:53.695845Z"
+          },
+          "note": "",
+          "isFood": false,
+          "disableAmount": true,
+          "display": "500",
+          "shoppingListId": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+          "checked": false,
+          "position": 0,
+          "foodId": "e837669e-e41c-413a-8b0f-3bb3e6725c1d",
+          "labelId": "f5e25686-4e6f-49fe-85e8-36bc6f20389b",
+          "unitId": "e44e6c20-bb83-47d4-9fd1-ae1de9b5f268",
+          "extras": {},
+          "id": "cd11392e-9af7-40ea-9b34-7d49a9fc0664",
+          "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+          "householdId": "2f64157d-f67d-4ce6-8816-1efefef54909",
+          "label": {
+            "name": "Pantry",
+            "color": "#795548",
+            "groupId": "5d54bc8b-134f-449b-9e83-05db17b46c41",
+            "id": "f5e25686-4e6f-49fe-85e8-36bc6f20389b"
+          },
+          "recipeReferences": [],
+          "createdAt": "2026-11-21T05:37:58.966546Z",
+          "updatedAt": "2026-11-21T05:37:58.966557Z"
+        }
+      ],
+      "next": null,
+      "previous": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/recipes",
+    "status": 201,
+    "body": {
+      "name": "Temporary Cross Household Probe"
+    },
+    "response": "temporary-cross-household-probe"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/recipes/temporary-cross-household-probe",
+    "status": 403,
+    "body": null,
+    "response": {
+      "detail": {
+        "message": "Permission Denied",
+        "error": true,
+        "exception": null
+      }
+    }
+  }
+]

@@ -1,0 +1,9 @@
+{
+ "name": "limited_cannot_create_tag",
+ "request": "POST /api/organizers/tags {\"name\":\"claude-limited-tag\"}",
+ "account": "limited",
+ "expect": [
+  "status == 403"
+ ],
+ "source": "SOURCED: service.md \"Household managers have the user permissions to ... organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions.\""
+}
