@@ -15,7 +15,7 @@ Cập nhật lần cuối: 27/11/2026.
 | --- | --- | --- | --- |
 | A | Kiến trúc nghiệp vụ và kỹ thuật | `docs/arch/` và `docs/tech/` được duyệt | chờ anh duyệt `docs/tech/` |
 | P | Chuẩn bị: quét an toàn | F01, F02 xong | kiểm (F01 xong, F02 đang kiểm lại sau khi đổi mục đích) |
-| W0 | Walking skeleton | Tiêu chí ở `tech/07` mục 2 | build |
+| W0 | Walking skeleton | Tiêu chí ở `tech/07` mục 2 | xong (27/11) |
 | W1 | Hiểu và kiểm (Analyst, Reviewer, mọi aspect) | `tech/07` mục 3 | chưa làm |
 | W2 | Quét và rà | `tech/07` mục 3 | chưa làm |
 | W3 | Song song và môi trường | `tech/07` mục 3 | chưa làm |
@@ -38,12 +38,12 @@ Cập nhật lần cuối: 27/11/2026.
 | F03 | Ledger: SQLite, event, bảng trạng thái, `rebuild` (`tech/02`) | L0: rebuild cho cùng kết quả; event của attempt cũ không cập nhật unit | 0 | xong | `docs/features/F03-ledger.md` |
 | F04 | Area và skeleton unit tối thiểu: một area theo cấu hình, K3 và K5, mã ổn định | L0: mã ổn định qua hai lần chạy; không tên riêng của case trong code | 0 | xong | `docs/features/F04-skeleton-units.md` |
 | F05 | Hợp đồng task (`tech/03`): `task.json`, `task-result.json`, schema, `kit unit set`, `kit done --task` | L0: ingest từ chối file sai schema; cổng chặn khi còn unit chưa kết luận | 0 | xong | `docs/features/F05-task-contract.md` |
-| F06 | Session runner (`tech/04`) với relay, và session giả cho L1 | L1: session giả chạy trong container, kết quả nạp vào ledger | 0 | chưa làm | |
+| F06 | Session runner (`tech/04`) với relay, và session giả cho L1 | L1: session giả chạy trong container, kết quả nạp vào ledger | 0 | xong | `docs/features/F06-session-runner.md` |
 | F07 | Dispatcher tuần tự: queue, lease, attempt, budget theo task | L0 với `FakeBackend`: hết lease giao lại; kết quả attempt cũ không ghi đè | 0 | xong | `docs/features/F07-dispatcher.md` |
-| F08 | Prompt Tester (từ playbook B5 đến B7) | L2: một task khoảng 8 unit trên Mealie, mọi unit có kết luận, dưới 3 USD | nhỏ | chưa làm | |
-| F09 | Verifier tối thiểu: chạy lại test của finding hai lần sau reset | L1: finding tái hiện được giữ, không tái hiện được bị trả về | 0 | chưa làm | |
-| F10 | Reporter tối thiểu: campaign report Markdown | Report liệt kê unit theo trạng thái và finding | 0 | chưa làm | |
-| F11 | `qadept run` trọn luồng, chạy tiếp sau khi dừng | Tiêu chí W0 ở `tech/07` mục 2 | nhỏ | chưa làm | |
+| F08 | Prompt Tester (từ playbook B5 đến B7) | L2: một task khoảng 8 unit trên Mealie, mọi unit có kết luận, dưới 3 USD | nhỏ | xong | `docs/features/F08-tester-prompt.md` |
+| F09 | Verifier tối thiểu: chạy lại test của finding hai lần sau reset | L1: finding tái hiện được giữ, không tái hiện được bị trả về | 0 | xong | `docs/features/F09-verifier.md` |
+| F10 | Reporter tối thiểu: campaign report Markdown | Report liệt kê unit theo trạng thái và finding | 0 | xong | `docs/features/F10-reporter.md` |
+| F11 | `qadept run` trọn luồng, chạy tiếp sau khi dừng | Tiêu chí W0 ở `tech/07` mục 2 | nhỏ | xong | `docs/features/F11-qadept-run.md` |
 
 ### W1. Hiểu và kiểm
 | Mã | Tính năng | Token | Trạng thái |
@@ -94,5 +94,8 @@ Cập nhật lần cuối: 27/11/2026.
 | M1 đến M6 | Theo `arch/10` mục 5, chốt tiêu chí với anh trước | lớn | chưa làm |
 
 ## Việc tiếp theo
-1. W0 còn lại: F06 (session runner trong container, session giả cho L1), F09 (Verifier tối thiểu), F10 (Reporter), rồi F08 và F11 (cần lượt LLM nhỏ, hỏi anh).
-2. F02: chạy lại L1 với dừng sớm.
+1. Commit W0.
+2. W1 (`tech/07` mục 3). Ưu tiên đầu: F14 (Verifier kiểm lý do FAIL và tính tự chứa; lỗ hổng ở `docs/features/F09-verifier.md` mục 7), rồi F12, F13, F15, F16.
+3. Prompt Tester: nhấn mạnh test tái hiện phải tự dựng object (`docs/features/F08-tester-prompt.md` mục 6).
+4. F02: chạy lại L1 với dừng sớm.
+5. Xác thực model: relay đang hết hạn mức (429) và không còn opus; lượt L2 của W0 dùng subscription của anh với Haiku.

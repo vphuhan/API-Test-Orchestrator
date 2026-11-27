@@ -9,7 +9,8 @@ NAMES = set() | {p.name.split("-")[0] for p in (ROOT / "eval" / "cases").iterdir
 
 def test_khong_co_ten_case_trong_qadept():
     hits = []
-    for f in (ROOT / "src" / "qadept").rglob("*.py"):
+    files = [*(ROOT / "src" / "qadept").rglob("*.py"), *(ROOT / "src" / "qadept").rglob("*.md")]
+    for f in files:
         text = f.read_text(errors="replace").lower()
         hits += [f"{f.relative_to(ROOT)}: {n}" for n in NAMES if re.search(rf"\b{re.escape(n)}\b", text)]
     assert not hits, hits

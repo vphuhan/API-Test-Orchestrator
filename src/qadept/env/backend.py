@@ -23,6 +23,7 @@ class SessionResult:
     cost_usd: float = 0.0
     turns: Optional[int] = None
     limited_until: Optional[str] = None
+    error: Optional[str] = None        # lỗi của API model (429, 401...), không phải lỗi của role
 
 
 class SessionHandle(Protocol):

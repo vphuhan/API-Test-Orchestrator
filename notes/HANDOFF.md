@@ -20,8 +20,9 @@
 - Quy ước ở `CLAUDE.md`: term tiếng Anh theo `docs/GLOSSARY.md`; mỗi tính năng một file ở `docs/features/`; tiến độ ở `notes/PLAN.md`.
 - Kiến trúc kỹ thuật ở `docs/tech/` (00 đến 07), chờ anh duyệt. Build theo walking skeleton: W0 rồi W1 đến W7.
 - F01 xong. F02 đã đổi mục đích (số worker của Scanner và giới hạn tốc độ của proxy). Luật mới qua L0, chưa chạy lại L1. Phát hiện: Mealie sập ở 16 luồng.
-- W0 đang build: F03 (ledger), F04 (area, skeleton unit), F05 (hợp đồng task, ingest, `kit unit set`, `kit done --task`), F07 (Dispatcher tuần tự) xong, 36/36 test L0 đạt. Code ở `src/qadept/`. Còn F06, F09, F10, F08, F11.
-- Chưa commit gì từ đầu phiên.
+- **W0 xong (27/11).** `python3 -m qadept run` chạy trọn campaign. L1 với fake tester, dừng rồi chạy tiếp đều đạt. L2 với Tester Haiku qua subscription của anh trên `organizer-tags` (`eval/results/w0-l2c`): 8/8 unit có kết luận, 6 finding, 6/6 verified sau khi sửa hai lỗi của Verifier. Có 2 finding (F002, F003) verified vì sai lý do: test gọi id bịa. Đây là việc đầu của W1 (F14).
+- 50/50 test L0. Commit đầu `88dc97d`; phần W0 sau đó chưa commit.
+- Xác thực: relay đang 429 và không còn opus. Token subscription nằm trong Keychain `claude-subscription-token`, chỉ dùng khi anh cho phép từng lượt.
 
 ## Việc tiếp theo (theo thứ tự)
 1. Chạy thử một lượt thật nhỏ: `python3 eval/harness/run.py --case mealie-multi-eval --run-id t1 --minutes 20 --max-usd 3` (tốn token, hỏi anh trước). Kiểm: định dạng đầu ra `kit test run` mà `Pipeline._results` đang đoán, agent chạy được `kit`, giai đoạn 2 và review chạy đúng.

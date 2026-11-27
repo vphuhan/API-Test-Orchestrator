@@ -176,3 +176,23 @@ def test_rebuild_sau_campaign(tmp_path):
     before = led.dump_state()
     led.rebuild()
     assert led.dump_state() == before
+
+
+def test_loi_api_thi_tam_dung_khong_dot_luot_thu(tmp_path):
+    from qadept.env.backend import SessionResult
+
+    class ApiErr(Handle):
+        def result(self):
+            return SessionResult(exit_code=1, cost_usd=0.0, error="API Error: Request rejected (429)")
+
+    led, be, d, _ = setup(tmp_path, [lambda s: ApiErr()], task_units=8)
+    assert d.run(sleep=lambda s: None, max_steps=10)
+    assert led.one("SELECT status FROM campaigns")["status"] == "paused"
+    assert len(be.calls) == 1                                    # không thử lại trong lúc model lỗi
+    assert led.one("SELECT status FROM tasks")["status"] == "ready"
+    assert set(statuses(led)) == {"ready"}                       # unit trả về ready, không kẹt in_progress
+    # model trở lại: chạy tiếp
+    led.append("campaign.resumed", "cli", {"id": "c1"})
+    d2 = Dispatcher(led, FakeBackend([ok]), d.cfg, clock=Clock())
+    assert d2.run(sleep=lambda s: None, max_steps=10)
+    assert set(statuses(led)) == {"passed"}

@@ -153,3 +153,16 @@ def test_build_task_mang_ghi_chu_attempt_truoc(setup):
     t2 = build_task(led, "t1")
     note = {x["id"]: x.get("notes") for x in t2["units"]}[u["GET /api/organizers/tags/{id} K3"]]
     assert t2["attempt"] == 2 and "ambiguous_expectation" in note
+
+
+def test_test_cua_finding_dung_dau(setup):
+    led, work, task, u = setup
+    # unit K5 có hai test; test của finding (tag_dup_create_second) đứng sau theo thứ tự chữ cái
+    kit(work, "unit", "set", u["/api/organizers/tags K5"], "defect", "--test", "cat_dup_create",
+        "--test", "tag_dup_create_second", "--finding", "F002")
+    for k in ("POST /api/organizers/tags K3", "PUT /api/organizers/tags/{id} K3", "GET /api/organizers/tags K3",
+              "GET /api/organizers/tags/{id} K3", "DELETE /api/organizers/tags/{id} K3"):
+        kit(work, "unit", "set", u[k], "blocked", "--reason", "missing_data")
+    assert ingest_tester(led, task, work / "out")["ok"]
+    f = led.one("SELECT tests FROM findings WHERE id = 't1.a1.F002'")
+    assert json.loads(f["tests"])[0] == "t1/tag_dup_create_second"

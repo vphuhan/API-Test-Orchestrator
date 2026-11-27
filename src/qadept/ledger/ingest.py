@@ -73,11 +73,14 @@ def ingest_tester(ledger, task, out_dir, actor="ingest"):
             test_units.setdefault(t, []).append(u["id"])
         for f in u.get("findings") or []:
             find_units.setdefault(f, []).append(u["id"])
-            find_tests.setdefault(f, set()).update(u.get("tests") or [])
+            find_tests.setdefault(f, []).extend(u.get("tests") or [])
     for fid in find_units:
-        if finds[fid].get("test"):
-            find_tests[fid].add(finds[fid]["test"])
-            test_units.setdefault(finds[fid]["test"], [])
+        own = finds[fid].get("test")
+        if own:
+            own = own.split(":", 1)[1] if own.startswith(("test:", "scenario:")) else own
+            test_units.setdefault(own, [])
+        # test của chính finding đứng đầu: Verifier chạy lại test này (F09); giữ thứ tự, bỏ trùng
+        find_tests[fid] = list(dict.fromkeys(([own] if own else []) + find_tests[fid]))
     last = last_results(out_dir)
     with ledger.transaction():
         return _write(ledger, task, out_dir, result, finds, test_units, find_units, find_tests, last, actor)
@@ -100,7 +103,7 @@ def _write(ledger, task, out_dir, result, finds, test_units, find_units, find_te
         detail = {k: f.get(k) for k in ("expect_from", "quote", "expected", "code", "verified", "note")}
         ledger.append("finding.drafted", actor,
                       {"id": finding_id(tid, att, fid), "title": f["title"], "units": units,
-                       "tests": sorted(test_name(tid, t) for t in find_tests[fid]), "observed": f.get("observed"),
+                       "tests": [test_name(tid, t) for t in find_tests[fid]], "observed": f.get("observed"),
                        "detail": detail}, campaign=task.get("campaign"))
     applied = 0
     for u in result["units"]:

@@ -22,3 +22,4 @@
 - 27/11/2026: code dùng term tiếng Anh; docs viết tiếng Việt nhưng dùng term tiếng Anh theo `docs/GLOSSARY.md`. Mỗi tính năng có tài liệu riêng ở `docs/features/` (thiết kế trước, ghi kết quả kiểm), tiến độ ở `notes/PLAN.md` (`CLAUDE.md`).
 - 27/11/2026: kiến trúc kỹ thuật ở `docs/tech/`. Package `qadept`; một tiến trình `qadept run` mỗi campaign, là nơi duy nhất ghi ledger (SQLite, event chỉ ghi nối); mỗi session LLM một container; giao tiếp với session qua file. Build theo walking skeleton (W0) rồi làm dày (W1 đến W7).
 - 27/11/2026 (anh duyệt): F02 `kit load-probe` đổi mục đích, dùng để đặt số worker của Scanner và giới hạn tốc độ của proxy, không để đặt số tester. Số tester đặt theo budget, hạn mức model và xung đột dữ liệu.
+- 27/11/2026 (anh duyệt): lượt L2 của W0 dùng subscription của anh với `claude-haiku-5-5`, vì relay trả 429 cho sonnet và không còn opus. Subscription chỉ dùng khi anh cho phép từng lượt.

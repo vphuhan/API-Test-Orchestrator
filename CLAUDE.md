@@ -40,7 +40,7 @@ Mọi tính năng đi theo bốn bước. Không bước nào chỉ nằm trong 
 ## Quy tắc chạy
 - **Tiết kiệm token.** Chỉ chạy lượt nhỏ. Lượt hoặc thí nghiệm tốn token phải hỏi anh trước, nêu chi phí ước. Việc 0 token (smoke test, quét, đo tải) thì tự chạy được.
 - **Không tự chạy** Codex, judge hay `codex exec` khi anh chưa bảo.
-- **Xác thực model** qua relay của `eval/harness/claude_local.py`. Không dùng subscription cho lượt của ta.
+- **Xác thực model** mặc định qua relay của `eval/harness/claude_local.py`. Chỉ dùng subscription của anh khi anh cho phép cho từng lượt (`qadept_run.py --auth subscription`; token lấy từ Keychain `claude-subscription-token`, không đưa vào hội thoại).
 - **Log chi tiết agent** khi chạy benchmark. Kết quả nằm ở `eval/results/<run-id>/`.
 - **Session chấm mù** không đọc kết quả lượt hay số đo.
 - **Không overfit Mealie:** kit, prompt và vai trò không mang tên trường, path hay giá trị riêng của case. Superset là case giữ lại, không tune theo nó.

@@ -54,6 +54,15 @@ def p_campaign_ended(c, e):
     return True
 
 
+def _campaign_status(status):
+    def f(c, e):
+        p = e["payload"]
+        if c.execute("UPDATE campaigns SET status = ?, last_seq = ? WHERE id = ?", (status, e["seq"], p["id"])).rowcount == 0:
+            raise LedgerError(f"campaign không tồn tại: {p['id']}")
+        return True
+    return f
+
+
 def p_area_created(c, e):
     p = e["payload"]
     c.execute("INSERT OR IGNORE INTO areas(id, name, operations, map_path, risk, last_seq) VALUES (?,?,?,?,?,?)",
@@ -195,6 +204,8 @@ def _finding_status(status):
 KINDS = {
     "campaign.created": (("id", "goal"), False, p_campaign_created),
     "campaign.ended": (("id",), False, p_campaign_ended),
+    "campaign.paused": (("id", "reason"), False, _campaign_status("paused")),
+    "campaign.resumed": (("id",), False, _campaign_status("running")),
     "area.created": (("id", "name", "operations"), False, p_area_created),
     "unit.created": (("id", "area", "subject_kind", "subject", "aspect", "origin"), False, p_unit_created),
     "unit.status": (("id", "status"), False, p_unit_status),

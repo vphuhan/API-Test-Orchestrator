@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Chạy qadept trên một case eval (docs/features/F11-qadept-run.md). Phần riêng của eval nằm ở đây, qadept không biết eval.
+
+Chuẩn bị: dựng stack nếu chưa có, chép service.md (đã thay tên proxy), accounts.json, spec chụp qua proxy vào input/,
+bật ghi traffic của proxy vào thư mục lượt, lấy biến relay (mode claude), viết qadept.json, rồi gọi `qadept run`.
+
+    python3 eval/harness/qadept_run.py --case mealie-multi-eval --run-id w0-l2 --areas organizer-tags --new "mục tiêu"
+    python3 eval/harness/qadept_run.py --case mealie-multi-eval --run-id w0-l2            # chạy tiếp
+    python3 eval/harness/qadept_run.py ... --mode fake [--fake-delay 3]                    # fake tester, 0 token
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "src" / "pipeline"))
+
+import backend_docker  # noqa: E402
+import claude_local  # noqa: E402
+import env  # noqa: E402
+
+
+def prepare_input(c, d):
+    d.mkdir(parents=True, exist_ok=True)
+    shutil.copy(c["dir"] / c.get("agent_input", "agent_input") / "service.md", d / "service.md")
+    env.neutralize_input(d, c)
+    (d / "accounts.json").write_text(json.dumps(c.get("accounts", []), ensure_ascii=False, indent=2))
+    url = f"http://127.0.0.1:{c['proxy_port']}{c.get('base_path', '')}/{c['spec']}"
+    h = {"X-Bench-Internal": "1", **((c.get("accounts") or [{}])[0].get("headers") or {})}
+    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
+        (d / c["spec"]).write_bytes(r.read())
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--case", required=True)
+    ap.add_argument("--run-id", required=True)
+    ap.add_argument("--areas", default="organizer-tags")
+    ap.add_argument("--new", help="mục tiêu của campaign mới; bỏ trống để chạy tiếp")
+    ap.add_argument("--mode", default="claude", choices=["claude", "fake"])
+    ap.add_argument("--auth", default="relay", choices=["relay", "subscription"],
+                    help="subscription: token của gói cá nhân, lấy từ CLAUDE_CODE_OAUTH_TOKEN hoặc Keychain "
+                         "`claude-subscription-token` (tạo bằng `claude setup-token`)")
+    ap.add_argument("--fake-delay", type=float, default=0)
+    ap.add_argument("--model", default="claude-opus-5-5")
+    ap.add_argument("--task-usd", type=float, default=3.0)
+    ap.add_argument("--task-minutes", type=float, default=20)
+    ap.add_argument("--hard-usd", type=float, default=5.0)
+    ap.add_argument("--keep-up", action="store_true")
+    a = ap.parse_args()
+    c = env.load_case(a.case)
+    started = not env.is_up(c)
+    if started:
+        env.cmd_up(c)
+    run_dir = env.RESULTS / a.run_id / a.case
+    run_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        prepare_input(c, run_dir / "input")
+        env.ensure_target_alias(c)
+        env.proxy_admin_logfile(c, os.path.relpath(run_dir / "traffic.jsonl", env.RESULTS))
+        auth = {"mode": "none"}
+        if a.mode == "claude" and a.auth == "subscription":
+            if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+                tok = subprocess.run(["security", "find-generic-password", "-s", "claude-subscription-token", "-w"],
+                                     capture_output=True, text=True).stdout.strip()
+                if not tok:
+                    raise SystemExit("thiếu token subscription: chạy `claude setup-token` rồi lưu vào Keychain "
+                                     "`claude-subscription-token`, hoặc đặt CLAUDE_CODE_OAUTH_TOKEN")
+                os.environ["CLAUDE_CODE_OAUTH_TOKEN"] = tok
+            for k in claude_local.RELAY_VARS:  # không để biến relay lẫn vào container
+                os.environ.pop(k, None)
+            auth = {"mode": "env", "vars": ["CLAUDE_CODE_OAUTH_TOKEN"]}
+        elif a.mode == "claude":
+            r = claude_local.relay(a.model)
+            if r:
+                os.environ.update(r)
+                auth = {"mode": "env", "vars": list(claude_local.RELAY_VARS)}
+            else:
+                auth = {"mode": "env", "vars": list(claude_local.AUTH_VARS)}
+        cfg = {
+            "department": c["id"], "workspace": "ws", "spec": f"input/{c['spec']}", "areas": a.areas.split(","),
+            "aspects": ["K3", "K5"],
+            "sandbox": {"image": backend_docker.AGENT_IMAGE, "network": c["edge_net"],
+                        "base_url": f"http://{env.TARGET_HOST}:8000",
+                        "api_url": f"http://{env.TARGET_HOST}:8000{c.get('base_path', '')}", "spec_name": c["spec"],
+                        "input_dir": "input", "kit_dir": str(ROOT / "src" / "agent_kit"),
+                        "repo_dir": str(c["dir"] / "source"), "mode": a.mode, "model": a.model, "effort": "high",
+                        "extra_env": {"QA_FAKE_DELAY": str(a.fake_delay)} if a.fake_delay else {}},
+            "auth": auth,
+            "environment": {"reset_cmd": f"{sys.executable} {HERE / 'reset_case.py'} --case {a.case}"},
+            "budget": {"task": {"usd": a.task_usd, "minutes": a.task_minutes}, "hard_usd": a.hard_usd,
+                       "task_units": 8, "poll_seconds": 2},
+        }
+        (run_dir / "qadept.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1))
+        from qadept.cli import main as qmain
+        args = ["run", "--config", str(run_dir / "qadept.json")] + (["--new", a.new] if a.new else [])
+        return qmain(args)
+    finally:
+        env.proxy_admin_logfile(c, "")
+        if started and not a.keep_up:
+            env.cmd_down(c)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -42,9 +42,11 @@ def _parse(s):
 
 
 class Dispatcher:
-    def __init__(self, ledger, backend, config, clock=time.time):
+    def __init__(self, ledger, backend, config, clock=time.time, verifier=None):
         self.led, self.be, self.cfg, self.clock = ledger, backend, config, clock
+        self.verifier = verifier  # F09: chạy lại finding draft khi không có session nào chạy
         self.running = {}  # session_id -> {"handle", "task": task.json dict, "out": Path}
+        self._pause = None  # lý do tạm dừng (lỗi API model); campaign chạy tiếp bằng `qadept run`
         self._orphans_done = False
 
     # ---- tiện ích
@@ -64,6 +66,12 @@ class Dispatcher:
     def _recover_orphans(self):
         for t in self.led.query("SELECT * FROM tasks WHERE campaign = ? AND status = 'in_progress'", (self.cfg.campaign,)):
             if t["session"] not in self.running:
+                if t["session"] and hasattr(self.be, "kill_session"):
+                    self.be.kill_session(t["session"])  # container cũ có thể còn chạy
+                row = t["session"] and self.led.one("SELECT ended FROM sessions WHERE id = ?", (t["session"],))
+                if row and row["ended"] is None:
+                    self._append("session.ended", {"id": t["session"], "exit_code": None,
+                                                   "note": "tiến trình trước dừng giữa chừng"})
                 self._expire(t, reason="tiến trình trước dừng giữa chừng")
         self._orphans_done = True
 
@@ -77,6 +85,13 @@ class Dispatcher:
             self._append("session.ended", {"id": sid, "exit_code": res.exit_code, "cost_usd": res.cost_usd,
                                            "turns": res.turns, "limited_until": res.limited_until})
             task = r["task"]
+            if res.error and not (Path(r["out"]) / "task-result.json").exists():
+                # model không trả lời (429, 401...): không phải lỗi của tester; trả task về và tạm dừng campaign
+                self._append("task.lease_expired", {"id": task["task_id"], "reason": f"lỗi API: {res.error}"},
+                             attempt=task["attempt"])
+                self._release_unconcluded(task["task_id"])
+                self._pause = f"lỗi API model: {res.error}"
+                continue
             ing = ingest_tester(self.led, task, r["out"], actor="ingest")
             if ing.get("stale"):
                 continue
@@ -181,10 +196,16 @@ class Dispatcher:
         if not self._orphans_done:
             self._recover_orphans()
         self._collect()
+        if self._pause and not self.running:
+            self._append("campaign.paused", {"id": self.cfg.campaign, "reason": self._pause})
+            return True
         self._check_leases()
         self._exhausted()
+        if self.verifier and not self.running and self.verifier.drafts():
+            self.verifier.verify_drafts()
         self._over_budget = False
-        self._dispatch()
+        if not self._pause:
+            self._dispatch()
         return self._maybe_end()
 
     def run(self, sleep=time.sleep, max_steps=None):
