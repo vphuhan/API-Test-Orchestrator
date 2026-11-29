@@ -26,6 +26,7 @@ from .planning import spec as specmod
 from .report import write_report
 from .report.analysis import write_analysis_report
 from .report.html import write_html_report
+from .roles.analyst import allowed_aspects
 from .sessions.runner import DockerSessionBackend, SandboxConfig
 from .verify.checks import QuoteIndex
 from .verify.verifier import Verifier
@@ -231,6 +232,7 @@ def cmd_run(cfg, goal):
                                       department=cfg["department"],
                                       analyst_budget=b.get("analyst", {"usd": 2.0, "minutes": 15}),
                                       analyst_roots=analyst_roots(cfg, sb),
+                                      analyst_aspects=allowed_aspects(cfg.get("aspects")),
                                       review_budget=b.get("review", {"usd": 1.0, "minutes": 10}),
                                       mounts=tuple((str(h), t) for h, t in ((sb.input_dir, "/work/input"),
                                                                             (sb.repo_dir, "/work/repo"),

@@ -22,17 +22,20 @@ def make_tasks(ledger, campaign, task_units, budget, max_attempts, actor="dispat
             if r["id"] not in used and (areas is None or r["area"] in areas)]
     by_area = {}
     for r in rows:
-        by_area.setdefault(r["area"], []).append(r["id"])
+        by_area.setdefault(r["area"], []).append(r)
+    # F34: task gom unit cùng area, cắt theo hạng trong area; thứ tự tạo task (cũng là thứ tự chạy) theo hạng
+    # cao nhất của task trên toàn campaign, để area nào cũng chạy phần tốt nhất trước khi hết ngân sách
+    chunks = [(rs[i:i + task_units], area, i) for area, rs in by_area.items() for i in range(0, len(rs), task_units)]
+    chunks.sort(key=lambda c: (-(c[0][0]["priority"] or 0), c[2], c[1]))
     n = ledger.one("SELECT COUNT(*) AS n FROM tasks")["n"]
     new = []
-    for area, ids in by_area.items():
-        for i in range(0, len(ids), task_units):
-            n += 1
-            tid = f"t{n:04d}"
-            ledger.append("task.created", actor, {"id": tid, "campaign": campaign, "role": "tester",
-                                                  "units": ids[i:i + task_units], "budget": budget},
-                          campaign=campaign)
-            new.append(tid)
+    for rs, _, _ in chunks:
+        n += 1
+        tid = f"t{n:04d}"
+        ledger.append("task.created", actor, {"id": tid, "campaign": campaign, "role": "tester",
+                                              "units": [r["id"] for r in rs], "budget": budget},
+                      campaign=campaign)
+        new.append(tid)
     return new
 
 
