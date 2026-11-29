@@ -67,7 +67,7 @@ Có skill so với không skill (prompt F35, không có dòng đọc skill), cù
   | **Đã được upstream sửa** (logic) | **12 (5)** | **6 (2)** |
   | Lỗi cài sẵn kích hoạt (chính) | 2 (2) | 2 (2) |
 
-  Lượt có skill có ít lỗi thật chứng minh được hơn (6 so với 12). Một lượt mỗi bên, và lượt có skill khác ở chỗ chạy song song, nên chưa tách được nguyên nhân; nhưng không có tín hiệu skill giúp. **Tiêu chí 3: có số, kết quả không tốt hơn.**
+  Lượt có skill có ít lỗi thật chứng minh được hơn (6 so với 12). Lượt lặp không skill `f35-l2-rep` (cũng chạy song song 2): 25 accepted, 12 đã sửa (logic 6), nên chênh lệch không do chạy song song mà do skill. **Tiêu chí 3: có số, kết quả không tốt hơn.**
 
 ## 6. Đánh giá theo phần
 - **Nội dung skill:** có nguồn, chung, không tên riêng của case.
