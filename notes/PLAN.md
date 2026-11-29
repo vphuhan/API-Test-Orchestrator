@@ -69,6 +69,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 | F20 | Data zone, dọn dẹp, health, circuit breaker | 0 | chưa làm |
 | F21 | N session song song | nhỏ | chưa làm |
 | F31 | Proxy cho target thật: tài khoản ngoài tầm agent, làm mới token, write scope `own`, chặn system operation, giới hạn tốc độ (một phần F19, làm sớm cho bàn giao) | 0 | kiểm (L0, L1 đạt; L2 Mealie qua proxy đạt, 9 finding verified; chưa chạy trên hệ thống đích; `docs/features/F31-target-proxy.md`) |
+| F33 | Report đưa lỗi logic lên đầu, gom 5xx theo nhóm và độ khó với tool quét | 0 | kiểm (`docs/features/F33-report-logic-first.md`) |
 | F32 | Campaign report dễ đọc: bước tái hiện từ scenario và lần chạy lại, bản HTML tự chứa, Markdown dạng bug ticket có lệnh curl | 0 | kiểm (L0 đạt, sinh lại 3 lượt cũ; `docs/features/F32-report-html.md`) |
 | E2, E3b | Thí nghiệm model, knowledge, song song (`arch/11`) | lớn (khoảng 55 USD) | chưa làm |
 

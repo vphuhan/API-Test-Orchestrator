@@ -49,9 +49,6 @@ Mọi tính năng đi theo bốn bước. Không bước nào chỉ nằm trong 
 
 ## Git
 - **`main`**: bản bàn giao, luôn chạy được (test L0 đạt, RUNBOOK đúng). Chỉ nhận merge từ `develop` khi anh duyệt, không commit thẳng.
-- **`develop`**: nhánh phát triển chung. Việc mới đi vào đây.
-- **Branch việc** tách từ `develop`, merge lại `develop` qua PR/MR khi có remote (chưa có thì merge local khi anh duyệt):
-  - `feature/<mã>-<tên>` cho tính năng, ví dụ `feature/F33-report-5xx`.
-  - `research/<tên>` cho khảo sát, thí nghiệm.
-  - `fix/<tên>` cho sửa lỗi nhỏ.
+- **`develop`**: nhánh phát triển chung. Việc mới làm thẳng ở đây, mỗi tính năng một hoặc vài commit, message mở đầu bằng mã tính năng (ví dụ `F33: ...`).
+- **Chỉ tách branch** từ `develop` khi việc có thể phải bỏ hoặc cần đo trước khi nhận (`research/<tên>`, `feature/<mã>-<tên>`), hoặc khi nhiều session chạy song song. Merge lại `develop` khi anh duyệt kết quả.
 - Sửa gấp cho bản bàn giao: branch `fix/` tách từ `main`, merge vào cả `main` và `develop`.
