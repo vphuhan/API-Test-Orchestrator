@@ -1,6 +1,6 @@
 # F36. Bộ skill theo aspect cho Tester (K3 đến K8), có nguồn
 
-Trạng thái: build (branch `feature/F36-aspect-skills`), đang đo · Mốc: Việc 3 đêm 30/11 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1 (aspect), `docs/arch/09-quality.md`
+Trạng thái: kiểm, **không đạt**: chưa merge (branch `feature/F36-aspect-skills`) · Mốc: Việc 3 đêm 30/11 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1 (aspect), `docs/arch/09-quality.md`
 
 ## 1. Mục tiêu
 - Prompt Tester (F35) mô tả mỗi aspect bằng vài dòng. Lỗi tìm được phụ thuộc Tester tự nghĩ ra ca kiểm; các ca chuẩn của ngành (BOLA, BFLA, mass assignment, chuyển trạng thái bị cấm, chạy đua) không được dặn có hệ thống.
@@ -55,6 +55,24 @@ Có skill so với không skill (prompt F35, không có dòng đọc skill), cù
 
   Chưa thấy khác biệt rõ: cùng 2/9, khác lỗi. Có skill thì nhiều finding nằm ở operation của lỗi công bố hơn (10 so với 6), nhưng 3 cái (đăng nhập, email) vẫn FAIL trên bản vá nên không tính. Một lượt mỗi bên chỉ là tín hiệu.
 
+- **30/11, Mealie, mỗi bên một lượt** (3 area như `f35-l2`, cùng model, aspect K3 đến K6; lượt có skill chạy `--parallel 2`; chấm bằng `upstream_check.py` v3.31.0 và `blind_grade.py --mechanical-only`, 0 token):
+
+  | | Không skill (`f35-l2`) | Có skill (`f36-mealie-skill`) |
+  | --- | --- | --- |
+  | Chi phí, thời gian | 2,11 USD, 56 phút (tuần tự) | 2,03 USD, khoảng 25 phút (2 song song) |
+  | Unit | 109 | 101 |
+  | Finding accepted (logic) | 24 (8) | 22 (7) |
+  | **Đã được upstream sửa** (logic) | **12 (5)** | **6 (2)** |
+  | Lỗi cài sẵn kích hoạt (chính) | 2 (2) | 2 (2) |
+
+  Lượt có skill có ít lỗi thật chứng minh được hơn (6 so với 12). Một lượt mỗi bên, và lượt có skill khác ở chỗ chạy song song, nên chưa tách được nguyên nhân; nhưng không có tín hiệu skill giúp. **Tiêu chí 3: có số, kết quả không tốt hơn.**
+
 ## 6. Đánh giá theo phần
+- **Nội dung skill:** có nguồn, chung, không tên riêng của case.
+- **Tác dụng:** trên VAmPI hòa (2/9 lỗi công bố mỗi bên, khác lỗi); trên Mealie kém hơn (lỗi thật 6 so với 12). Giả thuyết: skill dài làm Tester Haiku tốn lượt đọc và trải rộng ca kiểm (nhiều ca chung) thay cho bám luật cụ thể của unit; cần đo lặp và thử bản skill ngắn (chỉ oracle và báo nhầm) trước khi kết luận.
+- **Quyết định (30/11, Claude chọn khi anh vắng):** không merge; giữ branch để đo tiếp.
+
 
 ## 7. Còn mở
+- Lặp mỗi cấu hình ít nhất hai lượt; cùng chế độ chạy (tuần tự hoặc song song) cho cả hai bên.
+- Bản skill ngắn: chỉ oracle và báo nhầm, bỏ checklist dài.
