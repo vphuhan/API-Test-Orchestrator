@@ -17,16 +17,20 @@ Ba mức chạy, preflight cho biết đang ở mức nào:
 | C | A, cộng URL môi trường test, tài khoản test, gọi được từ trong container | Full mode qua proxy, không reset |
 
 ## 1. Cài đặt (một lần)
-- Python 3.11 trở lên, `pip install pyyaml` (đọc spec YAML).
-- Docker đang chạy (Docker Desktop trên macOS).
-- Build image agent (khoảng 1,7 GB, có Claude Code và công cụ test):
-  ```bash
-  docker build -t bench-agent:3 -f eval/harness/Dockerfile.agent eval/harness
-  ```
-- Mọi lệnh chạy từ thư mục gốc của repo với `PYTHONPATH=src`:
-  ```bash
-  export PYTHONPATH=src
-  ```
+Cần hai thứ trên máy, cài theo hướng dẫn chuẩn của từng thứ:
+- **Python 3.11 trở lên** (macOS: `brew install python@3.12`).
+- **Docker Desktop**, mở lên và để chạy nền. Không cần biết dùng Docker: tool tự gọi Docker để chạy từng session LLM trong một container cách ly, và chạy proxy.
+
+Rồi từ thư mục gốc của repo, chạy một lệnh:
+```bash
+./scripts/setup.sh
+```
+Lệnh này kiểm Python và Docker, tạo môi trường Python riêng ở `.venv` (cài lệnh `qadept`), và build image `bench-agent:3` (khoảng 1,7 GB, lần đầu mất 5 đến 10 phút; Dockerfile ở `docker/agent.Dockerfile`). Chạy lại không sao: bước nào xong rồi thì bỏ qua. Báo `[fail]` thì làm theo dòng hướng dẫn in ra rồi chạy lại.
+
+Mỗi lần mở terminal mới, trước các lệnh ở mục dưới:
+```bash
+source .venv/bin/activate
+```
 
 ## 2. Xác thực model
 Session LLM chạy trong container, nhận biến môi trường theo tên (giá trị không nằm trong lệnh hay file). Đặt **một** trong các bộ:
@@ -52,7 +56,7 @@ targets/example/
 - **Repo GitLab:** clone về máy (ngoài thư mục này), khai trong `sources.repos` của cấu hình: `{"service-a": "/đường/dẫn/clone"}`. Nhiều repo thì thêm nhiều dòng; mỗi repo mount chỉ đọc ở `/work/repo/<tên>`.
 - **Confluence, Jira, wiki:** xuất ra thư mục (Confluence: Space export dạng HTML; Jira: xuất issue ra CSV, JSON hoặc copy user story dạng văn bản như `US-1.txt`). HTML nên chuyển sang văn bản:
   ```bash
-  python3 -m qadept prepare-docs <thư mục xuất> targets/example/docs/confluence
+  qadept prepare-docs <thư mục xuất> targets/example/docs/confluence
   ```
   rồi khai trong `sources.docs`: `{"wiki": "../docs/wiki", "confluence": "../docs/confluence"}`.
 - **User story có AC dạng Given/When/Then** là nguồn expectation tốt nhất (Analyst trích nguyên văn, Tester kiểm theo đó). Nên đưa các user story của area sẽ chạy vào `sources.docs`.
@@ -60,15 +64,15 @@ targets/example/
 
 ## 4. Analyze mode
 ```bash
-python3 -m qadept preflight --config targets/example/service-a/qadept.analyze.json
-python3 -m qadept run --config targets/example/service-a/qadept.analyze.json --new "Phân tích service-a"
+qadept preflight --config targets/example/service-a/qadept.analyze.json
+qadept run --config targets/example/service-a/qadept.analyze.json --new "Phân tích service-a"
 ```
 - Preflight in từng mục `ok`, `warn`, `fail`, số area và ước chi phí; mã thoát 0 khi mức A chạy được. `fail` ở `auth` nghĩa là chưa đặt biến ở mục 2.
 - Chạy thử ít area trước: đặt `"areas": ["roles", "role-assignments"]` (tên area in trong preflight).
 - Trần chi phí: `budget.hard_usd` (campaign dừng khi chạm). `budget.analyst.usd` là trần mỗi session.
 - Dừng giữa chừng (Ctrl+C) rồi chạy lại lệnh `run` **không có** `--new` để chạy tiếp.
 - Kết quả: `targets/example/service-a/ws/reports/c01-analysis.md`; area map từng area ở `ws/area-maps/`; log chi tiết từng session ở `ws/sessions/<id>/out/agent-events.jsonl`.
-- `python3 -m qadept status --config ...` xem tiến độ; `python3 -m qadept report --config ...` dựng lại report.
+- `qadept status --config ...` xem tiến độ; `qadept report --config ...` dựng lại report.
 
 Đọc report: mục 2 xếp hạng area theo số rule unit rủi ro cao; mục 3 liệt kê giả thuyết rủi ro cao; mục 4 có từng area với expectation kèm nguồn. Mỗi giả thuyết là việc cần kiểm, chưa phải lỗi.
 
@@ -103,13 +107,13 @@ Chép `targets/example/qadept.full.example.json` vào thư mục service. Quan t
 
 ### 5.4. Chạy
 ```bash
-python3 -m qadept preflight --config targets/example/service-a/qadept.full.json
-python3 -m qadept run --config targets/example/service-a/qadept.full.json --new "Kiểm roles, role-assignments trên stg"
+qadept preflight --config targets/example/service-a/qadept.full.json
+qadept run --config targets/example/service-a/qadept.full.json --new "Kiểm roles, role-assignments trên stg"
 ```
 Preflight mức C bật proxy thật trong vài giây: gọi thử `target.health_path`, đăng nhập từng tài khoản (in tên header lấy được, không in giá trị). Có gọi tới môi trường test, không gọi model.
 
 Kết quả:
-- `ws/reports/c02.html`: campaign report để đọc (mở bằng trình duyệt, gửi được qua chat): bảng finding lọc theo trạng thái, bấm vào để xem bước tái hiện, nguồn của kỳ vọng, kết luận của Verifier và Reviewer. `c02.md` cùng nội dung dạng Markdown, finding đã xác minh viết như bug ticket (dán được vào Jira) kèm đoạn `bash` tái hiện: đặt `BASE` là URL proxy của qadept rồi chạy; gọi thẳng service thì thay header `X-QA-Account` bằng thông tin xác thực thật. Tạo lại bằng `python3 -m qadept report --config ...`.
+- `ws/reports/c02.html`: campaign report để đọc (mở bằng trình duyệt, gửi được qua chat): bảng finding lọc theo trạng thái, bấm vào để xem bước tái hiện, nguồn của kỳ vọng, kết luận của Verifier và Reviewer. `c02.md` cùng nội dung dạng Markdown, finding đã xác minh viết như bug ticket (dán được vào Jira) kèm đoạn `bash` tái hiện: đặt `BASE` là URL proxy của qadept rồi chạy; gọi thẳng service thì thay header `X-QA-Account` bằng thông tin xác thực thật. Tạo lại bằng `qadept report --config ...`.
 - `ws/proxy/log/traffic.jsonl`: mọi request qua proxy (có `account`, `blocked`), làm bằng chứng.
 - `ws/proxy/log/registry.jsonl`: object department đã tạo. Chưa có dọn dẹp tự động: dùng danh sách này để xóa sau lượt chạy nếu cần.
 

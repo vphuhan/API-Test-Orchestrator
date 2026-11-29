@@ -60,7 +60,7 @@ src/qadept/
 | `src/pipeline/backend.py` | **Chuyển và mở rộng** thành `qadept/env/backend.py` | |
 | `eval/harness/proxy.py`, `env.py`, `backend_docker.py`, `claude_local.py` | **Chuyển** phần dùng chung vào `qadept/env/` và `qadept/sessions/` | Phần chỉ dành cho eval (dựng case, fixture, đáp án) ở lại `eval/harness/` |
 | `eval/harness/run.py`, `smoke.py`, chấm điểm | **Giữ** trong eval, gọi `qadept` | Eval là một bên dùng `qadept`, giống bên nhận |
-| `eval/harness/Dockerfile.agent` | **Sửa** thành image `qadept-agent` | Bỏ Codex. Thêm `/work/task` |
+| `docker/agent.Dockerfile` (chuyển từ `eval/harness/Dockerfile.agent` ngày 30/11) | **Sửa** thành image `qadept-agent` | Bỏ Codex. Thêm `/work/task` |
 
 ## 3. Quy tắc
 - **Phụ thuộc một chiều:** `qadept` không import gì từ `eval/`. `eval/` gọi `qadept` như bên nhận gọi.
