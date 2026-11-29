@@ -47,6 +47,7 @@ class DispatchConfig:
     analyze_only: bool = False       # F30: chỉ task Analyst; campaign xong khi mọi area đã map
     areas: tuple = None              # F30: campaign chỉ làm trong các area này (None: mọi area trong ledger)
     analyst_aspects: tuple = ("K3", "K4", "K5", "K6", "K7")  # F34: aspect Analyst được sinh
+    max_parallel: int = 1            # F21: số session chạy cùng lúc
     end_hook: object = None          # F18: gọi một lần khi hết việc, trước khi kết thúc; trả số unit mới
 
 
@@ -168,26 +169,58 @@ class Dispatcher:
                          attempt=t["attempt"])
 
     # ---- 5. giao việc
+    def _eligible(self):
+        """Task kế tiếp được giao (F21): như `queue.next_task`, nhưng khi có Analyst thì task Tester của area chưa có
+        area map phải chờ task Analyst của area đó xong."""
+        rows = self.led.query("SELECT * FROM tasks WHERE campaign = ? AND (status = 'ready' OR (status = 'failed' AND "
+                              "attempt < ?)) ORDER BY CASE role WHEN 'analyst' THEN 0 WHEN 'tester' THEN 1 ELSE 2 END, id",
+                              (self.cfg.campaign, self.cfg.max_attempts))
+        if not rows or self.cfg.max_parallel <= 1:
+            return rows[0] if rows else None
+        pending_areas = set()
+        for t in self.led.query("SELECT units FROM tasks WHERE campaign = ? AND role = 'analyst' AND status != 'done'",
+                                (self.cfg.campaign,)):
+            pending_areas.update(json.loads(t["units"] or "[]"))
+        for t in rows:
+            if t["role"] == "tester" and pending_areas:
+                units = json.loads(t["units"] or "[]")
+                u = units and self.led.one("SELECT area FROM units WHERE id = ?", (units[0],))
+                if u and u["area"] in pending_areas:
+                    continue
+            if t["role"] == reviewer.ROLE and self.running:
+                continue  # Reviewer chờ Tester và Verifier xong
+            return t
+        return None
+
+    def _reserved_usd(self):
+        return sum((r["task"].get("budget") or {}).get("usd", 0) for r in self.running.values())
+
     def _dispatch(self):
-        if self.running:
+        if len(self.running) >= max(1, self.cfg.max_parallel):
             return
         if not self.cfg.analyze_only:
             queue.make_tasks(self.led, self.cfg.campaign, self.cfg.task_units, self.cfg.task_budget,
                              self.cfg.max_attempts, areas=self.cfg.areas)
         if self.cfg.analyst or self.cfg.analyze_only:
             analyst.make_analyst_tasks(self.led, self.cfg.campaign, self.cfg.analyst_budget, scope=self.cfg.areas)
-        t = queue.next_task(self.led, self.cfg.campaign, self.cfg.max_attempts)
-        if t is None and self.cfg.review and not self.cfg.analyze_only and (reviewer.pending(self.led, self.cfg.campaign) or reviewer.pending_passed(
-                self.led, self.cfg.campaign, self.cfg.review_passed_sample)):
-            reviewer.make_review_tasks(self.led, self.cfg.campaign, self.cfg.review_budget, self.cfg.review_batch,
-                                       sample=self.cfg.review_passed_sample)
-            t = queue.next_task(self.led, self.cfg.campaign, self.cfg.max_attempts)
-        if t is None:
-            return
+        while len(self.running) < max(1, self.cfg.max_parallel):
+            t = self._eligible()
+            if t is None and not self.running and self.cfg.review and not self.cfg.analyze_only and (
+                    reviewer.pending(self.led, self.cfg.campaign) or reviewer.pending_passed(
+                    self.led, self.cfg.campaign, self.cfg.review_passed_sample)):
+                reviewer.make_review_tasks(self.led, self.cfg.campaign, self.cfg.review_budget, self.cfg.review_batch,
+                                           sample=self.cfg.review_passed_sample)
+                t = self._eligible()
+            if t is None:
+                return
+            if not self._launch(t):
+                return
+
+    def _launch(self, t):
         budget = json.loads(t["budget"] or "{}")
-        if self.spent_usd() + budget.get("usd", 0) > self.cfg.hard_usd:
+        if self.spent_usd() + self._reserved_usd() + budget.get("usd", 0) > self.cfg.hard_usd:
             self._over_budget = True
-            return
+            return False
         n = self.led.one("SELECT COUNT(*) AS n FROM sessions")["n"]
         sid = f"s{n + 1:04d}"
         attempt = t["attempt"] + 1
@@ -211,6 +244,7 @@ class Dispatcher:
                                          "workdir": str(sdir)})
         handle = self.be.run_session(SessionSpec(sid, t["role"], sdir / "task", sdir / "out", budget, model))
         self.running[sid] = {"handle": handle, "task": task, "out": sdir / "out"}
+        return True
 
     # ---- 6. kết thúc
     def _maybe_end(self):

@@ -67,7 +67,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 | --- | --- | --- | --- |
 | F19 | Proxy trong `qadept`: gắn session theo IP, rate limit, chặn system operation, object registry | 0 | chưa làm |
 | F20 | Data zone, dọn dẹp, health, circuit breaker | 0 | chưa làm |
-| F21 | N session song song | nhỏ | chưa làm |
+| F21 | N session song song | nhỏ | kiểm L0 (`docs/features/F21-parallel.md`); chưa đo lượt thật |
 | F31 | Proxy cho target thật: tài khoản ngoài tầm agent, làm mới token, write scope `own`, chặn system operation, giới hạn tốc độ (một phần F19, làm sớm cho bàn giao) | 0 | kiểm (L0, L1 đạt; L2 Mealie qua proxy đạt, 9 finding verified; chưa chạy trên hệ thống đích; `docs/features/F31-target-proxy.md`) |
 | F35 | Prompt Tester và Analyst hướng vào lỗi tool quét bỏ sót  | nhỏ | xong (L2 `f35-l2`: lỗi logic 3 lên 8, 12/24 đã được upstream sửa; `docs/features/F35-logic-focus.md`) |
 | F34 | Rule unit: bỏ trần 12 (thành 40), xếp hạng theo nguồn, Dispatcher chạy theo hạng; Analyst không sinh K2 khi cấu hình không có | 0 | kiểm (L0; đo chung với F35; `docs/features/F34-rule-unit-ranking.md`) |

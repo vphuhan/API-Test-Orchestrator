@@ -261,6 +261,7 @@ def cmd_run(cfg, goal, brief=None):
                                       analyst_budget=b.get("analyst", {"usd": 2.0, "minutes": 15}),
                                       analyst_roots=analyst_roots(cfg, sb),
                                       analyst_aspects=allowed_aspects(cfg.get("aspects")), end_hook=end_hook,
+                                      max_parallel=int(b.get("max_parallel", 1)),
                                       review_budget=b.get("review", {"usd": 1.0, "minutes": 10}),
                                       mounts=tuple((str(h), t) for h, t in ((sb.input_dir, "/work/input"),
                                                                             (sb.repo_dir, "/work/repo"),
