@@ -65,7 +65,7 @@ Một lượt chỉ là tín hiệu (REPORT-2811 mục 3: lặp lại một cấ
 - **Gốc lỗi giảm (15 xuống 11):** phần mất chủ yếu là 5xx do đầu vào sai mà prompt mới bỏ (đúng chủ ý, để cho Scanner). Khi chưa có Scanner, các lỗi đó không còn ai bắt.
 - **Analyst sinh nhiều unit hơn** (81 so với khoảng 31): chi phí Tester chỉ 0,49 USD cho 109 unit nhờ Haiku; chi phí lớn nhất là Analyst và Reviewer.
 - **Lỗi cài sẵn kích hoạt** (đo sau, 30/11, 0 token): 2 ở cả hai lượt; F35 kích hoạt 2 lỗi thuộc nhóm chính (L2c 1). Bộ cài sẵn chỉ có 3 đến 4 lỗi trong 3 area này nên số này ít phân biệt.
-- **Chưa đo:** độ dao động (một lượt).
+- **Độ dao động** (đo 30/11, lượt lặp `f35-l2-rep`, cùng cấu hình, chạy song song 2 session, 2,06 USD): 25 accepted (9 logic), **12 đã được upstream sửa** (logic 6), lỗi cài sẵn kích hoạt 2 (2 chính). Lượt đầu: 24 (8), 12 (5), 2 (2). Kết quả ổn định.
 
 ## 7. Còn mở
 - Đối chiếu thật với Schemathesis: chạy Schemathesis trên cùng 3 area (0 token) và đếm finding của department mà Schemathesis không có. Cần Scanner (W2) hoặc chạy tay `kit st-scan`.

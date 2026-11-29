@@ -36,3 +36,4 @@ Cần anh: duyệt quyết định không merge F36; xem có dọn 8 mạng Dock
 - **05:54** `blind_grade.py --mechanical-only` chạy được cho Superset (oracle có sẵn ở `eval/private/superset-multi-eval/oracle/`): `f35-superset` kích hoạt 2/10 lỗi cài sẵn trên traffic. Report hiện kết quả retest (F25). Đang chạy hai lượt lặp: `f35-l2-rep` (Mealie, develop) và `f36-vampi-base-rep` (VAmPI) để đo dao động.
 - **06:10** Lặp nền VAmPI: 3/9 lỗi công bố (lượt đầu 2/9, có skill 2/9): dao động một lỗi, VAmPI không phân biệt được.
 - **06:13** F22: `qadept intake --refine` (dev trả lời câu hỏi của brief, ra brief mới có parent), thử thật 0,07 USD: đúng. L0 134/134.
+- **06:40** Lặp F35 `f35-l2-rep`: 25 accepted (9 logic), 12 đã được upstream sửa (logic 6), như lượt đầu (24, 12, 5). F35 ổn định; lượt lặp cũng song song 2 nên kết quả kém của F36 (6) là do skill, không do chạy song song. Lượt 4 area L2e đang chạy. Tổng chi khoảng 13 USD.
