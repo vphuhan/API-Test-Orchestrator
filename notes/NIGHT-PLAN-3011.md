@@ -29,6 +29,13 @@ Scanner là code, không phải agent.
 - Bench có lỗi bảo mật và phân quyền rõ: khảo sát OWASP crAPI, VAmPI, DVWS-node hoặc tương tự; chọn một cái có danh sách lỗi công bố, dựng được bằng Docker; tạo case `eval/cases/<tên>/`. Không tune skill theo case này.
 - Đo: có skill so với không skill trên cùng area (Mealie và bench mới), trong ngân sách.
 
+## Việc 4: UI cho luồng qadept (làm sau việc 1 đến 3)
+- Đọc bản UI đã tích hợp trong repo cũ `API Test Orchestrator` (**chỉ đọc**, không sửa repo đó): `prototype/v2-qc/` (HTML, JS tĩnh) được `src/orchestrator/web.py` (FastAPI, lệnh `python -m orchestrator serve`) phục vụ, kèm JSON API `/api/live/*` (begin, answer, assume, dev claim, ready, fix, ac confirm, ask) và `/api/scoped/*`; `src/orchestrator/live.py` dịch DB sang `window.DATA` cho `app.js`. Thiết kế liên quan: `handoffs/PROPOSAL_TO_CHUC_QUAN_LY_MODULE_2026-11-11.md`, `docs/reports/mvp-agent-tich-hop.md`. Bản `prototype/app` (10/11, ba vùng Nguồn, Review, Chat) chỉ tham khảo bố cục.
+- Bản cũ tổ chức theo user story và ticket (dev nhận, Ready to test, sửa); luồng mới theo campaign, test brief, area, work unit, finding, human queue.
+- Viết thiết kế trước (`docs/features/F<mã>-ui.md`): giữ gì từ prototype (stack, component, cách hiển thị), đổi gì để khớp luồng: tạo campaign (analyze hoặc full, intake ra test brief), duyệt brief, theo dõi tiến độ unit theo area, danh sách finding (dùng lại phần dữ liệu của report F32, F33), trả lời human queue, xem chi phí.
+- UI chỉ đọc ledger và gọi lệnh `qadept`, không có logic riêng; chép phần dùng được sang repo này, không import từ repo cũ.
+- Build bản chạy được tối thiểu nếu kịp: xem campaign, unit, finding, queue. Kiểm bằng trình duyệt trên ledger của `f35-l2`.
+
 ## Khi rảnh (làm lần lượt, hết thì quay lại đo thêm lượt cho việc 1 đến 3)
 1. Tách phần chấm cơ học (lỗi cài sẵn kích hoạt trên traffic) khỏi judge trong `blind_grade.py`.
 2. Chạy `upstream_check.py` cho mọi lượt cũ chưa kiểm (ví dụ `w1-l2e`, `f31-l2-mealie`); cập nhật tỷ lệ lỗi thật trong `notes/REPORT-2811.md`.
