@@ -47,6 +47,7 @@ function findingDetail(f) {
   <h3>Bước tái hiện</h3>${stepsTable(f.steps)}
   ${r ? `<h3>Response thực tế</h3><p class="small muted">status ${esc(r.status)}${r.failed.length ? "; check sai: " + r.failed.map(esc).join(", ") : ""}</p><pre class="wrap">${esc(r.body || "(rỗng)")}</pre>` : ""}
   ${f.script ? `<details><summary><b>Lệnh tái hiện (bash, curl qua proxy)</b></summary><pre>${esc(f.script)}</pre></details>` : ""}
+  ${f.retest ? kv("Retest", `${tag(f.retest.result === "fixed" ? "passed" : "defect", f.retest.result === "fixed" ? "đã sửa" : f.retest.result === "still_fails" ? "còn lỗi" : "không ổn định")} ${esc(f.retest.label || "")}`) : ""}
   ${f.verifier ? `<h3>Verifier</h3><p class="small">${esc(f.verifier)}</p>` : ""}
   ${f.review ? `<h3>Reviewer ${tag(f.review.verdict === "accept" ? "accepted" : f.review.verdict, f.review.verdict)}</h3><p class="small">${esc(f.review.reason || "")}</p>` : ""}
   </div>`;
@@ -168,4 +169,14 @@ async function route() {
   wire(); counts();
 }
 window.addEventListener("hashchange", route);
+// campaign đang chạy: tải lại mỗi 15 giây khi đang ở trang campaign, giữ dòng finding đang mở
+setInterval(async () => {
+  const parts = (location.hash.replace(/^#\/?/, "") || "").split("/");
+  if (parts[0] !== "c" || !parts[1]) return;
+  const st = document.querySelector(".props .tag");
+  if (!st || !/running|budget|paused/.test(st.textContent)) return;
+  const open = [...document.querySelectorAll("tr.det:not([hidden])")].map(d => d.previousElementSibling.dataset.f);
+  await route();
+  open.forEach(id => { const r = document.querySelector(`tr.row[data-f="${CSS.escape(id)}"]`); if (r) r.nextElementSibling.hidden = false; });
+}, 15000);
 route();

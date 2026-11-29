@@ -48,6 +48,8 @@ Chép phần dùng được sang repo này; không import từ repo cũ.
 - **30/11, L0** (0 token): 124/124 đạt. JSON của campaign có ba phần finding và lệnh tái hiện; `decide` từ chối câu trả lời rỗng; duyệt brief; server trả JSON, trang chính, path `..` không thoát `static`, POST thiếu trường trả 400. **Tiêu chí 3 đạt.**
 - **30/11, trình duyệt** trên bản chép ledger `f35-l2` cộng 7 decision và 3 brief của `f22-intake`: danh sách campaign; trang campaign 4 tab; tab Finding có ba phần (lỗi logic 5 nhóm, 5xx 6 nhóm, chưa xác minh 3 nhóm), bấm dòng mở chi tiết có bước tái hiện, response và lệnh tái hiện; sidebar đếm 7 câu hỏi, 3 brief. Trả lời Q002 qua UI: ledger `resolved` (người trả lời `ui`), `input/decisions.md` có câu trả lời; gửi lại bị từ chối (400). Duyệt B001 qua UI: `approved`. **Tiêu chí 1, 2 đạt.**
 
+- **30/11, campaign đang chạy** (`f17-l2`, workspace thật, chỉ đọc): trang campaign hiện trạng thái `running`, 118 unit, độ phủ cập nhật; thêm tự tải lại mỗi 15 giây khi campaign còn chạy, và dòng Retest (F25) trong chi tiết finding.
+
 ## 6. Đánh giá theo phần
 - **Xem:** đủ cho campaign đã chạy; chưa tự tải lại khi campaign đang chạy.
 - **Thao tác của người:** trả lời câu hỏi và duyệt brief chạy được; tạo campaign và intake vẫn phải dùng CLI.
@@ -55,4 +57,4 @@ Chép phần dùng được sang repo này; không import từ repo cũ.
 
 ## 7. Còn mở
 - Tạo campaign và chạy intake từ UI (cần chạy nền session dài).
-- Theo dõi tiến độ trực tiếp khi campaign đang chạy (tự tải lại).
+- ~~Theo dõi tiến độ trực tiếp~~: tự tải lại mỗi 15 giây (30/11).

@@ -59,6 +59,7 @@ Quy tắc:
 - Câu trả lời của người thành một nguồn có revision (R 05 §2.1). Kết quả cũ dựa trên giả định không bị sửa. Department tạo task kiểm lại theo câu trả lời.
 - Người loại một finding kèm lý do thì lý do đó thành knowledge cho các session sau, ví dụ "đây là thiết kế, không báo nữa". Knowledge này có nguồn, và hết hạn khi spec đổi.
 - Bản đầu dùng file và CLI. Giao diện web để sau; ledger và queue có cấu trúc để giao diện đọc được về sau.
+- **Đã có (30/11, `develop`):** human queue bản gọn cho câu hỏi nghiệp vụ dòng 7 (F23: `qadept queue`, `qadept decide`, câu trả lời thành nguồn kỳ vọng `input/decisions.md`); duyệt test brief thay cho lập kế hoạch dòng 1 khi dev gọi tay (F22); UI web tối thiểu `qadept serve` cho hai việc này (F38). Inbox và autonomy level theo cấu hình chưa có.
 
 ## 4. Giới hạn công người duyệt
 - Queue có trần mỗi campaign (mặc định 20 mục). Mục dư được gộp hoặc để campaign sau, xếp theo giá trị: rủi ro của operation, độ tin, số finding bị ảnh hưởng.

@@ -32,5 +32,5 @@ Trạng thái: kiểm (L0, dry-run trên traffic thật; chưa chạy `--apply` 
 - Object tạo bằng PUT hoặc qua hành động con (`POST /x/{id}/action`) không được dọn.
 
 ## 7. Còn mở
-- `--apply` trên target thật; tự chạy cuối campaign khi cấu hình `target.cleanup: true`.
+- `--apply` trên target thật. Tự chạy cuối campaign khi `target.cleanup: true` đã có code (30/11, dùng proxy của campaign), chưa chạy thật.
 - Id trong header `Location`.

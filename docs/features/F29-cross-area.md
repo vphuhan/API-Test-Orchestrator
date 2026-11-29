@@ -55,6 +55,8 @@ Chưa có.
 ## 5. Kiểm thử
 - **29/11, đo hiện trạng** (script tạm chạy `areas.build`, `areas.size` trên ba spec hệ thống đích, 0 token): bảng và vấn đề ở mục 1. Không ghi file vào repo cũ.
 
+- **30/11, đo cạnh cha con bị cắt** (script tạm, 0 token; cạnh là resource con `/a/{id}/b` với resource cha `/a`): `service-c` 90 cạnh, 16 bị cắt sang area khác; `service-b` 75 cạnh, 10 bị cắt; `service-a` 11 cạnh, 1 bị cắt. Số cạnh bị cắt **giống nhau trước và sau `size`**: phần cắt đến từ cách gắn tag của spec, không từ bước tách gộp. Không resource nào nằm ở hai area. Hệ quả: phương án 1 (đồ thị trong `size`) ít tác dụng; phần đáng làm là bước tổng hợp (phương án 2) hoặc `area-plan` của LLM (2.0).
+
 ## 6. Đánh giá theo phần
 Chưa build.
 

@@ -56,13 +56,16 @@ def steps(rec):
 
 
 def variant(c, image, suffix, port):
+    """Case khai `upstream_check: {compose, image_var, freeze}` trong case.yaml; không khai thì như Mealie."""
+    uc = c.get("upstream_check") or {}
+    compose_file = uc.get("compose", "env/compose.upstream.yml")
     v = dict(c)
-    v["env"] = {**c["env"], "compose": "env/compose.upstream.yml"}
+    v["env"] = {**c["env"], "compose": compose_file}
     v["id"] = f"{c['id']}-{suffix}"
     v["project"], v["edge_net"], v["proxy_name"] = f"m2-{v['id']}", f"m2-{v['id']}-edge", f"m2-{v['id']}-proxy"
     v["proxy_port"] = port
-    os.environ["MEALIE_IMAGE"] = image
-    os.environ["BENCH_COMPOSE"] = str(c["dir"] / "env" / "compose.upstream.yml")
+    os.environ[uc.get("image_var", "MEALIE_IMAGE")] = image
+    os.environ["BENCH_COMPOSE"] = str(c["dir"] / compose_file)
     return v
 
 
@@ -82,7 +85,7 @@ def run_phase(c, image, suffix, port, items, times, out_dir, upgrade):
     env.cmd_up(v)
     res = {}
     try:
-        if upgrade:
+        if upgrade and (c.get("upstream_check") or {}).get("freeze", True):
             freeze_template(v)
         with backend_docker.DockerBackend(v, out_dir / f"tool-{suffix}", kit_dir=ROOT / "src" / "agent_kit",
                                           service_md=c["dir"] / c.get("agent_input", "agent_input") / "service.md",

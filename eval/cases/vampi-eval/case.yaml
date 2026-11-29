@@ -27,3 +27,10 @@ accounts:
   - {name: admin, role: admin, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjIxMTEzNDAzMjUsImlhdCI6MTc5NTk4MDMyNSwic3ViIjoiYWRtaW4ifQ.oT-uxHcDAlR1anF5YCid2UrhGIP6qYOf1s7Jj4ZbDKs"}}
   - {name: alice, role: user, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjIxMTEzNDAzMjUsImlhdCI6MTc5NTk4MDMyNSwic3ViIjoibmFtZTEifQ.AnEVe34vYc23_QS1eZSVpQbZNA-1OSuA4XN4LrNmc94"}}
   - {name: bob, role: user, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjIxMTEzNDAzMjUsImlhdCI6MTc5NTk4MDMyNSwic3ViIjoibmFtZTIifQ.fQQeECxFbENn36WCc7veWBo7xC9JzJoenylafXH4JAI"}}
+
+# upstream_check.py: bản lỗi (control) là erev0s/vampi:latest, bản vá là vampi-fixed:local (vulnerable=0); không có
+# DB cần nâng schema.
+upstream_check:
+  compose: env/compose.yml
+  image_var: VAMPI_IMAGE
+  freeze: false

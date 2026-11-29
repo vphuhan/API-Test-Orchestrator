@@ -268,6 +268,13 @@ def cmd_run(cfg, goal, brief=None):
                                                                             (sb.docs_dir, "/work/docs")) if h)),
                        verifier=verifier)
         done = d.run()
+        if proxy and (cfg.get("target") or {}).get("cleanup"):  # F39: dọn object department tạo, khi proxy còn chạy
+            from .proxy import cleanup as _cu
+            rows = _cu.plan(ws / "proxy" / "log" / "traffic.jsonl",
+                            [o.subject for o in specmod.operations(specmod.load(cfg["spec"]))])
+            if rows:
+                ok, _ = _cleanup_via(proxy, cfg, ws, rows)
+                print(f"dọn dẹp: {ok}/{len(rows)} object đã xóa hoặc không còn", flush=True)
         if not analyze:  # F23: câu hỏi cho người từ unit chưa kết luận được vì thiếu kỳ vọng
             from .human import raise_decisions
             qs = raise_decisions(led, cid)
@@ -435,11 +442,30 @@ def cmd_retest(cfg, label=None):
         led.close()
 
 
-def cmd_cleanup(cfg, do_apply=False):
-    """F39: dọn object department đã tạo trên target (mặc định chỉ liệt kê)."""
+def _cleanup_via(proxy, cfg, ws, rows):
+    """Xóa `rows` qua proxy đang chạy; ghi cleanup.jsonl. Trả (số xóa được hoặc không còn, kết quả)."""
     import subprocess
     from .proxy import cleanup
-    from .proxy.launch import PORT, TargetProxy
+    from .proxy.launch import PORT
+
+    def send(method, path, account):
+        r = subprocess.run(["docker", "exec", proxy.name, "curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-m",
+                            "30", "-X", method, "-H", f"X-QA-Account: {account}",
+                            f"http://localhost:{PORT}{(cfg['target'].get('base_path') or '')}{path}"],
+                           capture_output=True, text=True)
+        return int(r.stdout) if r.stdout.strip().isdigit() else r.stderr.strip()[-120:]
+    res = cleanup.apply(rows, send)
+    with (ws / "proxy" / "log" / "cleanup.jsonl").open("a") as fh:
+        for r in res:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    ok = sum(1 for r in res if isinstance(r["status"], int) and (200 <= r["status"] < 300 or r["status"] == 404))
+    return ok, res
+
+
+def cmd_cleanup(cfg, do_apply=False):
+    """F39: dọn object department đã tạo trên target (mặc định chỉ liệt kê)."""
+    from .proxy import cleanup
+    from .proxy.launch import TargetProxy
     ws = Path(cfg["workspace"])
     traffic = ws / "proxy" / "log" / "traffic.jsonl"
     ops = [o.subject for o in specmod.operations(specmod.load(cfg["spec"]))]
@@ -456,19 +482,9 @@ def cmd_cleanup(cfg, do_apply=False):
         return 1
     p = TargetProxy(cfg, _name_prefix(cfg) + "-cleanup", cfg["sandbox"]["image"], ws).start()
     try:
-        def send(method, path, account):
-            r = subprocess.run(["docker", "exec", p.name, "curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-m",
-                                "30", "-X", method, "-H", f"X-QA-Account: {account}",
-                                f"http://localhost:{PORT}{(cfg['target'].get('base_path') or '')}{path}"],
-                               capture_output=True, text=True)
-            return int(r.stdout) if r.stdout.strip().isdigit() else r.stderr.strip()[-120:]
-        res = cleanup.apply(rows, send)
+        ok, res = _cleanup_via(p, cfg, ws, rows)
     finally:
         p.stop()
-    with (ws / "proxy" / "log" / "cleanup.jsonl").open("a") as fh:
-        for r in res:
-            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    ok = sum(1 for r in res if isinstance(r["status"], int) and (200 <= r["status"] < 300 or r["status"] == 404))
     print(f"đã xóa hoặc không còn: {ok}/{len(res)}; chi tiết {ws / 'proxy' / 'log' / 'cleanup.jsonl'}")
     for r in res:
         if not (isinstance(r["status"], int) and (200 <= r["status"] < 300 or r["status"] == 404)):

@@ -33,6 +33,7 @@ Tầng 2 là code mới, rẻ và bắt được lỗi trích dẫn bịa trư�
 1. **Rà traffic tất định:** sau mỗi lô, code chạy oracle trên toàn bộ traffic của department, không chỉ trên test.
    - Oracle gồm: 5xx; lệch schema (check của Schemathesis); vai trò thấp nhận 2xx ở operation mà `authz-matrix` hoặc area map nói là bị chặn.
    - Mỗi tín hiệu chưa thuộc finding nào thành triage unit.
+   - **Cập nhật 30/11 (F17, F18):** 5xx tái hiện được của Scanner đi thẳng thành finding (Verifier chạy lại, không qua Reviewer: bằng chứng là lần chạy lại và RFC 9110); tín hiệu dễ báo nhầm (đầu vào sai vẫn được nhận, lệch spec, quyền) thành triage unit có trần mỗi area. Rà traffic bản đầu chỉ oracle 5xx, một lần cuối campaign.
    - Cơ chế này nhắm thẳng vào nhóm "lỗi đã lộ mà không được tính".
 2. **Luật thiết kế đã duyệt** (`design-rules.json`, DECISIONS 27/11): chạy như oracle trên traffic, bằng `oracle_layers.py`. Vi phạm thành finding có nguồn. Luật chưa duyệt chỉ ra nghi vấn cho reviewer.
 3. **Rà mẫu kết luận passed:** mỗi lô review kèm một mẫu nhỏ (mặc định 10%) các unit passed cùng area. Reviewer kiểm test có thật sự khẳng định expectation không, hay chỉ kiểm "không 5xx". Test yếu thì unit về ready.

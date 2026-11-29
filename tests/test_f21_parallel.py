@@ -41,3 +41,15 @@ def test_ngan_sach_tinh_ca_session_dang_chay(tmp_path):
     led, be, d = _d(tmp_path, 3, hard=2.5)
     d.step()
     assert len(d.running) == 2  # 1 USD mỗi task: session thứ ba vượt 2,5
+
+
+def test_analyst_het_luot_khong_chan_tester(tmp_path):
+    led, be, d = _d(tmp_path, 3, analyst=True)
+    d.step()
+    t = led.one("SELECT * FROM tasks WHERE role = 'analyst'")
+    for _ in range(3):  # hết lượt thử
+        led.append("task.failed", "d", {"id": t["id"], "reason": "x"}, attempt=led.one(
+            "SELECT attempt FROM tasks WHERE id = ?", (t["id"],))["attempt"])
+        led.conn.execute("UPDATE tasks SET attempt = attempt + 1 WHERE id = ?", (t["id"],))
+    d.running.clear()
+    assert d._eligible()["role"] == "tester"

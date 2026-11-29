@@ -59,8 +59,15 @@ def _finding(led, f, units_by_id):
             "steps": steps, "response": failing_response(led, f, steps) if good else None,
             "script": repro_script(led, f) if good else "",
             "verifier": (_j(v["payload"], {}) or {}).get("reason") if v else None,
+            "retest": _retest(led, f["id"]),
             "review": {k: r.get(k) for k in ("verdict", "classification", "confidence", "reason", "merge_with")} if r
             else None, "note": f["note"]}
+
+
+def _retest(led, fid):
+    from ..verify.retest import latest_retest  # F25
+    r = latest_retest(led, fid)
+    return {"result": r["result"], "label": r.get("label"), "runs": r.get("runs")} if r else None
 
 
 def campaign(led, cid):
