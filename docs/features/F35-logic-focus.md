@@ -52,7 +52,7 @@ Một lượt chỉ là tín hiệu (REPORT-2811 mục 3: lặp lại một cấ
     | 1 | Lỗi logic accepted | 3 | 8 | đạt (từ 6) |
     | 2 | Tỷ lệ logic | 3/23 (13%) | 8/24 (33%) | đạt (từ 30%) |
     | 3 | Finding 5xx loại "một request" | 4 | 1 | đạt |
-    | 4 | Lỗi cài sẵn kích hoạt trên traffic | | | chưa đo: phần cơ học nằm chung với judge trong `blind_grade.py` |
+    | 4 | Lỗi cài sẵn kích hoạt trên traffic | 2 (1 nhóm chính) | 2 (2 nhóm chính) | đạt (đo 30/11 bằng `blind_grade.py --mechanical-only`, 0 token) |
     | 5 | Chi phí | 1,78 USD | 2,11 USD | đạt |
     | | Gốc lỗi (gộp `merge_with`) | 15 | 11 | giảm |
 
@@ -64,7 +64,8 @@ Một lượt chỉ là tín hiệu (REPORT-2811 mục 3: lặp lại một cấ
 - **Giảm 5xx do đầu vào sai:** đạt (4 xuống 1).
 - **Gốc lỗi giảm (15 xuống 11):** phần mất chủ yếu là 5xx do đầu vào sai mà prompt mới bỏ (đúng chủ ý, để cho Scanner). Khi chưa có Scanner, các lỗi đó không còn ai bắt.
 - **Analyst sinh nhiều unit hơn** (81 so với khoảng 31): chi phí Tester chỉ 0,49 USD cho 109 unit nhờ Haiku; chi phí lớn nhất là Analyst và Reviewer.
-- **Chưa đo:** lỗi cài sẵn kích hoạt (cần tách phần cơ học khỏi judge), độ dao động (một lượt).
+- **Lỗi cài sẵn kích hoạt** (đo sau, 30/11, 0 token): 2 ở cả hai lượt; F35 kích hoạt 2 lỗi thuộc nhóm chính (L2c 1). Bộ cài sẵn chỉ có 3 đến 4 lỗi trong 3 area này nên số này ít phân biệt.
+- **Chưa đo:** độ dao động (một lượt).
 
 ## 7. Còn mở
 - Đối chiếu thật với Schemathesis: chạy Schemathesis trên cùng 3 area (0 token) và đếm finding của department mà Schemathesis không có. Cần Scanner (W2) hoặc chạy tay `kit st-scan`.

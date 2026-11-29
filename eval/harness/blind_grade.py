@@ -145,6 +145,8 @@ def main():
     ap.add_argument("--traffic-from", action="append", default=[], help="lượt trước cùng ledger (traffic ghép thêm)")
     ap.add_argument("--model", default="claude-sonnet-5-5")
     ap.add_argument("--passes", type=int, default=2)
+    ap.add_argument("--mechanical-only", action="store_true",
+                    help="chỉ phần cơ học (lỗi cài sẵn kích hoạt trên traffic), 0 token, không gọi judge")
     a = ap.parse_args()
     run_dir = RESULTS / a.run / a.case
     priv = PRIVATE / a.case
@@ -159,6 +161,16 @@ def main():
     traffic = load_traffic([RESULTS / r / a.case / "traffic.jsonl" for r in a.traffic_from] + [run_dir / "traffic.jsonl"])
     triggered = {b["id"] for b in bugs if b["classify"](traffic)["triggered"]}
 
+    if a.mechanical_only:  # NIGHT-PLAN 30/11: tách khỏi judge; chỉ in số đếm, tên lỗi nằm ở eval/private
+        pd = priv / "blind" / a.run
+        pd.mkdir(parents=True, exist_ok=True)
+        (pd / "triggered.json").write_text(json.dumps(sorted(triggered), ensure_ascii=False, indent=1))
+        out = {"run": a.run, "case": a.case, "graded_at": dt.datetime.now().isoformat(timespec="seconds"),
+               "planted_total": len(bugs), "planted_core": len(core), "triggered": len(triggered),
+               "triggered_core": len(triggered & core), "traffic_rows": len(traffic)}
+        (run_dir / "triggered-summary.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+        print(json.dumps(out, ensure_ascii=False))
+        return
     fs = findings(run_dir / "ws" / "ledger.db")
     relay = claude_local.relay(a.model)
     if not relay:
