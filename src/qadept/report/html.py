@@ -94,6 +94,11 @@ def _finding(led, f, units_by_id, review, gi, gsize, cl=None):
     ]
     if d.get("code"):
         body.append(f"<div class=kv><b>Vị trí code</b><span><code>{esc(d['code'])}</code></span></div>")
+    from ..verify.retest import latest_retest  # F25
+    rt = latest_retest(led, f["id"])
+    if rt:
+        body.append(f"<div class=kv><b>Retest</b><span>{esc({'fixed': 'đã sửa', 'still_fails': 'còn lỗi'}.get(rt['result'], 'không ổn định'))}"
+                    f"{' (' + esc(rt.get('label')) + ')' if rt.get('label') else ''}</span></div>")
     body += [f"<h4>Tái hiện <span class=muted>test <code>{esc(tests[0]) if tests else '-'}</code></span></h4>",
              _steps_table(steps)]
     if status in ("accepted", "verified") and steps:

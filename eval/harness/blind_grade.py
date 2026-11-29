@@ -34,7 +34,7 @@ import claude_local  # noqa: E402
 
 RESULTS = ROOT / "eval" / "results"
 PRIVATE = ROOT / "eval" / "private"
-ORACLE = {"mealie-multi-eval": "oracle-ticket-rules/oracle.py"}
+ORACLE = {"mealie-multi-eval": "oracle-ticket-rules/oracle.py", "superset-multi-eval": "oracle/oracle.py"}
 CORE = {"mealie-multi-eval": "core-eval-v1.txt"}
 BATCH = 8
 
@@ -151,8 +151,9 @@ def main():
     run_dir = RESULTS / a.run / a.case
     priv = PRIVATE / a.case
     oracle = load_module(priv / ORACLE[a.case])
-    core = {line.strip().removesuffix(".diff") for line in (priv / CORE[a.case]).read_text().splitlines()
-            if line.strip() and not line.startswith("#")}
+    core_f = priv / CORE[a.case] if a.case in CORE else None  # case không có danh sách lỗi chính: coi như rỗng
+    core = {line.strip().removesuffix(".diff") for line in core_f.read_text().splitlines()
+            if line.strip() and not line.startswith("#")} if core_f and core_f.exists() else set()
     bugs = oracle.BUGS
     label = {f"B{i:02d}": b for i, b in enumerate(bugs, 1)}
     bug_text = "\n\n".join(f"[{k}] {b['DESCRIPTION'].strip()}" for k, b in label.items())

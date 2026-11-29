@@ -337,7 +337,7 @@ def _spec_areas(cfg):
     return pa.size(built) if cfg.get("area_sizing") else built
 
 
-def cmd_intake(cfg, request, diff=None, ticket=None):
+def cmd_intake(cfg, request, diff=None, ticket=None, refine=None):
     """F22: một session intake ra test brief (chờ người duyệt)."""
     from .roles import intake
     ws = Path(cfg["workspace"])
@@ -352,8 +352,17 @@ def cmd_intake(cfg, request, diff=None, ticket=None):
     model = (cfg.get("role_models") or {}).get("analyst") or sb.model
     budget = (cfg.get("budget") or {}).get("intake") or {"usd": 1.0, "minutes": 10}
     print(f"intake: {len(areas)} area, model {model}", flush=True)
+    previous = None
+    if refine:  # F22: dev trả lời câu hỏi của brief trước; `request` là câu trả lời
+        b = intake.briefs(led).get(refine)
+        if b is None:
+            print(f"không có brief {refine}")
+            led.close()
+            return 1
+        previous, answers, request = b["brief"], request, b["request"]
     raw, cost, sdir, err = intake.run_intake(DockerSessionBackend, sb, ws, request, areas, ws / "area-maps", files,
-                                             model, budget)
+                                             model, budget, previous=previous,
+                                             answers=answers if refine else None)
     if raw is None:
         print(f"intake không ra brief.json ({err or 'xem ' + str(sdir / 'out')}); chi phí {cost:.2f} USD")
         led.close()
@@ -364,7 +373,7 @@ def cmd_intake(cfg, request, diff=None, ticket=None):
         print(f"brief không hợp lệ: {e}")
         led.close()
         return 1
-    bid = intake.record_brief(led, request, brief, dropped, cost, sdir.name)
+    bid = intake.record_brief(led, request, brief, dropped, cost, sdir.name, parent=refine)
     led.close()
     print(f"{bid} (chi phí {cost:.2f} USD; bỏ {dropped or 'không'}):")
     print(_brief_text(bid, brief))
@@ -539,6 +548,7 @@ def main(argv=None):
     it.add_argument("request")
     it.add_argument("--diff", help="file diff của thay đổi")
     it.add_argument("--ticket", help="file văn bản của ticket hoặc user story")
+    it.add_argument("--refine", metavar="BRIEF", help="dev trả lời câu hỏi của brief này; đối số request là câu trả lời")
     br = sub.add_parser("brief", help="xem hoặc duyệt test brief")
     br.add_argument("--config", required=True)
     br.add_argument("action", nargs="?", choices=["show", "approve"])
@@ -587,7 +597,7 @@ def main(argv=None):
         if a.cmd == "run":
             return cmd_run(cfg, a.new, a.brief)
         if a.cmd == "intake":
-            return cmd_intake(cfg, a.request, a.diff, a.ticket)
+            return cmd_intake(cfg, a.request, a.diff, a.ticket, a.refine)
         if a.cmd == "brief":
             return cmd_brief(cfg, a.action, a.id, a.by)
         if a.cmd == "status":

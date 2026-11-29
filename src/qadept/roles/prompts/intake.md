@@ -10,6 +10,10 @@ which accounts, and what not to test. You do not call the service and you do not
 - `/work/input/`: `service.md` (accounts, roles) and the API spec. `/work/repo`: source, read-only. `/work/docs`:
   shared product docs, if present.
 
+When task.json has `previous_brief` and `developer_answers`, the developer answered your questions: start from the
+previous brief, apply the answers (scope, rules, out of scope), drop the questions that are answered, and keep only
+the doubts that remain.
+
 ## Steps
 1. Understand the intent: what changed and what the developer worries about. Use the diff or ticket when attached:
    the changed files and routes tell you which operations are affected.

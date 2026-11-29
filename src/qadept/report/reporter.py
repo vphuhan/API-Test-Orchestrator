@@ -94,6 +94,11 @@ def campaign_report(led, campaign):
                 ("Vị trí code", f"`{d['code']}`" if d.get("code") else "-"),
                 ("Mong đợi", d.get("expected")), ("Thực tế", f["observed"]),
                 ("Nguồn kỳ vọng", f"{src}: {d['quote']}" if d.get("quote") else src)]
+        from ..verify.retest import latest_retest  # F25
+        rt = latest_retest(led, f["id"])
+        if rt:
+            info.append(("Retest", {"fixed": "đã sửa", "still_fails": "còn lỗi"}.get(rt["result"], "không ổn định")
+                         + (f" ({rt['label']})" if rt.get("label") else "")))
         out = [f"### {f['id']}: {f['title']}", "", "| | |", "| --- | --- |"]
         out += [f"| {k} | {cell(x)} |" for k, x in info]
         out.append("")

@@ -67,7 +67,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 | --- | --- | --- | --- |
 | F19 | Proxy trong `qadept`: gắn session theo IP, rate limit, chặn system operation, object registry | 0 | chưa làm |
 | F20 | Data zone, dọn dẹp, health, circuit breaker | 0 | chưa làm |
-| F21 | N session song song | nhỏ | kiểm L0 (`docs/features/F21-parallel.md`); chưa đo lượt thật |
+| F21 | N session song song | nhỏ | kiểm (L0, lượt thật N=2: 25 phút so với 56; `docs/features/F21-parallel.md`) |
 | F31 | Proxy cho target thật: tài khoản ngoài tầm agent, làm mới token, write scope `own`, chặn system operation, giới hạn tốc độ (một phần F19, làm sớm cho bàn giao) | 0 | kiểm (L0, L1 đạt; L2 Mealie qua proxy đạt, 9 finding verified; chưa chạy trên hệ thống đích; `docs/features/F31-target-proxy.md`) |
 | F35 | Prompt Tester và Analyst hướng vào lỗi tool quét bỏ sót  | nhỏ | xong (L2 `f35-l2`: lỗi logic 3 lên 8, 12/24 đã được upstream sửa; `docs/features/F35-logic-focus.md`) |
 | F34 | Rule unit: bỏ trần 12 (thành 40), xếp hạng theo nguồn, Dispatcher chạy theo hạng; Analyst không sinh K2 khi cấu hình không có | 0 | kiểm (L0; đo chung với F35; `docs/features/F34-rule-unit-ranking.md`) |
@@ -81,7 +81,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 | F22 | Manager: kế hoạch campaign, budget checkpoint, escalation | nhỏ | phần intake kiểm (`docs/features/F22-intake.md`: `qadept intake`, `brief`, `run --brief`); budget checkpoint, escalation chưa làm |
 | F23 | Inbox, human queue, autonomy level theo cấu hình, lệnh `queue` và `decide` | 0 | kiểm bản gọn: human queue, `queue`, `decide` (`docs/features/F23-human-queue.md`); inbox và autonomy theo cấu hình chưa làm |
 | F24 | Progress report, coverage ledger, cost ledger | 0 | chưa làm |
-| F36 | Skill theo aspect K3 đến K8 cho Tester, có nguồn (research ở `research_notes/aspects/`) | nhỏ | build trên branch `feature/F36-aspect-skills`, chờ đo VAmPI và Mealie |
+| F36 | Skill theo aspect K3 đến K8 cho Tester, có nguồn (research ở `research_notes/aspects/`) | nhỏ | kiểm, không đạt (VAmPI hòa, Mealie kém hơn); không merge, branch `feature/F36-aspect-skills` |
 | F39 | Dọn object department đã tạo trên target (`qadept cleanup`) | 0 | kiểm L0, dry-run (`docs/features/F39-cleanup.md`) |
 | F38 | UI web tối thiểu (`qadept serve`): campaign, finding, unit, human queue, test brief | 0 | kiểm (`docs/features/F38-ui.md`) |
 | F37 | `kit cross-account`, `kit mass-assign` cho K3, K4, K6 | 0 | kiểm (`docs/features/F37-authz-tools.md`) |
@@ -95,7 +95,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 ### W5. Bản mới
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
-| F25 | Baseline snapshot, diff, `stale`, regression suite chạy lại, retest, kiểm phiên bản khớp | nhỏ | phần 1 `qadept retest` kiểm L0 (`docs/features/F25-retest.md`); snapshot, diff chưa làm |
+| F25 | Baseline snapshot, diff, `stale`, regression suite chạy lại, retest, kiểm phiên bản khớp | nhỏ | phần 1 `qadept retest` kiểm (chạy thật trên VAmPI bản vá; `docs/features/F25-retest.md`); snapshot, diff chưa làm |
 
 ### W6. Bàn giao
 | Mã | Tính năng | Token | Trạng thái |

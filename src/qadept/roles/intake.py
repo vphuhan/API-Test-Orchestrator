@@ -8,7 +8,7 @@ FILE_CHARS = 30000
 MAP_CHARS = 6000
 
 
-def build_intake_task(request, areas, map_dir=None, files=None):
+def build_intake_task(request, areas, map_dir=None, files=None, previous=None, answers=None):
     """`areas`: {id: {"name", "operations"}}. `files`: {tên: văn bản} (diff, ticket). Trả task dict có `_files`."""
     maps = {}
     for aid in areas:
@@ -16,7 +16,8 @@ def build_intake_task(request, areas, map_dir=None, files=None):
         if p and p.exists():
             maps[f"area-maps/{aid}.md"] = p.read_text(errors="replace")[:MAP_CHARS]
     extra = {name: (text or "")[:FILE_CHARS] for name, text in (files or {}).items()}
-    return {"role": ROLE, "request": request,
+    extra_prev = {"previous_brief": previous, "developer_answers": answers} if previous else {}
+    return {"role": ROLE, "request": request, **extra_prev,
             "areas": [{"id": aid, "name": a.get("name", aid), "operations": a["operations"],
                        "area_map": f"area-maps/{aid}.md" in maps} for aid, a in sorted(areas.items())],
             "files": sorted(extra), "outputs": ["brief.json"], "_files": {**maps, **extra}}
@@ -53,11 +54,12 @@ def validate_brief(raw, areas):
     return brief, dropped
 
 
-def record_brief(led, request, brief, dropped, cost_usd=None, session=None, actor="intake"):
+def record_brief(led, request, brief, dropped, cost_usd=None, session=None, actor="intake", parent=None):
     n = led.one("SELECT COUNT(*) AS n FROM events WHERE kind = 'brief.drafted'")["n"]
     bid = f"B{n + 1:03d}"
     led.append("brief.drafted", actor, {"id": bid, "request": request, "brief": brief, "dropped": dropped,
-                                        "cost_usd": cost_usd, "session": session})
+                                        "cost_usd": cost_usd, "session": session,
+                                        **({"parent": parent} if parent else {})})
     return bid
 
 
@@ -97,13 +99,14 @@ def task_brief(led, campaign):
     return {"id": b["id"], "intent": b["intent"], "rules": b["rules"], "out_of_scope": b["out_of_scope"]}
 
 
-def run_intake(backend_cls, sb, ws, request, areas, map_dir=None, files=None, model=None, budget=None, poll=2):
+def run_intake(backend_cls, sb, ws, request, areas, map_dir=None, files=None, model=None, budget=None, poll=2,
+               previous=None, answers=None):
     """Chạy session intake đồng bộ. Trả (raw brief hoặc None, chi phí, thư mục session, lỗi)."""
     from ..env.backend import SessionSpec
     from .tester import write_task_dir
     sid = time.strftime("i%Y%m%d-%H%M%S")
     base = Path(ws) / "intake" / sid
-    task = build_intake_task(request, areas, map_dir, files)
+    task = build_intake_task(request, areas, map_dir, files, previous, answers)
     write_task_dir(base / "task", task)
     (base / "out").mkdir(parents=True, exist_ok=True)
     h = backend_cls(sb).run_session(SessionSpec(sid, ROLE, base / "task", base / "out",
