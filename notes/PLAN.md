@@ -79,7 +79,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
 | F22 | Manager: kế hoạch campaign, budget checkpoint, escalation | nhỏ | chưa làm |
-| F23 | Inbox, human queue, autonomy level theo cấu hình, lệnh `queue` và `decide` | 0 | chưa làm |
+| F23 | Inbox, human queue, autonomy level theo cấu hình, lệnh `queue` và `decide` | 0 | kiểm bản gọn: human queue, `queue`, `decide` (`docs/features/F23-human-queue.md`); inbox và autonomy theo cấu hình chưa làm |
 | F24 | Progress report, coverage ledger, cost ledger | 0 | chưa làm |
 
 **Nháp cho F22 (anh nêu 29/11, chưa thiết kế):** test plan theo yêu cầu người dùng, thay cho plan do code lập.

@@ -67,6 +67,7 @@ Code dùng term tiếng Anh. Docs viết nội dung bằng tiếng Việt nhưng
 | Autonomy level | Mức A (Auto), B (Notify), C (Propose: làm theo mặc định, chờ duyệt không chặn), D (Gate: chặn chờ người) |
 | Inbox | Nơi người gửi yêu cầu |
 | Human queue | Các mục mức C và D chờ người |
+| Decision | Một mục trong human queue: câu hỏi, mặc định đang áp, trạng thái (`open`, `resolved`), câu trả lời của người, các unit bị ảnh hưởng (F23) |
 | Quality funnel | Task gate, Verifier, gộp thô, Reviewer, người |
 | Task gate | `kit done` theo task |
 | Minimal chain | Chuỗi request ngắn nhất vẫn tái hiện lỗi |

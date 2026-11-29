@@ -259,6 +259,11 @@ def cmd_run(cfg, goal):
                                                                             (sb.docs_dir, "/work/docs")) if h)),
                        verifier=verifier)
         done = d.run()
+        if not analyze:  # F23: câu hỏi cho người từ unit chưa kết luận được vì thiếu kỳ vọng
+            from .human import raise_decisions
+            qs = raise_decisions(led, cid)
+            if qs:
+                print(f"human queue: {len(qs)} câu hỏi mới ({', '.join(qs)}); xem `qadept queue`", flush=True)
         rep = (write_analysis_report(led, cid, ws / "reports" / f"{cid}-analysis.md") if analyze
                else write_report(led, cid, ws / "reports" / f"{cid}.md"))
         if not analyze:
@@ -310,6 +315,41 @@ def cmd_report(cfg, campaign=None):
     return 0
 
 
+def cmd_queue(cfg, refresh=False, show_all=False):
+    """F23: decision trong human queue."""
+    from .human import open_decisions, raise_decisions
+    led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+    if refresh:
+        row = led.one("SELECT id FROM campaigns ORDER BY started DESC")
+        new = raise_decisions(led, row and row["id"])
+        print(f"{len(new)} decision mới")
+    rows = open_decisions(led, show_all)
+    for d in rows:
+        print(f"[{d['id']}] {d['status']} · {d['aspect']} {d['resource']} · {len(d['units'])} unit")
+        print("  " + d["question"].replace("\n", "\n  "))
+        if d["resolution"]:
+            print(f"  -> trả lời ({d['actor']}): {d['resolution']}")
+    if not rows:
+        print("không có decision" + ("" if show_all else " đang mở"))
+    led.close()
+    return 0
+
+
+def cmd_decide(cfg, did, text, by):
+    from .human import answer
+    led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+    try:
+        n = answer(led, did, text, cfg["sandbox"]["input_dir"], by=by)
+    except ValueError as e:
+        print(f"lỗi: {e}")
+        return 1
+    finally:
+        led.close()
+    print(f"{did}: đã ghi vào {cfg['sandbox']['input_dir']}/decisions.md; {n} unit về ready. "
+          f"Chạy `qadept run --new \"...\"` để Tester kiểm lại theo câu trả lời.")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="qadept")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -323,6 +363,15 @@ def main(argv=None):
     rp.add_argument("--campaign")
     pf = sub.add_parser("preflight", help="kiểm môi trường và cấu hình, 0 token")
     pf.add_argument("--config", required=True)
+    q = sub.add_parser("queue", help="câu hỏi chờ người (human queue, F23)")
+    q.add_argument("--config", required=True)
+    q.add_argument("--refresh", action="store_true", help="gom unit chưa kết luận được thành câu hỏi mới")
+    q.add_argument("--all", action="store_true", help="hiện cả câu đã trả lời")
+    dc = sub.add_parser("decide", help="trả lời một câu hỏi trong human queue")
+    dc.add_argument("--config", required=True)
+    dc.add_argument("id")
+    dc.add_argument("answer")
+    dc.add_argument("--by", default="human", help="tên người trả lời")
     pd = sub.add_parser("prepare-docs", help="chuyển tài liệu xuất (HTML) thành văn bản cho Analyst")
     pd.add_argument("src")
     pd.add_argument("dest")
@@ -342,6 +391,10 @@ def main(argv=None):
             return cmd_run(cfg, a.new)
         if a.cmd == "status":
             return cmd_status(cfg)
+        if a.cmd == "queue":
+            return cmd_queue(cfg, a.refresh, a.all)
+        if a.cmd == "decide":
+            return cmd_decide(cfg, a.id, a.answer, a.by)
         return cmd_report(cfg, a.campaign)
     except (ConfigError, RuntimeError, ValueError) as e:
         print(f"lỗi: {e}", file=sys.stderr)

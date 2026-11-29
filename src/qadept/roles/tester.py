@@ -23,6 +23,10 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
             if ex:
                 item["expectation"] = {"id": ex["id"], "quote": ex["quote"], "kind": ex["kind"],
                                        "source": f"{ex['source_path']}:{ex['source_line'] or ''}".rstrip(":")}
+        from ..human import human_answers  # F23
+        answers = human_answers(ledger, uid)
+        if answers:
+            item["human_answer"] = answers
         notes = _previous_notes(ledger, uid)
         if notes:
             item["notes"] = notes

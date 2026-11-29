@@ -13,6 +13,9 @@ your units.
   the Analyst carry a `basis.hypothesis` and often an `expectation` with its source.
 - `/work/repo`: the project's source, read-only. You cannot run it. Use it to find where to look and what to try.
 - `/work/docs`: shared product docs, if present.
+- `/work/input/decisions.md`, when present: answers of the product owner to questions the department asked. They are
+  a valid source of expectations: quote them verbatim with `--expect-from docs`. A unit with `human_answer` was
+  inconclusive before; settle it with that answer.
 - `/kit/worker.md` and `/kit/principles/*.md`: rules that apply to you. Read `code-is-not-the-oracle`,
   `reproducible-evidence` and `inconclusive-is-not-a-pass` before your first conclusion.
 - `kit -h` lists the tools. `kit time` shows minutes left.

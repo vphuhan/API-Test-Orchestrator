@@ -52,6 +52,8 @@ STATE = {
     "decisions": """CREATE TABLE IF NOT EXISTS decisions (
         id TEXT PRIMARY KEY, kind TEXT, level TEXT, question TEXT, "default" TEXT, status TEXT, resolution TEXT,
         actor TEXT, last_seq INTEGER)""",
+    "decision_units": """CREATE TABLE IF NOT EXISTS decision_units (
+        decision TEXT, unit TEXT, PRIMARY KEY (decision, unit))""",
     "objects": """CREATE TABLE IF NOT EXISTS objects (
         id TEXT PRIMARY KEY, kind TEXT, url TEXT, session TEXT, zone TEXT, created_seq INTEGER, deleted INTEGER,
         last_seq INTEGER)""",

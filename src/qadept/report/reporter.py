@@ -166,6 +166,16 @@ def campaign_report(led, campaign):
 
     L += ["## 7. Session", "", "| Session | Role | Task | Chi phí (USD) | Mã thoát |", "| --- | --- | --- | --- | --- |"]
     L += [f"| {s['id']} | {s['role']} | {s['task']} | {s['cost_usd'] or 0:.2f} | {s['exit_code']} |" for s in sessions]
+    from ..human import open_decisions  # F23
+    qs = open_decisions(led)
+    L += ["## 8. Câu hỏi chờ người", "",
+          "Trả lời bằng `qadept decide --config <cfg> <mã> \"<câu trả lời>\"`; unit liên quan về ready cho campaign sau.",
+          ""]
+    for q in qs:
+        L += [f"### {q['id']} ({q['aspect']}, `{q['resource']}`, {len(q['units'])} unit)", "", q["question"], ""]
+    if not qs:
+        L += ["(không có)", ""]
+
     return "\n".join(L) + "\n"
 
 
