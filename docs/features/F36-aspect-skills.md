@@ -1,6 +1,6 @@
 # F36. Bộ skill theo aspect cho Tester (K3 đến K8), có nguồn
 
-Trạng thái: thiết kế · Mốc: Việc 3 đêm 30/11 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1 (aspect), `docs/arch/09-quality.md`
+Trạng thái: build (branch `feature/F36-aspect-skills`), đang đo · Mốc: Việc 3 đêm 30/11 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1 (aspect), `docs/arch/09-quality.md`
 
 ## 1. Mục tiêu
 - Prompt Tester (F35) mô tả mỗi aspect bằng vài dòng. Lỗi tìm được phụ thuộc Tester tự nghĩ ra ca kiểm; các ca chuẩn của ngành (BOLA, BFLA, mass assignment, chuyển trạng thái bị cấm, chạy đua) không được dặn có hệ thống.
@@ -38,10 +38,22 @@ Có skill so với không skill (prompt F35, không có dòng đọc skill), cù
 4. Test cũ đạt.
 
 ## 4. Thay đổi code
-(điền khi build)
+- `src/agent_kit/skills/README.md`, `K3.md` đến `K8.md` (mới): khi nào áp dụng, dựng dữ liệu, ca kiểm, oracle, báo nhầm hay gặp; mã nguồn OWASP, ASVS, WSTG, CWE, RFC trong ngoặc.
+- `src/qadept/roles/prompts/tester.md`: đọc skill của aspect trước khi kết luận unit đầu tiên của aspect đó.
 
 ## 5. Kiểm thử
-(điền khi kiểm)
+- **30/11, tĩnh** (0 token): không có tên riêng của Mealie, Superset, VAmPI trong skill (grep); ba lệnh `kit` trong skill đúng cú pháp (`KIT_PARSE_ONLY`). **Tiêu chí 1, 2 đạt.**
+- **30/11, VAmPI, mỗi bên một lượt** (2 area `users`, `books`; Analyst Sonnet, Tester Haiku, Reviewer Sonnet; aspect K3 đến K6; chấm bằng `upstream_check.py` với bản vá `vulnerable=0` và `score_vampi.py`, 0 token):
+
+  | | Không skill (`f36-vampi-base`) | Có skill (`f36-vampi-skill`) |
+  | --- | --- | --- |
+  | Chi phí | 0,76 USD | 0,69 USD |
+  | Finding accepted | 14 (10 logic) | 13 (10 logic) |
+  | PASS trên bản vá | 7/14 | 7/13 |
+  | Finding ở operation của lỗi công bố | 6 | 7 (trước khi lọc theo bản vá: 10) |
+  | Lỗi công bố phát hiện (9) | 2: V3 BOLA, V5 lộ dữ liệu qua debug | 2: V1 SQL injection, V3 BOLA |
+
+  Chưa thấy khác biệt rõ: cùng 2/9, khác lỗi. Có skill thì nhiều finding nằm ở operation của lỗi công bố hơn (10 so với 6), nhưng 3 cái (đăng nhập, email) vẫn FAIL trên bản vá nên không tính. Một lượt mỗi bên chỉ là tín hiệu.
 
 ## 6. Đánh giá theo phần
 
