@@ -63,6 +63,8 @@ Mặc định tắt cho tới khi đo xong; `qadept_run.py --scanner` để bậ
 - **30/11, L1 trên Mealie** (`qadept_run.py --run-id f17-l1 --mode fake --scanner --traffic-review`, 3 area như `f35-l2`, session giả, 0 token, khoảng 7 phút quét): 3 lượt st-scan đều rc 0 (2 phút mỗi area, GET và POST); st-triage ra 18 nhóm; **4 finding thẳng, cả 4 Verifier xác minh** (`GET /api/households/cookbooks?perPage=-769`, `GET /api/recipes/0/comments`, `GET /api/comments?perPage=-146808...`, `POST .../lists/{id}/recipe/{id}` với id không có); 13 triage unit (K2 `input` 10, K1 `doc` 3); 1 nhóm quá trần. Kết quả `eval/results/f17-l1/`. **Tiêu chí 3 đạt.**
 - **30/11, so với `f35-l2`** (0 token): 9 operation có finding accepted ở `f35-l2`; Scanner cũng thấy 5xx ở **1/9** (`GET /api/recipes/{slug}/comments`: Scanner dùng slug không có, `f35-l2` dùng recipe của household khác, có thể cùng gốc). 8/9 operation có lỗi do department tìm mà Schemathesis không bắt trong lượt quét này. Ngược lại, 3/4 finding của Scanner là lỗi `f35-l2` không có (tham số `perPage` âm, id không tồn tại). **Tiêu chí 4 đạt.**
 
+- **30/11, kiểm trên Mealie v3.31.0** (`upstream_check.py --run f17-l1`, 0 token): 4 finding Scanner: **1 đã được upstream sửa** (`POST .../lists/{id}/recipe/{id}` với id không có: lỗi thật), 3 vẫn FAIL trên cả hai bản (`perPage` âm trả 500 ở hai endpoint, slug `0` ở comments). Ba finding này giữ nhãn nghi vấn (DECISIONS 30/11).
+
 ## 6. Đánh giá theo phần
 - **Finding thẳng:** chạy được, bằng chứng là lần chạy lại của Verifier; chưa so với bản vá upstream.
 - **Triage unit:** đã tạo đúng loại; chưa đo Tester thật xử lý chúng thế nào (session giả). Nhóm `input` (ST202, đầu vào sai được nhận) chiếm phần lớn, có thể nhiều báo nhầm vì spec Mealie lỏng: trần 6 mỗi area giữ chi phí.
