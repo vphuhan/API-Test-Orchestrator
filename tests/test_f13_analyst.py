@@ -40,7 +40,7 @@ def test_ingest_analyst_kiem_nguyen_van(tmp_path):
     tid = an.make_analyst_tasks(led, "c1", {"usd": 1, "minutes": 5})[0]
     assert an.make_analyst_tasks(led, "c1", {"usd": 1, "minutes": 5}) == []  # không tạo lại
     led.append("task.leased", "d", {"id": tid, "lease_until": "x"}, attempt=1)
-    task = an.build_analyst_task(led, tid)
+    task = an.build_analyst_task(led, tid, an.ASPECTS)  # có K2 để kiểm unit K2 hợp lệ (F34: mặc định không có K2)
     assert task["area"]["id"] == "items" and task["existing_units"]
     exps = [{"quote": "Only the owner of an item may archive it.", "source": "input/service.md:3", "kind": "docs"},
             {"quote": "assert r.status_code == 403", "source": "/work/repo/tests/test_items.py:2", "kind": "tests"},
@@ -62,7 +62,7 @@ def test_ingest_analyst_kiem_nguyen_van(tmp_path):
     assert [u["aspect"] for u in rows] == ["K2", "K7"] and all(u["status"] == "ready" for u in rows)
     k7 = rows[1]
     ex = led.one("SELECT * FROM expectations WHERE id = ?", (k7["expectation"],))
-    assert ex["source_path"] == "input/service.md" and ex["source_line"] == 3 and k7["priority"] == 2
+    assert ex["source_path"] == "input/service.md" and ex["source_line"] == 3 and k7["priority"] == 11  # F34: docs 3 x 3 + high 2
     area = led.one("SELECT map_path FROM areas WHERE id = 'items'")
     assert area["map_path"].endswith("items.md") and (tmp_path / "maps" / "items.md").exists()
 

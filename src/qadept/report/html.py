@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 
+from .kind import REACH_LABEL, REACH_ORDER, classify, groups
 from .repro import failing_response, failing_step, repro_script, repro_steps, step_request
 from .reporter import ORDER, _j, _last_payload, campaign_data
 
@@ -27,24 +28,7 @@ def esc(x):
 
 
 def _groups(findings, reviews):
-    """Nhóm cùng gốc: thành phần liên thông theo `merge_with` của Reviewer."""
-    ids = {f["id"] for f in findings}
-    parent = {i: i for i in ids}
-
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    for f in findings:
-        for o in reviews.get(f["id"], {}).get("merge_with") or []:
-            if o in ids:
-                parent[find(f["id"])] = find(o)
-    g = defaultdict(list)
-    for f in findings:
-        g[find(f["id"])].append(f)
-    return list(g.values())
+    return groups(findings, reviews)
 
 
 def _steps_table(steps):
@@ -82,7 +66,7 @@ def _checks(v):
     return "<ul class=checks>" + "".join(items) + "</ul>"
 
 
-def _finding(led, f, units_by_id, review, gi, gsize):
+def _finding(led, f, units_by_id, review, gi, gsize, cl=None):
     d = _j(f["detail"], {}) or {}
     v = _last_payload(led, "finding.verified", f["id"])
     steps = repro_steps(led, f)
@@ -98,6 +82,8 @@ def _finding(led, f, units_by_id, review, gi, gsize):
     tests = _j(f["tests"], []) or []
     status = f["status"] or "drafted"
     group = f"<span class=grp title='Cùng gốc với {gsize - 1} finding khác'>nhóm {gi}</span>" if gsize > 1 else ""
+    if cl and cl["kind"] == "robustness":
+        group += f"<br><span class='reach {cl['reach']}' title='Độ khó với tool quét'>{esc(REACH_LABEL[cl['reach']])}</span>"
     body = [
         "<div class=detail>",
         f"<div class=kv><b>Unit</b><span>{esc('; '.join(u['aspect'] + ' ' + u['subject'] for u in subj) or '-')}</span></div>",
@@ -187,6 +173,9 @@ td.num,th.num{text-align:right}.steps tr.fail td{background:var(--badbg);font-we
 .conf.low{background:var(--warnbg);color:var(--warn)}.checks{margin:0;padding-left:0;list-style:none}.checks li{padding:2px 0}
 .cov td.c{text-align:center}.cov .passed{background:var(--okbg);color:var(--ok)}.cov .defect{background:var(--badbg);color:var(--bad)}
 .cov .inconclusive,.cov .blocked{background:var(--warnbg);color:var(--warn)}
+.fsec{padding:8px 14px;background:var(--soft);border-top:2px solid var(--line);font-size:13px}
+.reach{display:inline-block;margin-top:3px;font:11px sans-serif;border-radius:4px;padding:0 5px;background:var(--soft)}
+.reach.multi_account{background:var(--okbg);color:var(--ok)}.reach.single{background:var(--warnbg);color:var(--warn)}
 .note{max-width:620px}pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px;
 overflow:auto;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre;margin:6px 0}pre.resp{white-space:pre-wrap;max-height:220px}
 .script{margin-top:12px;position:relative}.script>summary{cursor:pointer;font-weight:600}.copy{position:absolute;right:8px;
@@ -199,7 +188,9 @@ JS = """
 document.querySelectorAll('.filters button[data-s]').forEach(b=>b.addEventListener('click',()=>{
 document.querySelectorAll('.filters button[data-s]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
 const s=b.dataset.s;document.querySelectorAll('.frow').forEach(r=>{r.hidden=!(s==='all'||r.dataset.status===s)});
-document.querySelectorAll('.fgroup').forEach(g=>{g.hidden=![...g.querySelectorAll('.frow')].some(r=>!r.hidden)})}));
+document.querySelectorAll('.fgroup').forEach(g=>{g.hidden=![...g.querySelectorAll('.frow')].some(r=>!r.hidden)});
+document.querySelectorAll('.fsec').forEach(h=>{let n=h.nextElementSibling,v=false;
+while(n&&!n.classList.contains('fsec')){if(!n.hidden)v=true;n=n.nextElementSibling}h.hidden=!v})}));
 document.getElementById('expand').addEventListener('click',e=>{const open=e.target.dataset.open!=='1';
 document.querySelectorAll('.frow:not([hidden])').forEach(d=>d.open=open);e.target.dataset.open=open?'1':'0';
 e.target.textContent=open?'Thu gọn tất cả':'Mở tất cả'});
@@ -224,7 +215,14 @@ def campaign_html(led, campaign):
         st = f["status"] if f["status"] in F_ORDER else "drafted"
         return (F_ORDER.index(st), CONF_RANK.get(r.get("confidence") or f["confidence"], 3), f["id"])
 
+    cls = {f["id"]: classify(f, repro_steps(led, f)) for f in findings}
     groups = sorted((sorted(g, key=fkey) for g in _groups(findings, reviews)), key=lambda g: fkey(g[0]))
+    ok = ("accepted", "verified")
+    sec_logic = [g for g in groups if g[0]["status"] in ok and cls[g[0]["id"]]["kind"] == "logic"]
+    sec_5xx = sorted([g for g in groups if g[0]["status"] in ok and cls[g[0]["id"]]["kind"] == "robustness"],
+                     key=lambda g: (REACH_ORDER.index(cls[g[0]["id"]]["reach"]), fkey(g[0])))
+    sec_other = [g for g in groups if g[0]["status"] not in ok]
+    n_logic = sum(1 for f in findings if f["status"] in ok and cls[f["id"]]["kind"] == "logic")
     good = fst["accepted"] + fst["verified"]
     roots = sum(1 for g in groups if any(f["status"] in ("accepted", "verified") for f in g))
 
@@ -237,6 +235,8 @@ def campaign_html(led, campaign):
          "<div class=cards>",
          f"<div class=card><div class=n>{good}</div><div class=l>Finding đã xác minh</div>"
          f"<div class=sub>{roots} nhóm cùng gốc · {fst['accepted']} Reviewer chấp nhận</div></div>",
+         f"<div class=card><div class=n>{n_logic}</div><div class=l>Lỗi logic đã xác minh</div>"
+         f"<div class=sub>{len(sec_5xx)} nhóm lỗi 5xx</div></div>",
          f"<div class=card><div class=n>{len(findings)}</div><div class=l>Finding tất cả</div><div class=sub>"
          + esc(", ".join(f"{F_LABEL.get(k, k)} {v}" for k, v in fst.items())) + "</div></div>",
          f"<div class=card><div class=n>{len(units)}</div><div class=l>Work unit</div><div class=sub>"
@@ -254,10 +254,20 @@ def campaign_html(led, campaign):
     if findings:
         H += ["<div class=ftable><div class=fhead><span>Mã</span><span>Lỗi</span><span>Area / aspect</span>"
               "<span>Request lỗi</span><span>Mong đợi / thực tế</span><span>Độ tin</span><span>Trạng thái</span></div>"]
-        for gi, g in enumerate(groups, 1):
-            H.append("<div class='fgroup multi'>" if len(g) > 1 else "<div class=fgroup>")
-            H += [_finding(led, f, units_by_id, reviews.get(f["id"]) or {}, gi, len(g)) for f in g]
-            H.append("</div>")
+        gi = 0
+        for title, note, secs in (("Lỗi logic", "bước hỏng không phải 5xx: loại tool quét theo spec thường bỏ sót", sec_logic),
+                                  ("Lỗi 5xx (độ bền)", "xếp theo độ khó với tool quét: nhiều tài khoản, chuỗi bước, "
+                                   "một request", sec_5xx),
+                                  ("Chưa xác minh hoặc bị trả về", "", sec_other)):
+            if not secs:
+                continue
+            H.append(f"<div class=fsec><b>{esc(title)}</b> <span class=muted>{len(secs)} nhóm"
+                     f"{' · ' + esc(note) if note else ''}</span></div>")
+            for g in secs:
+                gi += 1
+                H.append("<div class='fgroup multi'>" if len(g) > 1 else "<div class=fgroup>")
+                H += [_finding(led, f, units_by_id, reviews.get(f["id"]) or {}, gi, len(g), cls[f["id"]]) for f in g]
+                H.append("</div>")
         H.append("</div>")
     else:
         H.append("<p class=muted>Không có finding.</p>")

@@ -3,6 +3,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from .kind import REACH_LABEL, REACH_ORDER, classify, groups, last_review
 from .repro import failing_response, failing_step, repro_script, repro_steps, step_request
 
 ORDER = ("passed", "defect", "inconclusive", "blocked", "ready", "in_progress", "waiting", "new", "dropped", "stale")
@@ -41,6 +42,18 @@ def campaign_report(led, campaign):
     cost = sum(s["cost_usd"] or 0 for s in sessions)
     st = Counter(u["status"] for u in units)
 
+    rank = {"high": 0, "medium": 1, "low": 2}
+    good = sorted([f for f in findings if f["status"] == "accepted"], key=lambda f: (rank.get(f["confidence"], 3), f["id"]))
+    good += [f for f in findings if f["status"] == "verified"]
+    other = [f for f in findings if f not in good]
+    cls = {f["id"]: classify(f, repro_steps(led, f)) for f in good}
+    logic = [f for f in good if cls[f["id"]]["kind"] == "logic"]
+    robust = [f for f in good if cls[f["id"]]["kind"] == "robustness"]
+    reviews = {f["id"]: last_review(led, f["id"]) for f in robust}
+    rgroups = sorted(groups(robust, reviews), key=lambda g: (REACH_ORDER.index(cls[g[0]["id"]]["reach"]),
+                                                             good.index(g[0])))
+    rc = Counter(cls[g[0]["id"]]["reach"] for g in rgroups)
+
     L = [f"# Campaign report: {campaign}", "",
          f"Mục tiêu: {c['goal']}  ", f"Trạng thái: {c['status']} · bắt đầu {c['started']} · kết thúc {c['ended'] or '-'}", "",
          "## 1. Tóm tắt", "",
@@ -48,7 +61,10 @@ def campaign_report(led, campaign):
          f"- Work unit: {len(units)}; " + ", ".join(f"{k} {st[k]}" for k in ORDER if st[k]) + ".",
          f"- Finding: {len(findings)}" + ("; " + ", ".join(f"{k} {v}" for k, v in
                                                        Counter(f['status'] for f in findings).items()) if findings else "")
-         + ".", ""]
+         + ".",
+         f"- Đã xác minh: {len(logic)} lỗi logic; {len(robust)} finding 5xx trong {len(rgroups)} nhóm cùng gốc"
+         + (" (" + ", ".join(f"{REACH_LABEL[k]} {rc[k]}" for k in REACH_ORDER if rc[k]) + ")" if rgroups else "") + ".",
+         ""]
 
     L += ["## 2. Work unit theo area và aspect", "", "| Area | Aspect | " + " | ".join(ORDER[:6]) + " |",
           "| --- | --- |" + " --- |" * 6]
@@ -112,22 +128,30 @@ def campaign_report(led, campaign):
             out.append(f"- Ghi chú: {f['note']}")
         return out + [""]
 
-    rank = {"high": 0, "medium": 1, "low": 2}
-    acc = sorted([f for f in findings if f["status"] == "accepted"], key=lambda f: (rank.get(f["confidence"], 3), f["id"]))
-    ver = [f for f in findings if f["status"] == "verified"]
-    L += ["## 3. Finding đã xác minh", ""]
-    if acc:
-        L += ["### Reviewer chấp nhận (xếp theo độ tin)", ""] + [x for f in acc for x in finding_block(f, True)]
-    if ver:
-        L += (["### Verifier xác minh, chưa review", ""] if acc else []) + [x for f in ver for x in finding_block(f, True)]
-    if not acc and not ver:
+    L += ["## 3. Lỗi logic", "",
+          "Finding đã xác minh mà bước hỏng không phải 5xx: loại tool quét theo spec thường bỏ sót.", ""]
+    L += [x for f in logic for x in finding_block(f, True)] or ["(không có)", ""]
+
+    L += ["## 4. Lỗi 5xx (độ bền)", "",
+          "Gom theo nhóm cùng gốc (Reviewer `merge_with`); mỗi nhóm một ticket đầy đủ cho finding đại diện. "
+          "Xếp theo độ khó với tool quét: nhiều tài khoản, chuỗi bước, một request.", ""]
+    if not rgroups:
         L += ["(không có)", ""]
-    ver = acc + ver
-    other = [f for f in findings if f not in ver]
-    L += ["## 4. Finding chưa xác minh hoặc bị trả về", ""]
+    for gi, g in enumerate(rgroups, 1):
+        reach = cls[g[0]["id"]]["reach"]
+        L += [f"### Nhóm 5xx {gi} ({REACH_LABEL[reach]}, {len(g)} finding)", ""]
+        L += finding_block(g[0], True)
+        if len(g) > 1:
+            L += ["Cùng gốc:", "", "| Mã | Lỗi | Request lỗi |", "| --- | --- | --- |"]
+            for f in g[1:]:
+                fs = failing_step(repro_steps(led, f))
+                L.append(f"| {f['id']} | {cell(f['title'])} | `{step_request(fs) if fs else '-'}` |")
+            L.append("")
+
+    L += ["## 5. Finding chưa xác minh hoặc bị trả về", ""]
     L += [x for f in other for x in finding_block(f)] or ["(không có)", ""]
 
-    L += ["## 5. Unit không kết luận được hoặc bị chặn", ""]
+    L += ["## 6. Unit không kết luận được hoặc bị chặn", ""]
     rows = [u for u in units if u["status"] in ("inconclusive", "blocked")]
     if rows:
         L += ["| Unit | Trạng thái | Lý do | Ghi chú |", "| --- | --- | --- | --- |"]
@@ -139,7 +163,7 @@ def campaign_report(led, campaign):
         L.append("(không có)")
     L.append("")
 
-    L += ["## 6. Session", "", "| Session | Role | Task | Chi phí (USD) | Mã thoát |", "| --- | --- | --- | --- | --- |"]
+    L += ["## 7. Session", "", "| Session | Role | Task | Chi phí (USD) | Mã thoát |", "| --- | --- | --- | --- | --- |"]
     L += [f"| {s['id']} | {s['role']} | {s['task']} | {s['cost_usd'] or 0:.2f} | {s['exit_code']} |" for s in sessions]
     return "\n".join(L) + "\n"
 

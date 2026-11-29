@@ -21,7 +21,7 @@ Tester hiện nhận skeleton unit (K3, K5) và phải tự tìm expectation, t�
 ### 2.3. Ingest (`roles/analyst.py`, `ingest_analyst`)
 - `area-map.md` phải có và không rỗng.
 - **Mỗi expectation được kiểm nguyên văn trong đúng file nó dẫn** (dùng `checks.normalize` và `checks.fragments` của F14). Không có nguyên văn thì bỏ, đếm vào `dropped_expectations`. Đây là tầng 2 áp cho Analyst (`tech/03` mục 4: "Ingest coi output của role LLM là đề xuất").
-- Unit sai (subject ngoài area, aspect lạ, trỏ tới expectation bị bỏ hoặc không có) thì bỏ, đếm vào `dropped_units`. Tối đa 12 unit mỗi area để chặn chi phí.
+- Unit sai (subject ngoài area, aspect lạ, trỏ tới expectation bị bỏ hoặc không có) thì bỏ, đếm vào `dropped_units`. Tối đa 12 unit mỗi area để chặn chi phí (F34 đổi thành 40, cắt theo hạng).
 - Không có lỗi cấu trúc thì ghi: `expectation.added`, `unit.created` (origin `analyst`, mã có mã expectation), `unit.status` ready, và event mới `area.mapped` (`map_path`). Lỗi cấu trúc (file thiếu, JSON hỏng) thì task `failed`, giao lại.
 
 ### 2.4. Tester dùng area map

@@ -47,7 +47,14 @@
 - Thư mục Drive nền tảng nội bộ anh gửi: không có tài liệu dựng môi trường test hệ thống đích. Có sơ đồ sandbox của nền tảng nội bộ (egress proxy chèn model key, sandbox không có Docker: module hiện cần Docker để chạy session), user story mẫu `US-1.txt` (AC Given/When/Then, nguồn expectation tốt), bản nháp `04-workflow-and-orchestration.md`. Zip `ai-sdlc-poc` chưa tải (anh bảo không cần).
 - Từ spec hệ thống đích: `service-c` là API nội bộ; `service-b` dùng cookie `app_sid` cộng `X-CSRF-Token` cộng `Origin`; `service-a` dùng bearer, Organization từ claim `oid`.
 - Bản nháp kiến trúc entry point (`docs/arch/12-entry-points.md`, 29/11, chưa chốt, chưa code): người dùng chính là dev; dev gọi tay qua intake ra test brief, hoặc CI theo MR; kiểm trên target branch (thường `develop`) sau khi code xong. Term mới đã thêm vào glossary.
-- 101 test L0 đạt (`python3 -m pytest -q tests`).
+- 108 test L0 đạt (trên `develop`) (`python3 -m pytest -q tests`).
+
+## Sau bàn giao (30/11, `develop`)
+- Git: `main` là bản bàn giao (commit `f8bce88`), `develop` là nhánh làm tiếp; remote `github.com/vphuhan/mode2-explore` (private). Quy ước ở `CLAUDE.md` mục Git.
+- **F33** (`docs/features/F33-report-logic-first.md`, kiểm): report đưa lỗi logic lên đầu, 5xx gom theo nhóm cùng gốc và độ khó với tool quét (`reach`).
+- **F34** (`docs/features/F34-rule-unit-ranking.md`, kiểm L0): Analyst trần 40 unit, cắt theo hạng nguồn (docs > spec, tests > không nguồn) và rủi ro; Dispatcher chạy task theo hạng trên toàn campaign; Analyst không sinh K2 khi cấu hình không có.
+- **F35** (`docs/features/F35-logic-focus.md`, đã merge vào `develop`): prompt Tester và Analyst hướng vào lỗi tool quét bỏ sót. Lượt `f35-l2` (2,11 USD): lỗi logic accepted 3 lên 8, 5xx "một request" 4 xuống 1; trên Mealie v3.31.0, 12/24 finding accepted đã được sửa (lỗi logic 5/8). Gốc lỗi giảm 15 xuống 11 (5xx do đầu vào sai để cho Scanner, chưa làm). 12 finding còn FAIL trên cả hai bản chưa phân loại.
+- `scripts/setup.sh`, `pyproject.toml` (lệnh `qadept`), `docker/agent.Dockerfile`: cài một lệnh cho người nhận; đã vào `main`.
 
 ## Việc tiếp theo (theo thứ tự)
 1. Anh xem branch `explore/w1-quality-2811`, duyệt quyết định 28/11, quyết cách commit.

@@ -4,7 +4,7 @@ you do not write tests.
 
 ## Inputs
 - `/work/task/task.json`: the area (`area.operations`), the work units that already exist for it (`existing_units`,
-  do not repeat them), and `max_units`.
+  do not repeat them), `aspects` (the only aspects you may use), and `max_units`.
 - `/work/input/`: `service.md` (accounts, roles, what the service is) and the API spec.
 - `/work/repo`: the project's source, read-only. `/work/docs`: shared product docs, if present.
 - `/kit/principles/code-is-not-the-oracle.md`: read it first. Code tells you what the system does, not what it
@@ -17,12 +17,18 @@ you do not write tests.
 2. **Expectations.** Find what should happen, from places that are not the code under test: product docs, the
    repository's own tests (what they assert), `service.md`, the API spec (descriptions, required fields, status codes).
    Copy each expectation **verbatim** (an exact sentence or line from the file), with the file and line.
-3. **Hypotheses.** Compare the code with the expectations and with sibling operations. Look for: a check present in one
-   operation and missing in a sibling; validation on create but not on update; an unhandled missing or empty value; a
-   boundary off by one; a state change with no guard; a filter that ignores a parameter; an error path that would raise
-   instead of returning 4xx.
-4. **Work units.** Turn the strongest hypotheses and every rule that a Tester should check into units (at most
-   `max_units`). Riskiest first.
+3. **Hypotheses.** Compare the code with the expectations and with sibling operations. Aim at bugs that a spec-based
+   scanner (Schemathesis and similar) cannot find, because they need knowledge of the business, of who owns what, or of
+   more than one request: a permission or ownership check present in one operation and missing in a sibling; data of
+   another tenant, group or owner that can be read or changed; a state change with no guard (an action allowed in a
+   state where the docs forbid it); a value computed or stored differently from the docs; a write whose effect is not
+   what a later read shows; a delete that leaves dangling references; a filter that ignores a parameter; a boundary off
+   by one in a business limit. Do not write units whose only point is a malformed, missing or wrongly typed input
+   field: the scanner covers those.
+4. **Work units.** Write a unit for **every** rule from the docs, spec or repository tests that a Tester should check,
+   then for the strongest hypotheses (at most `max_units` in total). Use only the aspects in `aspects`. The Dispatcher
+   ranks units by the source of their expectation (docs first, then spec and repository tests, then none) and by
+   `risk`, so attach an expectation whenever one exists.
 
 ## Outputs (in `/work/out/`)
 - `area-map.md`: one section per operation (handler `path:line`, permission check, validation, state, errors), then
@@ -35,7 +41,7 @@ you do not write tests.
   `{"subject": "METHOD /path", "aspect": "K2|K3|K4|K5|K6|K7", "expectation": <line number in expectations.jsonl,
   from 0, or null>, "hypothesis": "<what to try and what would show the bug>", "risk": "high|medium|low"}`.
   `subject` must be one of `area.operations`. `K7` (a business rule from docs) needs an `expectation`.
-  Aspects: K2 input validation, K3 permission by role, K4 data scope isolation, K5 lifecycle, K6 relations and
+  Aspects: K2 input validation (only if listed in `aspects`), K3 permission by role, K4 data scope isolation, K5 lifecycle, K6 relations and
   integrity, K7 business rule from docs.
 
 Check each file with `python3 -m json.tool` per line or `python3 -c` before you finish. Then reply with one line: `DONE`.

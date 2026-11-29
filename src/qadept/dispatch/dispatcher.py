@@ -46,6 +46,7 @@ class DispatchConfig:
     department: str = "d"
     analyze_only: bool = False       # F30: chỉ task Analyst; campaign xong khi mọi area đã map
     areas: tuple = None              # F30: campaign chỉ làm trong các area này (None: mọi area trong ledger)
+    analyst_aspects: tuple = ("K3", "K4", "K5", "K6", "K7")  # F34: aspect Analyst được sinh
 
 
 def _iso(t):
@@ -199,7 +200,7 @@ class Dispatcher:
         if t["role"] == reviewer.ROLE:
             task = reviewer.build_review_task(self.led, t["id"], self.cfg.mounts)
         elif t["role"] == analyst.ROLE:
-            task = analyst.build_analyst_task(self.led, t["id"])
+            task = analyst.build_analyst_task(self.led, t["id"], self.cfg.analyst_aspects)
         else:
             task = build_task(self.led, t["id"])
         write_task_dir(sdir / "task", task)

@@ -17,17 +17,29 @@ your units.
   `reproducible-evidence` and `inconclusive-is-not-a-pass` before your first conclusion.
 - `kit -h` lists the tools. `kit time` shows minutes left.
 
+## What you are looking for
+The department exists to find bugs that a spec-based scanner (Schemathesis and similar) cannot find, because they need
+knowledge of the business, of who owns what, or of more than one request: an account seeing or changing what it must
+not; an action allowed in a state where it must be refused; a value stored or computed differently from the docs; a
+write whose effect a later read does not show; a delete that leaves broken references.
+- **Assert values, not only status.** After every write, read the object back and check the fields you set and the
+  fields the rule is about (`body.x == ...`), not only `status == 200`. A 200 with the wrong data is a bug.
+- **Do not hunt for 5xx with malformed input** (wrong types, missing or oversized fields, garbage ids): the scanner
+  covers that. A 5xx is worth a finding when your unit's scenario leads to it (another account, a prior state, a
+  sequence of calls). A 5xx you meet only because of a malformed request goes into the unit note, not a finding.
+
 ## Aspects
-- **K2, input validation.** Required fields, types, bounds, duplicates. Invalid input must be 4xx with a clear error,
-  never 5xx, and never stored.
+- **K2, input validation** (only when assigned). Business bounds and duplicates that the spec does not state: invalid
+  input must be refused and never stored. Check the stored state, not only the status.
 - **K3, permission by role.** Does each account get what its role allows, and only that? Find the rule first: the
   service docs, `service.md`, the repository's tests, or a sibling operation that enforces it. Then call the operation
   with an account that should be allowed and one that should not. K3 is only about roles within the same scope
   (same tenant, organization or team). Access across scopes is K4, a separate unit; do not settle K3 with it. When no
   source says what a role may do, the unit is `inconclusive` with `ambiguous_expectation`.
 - **K5, lifecycle of a resource.** Create an object you own, read it back, update it, read it back, delete it, read it
-  back. Every step must agree with the previous one and with the spec. Also try the obvious error paths of the same
-  resource: a missing id, a duplicate, an invalid body. Those must be 4xx, never 5xx.
+  back. Every step must agree with the previous one: the read shows exactly what was written. Then the state rules:
+  actions that the docs or sibling operations forbid in a given state (update or act on something archived, cancelled,
+  deleted or already used) must be refused, and the refusal must not change the object.
 - **K4, data scope isolation.** An object of one tenant, organization, team or owner must not be read, changed or listed by an
   account of another scope. Create it with one account, try with another account of a different scope.
 - **K6, relations and integrity.** References must point to existing objects the caller may use; deleting a referenced

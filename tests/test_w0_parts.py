@@ -148,8 +148,8 @@ def test_dispatcher_goi_verifier_khi_ranh(tmp_path):
 def test_report_du_muc(tmp_path):
     led = _run_with_verifier(tmp_path)
     md = campaign_report(led, "c1")
-    for h in ("## 1. Tóm tắt", "## 2. Work unit theo area và aspect", "## 3. Finding đã xác minh",
-              "## 4. Finding chưa xác minh", "## 5. Unit không kết luận", "## 6. Session"):
+    for h in ("## 1. Tóm tắt", "## 2. Work unit theo area và aspect", "## 3. Lỗi logic",
+              "## 4. Lỗi 5xx (độ bền)", "## 5. Finding chưa xác minh", "## 6. Unit không kết luận", "## 7. Session"):
         assert h in md, h
     assert "Work unit: 7; passed 6, defect 1." in md
     assert "### t0001.a1.F001: lỗi" in md and "`GET /api/items`" in md

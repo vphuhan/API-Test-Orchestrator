@@ -18,7 +18,22 @@ ROLE = "analyst"
 ASPECTS = ("K2", "K3", "K4", "K5", "K6", "K7")
 KINDS = ("docs", "tests", "spec")
 RISKS = ("high", "medium", "low")
-MAX_UNITS = 12
+MAX_UNITS = 40  # F34: chỉ chặn sinh lan man; phần bị cắt là phần hạng thấp nhất
+DEFAULT_ASPECTS = ("K3", "K4", "K5", "K6", "K7")  # F34: K1, K2 để cho Scanner
+SOURCE_SCORE = {"docs": 3, "spec": 2, "tests": 2}
+RISK_SCORE = {"high": 2, "medium": 1, "low": 0}
+
+
+def rank(source_kind, risk):
+    """Hạng của rule unit (F34 mục 2.2): 3 x điểm nguồn + điểm rủi ro; không có expectation thì nguồn 1."""
+    return 3 * SOURCE_SCORE.get(source_kind, 1) + RISK_SCORE.get(risk, 0)
+
+
+def allowed_aspects(cfg_aspects=None):
+    """Aspect Analyst được sinh: aspect trong cấu hình cộng K7; cấu hình không nêu thì DEFAULT_ASPECTS."""
+    if not cfg_aspects:
+        return DEFAULT_ASPECTS
+    return tuple(a for a in ASPECTS if a in set(cfg_aspects) | {"K7"})
 SOURCE = re.compile(r"^(?P<root>repo|input|docs)/(?P<path>[^:]+):(?P<line>\d+)(?:-\d+)?$")
 
 
@@ -47,7 +62,7 @@ def make_analyst_tasks(ledger, campaign, budget, actor="dispatcher", scope=None)
     return new
 
 
-def build_analyst_task(ledger, task_id):
+def build_analyst_task(ledger, task_id, aspects=DEFAULT_ASPECTS):
     t = ledger.one("SELECT * FROM tasks WHERE id = ?", (task_id,))
     if t is None or t["role"] != ROLE:
         raise ValueError(f"không có task analyst {task_id}")
@@ -58,7 +73,7 @@ def build_analyst_task(ledger, task_id):
     return {"task_id": task_id, "attempt": t["attempt"], "role": ROLE, "campaign": t["campaign"],
             "budget": json.loads(t["budget"] or "{}"),
             "area": {"id": aid, "name": a["name"] if a else aid, "operations": json.loads(a["operations"]) if a else []},
-            "existing_units": units, "max_units": MAX_UNITS,
+            "existing_units": units, "max_units": MAX_UNITS, "aspects": list(aspects),
             "outputs": ["area-map.md", "expectations.jsonl", "units.jsonl"]}
 
 
@@ -133,7 +148,8 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
         kept_exp[i] = {"id": expectation_id(path, e["quote"]), "quote": e["quote"], "source_path": path,
                        "source_line": line, "kind": kind}
     have = {r["id"] for r in ledger.query("SELECT id FROM units")}
-    kept_units, dropped_units = [], []
+    allowed = tuple(task.get("aspects") or ASPECTS)
+    cand, dropped_units = [], []
     for u in units:
         ex = u.get("expectation")
         reason = None
@@ -141,25 +157,30 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
             reason = "subject ngoài area"
         elif u.get("aspect") not in ASPECTS:
             reason = "aspect lạ"
+        elif u.get("aspect") not in allowed:
+            reason = "aspect ngoài cấu hình"
         elif u.get("aspect") == "K7" and not isinstance(ex, int):
             reason = "K7 cần expectation"
         elif isinstance(ex, int) and ex not in kept_exp:
             reason = "expectation bị bỏ hoặc không có"
-        elif len(kept_units) >= MAX_UNITS:
-            reason = f"quá {MAX_UNITS} unit"
         if reason:
             dropped_units.append({"subject": u.get("subject"), "aspect": u.get("aspect"), "reason": reason})
             continue
         eid = kept_exp[ex]["id"] if isinstance(ex, int) else None
         uid = unit_id(department, "operation", u["subject"], u["aspect"], eid)
-        if uid in have or any(k["id"] == uid for k in kept_units):
+        if uid in have or any(k["id"] == uid for k in cand):
             dropped_units.append({"subject": u["subject"], "aspect": u["aspect"], "reason": "trùng unit đã có"})
             continue
-        kept_units.append({"id": uid, "area": area["id"], "subject_kind": "operation", "subject": u["subject"],
-                           "aspect": u["aspect"], "origin": "analyst", "expectation": eid,
-                           "risk": u.get("risk") if u.get("risk") in RISKS else None,
-                           "priority": {"high": 2, "medium": 1}.get(u.get("risk"), 0),
-                           "basis": {"hypothesis": (u.get("hypothesis") or "")[:600]}})
+        risk = u.get("risk") if u.get("risk") in RISKS else None
+        cand.append({"id": uid, "area": area["id"], "subject_kind": "operation", "subject": u["subject"],
+                     "aspect": u["aspect"], "origin": "analyst", "expectation": eid, "risk": risk,
+                     "priority": rank(kept_exp[ex]["kind"] if isinstance(ex, int) else None, risk),
+                     "basis": {"hypothesis": (u.get("hypothesis") or "")[:600]}})
+    # F34: cắt theo hạng, không theo thứ tự agent viết; sort ổn định giữ thứ tự viết trong cùng hạng
+    cand.sort(key=lambda k: -k["priority"])
+    kept_units = cand[:MAX_UNITS]
+    dropped_units += [{"subject": k["subject"], "aspect": k["aspect"], "reason": f"quá {MAX_UNITS} unit (hạng thấp)"}
+                      for k in cand[MAX_UNITS:]]
     map_dir = Path(map_dir)
     map_dir.mkdir(parents=True, exist_ok=True)
     dest = map_dir / f"{area['id']}.md"
