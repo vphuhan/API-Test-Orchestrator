@@ -62,6 +62,11 @@ def make_analyst_tasks(ledger, campaign, budget, actor="dispatcher", scope=None)
     return new
 
 
+def _brief(ledger, campaign):
+    from .intake import task_brief  # F22
+    return task_brief(ledger, campaign)
+
+
 def build_analyst_task(ledger, task_id, aspects=DEFAULT_ASPECTS):
     t = ledger.one("SELECT * FROM tasks WHERE id = ?", (task_id,))
     if t is None or t["role"] != ROLE:
@@ -74,6 +79,7 @@ def build_analyst_task(ledger, task_id, aspects=DEFAULT_ASPECTS):
             "budget": json.loads(t["budget"] or "{}"),
             "area": {"id": aid, "name": a["name"] if a else aid, "operations": json.loads(a["operations"]) if a else []},
             "existing_units": units, "max_units": MAX_UNITS, "aspects": list(aspects),
+            **({"brief": _brief(ledger, t["campaign"])} if _brief(ledger, t["campaign"]) else {}),
             "outputs": ["area-map.md", "expectations.jsonl", "units.jsonl"]}
 
 

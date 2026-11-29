@@ -13,6 +13,8 @@ your units.
   the Analyst carry a `basis.hypothesis` and often an `expectation` with its source.
 - `/work/repo`: the project's source, read-only. You cannot run it. Use it to find where to look and what to try.
 - `/work/docs`: shared product docs, if present.
+- `brief` in the task, when present: the approved test brief of the campaign (intent, rules, out of scope). Its
+  rules come first; skip what it puts out of scope.
 - `/work/input/decisions.md`, when present: answers of the product owner to questions the department asked. They are
   a valid source of expectations: quote them verbatim with `--expect-from docs`. A unit with `human_answer` was
   inconclusive before; settle it with that answer.

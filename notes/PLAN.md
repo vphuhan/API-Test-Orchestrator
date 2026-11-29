@@ -78,7 +78,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 ### W4. Người và quản lý
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
-| F22 | Manager: kế hoạch campaign, budget checkpoint, escalation | nhỏ | chưa làm |
+| F22 | Manager: kế hoạch campaign, budget checkpoint, escalation | nhỏ | phần intake kiểm (`docs/features/F22-intake.md`: `qadept intake`, `brief`, `run --brief`); budget checkpoint, escalation chưa làm |
 | F23 | Inbox, human queue, autonomy level theo cấu hình, lệnh `queue` và `decide` | 0 | kiểm bản gọn: human queue, `queue`, `decide` (`docs/features/F23-human-queue.md`); inbox và autonomy theo cấu hình chưa làm |
 | F24 | Progress report, coverage ledger, cost ledger | 0 | chưa làm |
 
