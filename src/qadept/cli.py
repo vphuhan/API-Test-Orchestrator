@@ -404,6 +404,47 @@ def cmd_brief(cfg, action=None, bid=None, by="human"):
     return 0
 
 
+def cmd_cleanup(cfg, do_apply=False):
+    """F39: dọn object department đã tạo trên target (mặc định chỉ liệt kê)."""
+    import subprocess
+    from .proxy import cleanup
+    from .proxy.launch import PORT, TargetProxy
+    ws = Path(cfg["workspace"])
+    traffic = ws / "proxy" / "log" / "traffic.jsonl"
+    ops = [o.subject for o in specmod.operations(specmod.load(cfg["spec"]))]
+    rows = cleanup.plan(traffic, ops)
+    print(f"{len(rows)} object do department tạo còn chưa xóa (theo {traffic}):")
+    for r in rows:
+        print(f"  {r['account'] or '-'}  DELETE {r['path']}")
+    if not do_apply or not rows:
+        if rows:
+            print("Chạy lại với --apply để xóa (qua proxy, đúng tài khoản đã tạo).")
+        return 0
+    if not cfg.get("target"):
+        print("không có target trong cấu hình")
+        return 1
+    p = TargetProxy(cfg, _name_prefix(cfg) + "-cleanup", cfg["sandbox"]["image"], ws).start()
+    try:
+        def send(method, path, account):
+            r = subprocess.run(["docker", "exec", p.name, "curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-m",
+                                "30", "-X", method, "-H", f"X-QA-Account: {account}",
+                                f"http://localhost:{PORT}{(cfg['target'].get('base_path') or '')}{path}"],
+                               capture_output=True, text=True)
+            return int(r.stdout) if r.stdout.strip().isdigit() else r.stderr.strip()[-120:]
+        res = cleanup.apply(rows, send)
+    finally:
+        p.stop()
+    with (ws / "proxy" / "log" / "cleanup.jsonl").open("a") as fh:
+        for r in res:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    ok = sum(1 for r in res if isinstance(r["status"], int) and (200 <= r["status"] < 300 or r["status"] == 404))
+    print(f"đã xóa hoặc không còn: {ok}/{len(res)}; chi tiết {ws / 'proxy' / 'log' / 'cleanup.jsonl'}")
+    for r in res:
+        if not (isinstance(r["status"], int) and (200 <= r["status"] < 300 or r["status"] == 404)):
+            print(f"  không xóa được: DELETE {r['path']} -> {r['status']}")
+    return 0
+
+
 def cmd_queue(cfg, refresh=False, show_all=False):
     """F23: decision trong human queue."""
     from .human import open_decisions, raise_decisions
@@ -472,6 +513,9 @@ def main(argv=None):
     dc.add_argument("id")
     dc.add_argument("answer")
     dc.add_argument("--by", default="human", help="tên người trả lời")
+    cu = sub.add_parser("cleanup", help="dọn object department đã tạo trên target (F39); mặc định chỉ liệt kê")
+    cu.add_argument("--config", required=True)
+    cu.add_argument("--apply", action="store_true")
     sv = sub.add_parser("serve", help="UI web trên 127.0.0.1 (F38)")
     sv.add_argument("--config", required=True)
     sv.add_argument("--port", type=int, default=8780)
@@ -498,6 +542,8 @@ def main(argv=None):
             return cmd_brief(cfg, a.action, a.id, a.by)
         if a.cmd == "status":
             return cmd_status(cfg)
+        if a.cmd == "cleanup":
+            return cmd_cleanup(cfg, a.apply)
         if a.cmd == "serve":
             from .ui.server import serve
             return serve(cfg["workspace"], cfg["sandbox"]["input_dir"], a.port)
