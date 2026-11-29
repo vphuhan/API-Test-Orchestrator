@@ -8,7 +8,7 @@
   "analyst": true,
   "review": true,
   "reopen_returned": true,
-  "aspects": ["K2", "K3", "K4", "K5", "K6"],
+  "aspects": ["K3", "K4", "K5", "K6"],
   "sources": {"repos": {"service-a": "<thư mục clone repo>"}, "docs": {"wiki": "../docs/wiki"}},
   "sandbox": {"image": "bench-agent:3", "input_dir": "input", "kit_dir": "../../../src/agent_kit",
               "spec_name": "openapi.yaml", "model": "claude-haiku-5-5", "effort": "high"},
