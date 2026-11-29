@@ -1,6 +1,6 @@
 # F35. Prompt Tester và Analyst hướng vào lỗi tool quét bỏ sót
 
-Trạng thái: kiểm (branch `feature/F35-logic-focus`, đo đạt, chờ anh duyệt merge) · Mốc: sau bàn giao 30/11 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1 (aspect), `docs/arch/09-quality.md` mục 3
+Trạng thái: xong (merge vào `develop` 30/11, anh duyệt) · Mốc: sau bàn giao 30/11 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1 (aspect), `docs/arch/09-quality.md` mục 3
 
 ## 1. Mục tiêu
 - 29/32 finding được chấp nhận ở `w1-l2c` và `f31-l2-mealie` có bước hỏng là 5xx; chỉ 3 lỗi logic. Phần lớn 5xx do đầu vào sai, loại Schemathesis cũng bắt được (F33 mục 1).

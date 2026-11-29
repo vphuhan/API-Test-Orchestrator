@@ -53,7 +53,8 @@
 - Git: `main` là bản bàn giao (commit `f8bce88`), `develop` là nhánh làm tiếp; remote `github.com/vphuhan/mode2-explore` (private). Quy ước ở `CLAUDE.md` mục Git.
 - **F33** (`docs/features/F33-report-logic-first.md`, kiểm): report đưa lỗi logic lên đầu, 5xx gom theo nhóm cùng gốc và độ khó với tool quét (`reach`).
 - **F34** (`docs/features/F34-rule-unit-ranking.md`, kiểm L0): Analyst trần 40 unit, cắt theo hạng nguồn (docs > spec, tests > không nguồn) và rủi ro; Dispatcher chạy task theo hạng trên toàn campaign; Analyst không sinh K2 khi cấu hình không có.
-- **F35** (`docs/features/F35-logic-focus.md`, branch `feature/F35-logic-focus`): prompt Tester và Analyst hướng vào lỗi tool quét bỏ sót. Chờ lượt đo L2 (ước 2 đến 2,5 USD) trước khi merge.
+- **F35** (`docs/features/F35-logic-focus.md`, đã merge vào `develop`): prompt Tester và Analyst hướng vào lỗi tool quét bỏ sót. Lượt `f35-l2` (2,11 USD): lỗi logic accepted 3 lên 8, 5xx "một request" 4 xuống 1; trên Mealie v3.31.0, 12/24 finding accepted đã được sửa (lỗi logic 5/8). Gốc lỗi giảm 15 xuống 11 (5xx do đầu vào sai để cho Scanner, chưa làm). 12 finding còn FAIL trên cả hai bản chưa phân loại.
+- `scripts/setup.sh`, `pyproject.toml` (lệnh `qadept`), `docker/agent.Dockerfile`: cài một lệnh cho người nhận; đã vào `main`.
 
 ## Việc tiếp theo (theo thứ tự)
 1. Anh xem branch `explore/w1-quality-2811`, duyệt quyết định 28/11, quyết cách commit.

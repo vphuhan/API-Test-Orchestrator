@@ -39,7 +39,7 @@ Trạng thái: kiểm · Mốc: sau bàn giao 30/11 · Kiến trúc liên quan: 
 
 ## 4. Thay đổi code
 - `src/qadept/roles/analyst.py`: `MAX_UNITS` 40; `rank`, `allowed_aspects`, `DEFAULT_ASPECTS`; task có `aspects`; ingest bỏ unit có aspect ngoài cấu hình, tính `priority` theo 2.2, xếp rồi mới cắt.
-- `src/qadept/roles/prompts/analyst.md`: hướng giả thuyết vào lỗi tool quét bỏ sót, không sinh unit chỉ thử đầu vào sai; sinh mọi luật có nguồn; chỉ dùng aspect trong `aspects`.
+- Prompt Analyst (hướng giả thuyết vào lỗi tool quét bỏ sót, sinh mọi luật có nguồn, chỉ dùng aspect trong `aspects`): làm và đo ở F35, merge vào `develop` ngày 30/11.
 - `src/qadept/dispatch/queue.py`: `make_tasks` sắp task theo hạng cao nhất trên toàn campaign.
 - `src/qadept/dispatch/dispatcher.py`, `src/qadept/cli.py`: `analyst_aspects` từ cấu hình `aspects`.
 - `tests/test_f34_ranking.py` (mới, 4 test); `tests/test_f13_analyst.py`: hạng mới, task có K2 để giữ ý của test cũ.
@@ -56,7 +56,7 @@ Trạng thái: kiểm · Mốc: sau bàn giao 30/11 · Kiến trúc liên quan: 
 - **Hạng:** công thức đơn giản, trọng số đặt tay; chưa có số đo cho thấy unit nguồn docs ra finding đúng nhiều hơn. Lượt F35 sẽ cho số đầu tiên.
 - **Cắt theo hạng:** chắc (L0). Analyst có thể vẫn tự dừng dưới 40 unit; prompt mới yêu cầu sinh mọi luật có nguồn.
 - **Thứ tự chạy:** chắc (L0). Skeleton unit hạng 0 nên chạy sau mọi rule unit (xem mục 7).
-- **Prompt Analyst:** đổi hướng giả thuyết chưa được đo.
+- **Prompt Analyst:** đo chung ở F35 (`f35-l2`): Analyst sinh 81 rule unit trên 3 area (L2c khoảng 31).
 
 ## 7. Còn mở
 - Skeleton unit giữ hạng 0: K4 skeleton (cô lập dữ liệu) có thể đáng chạy sớm hơn rule unit yếu. Chờ số đo.
