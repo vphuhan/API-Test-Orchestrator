@@ -81,5 +81,5 @@ Thay dòng "Request" bằng bảng các bước tái hiện, bước hỏng in �
 
 ## 7. Còn mở
 - Chạy đoạn lệnh tái hiện vào service thật một lần để chắc chắn.
-- Analysis report dạng HTML.
+- ~~Analysis report dạng HTML~~: làm 30/11 (`src/qadept/report/mdhtml.py`: Markdown của report sang HTML tự chứa, dùng chung CSS; `write_analysis_report` ghi thêm `.html`; link chỉ giữ http(s) và đường dẫn tương đối; `tests/test_mdhtml.py`). Mở thử `eval/results/f30-l2-superset/ws/reports/c01-analysis.html`: đủ 7 mục, 7 bảng.
 - Xuất finding sang Jira (quyết định mức D, người làm).

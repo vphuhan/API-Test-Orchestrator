@@ -127,5 +127,8 @@ def analysis_report(led, campaign, base_dir=None):
 def write_analysis_report(led, campaign, path):
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(analysis_report(led, campaign, base_dir=p.parent))
+    md = analysis_report(led, campaign, base_dir=p.parent)
+    p.write_text(md)
+    from .mdhtml import md_to_html  # F32 còn mở: bản HTML cạnh file .md
+    p.with_suffix(".html").write_text(md_to_html(md, f"Analysis report {campaign}"))
     return p
