@@ -1,6 +1,6 @@
 # 12. Entry point: dev gọi tay và CI theo MR (bản nháp)
 
-Trạng thái: **nháp, chưa chốt**. Ghi lại hướng anh chốt khi trao đổi ngày 29/11/2026. Chưa có code. Bàn giao 30/11 không phụ thuộc tài liệu này.
+Trạng thái: **nháp, chưa chốt**. Phần intake và test brief đã có bản gọn (F22, 30/11): `qadept intake`, `qadept brief approve`, `qadept run --brief`; chưa có trò chuyện nhiều lượt và CI. Ghi lại hướng anh chốt khi trao đổi ngày 29/11/2026. Chưa có code. Bàn giao 30/11 không phụ thuộc tài liệu này.
 
 ## 1. Bối cảnh
 Kiến trúc hiện tại (`04-human-in-the-loop.md`, `06-workflow.md`) giả định một kiểu bắt đầu: Manager nhận yêu cầu, lập kế hoạch phủ cả service theo rủi ro, rồi chạy. Kiểu này hợp để quét cả repo một lần, nhưng không khớp cách dùng trong thực tế:
