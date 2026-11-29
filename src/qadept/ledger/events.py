@@ -277,6 +277,7 @@ KINDS = {
     "scan.completed": (("campaign",), False, lambda c, e: True),  # F17: chỉ ghi
     "decision.raised": (("id", "question"), False, p_decision_raised),  # F23
     "brief.drafted": (("id", "brief"), False, lambda c, e: True),  # F22 intake: chỉ ghi
+    "finding.retested": (("id", "result"), False, lambda c, e: True),  # F25: chỉ ghi, người quyết đóng finding
     "brief.approved": (("id",), False, lambda c, e: True),
     "decision.resolved": (("id", "resolution"), False, p_decision_resolved),
     "traffic.reviewed": (("campaign",), False, lambda c, e: True),  # F18: chỉ ghi  # chỉ ghi; trạng thái đổi bằng unit.status  # F15: rà mẫu passed, chỉ ghi event

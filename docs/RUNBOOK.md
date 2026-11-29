@@ -132,6 +132,7 @@ Kết quả:
 - **Câu hỏi chờ người** (F23): unit không kết luận được vì tài liệu không nói hành vi đúng được gom thành câu hỏi khi campaign kết thúc. `qadept queue --config ...` xem; `qadept decide --config ... Q001 "<câu trả lời>"` trả lời. Câu trả lời ghi vào `input/decisions.md` (nguồn kỳ vọng); unit về ready cho campaign sau.
 - **Scanner và rà traffic** (F17, F18): thêm vào cấu hình `"scanner": {"enabled": true, "minutes_per_area": 2}` và `"traffic_review": {"enabled": true}`. Scanner chạy Schemathesis qua proxy (GET, POST) trước Tester, không tốn token; 5xx tái hiện được thành finding nhãn Scanner.
 - **UI web** (F38): `qadept serve --config ... [--port 8780]`, mở http://127.0.0.1:8780: campaign, finding, unit, trả lời câu hỏi, duyệt brief.
+- **Retest khi có bản mới** (F25): `qadept retest --config ... --label <bản>` chạy lại test của finding cũ (0 token); `fixed` là lỗi đã được sửa (bằng chứng lỗi thật).
 - **Dọn object đã tạo** (F39): `qadept cleanup --config ...` liệt kê object department tạo mà chưa xóa; thêm `--apply` để xóa qua proxy bằng đúng tài khoản đã tạo.
 - **Công cụ cho Tester** (F37): `kit cross-account`, `kit mass-assign` (agent dùng trong container).
 

@@ -405,6 +405,36 @@ def cmd_brief(cfg, action=None, bid=None, by="human"):
     return 0
 
 
+def cmd_retest(cfg, label=None):
+    """F25 phần 1: chạy lại test của finding cũ trên bản hiện tại của service (0 token)."""
+    from .verify.retest import retest
+    ws = Path(cfg["workspace"])
+    led = Ledger(ws / "ledger.db")
+    proxy = None
+    tool = None
+    try:
+        if cfg.get("target"):
+            from .proxy.launch import TargetProxy
+            proxy = TargetProxy(cfg, _name_prefix(cfg), cfg["sandbox"]["image"], ws).start()
+            t = cfg["target"]
+            cfg["sandbox"].update(network=proxy.net, base_url=proxy.base_url,
+                                  api_url=proxy.base_url + (t.get("base_path") or ""))
+        sb = sandbox_from(cfg)
+        tool = ToolContainer(sb, ws / "tool", f"qa-tool-{cfg['department']}",
+                             (cfg.get("environment") or {}).get("reset_cmd")).start()
+        row = led.one("SELECT id FROM campaigns ORDER BY started DESC")
+        out = retest(led, tool, row and row["id"], label=label)
+        print(f"retest: đã sửa {out['fixed']}, còn lỗi {out['still_fails']}, không ổn định {out['unstable']}, "
+              f"không có test {out['no_test']}")
+        return 0
+    finally:
+        if tool:
+            tool.stop()
+        if proxy:
+            proxy.stop()
+        led.close()
+
+
 def cmd_cleanup(cfg, do_apply=False):
     """F39: dọn object department đã tạo trên target (mặc định chỉ liệt kê)."""
     import subprocess
@@ -514,6 +544,9 @@ def main(argv=None):
     dc.add_argument("id")
     dc.add_argument("answer")
     dc.add_argument("--by", default="human", help="tên người trả lời")
+    rt = sub.add_parser("retest", help="chạy lại test của finding cũ trên bản hiện tại (F25, 0 token)")
+    rt.add_argument("--config", required=True)
+    rt.add_argument("--label", help="nhãn bản đang chạy, ví dụ v1.2.3")
     cu = sub.add_parser("cleanup", help="dọn object department đã tạo trên target (F39); mặc định chỉ liệt kê")
     cu.add_argument("--config", required=True)
     cu.add_argument("--apply", action="store_true")
@@ -543,6 +576,8 @@ def main(argv=None):
             return cmd_brief(cfg, a.action, a.id, a.by)
         if a.cmd == "status":
             return cmd_status(cfg)
+        if a.cmd == "retest":
+            return cmd_retest(cfg, a.label)
         if a.cmd == "cleanup":
             return cmd_cleanup(cfg, a.apply)
         if a.cmd == "serve":
