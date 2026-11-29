@@ -1,6 +1,6 @@
 # F21. N session chạy song song
 
-Trạng thái: kiểm (L0; chưa đo trên lượt thật) · Mốc: W3, Khi rảnh 7 đêm 30/11 · Kiến trúc liên quan: `docs/arch/06-workflow.md` mục 1, `docs/arch/08-environment.md`
+Trạng thái: kiểm · Mốc: W3, Khi rảnh 7 đêm 30/11 · Kiến trúc liên quan: `docs/arch/06-workflow.md` mục 1, `docs/arch/08-environment.md`
 
 ## 1. Mục tiêu
 Dispatcher chạy tuần tự một session. `f35-l2` (109 unit, 23 session) mất 56 phút; lượt có Scanner và nhiều rule unit hơn còn lâu hơn. hệ thống đích có hàng trăm operation.
@@ -27,9 +27,10 @@ Dispatcher chạy tuần tự một session. `f35-l2` (109 unit, 23 session) m�
 ## 5. Kiểm thử
 - **30/11, L0** (0 token): 129/129 đạt. **Tiêu chí 1, 3 đạt.**
 
+- **30/11, lượt thật** `f36-mealie-skill` (`--parallel 2`, 101 unit, 22 session, 2,03 USD): khoảng 25 phút so với 56 phút của `f35-l2` tuần tự (109 unit, 23 session); không có lỗi do chạy chồng (không task hỏng, không lỗi API). Lượt Superset `f35-superset` cũng chạy `--parallel 2`. **Tiêu chí 2 đạt.**
+
 ## 6. Đánh giá theo phần
 
 ## 7. Còn mở
-- Lượt thật với N>1 (tiêu chí 2).
 - Verifier chỉ chạy khi rảnh: với N lớn, finding chờ tới cuối mới được xác minh.
 - Rate limit của relay khi nhiều session cùng gọi model.
