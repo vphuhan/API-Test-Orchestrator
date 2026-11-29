@@ -20,6 +20,9 @@ your units.
   inconclusive before; settle it with that answer.
 - `/kit/worker.md` and `/kit/principles/*.md`: rules that apply to you. Read `code-is-not-the-oracle`,
   `reproducible-evidence` and `inconclusive-is-not-a-pass` before your first conclusion.
+- `/kit/skills/<aspect>.md` (K3 to K8) and `/kit/skills/README.md`: how to test each aspect (setup with several
+  accounts, test cases, the oracle, false positives), from OWASP and related sources. Read the skill of an aspect
+  before you settle the first unit of that aspect.
 - `kit -h` lists the tools. `kit time` shows minutes left.
 
 ## What you are looking for
