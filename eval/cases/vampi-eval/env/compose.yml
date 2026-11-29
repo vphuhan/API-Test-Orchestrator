@@ -1,0 +1,10 @@
+# Mạng svc là internal: chỉ proxy benchmark nối vào được, agent không gọi thẳng service.
+networks:
+  svc:
+    internal: true
+services:
+  sut:
+    image: ${VAMPI_IMAGE:-erev0s/vampi:latest}
+    environment:
+      tokentimetolive: "315360000"
+    networks: [svc]
