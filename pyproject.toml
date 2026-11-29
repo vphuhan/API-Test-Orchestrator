@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qadept"
+version = "0.1.0"
+description = "Department API testing ảo: Analyst, Tester, Verifier, Reviewer trên một service có spec OpenAPI"
+requires-python = ">=3.11"
+dependencies = ["pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+qadept = "qadept.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["qadept*"]
+
+[tool.setuptools.package-data]
+qadept = ["**/*.md"]
