@@ -5,6 +5,9 @@ source: "OWASP-style vulnerable API VAmPI (erev0s/vampi, Docker Hub, kéo 30/11/
 version: "image erev0s/vampi:latest (kéo 30/11/2026); bản vá để đối chứng: cùng image với vulnerable=0 (docker-fixed/, tag vampi-fixed:local)"
 split: eval  # bench bảo mật cho đo skill theo aspect; không tune skill theo case này
 spec: openapi.json
+# Service tự phục vụ /openapi.json gồm cả /createdb (reset DB) và tên hàm Python; path dưới đây không có nên harness
+# dùng spec đã lọc trong agent_input.
+spec_path: /__use_local_spec__
 agent_input: agent_input
 env:
   compose: env/compose.yml
