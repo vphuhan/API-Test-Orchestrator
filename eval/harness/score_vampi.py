@@ -40,13 +40,14 @@ def main():
         cls = up.get(f["id"])
         hit = None
         for v in vulns:
-            if op in v["ops"] and (not v["fixed_in_safe"] or cls in (None, "fixed_upstream")):
+            # bản vá của VAmPI chặn bằng 404 nên `drift` (bước 2xx thành 404) là đã sửa, không phải route đổi
+            if op in v["ops"] and (not v["fixed_in_safe"] or cls in (None, "fixed_upstream", "drift")):
                 hit = v["id"]
         rows.append({"id": f["id"], "op": op, "upstream": cls, "vuln": hit})
         if hit:
             found.setdefault(hit, []).append(f["id"])
     out = {"run": a.run, "findings": len(rows), "upstream_checked": bool(up),
-           "fixed_on_safe": sum(1 for r in rows if r["upstream"] == "fixed_upstream"),
+           "fixed_on_safe": sum(1 for r in rows if r["upstream"] in ("fixed_upstream", "drift")),
            "vulns_found": sorted(found), "vulns_total": len(vulns),
            "findings_on_vuln": sum(1 for r in rows if r["vuln"])}
     (ROOT / "eval" / "private" / "vampi-eval" / f"score-{a.run}.json").write_text(
