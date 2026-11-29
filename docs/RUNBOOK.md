@@ -92,6 +92,7 @@ Mật khẩu và secret để dạng `{"env": "TÊN"}`, khai tên biến trong `
 Chép `targets/example/qadept.full.example.json` vào thư mục service. Quan trọng:
 - `workspace`: **dùng cùng workspace với lượt analyze** (`"ws"`) để Tester dùng lại area map, không tốn tiền Analyst lần nữa.
 - `areas`: chỉ các area đã chọn. Campaign chỉ làm trong các area này.
+- `aspects`: mẫu để `K3` (quyền), `K4` (cô lập Organization), `K5` (vòng đời), `K6` (quan hệ); rule unit `K7` (luật nghiệp vụ) do Analyst sinh từ tài liệu. Không bật `K1`, `K2` (hợp đồng, validation đầu vào): loại này chủ yếu ra lỗi 500 do đầu vào sai, để cho Scanner sau này, giao cho Tester tốn tiền mà ít giá trị với dev.
 - `target.upstream`: URL gateway; `target.base_path` nếu spec không ghi tiền tố của gateway.
 - `target.guard`:
   - `write_scope: "own"` (mặc định): chỉ được sửa, xóa object do department tạo trong lượt này. Giữ nguyên trên môi trường dùng chung.
