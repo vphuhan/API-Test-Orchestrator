@@ -7,40 +7,7 @@ Mỗi service (một repo) có **một department API testing**. Department có 
 
 ## 2. Thành phần
 
-```mermaid
-flowchart TB
-  subgraph Người
-    H([Yêu cầu, duyệt, đọc báo cáo])
-  end
-  subgraph Department["Department (một repo, một service)"]
-    TP[Manager · LLM]
-    PT[Analyst · LLM]
-    TS[Tester ×N · LLM]
-    RV[Reviewer · LLM]
-    DP[Dispatcher · code]
-    MQ[Scanner · code]
-    KC[Verifier · code]
-    MT[EnvOps · code]
-    BC[Reporter · code]
-    S[(Ledger · SQLite, sự kiện chỉ ghi nối)]
-  end
-  subgraph Ngoài["Hạ tầng"]
-    SB[Sandbox mỗi session · Claude Code headless · API key hoặc subscription]
-    PX[Proxy · host cho phép, giới hạn tốc độ, phân loại thao tác, object registry, traffic]
-    SVC[(Service đang test)]
-    SRC[(Repo của department · docs chung, chỉ đọc)]
-  end
-  H <--> TP
-  H <--> BC
-  DP <--> S
-  TP & PT & TS & RV -.session.-> SB
-  SB --> PX --> SVC
-  SB --> SRC
-  MQ & KC --> PX
-  MT <--> PX
-  DP --> TP & PT & TS & RV & MQ & KC
-  S --> BC
-```
+![Thành phần của một department](diagrams/components.svg)
 
 | Vai trò | Làm bằng | Tài liệu |
 | --- | --- | --- |
@@ -58,6 +25,9 @@ flowchart TB
 5. **Bốn autonomy level A đến D.** Mức là cấu hình có revision. Mức D chỉ dành cho việc có thể gây hại (`04-human-in-the-loop.md`).
 
 ## 4. Luồng
+
+![Hai luồng campaign](diagrams/campaigns.svg)
+
 **Campaign đầu trên một service:**
 1. Preflight.
 2. Dựng area và skeleton.
@@ -93,6 +63,9 @@ flowchart TB
 Cả bốn chỗ vá đã được ghi vào danh sách dựng (mục 7).
 
 ## 7. Thứ tự dựng mẫu thử
+
+![Lộ trình dựng mẫu thử](diagrams/roadmap.svg)
+
 | # | Việc | Ghi chú |
 | --- | --- | --- |
 | 1 | E0, E3a. Sửa bộ lọc `kit st-scan` để loại theo phân loại thao tác, không chỉ theo method. Viết phép đo tải của E3a thành bước preflight tự động | 0 token |
@@ -110,6 +83,7 @@ Cả bốn chỗ vá đã được ghi vào danh sách dựng (mục 7).
 | 13 | Đóng băng, rồi M1 đến M6 trên Mealie và Superset | Tốn token, hỏi anh từng phép đo |
 
 ## 8. Còn mở
+- Entry point cho dev (bản nháp, `12-entry-points.md`): dev gọi tay qua intake ra test brief, hoặc CI gọi theo MR; kiểm trên target branch (thường `develop`), sau khi code xong. Chưa có code.
 - Câu hỏi cho nhóm nền tảng hệ thống đích: có reset được không, giới hạn tốc độ thật, có ai dùng chung môi trường không.
 - Tiêu chí đo M1 đến M6 (`10-observability-eval.md` mục 5): anh chốt trước khi đo.
 - Các con số cần thí nghiệm: task size, model của tester, giá trị của knowledge, số tester song song (`11-experiments.md`). Số đo trên Mealie chỉ là mặc định khởi đầu. Trên dự án thật, department tự đo sức chịu tải ở preflight để đặt số worker của Scanner và giới hạn tốc độ của proxy (F02), và tự chỉnh task size theo chi phí thực tế (`11-experiments.md` mục 3).

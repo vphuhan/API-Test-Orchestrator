@@ -4,6 +4,10 @@
     python3 -m qadept run --config qadept.json                       # chạy tiếp campaign đang dở
     python3 -m qadept status --config qadept.json
     python3 -m qadept report --config qadept.json
+    python3 -m qadept preflight --config qadept.json                 # kiểm môi trường, 0 token (F30)
+    python3 -m qadept prepare-docs <thư mục xuất> <thư mục đích>     # HTML thành văn bản cho Analyst (F30)
+
+`mode`: `full` (mặc định) hoặc `analyze` (chỉ Analyst, không gọi service; F30).
 
 Cấu hình W0 là JSON (tập con của qadept.yaml). Đường dẫn tương đối tính từ thư mục của file cấu hình.
 """
@@ -20,12 +24,17 @@ from .ledger import Ledger
 from .planning import plan_skeleton
 from .planning import spec as specmod
 from .report import write_report
+from .report.analysis import write_analysis_report
+from .report.html import write_html_report
 from .sessions.runner import DockerSessionBackend, SandboxConfig
+from .verify.checks import QuoteIndex
 from .verify.verifier import Verifier
 
 PROMPTS = Path(__file__).resolve().parent / "roles" / "prompts"
 REQUIRED = ("department", "workspace", "spec", "sandbox")
 SANDBOX_REQUIRED = ("image", "network", "base_url", "input_dir", "kit_dir")
+ANALYZE_SANDBOX_REQUIRED = ("image", "input_dir", "kit_dir")
+MODES = ("full", "analyze")
 
 
 class ConfigError(ValueError):
@@ -38,8 +47,12 @@ def load_config(path):
         cfg = json.loads(path.read_text())
     except (OSError, ValueError) as e:
         raise ConfigError(f"không đọc được {path}: {e}")
-    miss = [k for k in REQUIRED if k not in cfg] + [f"sandbox.{k}" for k in SANDBOX_REQUIRED
-                                                   if k not in cfg.get("sandbox", {})]
+    mode = cfg.setdefault("mode", "full")
+    if mode not in MODES:
+        raise ConfigError(f"mode phải là một trong {MODES}, không phải {mode!r}")
+    # analyze mode không gọi service; có `target` (F31) thì qadept tự đặt network và base_url theo proxy
+    need = ANALYZE_SANDBOX_REQUIRED if mode == "analyze" or cfg.get("target") else SANDBOX_REQUIRED
+    miss = [k for k in REQUIRED if k not in cfg] + [f"sandbox.{k}" for k in need if k not in cfg.get("sandbox", {})]
     if miss:
         raise ConfigError(f"{path.name} thiếu: {', '.join(miss)}")
     base = path.parent
@@ -51,7 +64,47 @@ def load_config(path):
     for k in ("input_dir", "kit_dir", "repo_dir", "docs_dir"):
         if cfg["sandbox"].get(k):
             cfg["sandbox"][k] = p(cfg["sandbox"][k])
+    srcs = cfg.get("sources") or {}
+    for kind in ("repos", "docs"):
+        group = srcs.get(kind) or {}
+        if not isinstance(group, dict):
+            raise ConfigError(f"sources.{kind} phải là {{tên: thư mục}}")
+        for name in group:
+            if not name or "/" in name or name.startswith("."):
+                raise ConfigError(f"sources.{kind}: tên không hợp lệ {name!r}")
+        srcs[kind] = {k: p(v) for k, v in group.items()}
+    if srcs.get("repos") and cfg["sandbox"].get("repo_dir"):
+        raise ConfigError("dùng sources.repos hoặc sandbox.repo_dir, không dùng cả hai")
+    if srcs.get("docs") and cfg["sandbox"].get("docs_dir"):
+        raise ConfigError("dùng sources.docs hoặc sandbox.docs_dir, không dùng cả hai")
+    cfg["sources"] = srcs
+    t = cfg.get("target")
+    if t is not None:
+        if not isinstance(t, dict) or not str(t.get("upstream", "")).startswith(("http://", "https://")):
+            raise ConfigError("target.upstream phải là URL http(s)")
+        if t.get("accounts_file"):
+            t["accounts_file"] = p(os.path.expanduser(t["accounts_file"]))
+        if (cfg.get("environment") or {}).get("reset_cmd"):
+            raise ConfigError("target là môi trường không reset: bỏ environment.reset_cmd")
+        ws = (t.get("guard") or {}).get("write_scope", "own")
+        if ws not in ("own", "any"):
+            raise ConfigError("target.guard.write_scope phải là own hoặc any")
     return cfg
+
+
+def source_mounts(cfg):
+    """F30: mỗi nguồn trong `sources` mount chỉ đọc ở /work/repo/<tên> hoặc /work/docs/<tên>."""
+    srcs = cfg.get("sources") or {}
+    return ([(v, f"/work/repo/{k}") for k, v in (srcs.get("repos") or {}).items()]
+            + [(v, f"/work/docs/{k}") for k, v in (srcs.get("docs") or {}).items()])
+
+
+def analyst_roots(cfg, sb):
+    srcs = cfg.get("sources") or {}
+    roots = {"input": str(sb.input_dir)}
+    roots["repo"] = dict(srcs["repos"]) if srcs.get("repos") else (str(sb.repo_dir) if sb.repo_dir else None)
+    roots["docs"] = dict(srcs["docs"]) if srcs.get("docs") else (str(sb.docs_dir) if sb.docs_dir else None)
+    return {k: v for k, v in roots.items() if v}
 
 
 # ---- khóa workspace
@@ -88,6 +141,12 @@ def release_lock(lock):
 
 
 # ---- dựng các phần
+def _name_prefix(cfg):
+    """Tiền tố tên container theo workspace: hai campaign khác workspace chạy cùng lúc không xóa nhầm container."""
+    import hashlib
+    return "qa-" + hashlib.sha1(str(Path(cfg.get("workspace") or ".").resolve()).encode()).hexdigest()[:6]
+
+
 def sandbox_from(cfg, mode=None):
     sbc = dict(cfg["sandbox"])
     auth = cfg.get("auth") or {"mode": "none"}
@@ -95,13 +154,16 @@ def sandbox_from(cfg, mode=None):
     if auth.get("mode") == "env" and not names:
         raise ConfigError(f"auth.mode=env nhưng không có biến nào trong {auth.get('vars')} được đặt")
     return SandboxConfig(
-        image=sbc["image"], network=sbc["network"], base_url=sbc["base_url"], api_url=sbc.get("api_url"),
+        image=sbc["image"], network=sbc.get("network", "bridge"), base_url=sbc.get("base_url", ""),
+        api_url=sbc.get("api_url"),
         spec_name=sbc.get("spec_name", "openapi.json"), input_dir=Path(sbc["input_dir"]), kit_dir=Path(sbc["kit_dir"]),
         repo_dir=sbc.get("repo_dir") and Path(sbc["repo_dir"]), docs_dir=sbc.get("docs_dir") and Path(sbc["docs_dir"]),
         auth_args=[x for n in names for x in ("-e", n)], secrets=[os.environ[n] for n in names
                                                                  if not n.endswith("BASE_URL")],
         model=sbc.get("model", "claude-opus-5-5"), effort=sbc.get("effort", "high"), mode=mode or sbc.get("mode", "claude"),
-        prompt=(PROMPTS / "tester.md").read_text(), extra_env=sbc.get("extra_env") or {})
+        prompt=(PROMPTS / "tester.md").read_text(),
+        prompts={r: (PROMPTS / f"{r}.md").read_text() for r in ("tester", "reviewer", "analyst")},
+        extra_env=sbc.get("extra_env") or {}, name_prefix=_name_prefix(cfg), extra_mounts=source_mounts(cfg))
 
 
 def _campaign(led, goal):
@@ -126,6 +188,7 @@ def cmd_run(cfg, goal):
     lock = acquire_lock(ws)
     led = Ledger(ws / "ledger.db")
     tool = None
+    proxy = None
     d = None
 
     def stop(signum, _frame):
@@ -135,20 +198,49 @@ def cmd_run(cfg, goal):
     try:
         cid = _campaign(led, goal)
         plan = plan_skeleton(led, cfg["department"], specmod.load(cfg["spec"]), cfg.get("areas"),
-                             tuple(cfg.get("aspects", ("K3", "K5"))))
+                             tuple(cfg.get("aspects", ("K3", "K5"))), sizing=cfg.get("area_sizing", False))
         print(f"campaign {cid}: {plan['new_units']} unit mới, area {plan['areas']}", flush=True)
+        if cfg.get("target") and cfg["mode"] == "full":
+            from .proxy.launch import TargetProxy, write_agent_accounts
+            t = cfg["target"]
+            if t.get("accounts_file"):
+                write_agent_accounts(cfg["sandbox"]["input_dir"], t["accounts_file"])
+            proxy = TargetProxy(cfg, _name_prefix(cfg), cfg["sandbox"]["image"], ws).start()
+            cfg["sandbox"].update(network=proxy.net, base_url=proxy.base_url,
+                                  api_url=proxy.base_url + (t.get("base_path") or ""))
+            print(f"proxy {proxy.name}: {t['upstream']} (write_scope "
+                  f"{(t.get('guard') or {}).get('write_scope', 'own')})", flush=True)
         sb = sandbox_from(cfg)
+        analyze = cfg["mode"] == "analyze"
         env_cfg = cfg.get("environment") or {}
-        tool = ToolContainer(sb, ws / "tool", f"qa-tool-{cfg['department']}", env_cfg.get("reset_cmd")).start()
+        verifier = None
+        if not analyze:  # analyze mode không gọi service: không cần tool container và Verifier
+            tool = ToolContainer(sb, ws / "tool", f"qa-tool-{cfg['department']}", env_cfg.get("reset_cmd")).start()
+            verifier = Verifier(led, tool, cid, sources=QuoteIndex(sb.input_dir, sb.docs_dir, sb.repo_dir, cfg["spec"]),
+                                repo_dir=sb.repo_dir)
         b = cfg.get("budget") or {}
         d = Dispatcher(led, DockerSessionBackend(sb),
                        DispatchConfig(campaign=cid, workspace=ws, task_units=b.get("task_units", 8),
                                       task_budget=b.get("task", {"usd": 2.0, "minutes": 20}),
                                       hard_usd=b.get("hard_usd", 100.0), model=sb.model,
-                                      poll_seconds=b.get("poll_seconds", 5)),
-                       verifier=Verifier(led, tool, cid))
+                                      poll_seconds=b.get("poll_seconds", 5), review=cfg.get("review", True) and not analyze,
+                                      role_models=cfg.get("role_models") or {},
+                                      reopen_returned=cfg.get("reopen_returned", False),
+                                      analyst=cfg.get("analyst", False) or analyze, analyze_only=analyze,
+                                      areas=tuple(plan["areas"]) if cfg.get("areas") else None,
+                                      department=cfg["department"],
+                                      analyst_budget=b.get("analyst", {"usd": 2.0, "minutes": 15}),
+                                      analyst_roots=analyst_roots(cfg, sb),
+                                      review_budget=b.get("review", {"usd": 1.0, "minutes": 10}),
+                                      mounts=tuple((str(h), t) for h, t in ((sb.input_dir, "/work/input"),
+                                                                            (sb.repo_dir, "/work/repo"),
+                                                                            (sb.docs_dir, "/work/docs")) if h)),
+                       verifier=verifier)
         done = d.run()
-        rep = write_report(led, cid, ws / "reports" / f"{cid}.md")
+        rep = (write_analysis_report(led, cid, ws / "reports" / f"{cid}-analysis.md") if analyze
+               else write_report(led, cid, ws / "reports" / f"{cid}.md"))
+        if not analyze:
+            write_html_report(led, cid, ws / "reports" / f"{cid}.html")
         st = led.one("SELECT status FROM campaigns WHERE id = ?", (cid,))["status"]
         if st == "paused":
             print(f"campaign {cid} tạm dừng: {d._pause}; chạy lại `qadept run` khi model sẵn sàng", flush=True)
@@ -165,6 +257,8 @@ def cmd_run(cfg, goal):
     finally:
         if tool:
             tool.stop()
+        if proxy:
+            proxy.stop()
         led.close()
         release_lock(lock)
 
@@ -184,7 +278,12 @@ def cmd_status(cfg):
 def cmd_report(cfg, campaign=None):
     led = Ledger(Path(cfg["workspace"]) / "ledger.db")
     cid = campaign or led.one("SELECT id FROM campaigns ORDER BY started DESC")["id"]
-    print(write_report(led, cid, Path(cfg["workspace"]) / "reports" / f"{cid}.md"))
+    rdir = Path(cfg["workspace"]) / "reports"
+    if cfg.get("mode") == "analyze":
+        print(write_analysis_report(led, cid, rdir / f"{cid}-analysis.md"))
+    else:
+        print(write_report(led, cid, rdir / f"{cid}.md"))
+        print(write_html_report(led, cid, rdir / f"{cid}.html"))
     led.close()
     return 0
 
@@ -200,15 +299,29 @@ def main(argv=None):
     rp = sub.add_parser("report")
     rp.add_argument("--config", required=True)
     rp.add_argument("--campaign")
+    pf = sub.add_parser("preflight", help="kiểm môi trường và cấu hình, 0 token")
+    pf.add_argument("--config", required=True)
+    pd = sub.add_parser("prepare-docs", help="chuyển tài liệu xuất (HTML) thành văn bản cho Analyst")
+    pd.add_argument("src")
+    pd.add_argument("dest")
     a = ap.parse_args(argv)
     try:
+        if a.cmd == "prepare-docs":
+            from .sources import prepare_docs
+            n = prepare_docs(a.src, a.dest)
+            print(f"{a.dest}: html {n['html']}, văn bản {n['text']}, html đã có bản .md {n['html_has_md']}, "
+                  f"bỏ qua {n['skipped']}")
+            return 0
         cfg = load_config(a.config)
+        if a.cmd == "preflight":
+            from .preflight import check
+            return 0 if check(cfg)[0] else 1
         if a.cmd == "run":
             return cmd_run(cfg, a.new)
         if a.cmd == "status":
             return cmd_status(cfg)
         return cmd_report(cfg, a.campaign)
-    except (ConfigError, RuntimeError) as e:
+    except (ConfigError, RuntimeError, ValueError) as e:
         print(f"lỗi: {e}", file=sys.stderr)
         return 2
 

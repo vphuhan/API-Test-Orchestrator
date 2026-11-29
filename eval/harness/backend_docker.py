@@ -85,13 +85,18 @@ class DockerBackend:
     def _fetch_spec(self):
         """Chụp /openapi.json của service vào input (kit cần file cục bộ). Request đánh dấu nội bộ nên không vào traffic."""
         c = self.c
-        url = f"http://127.0.0.1:{c['proxy_port']}{c.get('base_path', '')}/{c['spec']}"
+        url = f"http://127.0.0.1:{c['proxy_port']}{env.spec_url_path(c)}"
         h = {"X-Bench-Internal": "1", **((c.get("accounts") or [{}])[0].get("headers") or {})}
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
                 (self.work / "input" / c["spec"]).write_bytes(r.read())
         except Exception as e:  # noqa: BLE001
-            env.log(f"không lấy được spec ({e!r}); agent tự gọi {c['spec']} hoặc dựng từ route trong source")
+            local = c["dir"] / c.get("agent_input", "agent_input") / c["spec"]
+            if local.exists():
+                shutil.copy(local, self.work / "input" / c["spec"])
+                env.log(f"không lấy được spec ({e!r}); dùng bản chụp trong agent_input")
+            else:
+                env.log(f"không lấy được spec ({e!r}); agent tự gọi {c['spec']} hoặc dựng từ route trong source")
 
     # ---- giao diện Backend của pipeline
     def sh(self, cmd, timeout=600):

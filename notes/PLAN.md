@@ -7,7 +7,7 @@ Mỗi tính năng có một tài liệu ở `docs/features/` (quy ước ở `CL
 **Trạng thái:** chưa làm · thiết kế · build · kiểm · xong · chặn (ghi lý do).
 **Token:** 0 (chỉ code và Docker) · nhỏ (dưới 5 USD, hỏi anh) · lớn (hỏi anh, kèm chi phí ước).
 
-Cập nhật lần cuối: 27/11/2026.
+Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 
 ## Mốc
 
@@ -16,7 +16,7 @@ Cập nhật lần cuối: 27/11/2026.
 | A | Kiến trúc nghiệp vụ và kỹ thuật | `docs/arch/` và `docs/tech/` được duyệt | chờ anh duyệt `docs/tech/` |
 | P | Chuẩn bị: quét an toàn | F01, F02 xong | kiểm (F01 xong, F02 đang kiểm lại sau khi đổi mục đích) |
 | W0 | Walking skeleton | Tiêu chí ở `tech/07` mục 2 | xong (27/11) |
-| W1 | Hiểu và kiểm (Analyst, Reviewer, mọi aspect) | `tech/07` mục 3 | chưa làm |
+| W1 | Hiểu và kiểm (Analyst, Reviewer, mọi aspect) | `tech/07` mục 3 | kiểm (F12, F14, F15, F16 xong; F13 kiểm; E1 chưa; tiêu chí "campaign 3 area đi hết quality funnel" đạt ở `w1-l2c`) |
 | W2 | Quét và rà | `tech/07` mục 3 | chưa làm |
 | W3 | Song song và môi trường | `tech/07` mục 3 | chưa làm |
 | W4 | Người và quản lý | `tech/07` mục 3 | chưa làm |
@@ -48,12 +48,13 @@ Cập nhật lần cuối: 27/11/2026.
 ### W1. Hiểu và kiểm
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
-| F12 | Area cho mọi operation; skeleton unit K1 đến K6 | 0 | chưa làm |
-| F13 | Analyst: area map, expectation mã ổn định, rule unit, basis, xếp hạng luật | nhỏ | chưa làm |
-| F14 | Verifier kiểm câu trích nguyên văn và tự chứa | 0 | chưa làm |
-| F15 | Reviewer theo lô: phân loại, độ tin, gộp tinh | nhỏ | chưa làm |
-| F16 | Chuyển case `superset-multi-eval` sang repo này; smoke 12/12 | 0 | chưa làm |
+| F12 | Area cho mọi operation; skeleton unit K1 đến K6 | 0 | xong (`docs/features/F12-areas-aspects.md`) |
+| F13 | Analyst: area map, expectation mã ổn định, rule unit, basis, xếp hạng luật | nhỏ | kiểm (bản tối thiểu, chưa basis và xếp hạng; `docs/features/F13-analyst.md`) |
+| F14 | Verifier kiểm lý do FAIL, câu trích nguyên văn, vị trí code; cổng nhận scenario | 0 | xong (`docs/features/F14-verifier-checks.md`) |
+| F15 | Reviewer theo lô: phân loại, độ tin, gộp tinh | nhỏ | xong (`docs/features/F15-reviewer.md`) |
+| F16 | Chuyển case `superset-multi-eval` sang repo này; smoke 12/12 | 0 | xong (`docs/features/F16-superset-case.md`) |
 | E1 | Thí nghiệm task size và chi phí area (`arch/11`) | lớn (khoảng 35 USD) | chưa làm |
+| F29 | Ranh giới area theo quan hệ resource; unit xuyên area (không chặn W1, cần trước khi sang hệ thống đích) | 0 rồi nhỏ | thiết kế (`docs/features/F29-cross-area.md`) |
 
 ### W2. Quét và rà
 | Mã | Tính năng | Token | Trạng thái |
@@ -67,6 +68,8 @@ Cập nhật lần cuối: 27/11/2026.
 | F19 | Proxy trong `qadept`: gắn session theo IP, rate limit, chặn system operation, object registry | 0 | chưa làm |
 | F20 | Data zone, dọn dẹp, health, circuit breaker | 0 | chưa làm |
 | F21 | N session song song | nhỏ | chưa làm |
+| F31 | Proxy cho target thật: tài khoản ngoài tầm agent, làm mới token, write scope `own`, chặn system operation, giới hạn tốc độ (một phần F19, làm sớm cho bàn giao) | 0 | kiểm (L0, L1 đạt; L2 Mealie qua proxy đạt, 9 finding verified; chưa chạy trên hệ thống đích; `docs/features/F31-target-proxy.md`) |
+| F32 | Campaign report dễ đọc: bước tái hiện từ scenario và lần chạy lại, bản HTML tự chứa, Markdown dạng bug ticket có lệnh curl | 0 | kiểm (L0 đạt, sinh lại 3 lượt cũ; `docs/features/F32-report-html.md`) |
 | E2, E3b | Thí nghiệm model, knowledge, song song (`arch/11`) | lớn (khoảng 55 USD) | chưa làm |
 
 ### W4. Người và quản lý
@@ -75,6 +78,12 @@ Cập nhật lần cuối: 27/11/2026.
 | F22 | Manager: kế hoạch campaign, budget checkpoint, escalation | nhỏ | chưa làm |
 | F23 | Inbox, human queue, autonomy level theo cấu hình, lệnh `queue` và `decide` | 0 | chưa làm |
 | F24 | Progress report, coverage ledger, cost ledger | 0 | chưa làm |
+
+**Nháp cho F22 (anh nêu 29/11, chưa thiết kế):** test plan theo yêu cầu người dùng, thay cho plan do code lập.
+- Hiện tại: code sinh unit theo khuôn, Dispatcher lấy việc theo role rồi id; `priority` từ risk của Analyst chỉ có tác dụng trong area; budget chỉ có trần mỗi task và trần campaign.
+- Muốn: một bước LLM đọc yêu cầu (ví dụ "test kỹ thanh toán trước release"), danh sách area, risk của Analyst, ticket Jira gần đây; viết test plan gồm area nào, thứ tự, budget mỗi area, aspect cần dồn, phần bỏ qua kèm lý do.
+- Người duyệt plan trước khi tốn token (mức C); Dispatcher xếp việc và chia budget theo plan (ghi `areas.risk`, `areas.budget_share`, đã có cột).
+- Bản nhẹ có thể làm sớm: `--goal` đưa vào task Analyst, một session Planner cuối analyze mode viết `test-plan.md`.
 
 ### W5. Bản mới
 | Mã | Tính năng | Token | Trạng thái |
@@ -86,7 +95,8 @@ Cập nhật lần cuối: 27/11/2026.
 | --- | --- | --- | --- |
 | F26 | `qadept.yaml`, preflight đầy đủ, `qadept init` (`tech/05`) | 0 | chưa làm |
 | F27 | Xác thực bằng subscription, phép thử mức lộ bí mật | nhỏ | chưa làm |
-| F28 | Diagnostic bundle, hướng dẫn cho bên nhận | 0 | chưa làm |
+| F28 | Diagnostic bundle, hướng dẫn cho bên nhận | 0 | chưa làm (đã có `docs/RUNBOOK.md` từ F30) |
+| F30 | Analyze mode, nhiều nguồn, `preflight`, `prepare-docs`, analysis report, RUNBOOK (bản rút gọn của W6 cho bàn giao 30/11) | nhỏ | kiểm (`docs/features/F30-analyze-handover.md`) |
 
 ### W7. Đo
 | Mã | Việc | Token | Trạng thái |
@@ -94,8 +104,10 @@ Cập nhật lần cuối: 27/11/2026.
 | M1 đến M6 | Theo `arch/10` mục 5, chốt tiêu chí với anh trước | lớn | chưa làm |
 
 ## Việc tiếp theo
-1. Commit W0.
-2. W1 (`tech/07` mục 3). Ưu tiên đầu: F14 (Verifier kiểm lý do FAIL và tính tự chứa; lỗ hổng ở `docs/features/F09-verifier.md` mục 7), rồi F12, F13, F15, F16.
-3. Prompt Tester: nhấn mạnh test tái hiện phải tự dựng object (`docs/features/F08-tester-prompt.md` mục 6).
-4. F02: chạy lại L1 với dừng sớm.
-5. Xác thực model: relay đang hết hạn mức (429) và không còn opus; lượt L2 của W0 dùng subscription của anh với Haiku.
+0. Bàn giao 30/11 (F30, F31): người nhận chạy analyze mode trên hệ thống đích theo `docs/RUNBOOK.md`, anh chọn 2 đến 3 area, chạy full mode qua proxy trên môi trường test.
+1. Anh xem branch `explore/w1-quality-2811` (chưa commit) rồi quyết commit, merge.
+2. Chấm mù đã chạy 29/11 (F15 mục 5): 4/63 finding khớp lỗi cài sẵn, độ chính xác của accept chưa đo được vì area đã chạy ít lỗi cài sẵn. Chạy test trên Mealie v3.31.0: 18/47 accept đã được upstream sửa (cận dưới 38%). Tiếp: xem mẫu 29 accept FAIL trên cả hai bản.
+3. F13: basis, xếp hạng luật; tách "Verifier trả về oan" (chạy lại bằng Verifier mới) khỏi "Reviewer trả về" (Tester làm lại).
+4. E1, E2 đầy đủ (`arch/11`), sau khi có Analyst.
+5. F02: chạy lại L1 với dừng sớm.
+6. Xác thực model: relay đã hoạt động lại ngày 28/11 (Haiku, Sonnet, Opus 5.5 đều trả 200).

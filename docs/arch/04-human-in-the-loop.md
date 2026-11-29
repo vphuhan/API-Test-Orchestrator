@@ -4,6 +4,9 @@ Bước 4 của kế hoạch kiến trúc. Tài liệu quy định chỗ ngườ
 
 ## 1. Bốn autonomy level
 
+![Bốn autonomy level](diagrams/autonomy.svg)
+
+
 | Mức | Tên | Department làm gì | Người làm gì |
 | --- | --- | --- | --- |
 | A | Tự quyết | Làm, ghi vào ledger | Không cần biết |

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .h{font-size:15px;font-weight:600;fill:#0F172A}
+      .s{font-size:12px;fill:#475569}
+      .r{font-size:12.5px;fill:#1E293B}
+      .g{font-size:12px;font-weight:700;letter-spacing:.08em}
+      .lbl{font-size:12px;fill:#334155;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+      .ln{stroke:#64748B;stroke-width:1.6;fill:none}
+      .cell{font-size:12.5px;font-weight:600}
+    </style>
+  </defs>
+  <rect width="1280" height="700" fill="#FFFFFF"/>
+
+  <!-- Sandbox -->
+  <rect x="24" y="24" width="326" height="392" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="44" y="48" class="g" fill="#334155">SANDBOX · MỖI SESSION MỘT CONTAINER</text>
+  <text x="44" y="66" class="s">Repo chỉ đọc · mạng chỉ tới proxy và model</text>
+
+  <rect x="44" y="84" width="286" height="70" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.2"/>
+  <text x="60" y="112" class="h">Tester 1</text>
+  <text x="60" y="134" class="s">Data zone A: tiền tố tên, tài khoản riêng</text>
+  <rect x="44" y="166" width="286" height="70" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.2"/>
+  <text x="60" y="194" class="h">Tester 2</text>
+  <text x="60" y="216" class="s">Data zone B</text>
+  <rect x="44" y="248" width="286" height="70" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.2"/>
+  <text x="60" y="276" class="h">Tester N</text>
+  <text x="60" y="298" class="s">N mặc định 3, hạ khi độ trễ tăng</text>
+  <rect x="44" y="330" width="286" height="70" rx="10" fill="#ECFDF5" stroke="#34D399" stroke-width="1.2"/>
+  <text x="60" y="358" class="h">Scanner</text>
+  <text x="60" y="380" class="s">Số worker đặt theo phép đo tải</text>
+
+  <path d="M330,119 H417 M330,201 H417 M330,283 H417 M330,365 H417" class="ln"/>
+  <path d="M330,119 H417" class="ln" marker-end="url(#arr)"/>
+  <path d="M330,201 H417" class="ln" marker-end="url(#arr)"/>
+  <path d="M330,283 H417" class="ln" marker-end="url(#arr)"/>
+  <path d="M330,365 H417" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Proxy -->
+  <rect x="420" y="84" width="380" height="316" rx="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="440" y="114" class="h">Proxy</text>
+  <text x="440" y="132" class="s">Điểm thực thi chung cho mọi session</text>
+  <g>
+    <circle cx="450" cy="176" r="8" fill="#0F172A"/><text x="450" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text>
+    <text x="468" y="180" class="r">Chặn host ngoài danh sách</text>
+    <circle cx="450" cy="220" r="8" fill="#0F172A"/><text x="450" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text>
+    <text x="468" y="224" class="r">Gắn mã session cho từng request</text>
+    <circle cx="450" cy="264" r="8" fill="#0F172A"/><text x="450" y="268" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text>
+    <text x="468" y="268" class="r">Giới hạn tốc độ theo session và tổng</text>
+    <circle cx="450" cy="308" r="8" fill="#0F172A"/><text x="450" y="312" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text>
+    <text x="468" y="312" class="r">Chặn thao tác theo loại (bảng dưới)</text>
+    <circle cx="450" cy="352" r="8" fill="#0F172A"/><text x="450" y="356" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text>
+    <text x="468" y="356" class="r">Ghi traffic và object registry</text>
+  </g>
+
+  <!-- EnvOps -->
+  <rect x="900" y="84" width="340" height="102" rx="10" fill="#ECFDF5" stroke="#34D399" stroke-width="1.2"/>
+  <text x="920" y="110" class="h">EnvOps</text>
+  <text x="920" y="132" class="s">Gọi health theo chu kỳ, đo độ trễ</text>
+  <text x="920" y="150" class="s">Circuit breaker: mở khi 3 timeout liên tiếp</text>
+  <text x="920" y="168" class="s">hoặc 5xx vượt ngưỡng; thử lại sau 30 giây</text>
+
+  <!-- Service -->
+  <path d="M900,234 a90,12 0 0,0 180,0 a90,12 0 0,0 -180,0 v58 a90,12 0 0,0 180,0 v-58" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+  <text x="990" y="270" text-anchor="middle" class="h">Service</text>
+  <text x="990" y="288" text-anchor="middle" class="s">đang test</text>
+
+  <!-- Object registry -->
+  <path d="M900,340 a90,12 0 0,0 180,0 a90,12 0 0,0 -180,0 v48 a90,12 0 0,0 180,0 v-48" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="990" y="372" text-anchor="middle" class="h">Traffic</text>
+  <text x="990" y="390" text-anchor="middle" class="s">và object registry</text>
+  <text x="1100" y="354" class="s">Căn cứ dọn dữ liệu</text>
+  <text x="1100" y="370" class="s">và chặn tester sửa</text>
+  <text x="1100" y="386" class="s">object của người khác</text>
+
+  <path d="M800,134 H897" class="ln" marker-end="url(#arr)"/>
+  <text x="848" y="126" text-anchor="middle" class="lbl">độ trễ, timeout</text>
+  <path d="M800,262 H897" class="ln" marker-end="url(#arr)"/>
+  <text x="848" y="254" text-anchor="middle" class="lbl">request hợp lệ</text>
+  <path d="M800,364 H897" class="ln" marker-end="url(#arr)"/>
+  <text x="848" y="356" text-anchor="middle" class="lbl">ghi</text>
+  <path d="M990,188 V219" class="ln" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="998" y="208" class="lbl">health</text>
+
+  <!-- Bảng phân loại thao tác -->
+  <text x="40" y="462"><tspan class="g" fill="#0F172A">PHÂN LOẠI THAO TÁC</tspan><tspan class="s" dx="8">Analyst đề xuất, bên nhận cấu hình, proxy thực thi</tspan></text>
+
+  <rect x="40" y="478" width="1200" height="38" rx="8" fill="#F1F5F9"/>
+  <text x="56" y="502" font-size="12" font-weight="700" fill="#334155">Loại thao tác</text>
+  <text x="396" y="502" font-size="12" font-weight="700" fill="#334155">Có reset (Mealie, Superset trong eval)</text>
+  <text x="826" y="502" font-size="12" font-weight="700" fill="#334155">Không reset (có thể là hệ thống đích dev, stg)</text>
+
+  <g>
+    <text x="56" y="538" class="h" style="font-size:14px">Đọc</text>
+    <text x="56" y="555" class="s">GET không tác dụng phụ</text>
+    <rect x="384" y="522" width="418" height="40" rx="8" fill="#ECFDF5"/>
+    <text x="400" y="547" class="cell" fill="#047857">Tự do</text>
+    <rect x="814" y="522" width="426" height="40" rx="8" fill="#ECFDF5"/>
+    <text x="830" y="547" class="cell" fill="#047857">Tự do</text>
+
+    <text x="56" y="588" class="h" style="font-size:14px">Ghi trong vùng department</text>
+    <text x="56" y="605" class="s">Tạo, sửa, xóa object do department tạo</text>
+    <rect x="384" y="572" width="418" height="40" rx="8" fill="#ECFDF5"/>
+    <text x="400" y="597" class="cell" fill="#047857">Tự do</text>
+    <rect x="814" y="572" width="426" height="40" rx="8" fill="#FFFBEB"/>
+    <text x="830" y="597" class="cell" fill="#B45309">Chỉ trên object trong data zone của tester</text>
+
+    <text x="56" y="638" class="h" style="font-size:14px">Toàn hệ thống</text>
+    <text x="56" y="655" class="s">Sao lưu, khôi phục, nhập hàng loạt, đổi cấu hình</text>
+    <rect x="384" y="622" width="418" height="40" rx="8" fill="#FFFBEB"/>
+    <text x="400" y="647" class="cell" fill="#B45309">Task độc quyền: dừng tester khác, reset sau khi xong</text>
+    <rect x="814" y="622" width="426" height="40" rx="8" fill="#FEF2F2"/>
+    <text x="830" y="647" class="cell" fill="#B91C1C">Chặn (mức D)</text>
+  </g>
+</svg>

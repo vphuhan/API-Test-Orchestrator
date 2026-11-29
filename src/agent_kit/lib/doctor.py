@@ -20,6 +20,35 @@ def probe_ops(spec):
     return ops
 
 
+PROBES = 5
+
+
+def _status(url, path, acc):
+    try:
+        return session("doctor", account_headers(acc["name"])).get(url + path, timeout=10).status_code
+    except Exception as e:  # noqa: BLE001
+        return f"lỗi {type(e).__name__}"
+
+
+def _ok(v):
+    return isinstance(v, int) and v < 300
+
+
+def _pick_probe(url, candidates, accs):
+    """Thử các ứng viên; chọn cái có nhiều tài khoản đọc được (2xx) nhất, hòa thì theo thứ tự ưu tiên. Trả (path,
+    {tài khoản: status}, {tài khoản: có đọc được ở ứng viên nào không})."""
+    table = []
+    for path in candidates:
+        table.append((path, {a["name"]: _status(url, path, a) for a in accs}))
+        if accs and all(_ok(v) for v in table[-1][1].values()):
+            break  # mọi tài khoản đọc được: đủ
+    if not table:
+        return "/", {}, {}
+    best = max(table, key=lambda t: (sum(_ok(v) for v in t[1].values()), -table.index(t)))
+    any_ok = {a["name"]: any(_ok(t[1].get(a["name"])) for t in table) for a in accs}
+    return best[0], best[1], any_ok
+
+
 def run(_a=None):
     lines, bad = [], []
     url = base_url()
@@ -47,16 +76,22 @@ def run(_a=None):
             lines.append("- không xác thực bị chặn: test `deny` theo xác thực có ý nghĩa")
         elif anon < 300:
             lines.append("- không xác thực vẫn 2xx ở operation dò: operation này công khai hoặc xác thực hỏng")
-        for acc in accounts():
-            try:
-                rr = session("doctor", account_headers(acc["name"])).get(url + ops[0], timeout=10)
-                st = rr.status_code
-            except Exception as e:  # noqa: BLE001
-                st = f"lỗi {type(e).__name__}"
+        accs = accounts()
+        hinted = [o for o in ops if PROBE_HINT.search(o)]
+        cands = hinted[:3] + [o for o in ops if o not in hinted][:PROBES]  # path "người dùng hiện tại", rồi path ngắn khác
+        probe, statuses, any_ok = _pick_probe(url, cands, accs)
+        if probe != ops[0]:
+            lines.append(f"- GET {ops[0]} không tài khoản nào đọc được (service có thể không nhận cách xác thực này ở "
+                         f"path đó); dò bằng GET {probe}")
+        for acc in accs:
+            st = statuses.get(acc["name"])
             role = f" ({acc['role']})" if acc.get("role") else ""
-            lines.append(f"- tài khoản {acc['name']}{role}: {st} ở GET {ops[0]}")
-            if st in (401, 403):
+            lines.append(f"- tài khoản {acc['name']}{role}: {st} ở GET {probe}")
+            # 401: không xác thực được. 403 ở chỗ này nhưng đọc được chỗ khác: bị cấm theo vai trò, không phải mất đăng nhập
+            if st == 401 or (st == 403 and not any_ok.get(acc["name"])):
                 bad.append(f"tài khoản {acc['name']} bị {st}: có thể mất đăng nhập, xem _harness-events.log")
+            elif st == 403:
+                lines.append(f"  (tài khoản {acc['name']} bị cấm ở operation dò nhưng đọc được operation khác: quyền theo vai trò)")
     ev = OUT / "_harness-events.log"
     if ev.exists() and ev.read_text(errors="replace").strip():
         lines.append("- sự kiện harness gần nhất: " + ev.read_text(errors="replace").strip().splitlines()[-1][:200])

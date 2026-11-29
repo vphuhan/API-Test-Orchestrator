@@ -38,6 +38,12 @@ def load_case(cid):
     return c
 
 
+def spec_url_path(c):
+    """Path để chụp spec qua proxy: `spec_path` của case nếu có (service phục vụ spec ở path riêng), ngược lại
+    `<base_path>/<spec>`."""
+    return c.get("spec_path") or f"{c.get('base_path', '')}/{c['spec']}"
+
+
 def log(msg):
     tag = threading.current_thread().name
     tag = "" if tag == "MainThread" else f" {tag}"

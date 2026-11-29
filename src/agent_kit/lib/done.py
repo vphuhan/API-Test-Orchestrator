@@ -66,12 +66,24 @@ def check_decisions():
     return out
 
 
+def _test_file(ref):
+    """Tham chiếu test của finding: `<tên>`, `test:<tên>` hoặc `scenario:<tên>`. Trả (loại, đường dẫn) khi file có,
+    ngược lại (None, None). Scenario là test tái hiện hợp lệ: nó tự dựng tiền đề nên chạy lại được (F14)."""
+    if not ref:
+        return None, None
+    kind, _, name = ref.partition(":") if ref.startswith(("test:", "scenario:")) else ("", "", ref)
+    for k, sub in (("test", "tests"), ("scenario", "scenarios")):
+        if kind in ("", k) and (OUT / sub / f"{name}.json").exists():
+            return k, OUT / sub / f"{name}.json"
+    return None, None
+
+
 def check_findings():
     import findings
     out = []
     for r in findings.load():
-        if not r.get("test") or not (OUT / "tests" / f"{r['test']}.json").exists():
-            out.append(f"{r['id']}: chưa có test tái hiện chạy lại được (--test <tên kit test>)")
+        if _test_file(r.get("test"))[0] is None:
+            out.append(f"{r['id']}: chưa có test tái hiện chạy lại được (--test <tên kit test hoặc kit scenario>)")
         elif not r.get("verified") and not r.get("note"):
             out.append(f"{r['id']}: chưa xác minh; chạy lại test rồi `kit finding update {r['id']} --verified`, hoặc ghi --note vì sao chưa")
     return out
@@ -106,9 +118,10 @@ def check_replayable():
     last = _last_results()
     out = []
     for r in rows:
-        name = r["test"]
-        kind, path = (("test", OUT / "tests" / f"{name}.json") if (OUT / "tests" / f"{name}.json").exists()
-                      else ("scenario", OUT / "scenarios" / f"{name}.json"))
+        kind, path = _test_file(r["test"])
+        if kind is None:
+            continue  # check_findings đã báo thiếu file
+        name = path.stem
         try:
             spec = json.loads(path.read_text())
         except (OSError, ValueError):

@@ -33,10 +33,16 @@ def prepare_input(c, d):
     shutil.copy(c["dir"] / c.get("agent_input", "agent_input") / "service.md", d / "service.md")
     env.neutralize_input(d, c)
     (d / "accounts.json").write_text(json.dumps(c.get("accounts", []), ensure_ascii=False, indent=2))
-    url = f"http://127.0.0.1:{c['proxy_port']}{c.get('base_path', '')}/{c['spec']}"
+    url = f"http://127.0.0.1:{c['proxy_port']}{env.spec_url_path(c)}"
     h = {"X-Bench-Internal": "1", **((c.get("accounts") or [{}])[0].get("headers") or {})}
-    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
-        (d / c["spec"]).write_bytes(r.read())
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
+            (d / c["spec"]).write_bytes(r.read())
+    except OSError:
+        local = c["dir"] / c.get("agent_input", "agent_input") / c["spec"]
+        if not local.exists():
+            raise
+        shutil.copy(local, d / c["spec"])  # service không phục vụ spec ở path đó: dùng bản chụp của case
 
 
 def main():
@@ -51,6 +57,15 @@ def main():
                          "`claude-subscription-token` (tạo bằng `claude setup-token`)")
     ap.add_argument("--fake-delay", type=float, default=0)
     ap.add_argument("--model", default="claude-opus-5-5")
+    ap.add_argument("--review-model", help="model của Reviewer (F15); mặc định dùng --model")
+    ap.add_argument("--no-review", action="store_true")
+    ap.add_argument("--rework", action="store_true", help="finding bị trả về: unit về Tester một lần")
+    ap.add_argument("--review-usd", type=float, default=1.0)
+    ap.add_argument("--analyst", action="store_true", help="F13: Analyst lập area map trước Tester")
+    ap.add_argument("--analyst-model", help="model của Analyst; mặc định dùng --model")
+    ap.add_argument("--analyst-usd", type=float, default=2.0)
+    ap.add_argument("--aspects", default="K3,K5", help="aspect sinh skeleton unit (F12), ví dụ K2,K3,K4,K5,K6")
+    ap.add_argument("--sizing", action="store_true", help="gộp hoặc tách area cho vừa 5 đến 15 operation (F12)")
     ap.add_argument("--task-usd", type=float, default=3.0)
     ap.add_argument("--task-minutes", type=float, default=20)
     ap.add_argument("--hard-usd", type=float, default=5.0)
@@ -80,6 +95,9 @@ def main():
             auth = {"mode": "env", "vars": ["CLAUDE_CODE_OAUTH_TOKEN"]}
         elif a.mode == "claude":
             r = claude_local.relay(a.model)
+            for m in (a.review_model, a.analyst_model):
+                if r and m:
+                    claude_local.relay_check(r, m)
             if r:
                 os.environ.update(r)
                 auth = {"mode": "env", "vars": list(claude_local.RELAY_VARS)}
@@ -87,17 +105,20 @@ def main():
                 auth = {"mode": "env", "vars": list(claude_local.AUTH_VARS)}
         cfg = {
             "department": c["id"], "workspace": "ws", "spec": f"input/{c['spec']}", "areas": a.areas.split(","),
-            "aspects": ["K3", "K5"],
+            "aspects": a.aspects.split(","), "area_sizing": a.sizing,
             "sandbox": {"image": backend_docker.AGENT_IMAGE, "network": c["edge_net"],
                         "base_url": f"http://{env.TARGET_HOST}:8000",
                         "api_url": f"http://{env.TARGET_HOST}:8000{c.get('base_path', '')}", "spec_name": c["spec"],
                         "input_dir": "input", "kit_dir": str(ROOT / "src" / "agent_kit"),
                         "repo_dir": str(c["dir"] / "source"), "mode": a.mode, "model": a.model, "effort": "high",
                         "extra_env": {"QA_FAKE_DELAY": str(a.fake_delay)} if a.fake_delay else {}},
-            "auth": auth,
+            "auth": auth, "review": not a.no_review,
+            "role_models": {k: v for k, v in (("reviewer", a.review_model), ("analyst", a.analyst_model)) if v},
+            "analyst": a.analyst, "reopen_returned": a.rework,
             "environment": {"reset_cmd": f"{sys.executable} {HERE / 'reset_case.py'} --case {a.case}"},
             "budget": {"task": {"usd": a.task_usd, "minutes": a.task_minutes}, "hard_usd": a.hard_usd,
-                       "task_units": 8, "poll_seconds": 2},
+                       "task_units": 8, "poll_seconds": 2, "review": {"usd": a.review_usd, "minutes": 10},
+                       "analyst": {"usd": a.analyst_usd, "minutes": 15}},
         }
         (run_dir / "qadept.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1))
         from qadept.cli import main as qmain

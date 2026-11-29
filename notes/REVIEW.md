@@ -28,4 +28,5 @@
 - **Lộ đáp án:** `eval/cases/*/env/overlay-fixed` chứa code đã vá, và `env/fixture_build.py` có ghi chú tiền đề lỗi. Phải đảm bảo runner không mount thư mục `env` cho agent.
 - **Lỗi upstream quen thuộc:** 32 lỗi là commit sửa lỗi thật của Mealie, model có thể đã thấy trong dữ liệu huấn luyện. Cần nghĩ cách đối chứng (ví dụ so điều kiện A và B cùng model).
 - **Một case, một lượt:** mốc cũ chỉ 1 lượt, chưa đóng băng, dao động lớn. Kết luận B hơn A cần lặp.
+- **Lỗi xuyên area (thêm 29/11):** mỗi session chỉ thấy area của mình, nên lỗi ở quan hệ giữa hai area không có unit. Cách tách hiện tại cắt theo thứ tự path nên làm vấn đề nặng hơn trên hệ thống đích. Phương án ở `docs/features/F29-cross-area.md`.
 - **Token:** theo quy tắc cũ, em chỉ chạy lượt nhỏ và hỏi anh trước lượt đo lớn.

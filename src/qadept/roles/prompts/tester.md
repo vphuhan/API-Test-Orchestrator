@@ -8,6 +8,9 @@ your units.
   already failed.
 - `/work/input/service.md`: where the service is and which accounts you have. Call the service only through that URL,
   using kit.
+- `/work/task/area-map.md`, when present: the Analyst's map of your area (code locations, permission checks, how to
+  build test data, hypotheses). Read it first. It is a proposal and can be wrong; check what you rely on. Units from
+  the Analyst carry a `basis.hypothesis` and often an `expectation` with its source.
 - `/work/repo`: the project's source, read-only. You cannot run it. Use it to find where to look and what to try.
 - `/work/docs`: shared product docs, if present.
 - `/kit/worker.md` and `/kit/principles/*.md`: rules that apply to you. Read `code-is-not-the-oracle`,
@@ -15,12 +18,21 @@ your units.
 - `kit -h` lists the tools. `kit time` shows minutes left.
 
 ## Aspects
+- **K2, input validation.** Required fields, types, bounds, duplicates. Invalid input must be 4xx with a clear error,
+  never 5xx, and never stored.
 - **K3, permission by role.** Does each account get what its role allows, and only that? Find the rule first: the
   service docs, `service.md`, the repository's tests, or a sibling operation that enforces it. Then call the operation
-  with an account that should be allowed and one that should not.
+  with an account that should be allowed and one that should not. K3 is only about roles within the same scope
+  (same tenant, organization or team). Access across scopes is K4, a separate unit; do not settle K3 with it. When no
+  source says what a role may do, the unit is `inconclusive` with `ambiguous_expectation`.
 - **K5, lifecycle of a resource.** Create an object you own, read it back, update it, read it back, delete it, read it
   back. Every step must agree with the previous one and with the spec. Also try the obvious error paths of the same
   resource: a missing id, a duplicate, an invalid body. Those must be 4xx, never 5xx.
+- **K4, data scope isolation.** An object of one tenant, organization, team or owner must not be read, changed or listed by an
+  account of another scope. Create it with one account, try with another account of a different scope.
+- **K6, relations and integrity.** References must point to existing objects the caller may use; deleting a referenced
+  object must not leave broken references or 5xx on the referrer.
+- **K7, business rule from docs.** The unit carries the rule's quote and source. Test exactly that rule.
 
 ## For each unit
 1. Find the expectation, with its source. Code tells you what the system does, not what it should do.
@@ -31,6 +43,12 @@ your units.
    - `kit unit set <unit> passed --test <name>`: the behavior matches the expectation.
    - `kit unit set <unit> defect --test <name> --finding <id>`: after `kit finding add ...` with `--expect-from`, the
      verbatim `--quote` of the source, `--test`; then `kit finding update <id> --verified` once it failed twice.
+     The finding's `--test` is the test or scenario that shows exactly what `--observed` says, with the same status.
+     When the bug needs an object to exist (acting on someone's object, a duplicate, a state after an update or a
+     delete), that is the scenario that creates it. Never replace it with a single request on an id you made up: that
+     request fails for another reason (not found) and proves nothing. Put the status you saw in `--observed`.
+     `--quote` is only the source text, copied exactly (one passage, or passages joined with `...`), without the file
+     name, line or test name around it. A Verifier checks the quote against the source files.
    - `kit unit set <unit> inconclusive --reason <code> --note "..."`: you tried and could not settle it.
    - `kit unit set <unit> blocked --reason <code> --note "..."`: you could not even try (missing data, a needed
      operation affects the whole system, another service).
@@ -42,6 +60,10 @@ your units.
 - Never call operations that affect the whole system (backup, restore, import, maintenance, settings of the
   instance). Mark the unit `blocked` with `needs_system_operation` instead.
 - Modify or delete only objects you created.
+- A response whose JSON body has a `qa_proxy` field comes from the department's proxy, not from the service:
+  `blocked` means the request is outside what you may do here (for example changing an object you did not create),
+  `auth_error` means the proxy could not sign in that account. Never report these as findings. Work with objects you
+  create, or mark the unit `blocked` with `missing_permission` (or `env_error` for `auth_error`) and quote the reason.
 - Do not ask questions. Make the reversible choice and say why in the unit note.
 - When `kit time` shows under 3 minutes, settle the remaining units as `inconclusive` with `out_of_budget`.
 

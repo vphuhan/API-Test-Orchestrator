@@ -35,25 +35,7 @@ Một **work unit** là cặp (subject, aspect), có thể gắn thêm một exp
 
 ## 2. Trạng thái của work unit
 
-```mermaid
-stateDiagram-v2
-  [*] --> new
-  new --> ready: đủ tiền đề
-  new --> waiting: thiếu dữ liệu, quyền
-  waiting --> ready
-  ready --> in_progress: Dispatcher cấp lease
-  in_progress --> ready: hết lease, lỗi session
-  in_progress --> passed
-  in_progress --> defect
-  in_progress --> inconclusive
-  in_progress --> blocked
-  ready --> dropped: Manager hoặc người quyết, có lý do
-  passed --> stale: basis đổi (bước 7)
-  defect --> stale
-  inconclusive --> ready: thử lại có giới hạn
-  blocked --> ready: hết lý do chặn
-  stale --> ready
-```
+![Vòng đời trạng thái của work unit](diagrams/unit-states.svg)
 
 Ý nghĩa các kết luận:
 - **passed:** có test chạy lại được và PASS.

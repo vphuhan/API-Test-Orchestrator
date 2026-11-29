@@ -10,3 +10,6 @@ eval/cases/*/source/
 .claude/settings.local.json
 # khóa ký JWT của service thử trong case (fixture cục bộ): không đưa vào repo
 eval/cases/*/env/secret
+
+# workspace của qadept khi chạy trên target thật (ledger, session, report)
+targets/*/*/ws/

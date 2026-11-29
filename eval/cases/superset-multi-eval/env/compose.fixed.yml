@@ -1,0 +1,45 @@
+# Build đã vá (kiểm hai chiều): như compose.yml, thêm các file đã áp mọi fix patch, mount đè từng file vào /app/superset.
+# Mạng svc là internal: chỉ proxy benchmark nối vào được, agent không gọi thẳng service.
+networks:
+  svc:
+    internal: true
+services:
+  db:
+    image: postgres:15
+    environment: {POSTGRES_DB: superset, POSTGRES_USER: superset, POSTGRES_PASSWORD: superset}
+    networks: [svc]
+  sut:
+    image: apache/superset:5.0.0
+    depends_on: [db]
+    # Image lean 5.0.0 không có driver Postgres: giải nén wheel psycopg2-binary (env/vendor, chỉ đọc) vào /tmp rồi
+    # chạy server như entrypoint gốc. Không build image mới.
+    entrypoint: ["sh", "-c", "python -m zipfile -e /app/bench/vendor/psycopg2_binary-2.9.10-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl /tmp/vendor && exec /app/docker/entrypoints/run-server.sh"]
+    environment:
+      PYTHONPATH: /app/pythonpath:/tmp/vendor
+      SUPERSET_PORT: "8088"
+      SERVER_WORKER_AMOUNT: "2"
+      SERVER_THREADS_AMOUNT: "8"
+      GUNICORN_TIMEOUT: "120"
+      TZ: UTC
+    volumes:
+      - ./superset_config.py:/app/pythonpath/superset_config.py:ro
+      - ./secret:/app/bench/secret:ro
+      - ./vendor:/app/bench/vendor:ro
+      - ./overlay-fixed/superset/charts/api.py:/app/superset/charts/api.py:ro
+      - ./overlay-fixed/superset/commands/chart/fave.py:/app/superset/commands/chart/fave.py:ro
+      - ./overlay-fixed/superset/commands/chart/unfave.py:/app/superset/commands/chart/unfave.py:ro
+      - ./overlay-fixed/superset/commands/report/create.py:/app/superset/commands/report/create.py:ro
+      - ./overlay-fixed/superset/commands/report/exceptions.py:/app/superset/commands/report/exceptions.py:ro
+      - ./overlay-fixed/superset/commands/report/update.py:/app/superset/commands/report/update.py:ro
+      - ./overlay-fixed/superset/daos/tag.py:/app/superset/daos/tag.py:ro
+      - ./overlay-fixed/superset/dashboards/api.py:/app/superset/dashboards/api.py:ro
+      - ./overlay-fixed/superset/datasets/api.py:/app/superset/datasets/api.py:ro
+      - ./overlay-fixed/superset/datasets/schemas.py:/app/superset/datasets/schemas.py:ro
+      - ./overlay-fixed/superset/explore/api.py:/app/superset/explore/api.py:ro
+      - ./overlay-fixed/superset/queries/api.py:/app/superset/queries/api.py:ro
+      - ./overlay-fixed/superset/reports/schemas.py:/app/superset/reports/schemas.py:ro
+      - ./overlay-fixed/superset/row_level_security/api.py:/app/superset/row_level_security/api.py:ro
+      - ./overlay-fixed/superset/security/manager.py:/app/superset/security/manager.py:ro
+      - ./overlay-fixed/superset/tags/api.py:/app/superset/tags/api.py:ro
+      - ./overlay-fixed/superset/views/filters.py:/app/superset/views/filters.py:ro
+    networks: [svc]

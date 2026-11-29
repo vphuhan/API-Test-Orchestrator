@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 532" width="1280" height="532" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="grad" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#10B981"/>
+      <stop offset=".35" stop-color="#3B82F6"/>
+      <stop offset=".7" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#EF4444"/>
+    </linearGradient>
+    <style>
+      .name{font-size:15px;font-weight:600;fill:#0F172A}
+      .gist{font-size:12px;fill:#475569}
+      .tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;fill:#64748B}
+      .t{font-size:12.5px;fill:#1E293B}
+      .ex{font-size:12px;fill:#475569}
+      .big{font-size:38px;font-weight:700}
+    </style>
+  </defs>
+  <rect width="1280" height="532" fill="#FFFFFF"/>
+
+  <!-- Trục mức độ người tham gia -->
+  <text x="40" y="24" font-size="12" font-weight="600" fill="#047857">Department tự quyết</text>
+  <text x="1240" y="24" text-anchor="end" font-size="12" font-weight="600" fill="#B91C1C">Cần người quyết</text>
+  <rect x="40" y="34" width="1192" height="6" rx="3" fill="url(#grad)"/>
+  <path d="M1230,29 L1242,37 L1230,45 z" fill="#EF4444"/>
+
+  <!-- Mức A -->
+  <rect x="40" y="62" width="285" height="364" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4"/>
+  <path d="M41,74 a11,11 0 0,1 11,-11 h261 a11,11 0 0,1 11,11 v58 h-283 z" fill="#ECFDF5"/>
+  <text x="60" y="114" class="big" fill="#10B981">A</text>
+  <text x="104" y="92" class="name">Tự quyết</text>
+  <text x="104" y="112" class="gist">Không cần người</text>
+  <text x="60" y="160" class="tag">DEPARTMENT</text>
+  <text x="60" y="178" class="t">Làm và ghi vào ledger</text>
+  <text x="60" y="220" class="tag">NGƯỜI</text>
+  <text x="60" y="238" class="t">Không cần biết</text>
+  <path d="M60,282 H305" stroke="#E2E8F0"/>
+  <text x="60" y="304" class="tag">VÍ DỤ</text>
+  <text x="60" y="326" class="ex">• Chạm hard cap: dừng giao việc</text>
+  <text x="60" y="348" class="ex">• Giao lại, chia nhỏ, thử lại task</text>
+  <text x="60" y="370" class="ex">• Circuit breaker khi service treo</text>
+
+  <!-- Mức B -->
+  <rect x="345" y="62" width="285" height="364" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.4"/>
+  <path d="M346,74 a11,11 0 0,1 11,-11 h261 a11,11 0 0,1 11,11 v58 h-283 z" fill="#EFF6FF"/>
+  <text x="365" y="114" class="big" fill="#3B82F6">B</text>
+  <text x="409" y="92" class="name">Tự quyết, có báo</text>
+  <text x="409" y="112" class="gist">Làm rồi báo lại</text>
+  <text x="365" y="160" class="tag">DEPARTMENT</text>
+  <text x="365" y="178" class="t">Làm, nêu trong báo cáo campaign</text>
+  <text x="365" y="196" class="t">kèm lý do</text>
+  <text x="365" y="220" class="tag">NGƯỜI</text>
+  <text x="365" y="238" class="t">Đọc khi muốn, đảo lại được</text>
+  <path d="M365,282 H610" stroke="#E2E8F0"/>
+  <text x="365" y="304" class="tag">VÍ DỤ</text>
+  <text x="365" y="326" class="ex">• Lập kế hoạch khi không nêu phạm vi</text>
+  <text x="365" y="348" class="ex">• Chia ngân sách giữa các area</text>
+  <text x="365" y="370" class="ex">• Đóng finding khi retest đạt</text>
+
+  <!-- Mức C -->
+  <rect x="650" y="62" width="285" height="364" rx="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.4"/>
+  <path d="M651,74 a11,11 0 0,1 11,-11 h261 a11,11 0 0,1 11,11 v58 h-283 z" fill="#FFFBEB"/>
+  <text x="670" y="114" class="big" fill="#F59E0B">C</text>
+  <text x="714" y="92" class="name">Đề xuất, không chặn</text>
+  <text x="714" y="112" class="gist">Làm theo mặc định, chờ duyệt</text>
+  <text x="670" y="160" class="tag">DEPARTMENT</text>
+  <text x="670" y="178" class="t">Làm tiếp theo mặc định ghi sẵn,</text>
+  <text x="670" y="196" class="t">đưa vào human queue</text>
+  <text x="670" y="220" class="tag">NGƯỜI</text>
+  <text x="670" y="238" class="t">Duyệt bất đồng bộ; department</text>
+  <text x="670" y="256" class="t">áp quyết định từ lúc nhận</text>
+  <path d="M670,282 H915" stroke="#E2E8F0"/>
+  <text x="670" y="304" class="tag">VÍ DỤ</text>
+  <text x="670" y="326" class="ex">• Chạm soft cap của campaign</text>
+  <text x="670" y="348" class="ex">• Câu hỏi nghiệp vụ cho người</text>
+  <text x="670" y="370" class="ex">• Luật thiết kế do agent đề xuất</text>
+
+  <!-- Mức D -->
+  <rect x="955" y="62" width="285" height="364" rx="12" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.4"/>
+  <path d="M956,74 a11,11 0 0,1 11,-11 h261 a11,11 0 0,1 11,11 v58 h-283 z" fill="#FEF2F2"/>
+  <text x="975" y="114" class="big" fill="#EF4444">D</text>
+  <text x="1019" y="92" class="name">Chặn chờ người</text>
+  <text x="1019" y="112" class="gist">Chỉ cho việc có thể gây hại</text>
+  <text x="975" y="160" class="tag">DEPARTMENT</text>
+  <text x="975" y="178" class="t">Không làm việc đó, làm tiếp</text>
+  <text x="975" y="196" class="t">các việc độc lập</text>
+  <text x="975" y="220" class="tag">NGƯỜI</text>
+  <text x="975" y="238" class="t">Cho phép hoặc từ chối</text>
+  <path d="M975,282 H1220" stroke="#E2E8F0"/>
+  <text x="975" y="304" class="tag">VÍ DỤ</text>
+  <text x="975" y="326" class="ex">• Thao tác phá hủy trên dữ liệu</text>
+  <text x="987" y="342" class="ex">không do department tạo</text>
+  <text x="975" y="364" class="ex">• Endpoint quản trị: sao lưu,</text>
+  <text x="987" y="380" class="ex">khôi phục, xóa người dùng</text>
+  <text x="975" y="402" class="ex">• Gửi finding ra ngoài</text>
+
+  <!-- Ghi chú chung -->
+  <rect x="40" y="448" width="1200" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="60" y="474" font-size="12.5" fill="#1E293B"><tspan font-weight="700" fill="#B91C1C">Cấm ở mọi mức:</tspan> gọi host ngoài danh sách cho phép; sửa kit, prompt hoặc vai trò khi đang chạy.</text>
+  <text x="60" y="496" font-size="12.5" fill="#475569">Mức là cấu hình của dự án, có revision. Người không trả lời thì mặc định của mức C giữ nguyên; không mục nào làm dừng cả campaign.</text>
+</svg>

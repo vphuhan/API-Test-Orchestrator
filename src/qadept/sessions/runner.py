@@ -35,14 +35,17 @@ class SandboxConfig:
     model: str = "claude-opus-5-5"
     effort: Optional[str] = "high"
     mode: str = "claude"               # claude | fake
-    prompt: str = ""                   # prompt của role (mode claude)
+    prompt: str = ""                   # prompt mặc định (mode claude)
+    prompts: dict = field(default_factory=dict)       # prompt theo role (F15); thiếu role thì dùng `prompt`
     extra_env: dict = field(default_factory=dict)     # biến thêm cho container (không chứa bí mật)
     grace_seconds: int = 60
+    name_prefix: str = "qa"            # tên container `<tiền tố>-<session>`; khác nhau giữa các workspace chạy cùng lúc
+    extra_mounts: list = field(default_factory=list)  # F30: [(thư mục host, đường dẫn trong container)], chỉ đọc
 
 
 def build_command(sb, spec):
     """Lệnh `docker run` cho một session. Tách riêng để kiểm ở L0."""
-    name = f"qa-{spec.session_id}"
+    name = f"{sb.name_prefix}-{spec.session_id}"
     minutes = float((spec.budget or {}).get("minutes", 20))
     mounts = [("task", spec.task_dir, "ro"), ("out", spec.out_dir, "rw"), ("input", sb.input_dir, "ro")]
     args = ["docker", "run", "--rm", "-i", "--name", name, "--network", sb.network, "-w", "/work"]
@@ -52,6 +55,8 @@ def build_command(sb, spec):
         args += ["-v", f"{Path(sb.repo_dir).resolve()}:/work/repo:ro"]
     if sb.docs_dir:
         args += ["-v", f"{Path(sb.docs_dir).resolve()}:/work/docs:ro"]
+    for host, target in sb.extra_mounts:
+        args += ["-v", f"{Path(host).resolve()}:{target}:ro"]
     args += ["-v", f"{Path(sb.kit_dir).resolve()}:/kit:ro"]
     if sb.mode == "fake":
         args += ["-v", f"{FAKE_DIR}:/fake:ro"]
@@ -63,7 +68,7 @@ def build_command(sb, spec):
     args += list(sb.auth_args)
     secs = int(minutes * 60)
     if sb.mode == "fake":
-        inner = f"timeout {secs} python3 /fake/fake_tester.py"
+        inner = f"timeout {secs} python3 /fake/fake_{spec.role}.py"
     else:
         cmd = ["claude", "-p", "--output-format", "stream-json", "--verbose", "--model", spec.model or sb.model,
                "--permission-mode", "bypassPermissions", "--disallowedTools", *DISALLOWED]
@@ -173,7 +178,8 @@ class DockerSessionBackend:
 
     def kill_session(self, session_id):
         """Dừng container của session do tiến trình trước để lại (chạy tiếp sau khi bị dừng)."""
-        subprocess.run(["docker", "rm", "-f", f"qa-{session_id}"], capture_output=True)
+        for name in {f"{self.sb.name_prefix}-{session_id}", f"qa-{session_id}"}:  # cả tên kiểu cũ trước F15
+            subprocess.run(["docker", "rm", "-f", name], capture_output=True)
 
     def run_session(self, spec):
         import os
@@ -188,7 +194,7 @@ class DockerSessionBackend:
         subprocess.run(["docker", "rm", "-f", name], capture_output=True)
         events = out / "agent-events.jsonl"
         fh = events.open("w")
-        prompt = self.sb.prompt if self.sb.mode == "claude" else ""
+        prompt = self.sb.prompts.get(spec.role, self.sb.prompt) if self.sb.mode == "claude" else ""
         proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=fh, stderr=subprocess.STDOUT, text=True,
                                 env={**os.environ, **self.sb.auth_env})
         proc.stdin.write(prompt)

@@ -22,20 +22,48 @@
 - F01 xong. F02 đã đổi mục đích (số worker của Scanner và giới hạn tốc độ của proxy). Luật mới qua L0, chưa chạy lại L1. Phát hiện: Mealie sập ở 16 luồng.
 - **W0 xong (27/11).** `python3 -m qadept run` chạy trọn campaign. L1 với fake tester, dừng rồi chạy tiếp đều đạt. L2 với Tester Haiku qua subscription của anh trên `organizer-tags` (`eval/results/w0-l2c`): 8/8 unit có kết luận, 6 finding, 6/6 verified sau khi sửa hai lỗi của Verifier. Có 2 finding (F002, F003) verified vì sai lý do: test gọi id bịa. Đây là việc đầu của W1 (F14).
 - 50/50 test L0. Commit đầu `88dc97d`; phần W0 sau đó chưa commit.
-- Xác thực: relay đang 429 và không còn opus. Token subscription nằm trong Keychain `claude-subscription-token`, chỉ dùng khi anh cho phép từng lượt.
+- Xác thực: relay hoạt động lại từ 28/11 (có cả opus). Token subscription nằm trong Keychain `claude-subscription-token`, chỉ dùng khi anh cho phép từng lượt.
+
+## W1 trên branch `explore/w1-quality-2811` (28/11, session tự làm khi anh vắng, chưa commit)
+- Báo cáo đầy đủ: `notes/REPORT-2811.md`. Quyết định chờ anh duyệt: `notes/DECISIONS.md` mục 28/11.
+- Relay hoạt động lại (Haiku, Sonnet, Opus 5.5 đều 200). Mọi lượt hôm nay qua relay, không dùng subscription.
+- **F14 xong:** task gate nhận scenario (gốc của test id bịa ở W0); Verifier kiểm status (chỉ khi assertion về status FAIL), câu trích (`found`, `near`, `not_found`; bỏ tiền tố đường dẫn và tên hàm), vị trí code; suy loại test theo nội dung spec.
+- **F15 xong:** Reviewer theo lô, trần độ tin, model theo role (`role_models`), rà mẫu passed (`review_passed_sample`), vòng làm lại (`reopen_returned`, `qadept_run.py --rework`).
+- **F12 xong:** `area_sizing` (54 thành 39 area), K1, K2, K4, K6.
+- **F13 kiểm:** Analyst tối thiểu (`--analyst`), expectation kiểm nguyên văn trong đúng file dẫn. Chưa có basis, xếp hạng luật, cập nhật bản đồ.
+- **F16 xong:** case Superset, smoke 12/12; `spec_path` trong `case.yaml`; `kit doctor` chọn endpoint dò có nhiều tài khoản đọc được nhất.
+- Lượt L2: `w1-l2a` đến `w1-l2h` (bảng ở `notes/REPORT-2811.md` mục 3). Lặp lại một cấu hình (L2b, L2g) cho thấy dao động lớn: so sánh một lượt chỉ là tín hiệu. Thí nghiệm Reviewer trên bộ cài sẵn: `w1-l2b-weak`, `w1-l2b-falsefind`, `w1-l2b-falsefind2`; đồng thuận: `w1-l2c-agree`.
+- Công cụ mới 0 token: `eval/harness/compare_runs.py` (so lượt), `review_run.py` (chạy riêng Reviewer trên bản sao ledger), `score_planted.py` (chấm bộ cài sẵn), `reverify_session.py` (chạy lại Verifier trên output cũ, nay chép cả unit của Analyst).
+- Prompt Tester đã sửa sau các lượt so sánh: định dạng `--quote` (dùng ở L2g, L2h) và K3 chặt hơn (dùng ở L2h).
+- 77 test L0 đạt (`python3 -m pytest -q tests`). L1 trọn luồng cuối ngày với `--analyst --rework --sizing` và session giả (`eval/results/w1-l1-final`) chạy hết, campaign `done`. Smoke Mealie và Superset đều 12/12.
+
+## Bàn giao hệ thống đích (29/11 tối, branch `explore/w1-quality-2811`, chưa commit)
+- Bối cảnh: 30/11 anh giao project cho một thành viên trong team có quyền đọc GitLab, Jira, Confluence của hệ thống đích. Người đó dựng môi trường test; module phải chạy đúng khi có môi trường. Mục tiêu: chứng minh bắt được lỗi thật, không phủ hết (`notes/DECISIONS.md` 29/11).
+- **F30** (`docs/features/F30-analyze-handover.md`): analyze mode, `sources` nhiều repo và docs, `qadept preflight`, `qadept prepare-docs`, analysis report có xếp hạng area, campaign chỉ làm trong area đã chọn. L0, L1, L2 đạt (L2: analyze 3 area Superset qua relay, 0,69 USD, 33 expectation, 35 rule unit).
+- **F31** (`docs/features/F31-target-proxy.md`): proxy cho target thật trong `src/qadept/proxy/`: tài khoản ngoài tầm agent, làm mới token, write scope `own`, chặn system operation, giới hạn tốc độ; preflight mức C. L0, L1 (service giả) đạt. L2 đạt (`eval/harness/f31_l2.py`, 0,49 USD): Mealie đóng vai stg, Tester LLM thật qua proxy, không reset, 9 finding verified và được Reviewer chấp nhận. Hai lỗi tìm được trong lúc kiểm, đã sửa: proxy không vào mạng campaign (comment nuốt `--network`); registry bỏ sót id trả dạng chuỗi trần. Chưa chạy trên hệ thống đích.
+- Chưa có bước duyệt plan giữa analyze và full: người dùng đọc analysis report rồi sửa tay `areas` trong cấu hình (F22, F23 chưa làm).
+- **F32** (`docs/features/F32-report-html.md`): campaign report có bảng bước tái hiện (trước đây dòng Request gần như luôn trống) và bản HTML `ws/reports/<campaign>.html` sinh cùng lúc. Mẫu: `eval/results/f31-l2-mealie/ws/reports/c01.html`. Markdown viết finding đã xác minh theo dạng bug ticket: bảng thông tin, response thực tế ở bước hỏng, đoạn `bash` với `curl` chạy lại được qua proxy (`BASE`, `X-QA-Account`); bản HTML có cùng đoạn lệnh, nút "Chép".
+- **Hướng dẫn cho người nhận:** `docs/RUNBOOK.md`. Đầu vào hệ thống đích: `targets/example/` (spec ba service, wiki đã chuyển văn bản, cấu hình mẫu, mẫu file tài khoản và lệnh đăng nhập cookie cộng CSRF).
+- Thư mục Drive nền tảng nội bộ anh gửi: không có tài liệu dựng môi trường test hệ thống đích. Có sơ đồ sandbox của nền tảng nội bộ (egress proxy chèn model key, sandbox không có Docker: module hiện cần Docker để chạy session), user story mẫu `US-1.txt` (AC Given/When/Then, nguồn expectation tốt), bản nháp `04-workflow-and-orchestration.md`. Zip `ai-sdlc-poc` chưa tải (anh bảo không cần).
+- Từ spec hệ thống đích: `service-c` là API nội bộ; `service-b` dùng cookie `app_sid` cộng `X-CSRF-Token` cộng `Origin`; `service-a` dùng bearer, Organization từ claim `oid`.
+- Bản nháp kiến trúc entry point (`docs/arch/12-entry-points.md`, 29/11, chưa chốt, chưa code): người dùng chính là dev; dev gọi tay qua intake ra test brief, hoặc CI theo MR; kiểm trên target branch (thường `develop`) sau khi code xong. Term mới đã thêm vào glossary.
+- 101 test L0 đạt (`python3 -m pytest -q tests`).
 
 ## Việc tiếp theo (theo thứ tự)
-1. Chạy thử một lượt thật nhỏ: `python3 eval/harness/run.py --case mealie-multi-eval --run-id t1 --minutes 20 --max-usd 3` (tốn token, hỏi anh trước). Kiểm: định dạng đầu ra `kit test run` mà `Pipeline._results` đang đoán, agent chạy được `kit`, giai đoạn 2 và review chạy đúng.
-2. Session chấm mù cho finding, nhãn "thấy được qua code", `kit routes`, luật thiết kế do agent đề xuất, `kit done` kiểm test chạy lại được (đã có).
-3. Điều kiện không kit (`--no-kit`) chưa có hợp đồng đầu ra để chấm: cần quyết định.
-4. Đo A/B/C.
+1. Anh xem branch `explore/w1-quality-2811`, duyệt quyết định 28/11, quyết cách commit.
+2. Chấm mù 29/11 đã chạy (`eval/harness/blind_grade.py`, 0,35 USD, F15 mục 5): chỉ 4 trong 63 finding khớp lỗi cài sẵn (2 lỗi khác nhau, đều thuộc nhóm chính, không bị Reviewer loại); 44/47 finding accept nằm ngoài bộ cài sẵn vì 7 area đã chạy chỉ chạm 3 đến 4 lỗi. Đã chạy test trên Mealie v3.31.0 (`eval/harness/upstream_check.py`, image đã tải, stack đã hạ): 18/47 finding accept đã được upstream sửa (cận dưới 38%), 3/4 finding khớp lỗi cài sẵn PASS (kiểm chứng phương pháp). Việc tiếp: xem mẫu 29 finding accept FAIL trên cả hai bản.
+3. Human queue cho câu hỏi quyền theo resource (nhiều unit K3 `ambiguous_expectation`), gom một câu hỏi cho nhiều unit (W4).
+4. F13: basis, xếp hạng luật; tách "Verifier trả về oan" (chạy lại bằng Verifier mới) khỏi "Reviewer trả về" (Tester làm lại).
+5. Review chống overfit (`arch/09` mục 6) rồi lượt đo đầu trên Superset.
+6. E1 (task size 4 so với 8) và phần knowledge của E2; mỗi cấu hình ít nhất hai lượt.
+7. K4 skeleton dẫn Tester sai phạm vi (basis chỉ `groupId`): ghi basis là đoán, hoặc để Analyst sửa trường phạm vi.
 
 Đã kiểm (27/11, 0 token, `eval/harness/smoke.py`): 12/12 gồm cô lập (agent chỉ thấy proxy, repo chỉ đọc, không thấy private/env/bản vá), `/openapi.json` qua proxy, traffic ghi đúng vào `eval/results`, `kit doctor`, `kit surface`, `kit done`, `claude` có trong container. Project dùng tiền tố `m2-` và cổng proxy 19027 nên chạy song song được với stack của repo cũ.
 
 ## Cần biết trước khi làm
 - Đọc theo thứ tự: `README.md`, `notes/DECISIONS.md` (mọi quyết định đã chốt), `docs/DESIGN.md` (đầu vào, điều kiện A/B/C, cách đo, delta debugging), `notes/REVIEW.md` (việc mở), `src/pipeline/README.md`.
 - Repo cũ (`/path/to/API Test Orchestrator`) chỉ đọc, đang có stack Mealie của nó chạy (cổng 18027). Project này dùng tiền tố `m2-` và cổng 19027 để không đụng.
-- `git`: đã `git init` và stage, chưa có commit nào. Chưa chạy lượt agent thật nào.
+- `git`: `main` có 2 commit (W0); phần W1 nằm ở branch `explore/w1-quality-2811`, chưa commit.
 - Xác thực model: relay (`ATO_RELAY_BASE_URL`, token trong Keychain `claude-relay`) qua `eval/harness/claude_local.py`; không dùng subscription.
 - Chưa kiểm: định dạng đầu ra `kit test run` (giai đoạn 2 đang đoán), proxy với `/openapi.json` đã qua smoke test, source khớp image mới suy ra từ 32 bản vá áp sạch.
 - Ba điểm anh nhấn mạnh: delta debugging thuộc pipeline (agent không có reset); luật thiết kế do agent đề xuất, người duyệt; review là session LLM độc lập.
@@ -45,4 +73,5 @@
 - Không tự chạy Codex, judge hay `codex exec` khi anh chưa bảo; session chấm gọi qua relay của module.
 - Chạy benchmark phải log chi tiết agent.
 - Session chấm mù: không đọc kết quả lượt hay số đo.
+- 29/11: khi tìm cách chấm, session chỉnh agent đã lỡ đọc `eval/private/mealie-multi-eval/README.md` (thấy tên và cơ chế 10 lỗi đầu). Không dùng cho prompt, kit hay chọn area; review chống overfit nên tính đến điều này.
 - Báo về một đầu mối là session chính.

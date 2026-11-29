@@ -1,0 +1,137 @@
+# RUNBOOK: chạy department API testing trên một hệ thống thật
+
+Tài liệu cho người nhận bàn giao. Ví dụ dùng hệ thống đích, nhưng cách làm giống nhau cho mọi service có spec OpenAPI. Thiết kế chi tiết: `docs/features/F30-analyze-handover.md` (analyze mode, preflight) và `docs/features/F31-target-proxy.md` (proxy, tài khoản, rào an toàn). Thuật ngữ: `docs/GLOSSARY.md`.
+
+## 0. Tóm tắt luồng
+1. **Analyze mode** cho cả service: Analyst (LLM) đọc spec, code, tài liệu; không gọi service. Ra analysis report: area map, expectation có trích dẫn, rule unit (giả thuyết lỗi), xếp hạng area. Khoảng 0,3 USD mỗi area.
+2. **Chọn 2 đến 3 area** từ mục "Xếp hạng area" của report.
+3. **Full mode** trên các area đó, gọi môi trường test qua proxy: Tester viết và chạy test, Verifier chạy lại, Reviewer duyệt. Ra campaign report.
+4. **Người đọc lại từng finding** trước khi gửi cho bên phát triển. Finding được Reviewer chấp nhận vẫn có thể sai (trên case thử, ít nhất 38% chắc chắn đúng, phần còn lại chưa đo được).
+
+Ba mức chạy, preflight cho biết đang ở mức nào:
+
+| Mức | Cần | Chạy được |
+| --- | --- | --- |
+| A | Docker, image agent, xác thực model, spec | Analyze mode |
+| B | A, cộng service dựng được trong Docker và cách reset | Full mode có reset (như case eval) |
+| C | A, cộng URL môi trường test, tài khoản test, gọi được từ trong container | Full mode qua proxy, không reset |
+
+## 1. Cài đặt (một lần)
+- Python 3.11 trở lên, `pip install pyyaml` (đọc spec YAML).
+- Docker đang chạy (Docker Desktop trên macOS).
+- Build image agent (khoảng 1,7 GB, có Claude Code và công cụ test):
+  ```bash
+  docker build -t bench-agent:3 -f eval/harness/Dockerfile.agent eval/harness
+  ```
+- Mọi lệnh chạy từ thư mục gốc của repo với `PYTHONPATH=src`:
+  ```bash
+  export PYTHONPATH=src
+  ```
+
+## 2. Xác thực model
+Session LLM chạy trong container, nhận biến môi trường theo tên (giá trị không nằm trong lệnh hay file). Đặt **một** trong các bộ:
+- Relay hoặc egress proxy: `ANTHROPIC_BASE_URL` và `ANTHROPIC_AUTH_TOKEN`.
+- API key: `ANTHROPIC_API_KEY`.
+- Subscription: `CLAUDE_CODE_OAUTH_TOKEN` (tạo bằng `claude setup-token`).
+
+Tên biến phải có trong `auth.vars` của file cấu hình (các mẫu đã có đủ bốn tên).
+
+**Lưu ý dữ liệu:** prompt, code và tài liệu Analyst đọc được gửi tới endpoint model. Với relay của bên thứ ba, toàn bộ nội dung đó đi qua host của relay. Kiểm chính sách của dự án trước khi đưa code và tài liệu nội bộ vào.
+
+## 3. Chuẩn bị nguồn đọc
+Cấu trúc gợi ý cho một service (ví dụ `targets/example/service-a/`):
+```
+targets/example/
+  docs/wiki/                    wiki hệ thống đích đã chuyển sang văn bản (có sẵn, bản 11/11/2026)
+  service-a/
+    input/openapi.yaml          spec (có sẵn, lấy từ wiki; nên thay bằng bản mới nhất)
+    input/service.md            mô tả service, vai trò, tài khoản (điền thêm)
+    qadept.analyze.json         cấu hình analyze mode (có sẵn)
+  examples/                     mẫu cấu hình full mode, file tài khoản, lệnh đăng nhập
+```
+- **Repo GitLab:** clone về máy (ngoài thư mục này), khai trong `sources.repos` của cấu hình: `{"service-a": "/đường/dẫn/clone"}`. Nhiều repo thì thêm nhiều dòng; mỗi repo mount chỉ đọc ở `/work/repo/<tên>`.
+- **Confluence, Jira, wiki:** xuất ra thư mục (Confluence: Space export dạng HTML; Jira: xuất issue ra CSV, JSON hoặc copy user story dạng văn bản như `US-1.txt`). HTML nên chuyển sang văn bản:
+  ```bash
+  python3 -m qadept prepare-docs <thư mục xuất> targets/example/docs/confluence
+  ```
+  rồi khai trong `sources.docs`: `{"wiki": "../docs/wiki", "confluence": "../docs/confluence"}`.
+- **User story có AC dạng Given/When/Then** là nguồn expectation tốt nhất (Analyst trích nguyên văn, Tester kiểm theo đó). Nên đưa các user story của area sẽ chạy vào `sources.docs`.
+- **Spec:** nếu gateway phục vụ spec (ví dụ `/v3/api-docs`), lấy bản đang deploy thay cho bản trong wiki. Proxy dùng template path của spec để biết đoạn nào là id; spec cũ làm rào kém chính xác.
+
+## 4. Analyze mode
+```bash
+python3 -m qadept preflight --config targets/example/service-a/qadept.analyze.json
+python3 -m qadept run --config targets/example/service-a/qadept.analyze.json --new "Phân tích service-a"
+```
+- Preflight in từng mục `ok`, `warn`, `fail`, số area và ước chi phí; mã thoát 0 khi mức A chạy được. `fail` ở `auth` nghĩa là chưa đặt biến ở mục 2.
+- Chạy thử ít area trước: đặt `"areas": ["roles", "role-assignments"]` (tên area in trong preflight).
+- Trần chi phí: `budget.hard_usd` (campaign dừng khi chạm). `budget.analyst.usd` là trần mỗi session.
+- Dừng giữa chừng (Ctrl+C) rồi chạy lại lệnh `run` **không có** `--new` để chạy tiếp.
+- Kết quả: `targets/example/service-a/ws/reports/c01-analysis.md`; area map từng area ở `ws/area-maps/`; log chi tiết từng session ở `ws/sessions/<id>/out/agent-events.jsonl`.
+- `python3 -m qadept status --config ...` xem tiến độ; `python3 -m qadept report --config ...` dựng lại report.
+
+Đọc report: mục 2 xếp hạng area theo số rule unit rủi ro cao; mục 3 liệt kê giả thuyết rủi ro cao; mục 4 có từng area với expectation kèm nguồn. Mỗi giả thuyết là việc cần kiểm, chưa phải lỗi.
+
+## 5. Full mode qua proxy (mức C)
+
+### 5.1. Cần từ môi trường test
+- URL gateway của từng service; gọi được **từ trong container Docker** (VPN hay allowlist IP trên máy host có thể không áp vào container; preflight kiểm điểm này).
+- Tài khoản test: ít nhất hai vai trò (ví dụ `ORG_ADMIN` và một vai trò chỉ xem) để kiểm quyền, và hai tài khoản cùng vai trò ở hai Organization để kiểm cô lập dữ liệu.
+- Với service gọi bằng client credentials: client id, secret, token endpoint.
+- Biết môi trường có ai dùng chung, có seed lại được không, giới hạn tốc độ là bao nhiêu.
+
+### 5.2. File tài khoản (chỉ proxy đọc)
+Chép `targets/example/accounts.example.json` ra **ngoài repo**, ví dụ `~/.qadept/app-stg/accounts.json`, rồi `chmod 600`. Ba kiểu:
+- `oauth`: proxy tự xin token (`grant_type` `password` hoặc `client_credentials`) và xin lại trước khi hết hạn. Host của `token_url` phải có trong `target.allow_hosts`.
+- `command`: lệnh in `{"headers": {...}, "expires_in": giây}`. Dùng cho service đăng nhập bằng cookie và CSRF. Mẫu: `targets/example/login_portal.example.py` (đọc cookie `app_sid` chép từ trình duyệt, lấy `csrf_token`).
+- `static`: header cố định (token dài hạn).
+
+Mật khẩu và secret để dạng `{"env": "TÊN"}`, khai tên biến trong `target.env`, đặt biến trong shell trước khi chạy. Agent chỉ thấy tên, vai trò, Organization của tài khoản; không thấy token hay mật khẩu.
+
+### 5.3. Cấu hình
+Chép `targets/example/qadept.full.example.json` vào thư mục service. Quan trọng:
+- `workspace`: **dùng cùng workspace với lượt analyze** (`"ws"`) để Tester dùng lại area map, không tốn tiền Analyst lần nữa.
+- `areas`: chỉ các area đã chọn. Campaign chỉ làm trong các area này.
+- `target.upstream`: URL gateway; `target.base_path` nếu spec không ghi tiền tố của gateway.
+- `target.guard`:
+  - `write_scope: "own"` (mặc định): chỉ được sửa, xóa object do department tạo trong lượt này. Giữ nguyên trên môi trường dùng chung.
+  - `allow_ids`: id dữ liệu thử có sẵn được phép ghi lên (ví dụ id của Organization thử thứ hai, nếu cần tạo object con dưới nó).
+  - `block`: regex trên `METHOD path` cần chặn thêm, ví dụ `"^POST /iam/v1/invitations"` nếu lệnh đó gửi email thật.
+  - `rate_per_sec`, `max_concurrency`: giữ thấp (mặc định 5 và 4; mẫu đặt 3 và 2).
+- Không có `environment.reset_cmd` (môi trường không reset). Verifier chạy lại test hai lần, test tự dựng dữ liệu.
+
+### 5.4. Chạy
+```bash
+python3 -m qadept preflight --config targets/example/service-a/qadept.full.json
+python3 -m qadept run --config targets/example/service-a/qadept.full.json --new "Kiểm roles, role-assignments trên stg"
+```
+Preflight mức C bật proxy thật trong vài giây: gọi thử `target.health_path`, đăng nhập từng tài khoản (in tên header lấy được, không in giá trị). Có gọi tới môi trường test, không gọi model.
+
+Kết quả:
+- `ws/reports/c02.html`: campaign report để đọc (mở bằng trình duyệt, gửi được qua chat): bảng finding lọc theo trạng thái, bấm vào để xem bước tái hiện, nguồn của kỳ vọng, kết luận của Verifier và Reviewer. `c02.md` cùng nội dung dạng Markdown, finding đã xác minh viết như bug ticket (dán được vào Jira) kèm đoạn `bash` tái hiện: đặt `BASE` là URL proxy của qadept rồi chạy; gọi thẳng service thì thay header `X-QA-Account` bằng thông tin xác thực thật. Tạo lại bằng `python3 -m qadept report --config ...`.
+- `ws/proxy/log/traffic.jsonl`: mọi request qua proxy (có `account`, `blocked`), làm bằng chứng.
+- `ws/proxy/log/registry.jsonl`: object department đã tạo. Chưa có dọn dẹp tự động: dùng danh sách này để xóa sau lượt chạy nếu cần.
+
+### 5.5. Khi có lỗi
+| Hiện tượng | Nguyên nhân thường gặp |
+| --- | --- |
+| Preflight `upstream: không gọi được ... từ trong container` | VPN hoặc allowlist IP chỉ áp cho host; DNS nội bộ không thấy trong Docker |
+| Preflight `login <tên>: token_url trả 401` | Sai client id, secret, mật khẩu, hoặc sai `grant_type` |
+| Proxy không lên, log báo `token_url ... không nằm trong allow_hosts` | Thêm host của auth-server vào `target.allow_hosts` |
+| Unit `blocked` với ghi chú `qa_proxy` | Proxy chặn đúng chủ ý (ghi lên dữ liệu có sẵn, system operation). Thêm `allow_ids` nếu đó là dữ liệu thử được phép |
+| Campaign `paused` vì lỗi API model | Hết hạn mức hoặc token model hết hạn; chạy lại `run` không có `--new` |
+| `accounts.json có sẵn và không do qadept sinh` | Xóa `input/accounts.json` cũ (agent đọc được file trong `input/`) và khai tài khoản trong file của proxy |
+
+## 6. Chi phí tham khảo (case thử Mealie, 28/11)
+| Việc | Chi phí |
+| --- | --- |
+| Analyst Sonnet, một area | 0,20 đến 0,33 USD |
+| Full mode, 3 area (Analyst Sonnet, Tester Haiku, Reviewer Sonnet) | khoảng 2 USD |
+| Analyze cả `service-c` (23 area) | ước 6,9 USD |
+
+## 7. Giới hạn đã biết
+- Chia area theo tag và path; trên spec lớn, resource liên quan có thể rơi vào hai area (F29). Lỗi xuyên area chưa có ai phụ trách.
+- Mỗi lúc một session (chạy tuần tự). Ba area full mode mất khoảng 40 phút.
+- Agent vẫn ra được Internet (cần cho API model); nó không có thông tin xác thực của target nên không gọi được API có bảo vệ ngoài proxy.
+- Chưa dọn dẹp object đã tạo sau campaign.
+- Kết quả một lượt dao động lớn; một lượt chỉ là tín hiệu.

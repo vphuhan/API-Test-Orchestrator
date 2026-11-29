@@ -23,3 +23,24 @@
 - 27/11/2026: kiến trúc kỹ thuật ở `docs/tech/`. Package `qadept`; một tiến trình `qadept run` mỗi campaign, là nơi duy nhất ghi ledger (SQLite, event chỉ ghi nối); mỗi session LLM một container; giao tiếp với session qua file. Build theo walking skeleton (W0) rồi làm dày (W1 đến W7).
 - 27/11/2026 (anh duyệt): F02 `kit load-probe` đổi mục đích, dùng để đặt số worker của Scanner và giới hạn tốc độ của proxy, không để đặt số tester. Số tester đặt theo budget, hạn mức model và xung đột dữ liệu.
 - 27/11/2026 (anh duyệt): lượt L2 của W0 dùng subscription của anh với `claude-haiku-5-5`, vì relay trả 429 cho sonnet và không còn opus. Subscription chỉ dùng khi anh cho phép từng lượt.
+- 28/11/2026 (Claude chọn khi anh vắng, chờ anh duyệt; branch `explore/w1-quality-2811`):
+  - Task gate (`kit done`) nhận `kit scenario` làm test tái hiện của finding. Gốc của test id bịa ở W0 là cổng chỉ nhận `kit test` (`docs/features/F14-verifier-checks.md`).
+  - Verifier kiểm thêm: status của lần chạy lại phải nằm trong các status finding đã nêu ("FAIL vì lý do khác" thì trả về); câu trích phải có nguyên văn trong nguồn, hoặc gần nguyên văn (`near`, tỷ lệ từ 0,85) thì không trả về nhưng trần độ tin là `medium`; vị trí code chỉ ghi nhận.
+  - Reviewer (F15) chạy theo lô cuối campaign, mỗi lô tối đa 10 finding cùng area; độ tin cuối là mức thấp hơn giữa Reviewer và trần do code đặt theo bằng chứng.
+  - Model theo role là cấu hình (`role_models`). Đề xuất mặc định: Tester Haiku 5.5, Analyst Sonnet 5.5, Reviewer Sonnet 5.5 (Haiku làm Reviewer tự đồng thuận chỉ 73% trên finding thật, Sonnet 93%).
+  - Area vừa cỡ 5 đến 15 operation (F12): tách đều, gộp area nhỏ cùng họ tag; danh sách hậu tố trường phạm vi chung, không mang tên lấy từ case.
+  - Analyst tối thiểu (F13): expectation phải có nguyên văn trong đúng file dẫn, sai thì bỏ; tối đa 12 rule unit mỗi area; Analyst chạy trước Tester.
+  - Source của case Superset lấy từ image `apache/superset:5.0.0` (không tải mạng), nên không có `docs/` và `tests/` upstream trong repo của agent (F16).
+- 29/11/2026 (anh chốt, bàn giao ngày 30/11 cho thành viên trong team có quyền đọc GitLab, Jira, Confluence của hệ thống đích):
+  - Mục tiêu bàn giao: chứng minh department bắt được lỗi thật cho bên đối tác, không phủ hết. Luồng: analyze mode cho cả service, anh chọn 2 đến 3 area, full mode trên các area đó qua môi trường test của hệ thống đích; người đọc lại từng finding trước khi gửi.
+  - Analyze mode (F30): chỉ Analyst, không gọi service; nhiều repo và nhiều nguồn docs (`sources`); `qadept preflight` và `qadept prepare-docs`; analysis report có xếp hạng area. Campaign chỉ làm trong các area đã chọn.
+  - Proxy cho target thật (F31, làm sớm một phần của F19): giữ tài khoản ngoài tầm agent (`static`, `oauth`, `command`), tự làm mới token, `write_scope: own` (chỉ ghi lên object department tạo), chặn system operation, giới hạn tốc độ. Môi trường hệ thống đích coi là không reset.
+  - Spec và wiki hệ thống đích chép từ repo cũ sang `targets/example/` (bản 11/11/2026, có thể cũ; anh cập nhật sau).
+  - Dựng môi trường test hệ thống đích là việc của người nhận; module chỉ cần chạy đúng khi môi trường có (thư mục Drive nền tảng nội bộ không có tài liệu dựng môi trường, xem 29/11 trong HANDOFF).
+- 29/11/2026 (anh chốt hướng, thiết kế còn nháp ở `docs/arch/12-entry-points.md`):
+  - Người dùng chính là dev; QA vẫn test end to end. Tool phát hiện lỗi sớm ở tầng API.
+  - Tool chỉ chạy khi dev đã code xong tính năng và chạy unit test, hoặc đã tạo MR. Không chạy trước khi implement.
+  - Trigger: cả dev gọi tay và CI theo MR.
+  - Dev không viết plan: dev trao đổi với intake, intake xác định ý đồ và viết test brief; dev xác nhận brief thay cho bước duyệt plan.
+  - Kiểm trên branch dev giao (target branch, thường `develop`), không mặc định `main`.
+- 30/11/2026 (anh chốt): cách dùng git: `main` là bản bàn giao luôn chạy được, `develop` là nhánh phát triển chung, việc mới làm ở `feature/`, `research/`, `fix/` tách từ `develop` rồi merge lại qua PR/MR (`CLAUDE.md` mục Git). Công việc trên `explore/w1-quality-2811` gộp vào `main` làm bản bàn giao 30/11.

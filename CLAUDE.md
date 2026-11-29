@@ -46,3 +46,12 @@ Mọi tính năng đi theo bốn bước. Không bước nào chỉ nằm trong 
 - **Không overfit Mealie:** kit, prompt và vai trò không mang tên trường, path hay giá trị riêng của case. Superset là case giữ lại, không tune theo nó.
 - **Repo cũ** `API Test Orchestrator` chỉ đọc.
 - **Commit hoặc push** chỉ khi anh bảo.
+
+## Git
+- **`main`**: bản bàn giao, luôn chạy được (test L0 đạt, RUNBOOK đúng). Chỉ nhận merge từ `develop` khi anh duyệt, không commit thẳng.
+- **`develop`**: nhánh phát triển chung. Việc mới đi vào đây.
+- **Branch việc** tách từ `develop`, merge lại `develop` qua PR/MR khi có remote (chưa có thì merge local khi anh duyệt):
+  - `feature/<mã>-<tên>` cho tính năng, ví dụ `feature/F33-report-5xx`.
+  - `research/<tên>` cho khảo sát, thí nghiệm.
+  - `fix/<tên>` cho sửa lỗi nhỏ.
+- Sửa gấp cho bản bàn giao: branch `fix/` tách từ `main`, merge vào cả `main` và `develop`.

@@ -200,6 +200,30 @@ def _finding_status(status):
     return f
 
 
+def p_area_mapped(c, e):
+    """F13: Analyst đã viết area map cho area."""
+    p = e["payload"]
+    if c.execute("UPDATE areas SET map_path = ?, last_seq = ? WHERE id = ?",
+                 (p["map_path"], e["seq"], p["id"])).rowcount == 0:
+        raise LedgerError(f"area không tồn tại: {p['id']}")
+    return True
+
+
+REVIEW_STATUS = {"accept": "accepted", "reject": "rejected", "return": "review_returned"}
+
+
+def p_finding_reviewed(c, e):
+    """F15: phán quyết của Reviewer; độ tin cuối do ingest tính (trần theo bằng chứng)."""
+    p = e["payload"]
+    if p["verdict"] not in REVIEW_STATUS:
+        raise LedgerError(f"verdict lạ: {p['verdict']!r}")
+    if c.execute("UPDATE findings SET status = ?, classification = ?, confidence = ?, note = ?, last_seq = ? "
+                 "WHERE id = ?", (REVIEW_STATUS[p["verdict"]], p.get("classification"), p.get("confidence"),
+                                  p.get("reason"), e["seq"], p["id"])).rowcount == 0:
+        raise LedgerError(f"finding không tồn tại: {p['id']}")
+    return True
+
+
 # kind -> (trường bắt buộc trong payload, cần attempt?, hàm projection)
 KINDS = {
     "campaign.created": (("id", "goal"), False, p_campaign_created),
@@ -207,6 +231,7 @@ KINDS = {
     "campaign.paused": (("id", "reason"), False, _campaign_status("paused")),
     "campaign.resumed": (("id",), False, _campaign_status("running")),
     "area.created": (("id", "name", "operations"), False, p_area_created),
+    "area.mapped": (("id", "map_path"), False, p_area_mapped),
     "unit.created": (("id", "area", "subject_kind", "subject", "aspect", "origin"), False, p_unit_created),
     "unit.status": (("id", "status"), False, p_unit_status),
     "unit.concluded": (("id", "task", "status"), True, p_unit_concluded),
@@ -223,6 +248,9 @@ KINDS = {
     "finding.drafted": (("id", "title"), False, p_finding_drafted),
     "finding.verified": (("id",), False, _finding_status("verified")),
     "finding.returned": (("id", "reason"), False, _finding_status("returned")),
+    "finding.reviewed": (("id", "verdict", "reason"), False, p_finding_reviewed),
+    "unit.reviewed": (("id", "verdict", "reason"), False, lambda c, e: True),
+    "unit.reopened": (("id", "finding", "reason"), False, lambda c, e: True),  # chỉ ghi; trạng thái đổi bằng unit.status  # F15: rà mẫu passed, chỉ ghi event
 }
 
 

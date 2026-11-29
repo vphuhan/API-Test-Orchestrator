@@ -14,8 +14,9 @@ from pathlib import Path
 
 from ..env.backend import SessionSpec
 from ..ledger.ingest import ingest_tester
+from ..roles import analyst, reviewer
 from ..roles.tester import build_task, write_task_dir
-from . import queue
+from . import queue, rework
 
 ACTOR = "dispatcher"
 
@@ -31,6 +32,20 @@ class DispatchConfig:
     hard_usd: float = 100.0
     model: str = None
     poll_seconds: float = 5.0
+    review: bool = False             # F15: giao task Reviewer cho finding verified khi hết việc Tester
+    review_batch: int = 10
+    review_budget: dict = field(default_factory=lambda: {"usd": 1.0, "minutes": 10})
+    mounts: tuple = ()               # (thư mục host, đường dẫn trong container) cho bằng chứng của Reviewer
+    review_passed_sample: float = 0.0  # F15: tỷ lệ unit passed mỗi area đưa Reviewer rà (arch/09 mục 3.3)
+    review_reopen_weak: bool = True    # test của unit passed bị chê yếu thì unit về ready
+    reopen_returned: bool = False      # finding bị Verifier hoặc Reviewer trả về: unit về ready một lần (rework.py)
+    role_models: dict = field(default_factory=dict)  # model theo role; thiếu role thì dùng `model`
+    analyst: bool = False            # F13: task Analyst cho area chưa có area map, giao trước Tester
+    analyst_budget: dict = field(default_factory=lambda: {"usd": 2.0, "minutes": 15})
+    analyst_roots: dict = field(default_factory=dict)  # {"repo"|"input"|"docs": thư mục host} để kiểm câu trích
+    department: str = "d"
+    analyze_only: bool = False       # F30: chỉ task Analyst; campaign xong khi mọi area đã map
+    areas: tuple = None              # F30: campaign chỉ làm trong các area này (None: mọi area trong ledger)
 
 
 def _iso(t):
@@ -92,7 +107,14 @@ class Dispatcher:
                 self._release_unconcluded(task["task_id"])
                 self._pause = f"lỗi API model: {res.error}"
                 continue
-            ing = ingest_tester(self.led, task, r["out"], actor="ingest")
+            if task.get("role") == reviewer.ROLE:
+                ing = reviewer.ingest_reviewer(self.led, task, r["out"], actor="ingest",
+                                               reopen_weak=self.cfg.review_reopen_weak)
+            elif task.get("role") == analyst.ROLE:
+                ing = analyst.ingest_analyst(self.led, task, r["out"], self.cfg.analyst_roots, self.cfg.department,
+                                             Path(self.cfg.workspace) / "area-maps", actor="ingest")
+            else:
+                ing = ingest_tester(self.led, task, r["out"], actor="ingest")
             if ing.get("stale"):
                 continue
             if ing["ok"]:
@@ -147,8 +169,17 @@ class Dispatcher:
     def _dispatch(self):
         if self.running:
             return
-        queue.make_tasks(self.led, self.cfg.campaign, self.cfg.task_units, self.cfg.task_budget, self.cfg.max_attempts)
+        if not self.cfg.analyze_only:
+            queue.make_tasks(self.led, self.cfg.campaign, self.cfg.task_units, self.cfg.task_budget,
+                             self.cfg.max_attempts, areas=self.cfg.areas)
+        if self.cfg.analyst or self.cfg.analyze_only:
+            analyst.make_analyst_tasks(self.led, self.cfg.campaign, self.cfg.analyst_budget, scope=self.cfg.areas)
         t = queue.next_task(self.led, self.cfg.campaign, self.cfg.max_attempts)
+        if t is None and self.cfg.review and not self.cfg.analyze_only and (reviewer.pending(self.led, self.cfg.campaign) or reviewer.pending_passed(
+                self.led, self.cfg.campaign, self.cfg.review_passed_sample)):
+            reviewer.make_review_tasks(self.led, self.cfg.campaign, self.cfg.review_budget, self.cfg.review_batch,
+                                       sample=self.cfg.review_passed_sample)
+            t = queue.next_task(self.led, self.cfg.campaign, self.cfg.max_attempts)
         if t is None:
             return
         budget = json.loads(t["budget"] or "{}")
@@ -165,12 +196,18 @@ class Dispatcher:
             if u and u["status"] == "ready":
                 self._append("unit.status", {"id": uid, "status": "in_progress"})
         sdir = Path(self.cfg.workspace) / "sessions" / sid
-        task = build_task(self.led, t["id"])
+        if t["role"] == reviewer.ROLE:
+            task = reviewer.build_review_task(self.led, t["id"], self.cfg.mounts)
+        elif t["role"] == analyst.ROLE:
+            task = analyst.build_analyst_task(self.led, t["id"])
+        else:
+            task = build_task(self.led, t["id"])
         write_task_dir(sdir / "task", task)
         (sdir / "out").mkdir(parents=True, exist_ok=True)
-        self._append("session.started", {"id": sid, "task": t["id"], "role": t["role"], "model": self.cfg.model,
+        model = self.cfg.role_models.get(t["role"]) or self.cfg.model
+        self._append("session.started", {"id": sid, "task": t["id"], "role": t["role"], "model": model,
                                          "workdir": str(sdir)})
-        handle = self.be.run_session(SessionSpec(sid, t["role"], sdir / "task", sdir / "out", budget, self.cfg.model))
+        handle = self.be.run_session(SessionSpec(sid, t["role"], sdir / "task", sdir / "out", budget, model))
         self.running[sid] = {"handle": handle, "task": task, "out": sdir / "out"}
 
     # ---- 6. kết thúc
@@ -181,8 +218,15 @@ class Dispatcher:
             self._append("campaign.ended", {"id": self.cfg.campaign, "status": "budget",
                                             "spent_usd": round(self.spent_usd(), 4)})
             return True
-        ready = self.led.one("SELECT COUNT(*) AS n FROM units WHERE status IN ('ready', 'in_progress')")["n"]
         open_tasks = queue.next_task(self.led, self.cfg.campaign, self.cfg.max_attempts)
+        if self.cfg.analyze_only:  # unit giữ `ready` cho campaign full sau; chỉ chờ hết task Analyst
+            if open_tasks is None:
+                self._append("campaign.ended", {"id": self.cfg.campaign, "status": "done",
+                                                "spent_usd": round(self.spent_usd(), 4)})
+                return True
+            return False
+        ready = sum(1 for u in self.led.query("SELECT area FROM units WHERE status IN ('ready', 'in_progress')")
+                    if self.cfg.areas is None or u["area"] in self.cfg.areas)
         if ready == 0 and open_tasks is None:
             self._append("campaign.ended", {"id": self.cfg.campaign, "status": "done",
                                             "spent_usd": round(self.spent_usd(), 4)})
@@ -204,6 +248,8 @@ class Dispatcher:
         if self.verifier and not self.running and self.verifier.drafts():
             self.verifier.verify_drafts()
         self._over_budget = False
+        if self.cfg.reopen_returned and not self.running:
+            rework.reopen_returned(self.led, self.cfg.campaign)
         if not self._pause:
             self._dispatch()
         return self._maybe_end()

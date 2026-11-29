@@ -39,7 +39,7 @@ def add(a):
     if a.expect_from not in SOURCES:
         raise SystemExit(f"--expect-from phải là một trong {SOURCES}")
     if a.code and not CODE_RE.match(a.code):
-        raise SystemExit("--code có dạng path:dòng hoặc path:dòng-dòng, ví dụ mealie/routes/x.py:120")
+        raise SystemExit("--code có dạng path:dòng hoặc path:dòng-dòng, ví dụ app/routes/items.py:120")
     if len(a.quote or "") < 8:
         raise SystemExit("--quote: trích nguyên văn nguồn của kỳ vọng (docs, tests, RFC) hoặc lập luận ngắn nếu common-sense")
     rows = load()

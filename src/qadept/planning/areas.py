@@ -1,4 +1,4 @@
-"""Dựng area từ tag của spec (docs/features/F04-skeleton-units.md). Gộp hoặc tách cho vừa cỡ là việc của F12."""
+"""Dựng area từ tag của spec (docs/features/F04-skeleton-units.md), rồi gộp hoặc tách cho vừa cỡ (F12, `size`)."""
 import os
 import re
 
@@ -28,3 +28,114 @@ def build(ops):
         a = areas.setdefault(aid, {"id": aid, "name": name, "operations": []})
         a["operations"].append(o.subject)
     return areas
+
+
+MIN_OPS, MAX_OPS = 5, 15
+
+
+def _common_prefix(paths):
+    paths = sorted(set(paths))
+    if len(paths) < 2:
+        return paths[0].rsplit("/", 1)[0] if paths else ""
+    pre = os.path.commonpath(paths)
+    return pre.rsplit("/", 1)[0] if pre in paths else pre
+
+
+def _family(area, prefix):
+    """Họ của area: từ đầu của tag (`Họ: Tên`, `Họ Tên`); không có thì đoạn path đầu sau phần chung."""
+    name = area["name"]
+    m = re.match(r"^\s*([^:\s]+)\s*[:\s]\s*\S", name)
+    if m:
+        return slug(m.group(1))
+    first = area["operations"][0].split(" ", 1)[1]
+    return _fallback(first, prefix)
+
+
+def _split(area):
+    """Tách thành khoảng ceil(n / MAX_OPS) phần đều nhau. Nhóm theo đoạn path đầu sau phần chung của area; đoạn là tham số
+    (`{id}`) thuộc nhóm của chính collection, nên collection và path chi tiết của một resource nằm chung phần. Nhóm lớn
+    hơn MAX_OPS thì cắt theo độ sâu path rồi theo path (collection, chi tiết đứng đầu)."""
+    ops = area["operations"]
+    paths = sorted({o.split(" ", 1)[1] for o in ops})
+    pre = os.path.commonpath(paths) if len(paths) > 1 else paths[0]
+    groups = {}
+    for o in ops:
+        rest = o.split(" ", 1)[1][len(pre):].strip("/")
+        first = rest.split("/", 1)[0] if rest else ""
+        groups.setdefault("" if first.startswith("{") else first, []).append(o)
+    k = -(-len(ops) // MAX_OPS)
+    target = -(-len(ops) // k)
+    parts, cur = [], []
+    for g in sorted(groups):
+        items = sorted(groups[g], key=lambda o: (o.split(" ", 1)[1].count("/"), o.split(" ", 1)[1], o))
+        while len(items) > MAX_OPS:
+            parts.append(items[:MAX_OPS])
+            items = items[MAX_OPS:]
+        if cur and len(cur) + len(items) > MAX_OPS:
+            parts.append(cur)
+            cur = []
+        cur += items
+        if len(cur) >= target:
+            parts.append(cur)
+            cur = []
+    if cur:
+        if parts and len(parts[-1]) + len(cur) <= MAX_OPS:
+            parts[-1] += cur
+        else:
+            parts.append(cur)
+    return [{"id": f"{area['id']}-{i}", "name": f"{area['name']} ({i}/{len(parts)})", "operations": p,
+             "parts": [area["id"]]} for i, p in enumerate(parts, 1)]
+
+
+def size(built):
+    """Area theo tag thành area 5 đến 15 operation (F12 mục 2.1). Trả {area_id: {"id", "name", "operations", "parts"}}.
+    `parts` là id các area theo tag nằm trong area này."""
+    paths = [o.split(" ", 1)[1] for a in built.values() for o in a["operations"]]
+    prefix = _common_prefix(paths)
+    out, small = {}, {}
+    for aid in sorted(built):
+        a = built[aid]
+        if len(a["operations"]) > MAX_OPS:
+            for part in _split(a):
+                out[part["id"]] = part
+        elif len(a["operations"]) < MIN_OPS:
+            small.setdefault(_family(a, prefix), []).append(a)
+        else:
+            out[aid] = {**a, "parts": [aid]}
+    fam_of = {aid: _family(a, prefix) for aid, a in built.items()}
+    for fam, members in sorted(small.items()):
+        if len(members) == 1:
+            a = members[0]
+            # lẻ loi trong họ: nhập vào area nhỏ nhất cùng họ nếu vẫn không quá MAX_OPS, ngược lại để nguyên
+            host = sorted((x for x in out.values() if all(fam_of.get(pp) == fam for pp in x["parts"])
+                           and len(x["operations"]) + len(a["operations"]) <= MAX_OPS),
+                          key=lambda x: (len(x["operations"]), x["id"]))
+            if host:
+                h = host[0]
+                out[h["id"]] = {**h, "name": f"{h['name']}, {a['name']}",
+                                "operations": h["operations"] + a["operations"], "parts": h["parts"] + [a["id"]]}
+            else:
+                out[a["id"]] = {**a, "parts": [a["id"]]}
+            continue
+        bins, cur = [], []
+        for a in members:
+            if cur and sum(len(x["operations"]) for x in cur) + len(a["operations"]) > MAX_OPS:
+                bins.append(cur)
+                cur = []
+            cur.append(a)
+            if sum(len(x["operations"]) for x in cur) >= MIN_OPS:
+                bins.append(cur)
+                cur = []
+        if cur:
+            if bins and sum(len(x["operations"]) for x in bins[-1]) + sum(len(x["operations"]) for x in cur) <= MAX_OPS:
+                bins[-1] += cur
+            else:
+                bins.append(cur)
+        for i, b in enumerate(bins, 1):
+            if len(b) == 1:
+                out[b[0]["id"]] = {**b[0], "parts": [b[0]["id"]]}
+                continue
+            gid = f"{fam}-group-{i}"
+            out[gid] = {"id": gid, "name": ", ".join(x["name"] for x in b),
+                        "operations": [o for x in b for o in x["operations"]], "parts": [x["id"] for x in b]}
+    return out

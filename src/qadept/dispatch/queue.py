@@ -13,11 +13,13 @@ def _open_units(ledger, campaign, max_attempts):
     return used
 
 
-def make_tasks(ledger, campaign, task_units, budget, max_attempts, actor="dispatcher"):
-    """Tạo task cho unit `ready` chưa thuộc task mở. Trả danh sách id task mới."""
+def make_tasks(ledger, campaign, task_units, budget, max_attempts, actor="dispatcher", areas=None):
+    """Tạo task cho unit `ready` chưa thuộc task mở. `areas`: chỉ các area của campaign (None: mọi area; F30).
+    Trả danh sách id task mới."""
     used = _open_units(ledger, campaign, max_attempts)
     rows = [r for r in ledger.query("SELECT id, area, priority, subject, aspect FROM units WHERE status = 'ready' "
-                                    "ORDER BY area, priority DESC, subject, aspect") if r["id"] not in used]
+                                    "ORDER BY area, priority DESC, subject, aspect")
+            if r["id"] not in used and (areas is None or r["area"] in areas)]
     by_area = {}
     for r in rows:
         by_area.setdefault(r["area"], []).append(r["id"])
@@ -35,6 +37,8 @@ def make_tasks(ledger, campaign, task_units, budget, max_attempts, actor="dispat
 
 
 def next_task(ledger, campaign, max_attempts):
+    """Task kế tiếp: Analyst trước (F13: area map có trước khi test), rồi Tester, rồi Reviewer; cùng role theo id."""
     rows = ledger.query("SELECT * FROM tasks WHERE campaign = ? AND (status = 'ready' OR "
-                        "(status = 'failed' AND attempt < ?)) ORDER BY id LIMIT 1", (campaign, max_attempts))
+                        "(status = 'failed' AND attempt < ?)) ORDER BY CASE role WHEN 'analyst' THEN 0 "
+                        "WHEN 'tester' THEN 1 ELSE 2 END, id LIMIT 1", (campaign, max_attempts))
     return rows[0] if rows else None

@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+MAP_CHARS = 8000
+
 
 def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
     t = ledger.one("SELECT * FROM tasks WHERE id = ?", (task_id,))
@@ -26,14 +28,26 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
             item["notes"] = notes
         units.append(item)
     area = units and ledger.one("SELECT area FROM units WHERE id = ?", (unit_ids[0],))["area"]
-    return {"task_id": task_id, "attempt": t["attempt"], "role": t["role"], "campaign": t["campaign"],
-            "budget": json.loads(t["budget"] or "{}"), "area": {"id": area, "map": area_map},
-            "units": units, "knowledge": knowledge or [], "data_zone": data_zone or {},
-            "outputs": ["task-result.json", "findings.jsonl", "tests/"]}
+    files = {}
+    if area_map is None and area:
+        row = ledger.one("SELECT map_path FROM areas WHERE id = ?", (area,))
+        if row and row["map_path"] and Path(row["map_path"]).exists():  # F13: area map của Analyst
+            files["area-map.md"] = Path(row["map_path"]).read_text(errors="replace")[:MAP_CHARS]
+            area_map = "/work/task/area-map.md"
+    out = {"task_id": task_id, "attempt": t["attempt"], "role": t["role"], "campaign": t["campaign"],
+           "budget": json.loads(t["budget"] or "{}"), "area": {"id": area, "map": area_map},
+           "units": units, "knowledge": knowledge or [], "data_zone": data_zone or {},
+           "outputs": ["task-result.json", "findings.jsonl", "tests/"]}
+    if files:
+        out["_files"] = files
+    return out
 
 
 def _previous_notes(ledger, uid):
-    """Kết luận chưa xong của các attempt trước (inconclusive, blocked) để attempt mới không lặp lại."""
+    """Kết luận chưa xong của các attempt trước (inconclusive, blocked) và lý do finding bị trả về (unit.reopened),
+    để attempt mới không lặp lại."""
+    back = [json.loads(r["payload"]) for r in ledger.query(
+        "SELECT payload FROM events WHERE kind = 'unit.reopened' AND ref = ? ORDER BY seq", (uid,))]
     rows = ledger.query("SELECT payload, attempt FROM events WHERE kind = 'unit.concluded' AND ref = ? ORDER BY seq",
                         (uid,))
     notes = []
@@ -41,11 +55,16 @@ def _previous_notes(ledger, uid):
         p = json.loads(r["payload"])
         if p.get("status") in ("inconclusive", "blocked"):
             notes.append(f"attempt {r['attempt']}: {p['status']} ({p.get('reason_code')}) {p.get('note') or ''}".strip())
+    notes += [f"{b.get('by', 'review')} returned finding {b['finding']}: {b['reason']}" for b in back]
     return "; ".join(notes)
 
 
 def write_task_dir(path, task):
+    """Ghi task.json; file kèm (`_files`, ví dụ area map) ghi cạnh nó và không nằm trong task.json."""
     d = Path(path)
     d.mkdir(parents=True, exist_ok=True)
+    task = dict(task)
+    for name, text in (task.pop("_files", None) or {}).items():
+        (d / name).write_text(text)
     (d / "task.json").write_text(json.dumps(task, ensure_ascii=False, indent=1))
     return d / "task.json"

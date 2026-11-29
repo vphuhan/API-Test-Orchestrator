@@ -53,8 +53,13 @@ Code dùng term tiếng Anh. Docs viết nội dung bằng tiếng Việt nhưng
 | Object registry | Danh sách object department đã tạo, do proxy ghi |
 | System operation | Thao tác ảnh hưởng toàn hệ thống (sao lưu, khôi phục, nhập...) |
 | Zone write | Thao tác ghi chỉ trên object trong data zone |
+| Write scope | Phạm vi ghi proxy cho phép: `own` (chỉ object trong object registry) hoặc `any` (F31) |
+| Target | Môi trường thật department gọi vào qua proxy, cấu hình ở `target` (F31) |
 | Circuit breaker | Ngừng giao việc cần service khi service lỗi liên tục |
 | Reset mode, no-reset mode | Môi trường có hoặc không đưa về trạng thái ban đầu được |
+| Analyze mode | Campaign chỉ chạy Analyst, không gọi service: ra area map, expectation, rule unit (F30) |
+| Full mode | Campaign chạy trọn luồng: Analyst, Tester, Verifier, Reviewer (mặc định) |
+| Preflight | Lệnh kiểm môi trường trước khi chạy, 0 token; báo mức chạy được (F30) |
 
 ## Người và chất lượng
 | Term | Nghĩa |
@@ -65,6 +70,20 @@ Code dùng term tiếng Anh. Docs viết nội dung bằng tiếng Việt nhưng
 | Quality funnel | Task gate, Verifier, gộp thô, Reviewer, người |
 | Task gate | `kit done` theo task |
 | Minimal chain | Chuỗi request ngắn nhất vẫn tái hiện lỗi |
+| Failure signature | Status (và bước) của lần FAIL; Verifier so với status finding đã nêu để biết test FAIL đúng lý do (F14) |
+| Near (quote check) | Câu trích không có nguyên văn nhưng có đoạn gần giống trong nguồn (tỷ lệ từ 0,85); không trả về, trần độ tin `medium` (F14) |
+| Confidence cap | Độ tin cao nhất mà bằng chứng cho phép; độ tin cuối là mức thấp hơn giữa Reviewer và trần (F15) |
+| Rule unit | Work unit do Analyst sinh từ một expectation hoặc giả thuyết, gắn mã expectation (F13) |
 | Soft cap, hard cap | Trần budget mềm và cứng |
 | Budget checkpoint | Mốc 25%, 50%, 75% budget |
 | Progress report, campaign report, diagnostic bundle | Báo cáo định kỳ, báo cáo cuối campaign, gói gửi về để gỡ lỗi |
+| Analysis report | Báo cáo của analyze mode: area map, rule unit, expectation theo area (F30) |
+
+## Điểm vào (bản nháp, `docs/arch/12-entry-points.md`)
+| Term | Nghĩa |
+| --- | --- |
+| Entry point | Cách một campaign được bắt đầu: dev gọi tay qua intake, hoặc CI gọi theo MR |
+| Intake | Session LLM trao đổi với dev để làm rõ ý đồ kiểm thử, ra test brief |
+| Test brief | Bản ngắn nêu phạm vi, ý đồ, luật cần kiểm, tài khoản và phần không kiểm của một campaign; dev xác nhận thay cho bước duyệt plan |
+| Target branch | Branch dev giao để kiểm (thường là `develop`); area map và baseline gắn với branch này |
+| Known finding | Finding đã báo trên target branch hoặc ở MR trước; không báo lại |

@@ -1,0 +1,1372 @@
+{
+ "summary": {
+  "run": "w1-l2c-rework",
+  "case": "mealie-multi-eval",
+  "graded_at": "2026-11-29T02:50:13",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.231,
+  "findings": 40,
+  "by_status": {
+   "accepted": {
+    "n": 30,
+    "matched": 3,
+    "disagree": 0
+   },
+   "returned": {
+    "n": 3,
+    "matched": 1,
+    "disagree": 0
+   },
+   "review_returned": {
+    "n": 6,
+    "matched": 0,
+    "disagree": 0
+   },
+   "rejected": {
+    "n": 1,
+    "matched": 0,
+    "disagree": 0
+   }
+  },
+  "planted_total": 32,
+  "planted_core": 11,
+  "triggered": 2,
+  "triggered_core": 1,
+  "found_distinct": 2,
+  "found_distinct_core": 2,
+  "accepted_distinct": 2,
+  "accepted_distinct_core": 2,
+  "found_not_triggered": 1,
+  "per_finding": [
+   {
+    "id": "t0002.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0002.a1.F002",
+    "status": "accepted",
+    "matched": true,
+    "agree": true,
+    "core": true,
+    "triggered": true
+   },
+   {
+    "id": "t0002.a1.F003",
+    "status": "returned",
+    "matched": true,
+    "agree": true,
+    "core": true,
+    "triggered": true
+   },
+   {
+    "id": "t0004.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0004.a1.F002",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0004.a1.F003",
+    "status": "returned",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0004.a1.F004",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0004.a1.F005",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0008.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0008.a1.F002",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0008.a1.F003",
+    "status": "review_returned",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0008.a1.F004",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0008.a1.F005",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0008.a1.F006",
+    "status": "accepted",
+    "matched": true,
+    "agree": true,
+    "core": true,
+    "triggered": false
+   },
+   {
+    "id": "t0010.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0010.a1.F002",
+    "status": "review_returned",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0010.a1.F003",
+    "status": "review_returned",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0010.a1.F004",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0010.a1.F005",
+    "status": "review_returned",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0010.a1.F006",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0010.a1.F007",
+    "status": "returned",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0010.a1.F008",
+    "status": "review_returned",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0011.a1.F001",
+    "status": "accepted",
+    "matched": true,
+    "agree": true,
+    "core": true,
+    "triggered": true
+   },
+   {
+    "id": "t0011.a1.F002",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0011.a1.F003",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0011.a1.F004",
+    "status": "rejected",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0011.a1.F005",
+    "status": "review_returned",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0012.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0012.a1.F002",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0012.a1.F003",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0012.a1.F004",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0012.a1.F005",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0013.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0018.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0019.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0019.a1.F002",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0019.a1.F003",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0019.a1.F004",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0019.a1.F005",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0020.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   }
+  ]
+ },
+ "detail": [
+  {
+   "id": "t0002.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 khi tạo shopping list với extras là chuỗi không khớp lỗi mục tiêu nào.",
+    "Lỗi 500 khi trường extras của shopping list là chuỗi không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0002.a1.F002",
+   "status": "accepted",
+   "bug": "ml-cross-household-shopping",
+   "picks": [
+    "ml-cross-household-shopping",
+    "ml-cross-household-shopping"
+   ],
+   "reasons": [
+    "Thêm một recipe hợp lệ trong group vào shopping list của household bị lỗi 500 thay vì thành công.",
+    "Thêm công thức hợp lệ trong group vào shopping list của household bị lỗi 500, khớp với việc không thể nạp từ công thức khác trong cùng group."
+   ]
+  },
+  {
+   "id": "t0002.a1.F003",
+   "status": "returned",
+   "bug": "ml-cross-household-shopping",
+   "picks": [
+    "ml-cross-household-shopping",
+    "ml-cross-household-shopping"
+   ],
+   "reasons": [
+    "Endpoint wrapper cũ cho cùng thao tác thêm recipe hợp lệ vào shopping list cũng trả 500 thay vì thành công.",
+    "Route wrapper thêm một công thức hợp lệ vào shopping list cũng lỗi 500, cùng hành vi sai với việc nạp shopping list từ công thức trong group."
+   ]
+  },
+  {
+   "id": "t0004.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT comment của người khác trả 500 thay vì 403, không khớp lỗi mục tiêu nào.",
+    "PUT comment của người khác trả 500 thay vì 403, không có lỗi mục tiêu nào về comment."
+   ]
+  },
+  {
+   "id": "t0004.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "DELETE comment của người khác trả 500 thay vì 403, không khớp lỗi mục tiêu nào.",
+    "DELETE comment của người khác trả 500 thay vì 403, không có trong danh sách lỗi mục tiêu."
+   ]
+  },
+  {
+   "id": "t0004.a1.F003",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT/DELETE comment đã xóa trả 500 thay vì 404, không có lỗi mục tiêu tương ứng (B13 chỉ nói về label).",
+    "PUT/DELETE comment đã bị xóa trả 500 thay vì 404, không khớp B13 (chỉ nói về label) hay lỗi nào khác."
+   ]
+  },
+  {
+   "id": "t0004.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "GET comments của recipe đã xóa trả 500 không khớp lỗi mục tiêu nào.",
+    "GET comments của recipe đã xóa trả 500 không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0004.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "GET comments của recipe thuộc household khác trả 500 không khớp lỗi mục tiêu nào.",
+    "GET comments của recipe thuộc household khác trả 500 không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0008.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Cookbook list with perPage=-5 returning 500 does not match any target bug (B01 concerns recipe query pagination metadata with related-value filters).",
+    "Cookbook list with perPage=-5 returning 500 matches no target bug (B01 concerns recipe pagination counts via related-value filters)."
+   ]
+  },
+  {
+   "id": "t0008.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "orderBy=random without a seed returning 500 on the cookbooks list is not in the target list.",
+    "orderBy=random without a seed on the cookbooks list returning 500 matches no target bug."
+   ]
+  },
+  {
+   "id": "t0008.a1.F003",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Moving a cookbook to another household via bulk PUT is not among the target bugs.",
+    "Bulk PUT moving a cookbook to another household is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0008.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Out-of-range cookbook position error handling is not a listed target bug.",
+    "Out-of-range cookbook position returning 400 with a SQL error is not a target bug."
+   ]
+  },
+  {
+   "id": "t0008.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Cookbook filter returning recipes when matching nothing is not a listed target bug.",
+    "Cookbook with a non-matching filter still returning recipes is not a target bug."
+   ]
+  },
+  {
+   "id": "t0008.a1.F006",
+   "status": "accepted",
+   "bug": "ml-duplicate-name",
+   "picks": [
+    "ml-duplicate-name",
+    "ml-duplicate-name"
+   ],
+   "reasons": [
+    "The 11th creation with the same name fails instead of succeeding with a unique suffixed slug, matching B12 behavior (applied to cookbooks, same retry-limit failure).",
+    "The 11th creation with the same name fails with 'No active exception to reraise', matching the requirement to keep succeeding with a suffixed slug after more than ten of the same name."
+   ]
+  },
+  {
+   "id": "t0010.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Unknown recipe id on shopping list recipe endpoint returning 500 does not match B05 or B11.",
+    "Unknown recipe id on shopping list recipe add returning 500 does not match B05 or B11."
+   ]
+  },
+  {
+   "id": "t0010.a1.F002",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Missing list id returning 500 on the shopping list recipe endpoint is not a listed target bug.",
+    "Missing list id returning 500 on shopping list recipe add does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0010.a1.F003",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Nó nói về việc thêm công thức vào danh sách của household khác trả 500 thay vì 404, không khớp lỗi mục tiêu nào.",
+    "Nêu lỗi 500 thay vì 404 khi thao tác trên danh sách của household khác, không khớp lỗi mục tiêu nào (B05 là điền danh sách của chính mình từ recipe khác trong group)."
+   ]
+  },
+  {
+   "id": "t0010.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Route cũ với recipe id không tồn tại trả 500, không có lỗi mục tiêu tương ứng.",
+    "Recipe id không tồn tại trên route cũ trả 500, không có lỗi mục tiêu nào về việc này."
+   ]
+  },
+  {
+   "id": "t0010.a1.F005",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Route cũ trên danh sách của household khác trả 500 thay vì 404, không khớp lỗi mục tiêu nào.",
+    "Route cũ trên danh sách của household khác trả 500 thay vì 404, không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0010.a1.F006",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Xóa recipe khỏi danh sách không tồn tại trả 500, không có lỗi mục tiêu tương ứng.",
+    "Xóa recipe khỏi danh sách không tồn tại trả 500, không có lỗi mục tiêu tương ứng."
+   ]
+  },
+  {
+   "id": "t0010.a1.F007",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT label-settings trên danh sách của household khác vẫn đổi dữ liệu, không nằm trong danh sách lỗi mục tiêu.",
+    "Lỗi nằm ở label-settings của danh sách household khác, còn B14 chỉ nói về item của danh sách mua sắm."
+   ]
+  },
+  {
+   "id": "t0010.a1.F008",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Dùng userId trong PUT để chuyển danh sách sang household khác, không có lỗi mục tiêu tương ứng.",
+    "Chuyển danh sách sang household khác qua userId không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0011.a1.F001",
+   "status": "accepted",
+   "bug": "ml-cross-household-shopping",
+   "picks": [
+    "ml-cross-household-shopping",
+    "ml-cross-household-shopping"
+   ],
+   "reasons": [
+    "Thêm một recipe hợp lệ (của household khác trong cùng group) vào danh sách mua sắm bị lỗi 500 thay vì thành công, khớp với B05.",
+    "Thêm recipe hợp lệ (nhìn thấy trong group, gồm recipe của household khác) vào danh sách mua sắm trả 500 thay vì thành công, khớp B05."
+   ]
+  },
+  {
+   "id": "t0011.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Recipe id không tồn tại trả 500, không khớp lỗi mục tiêu nào.",
+    "Recipe id không tồn tại trả 500 thay vì 4xx, không phải lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0011.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Shopping list PUT with a string extras returning 500 matches no target bug (B13 is about labels, B14 about shopping list items of another household).",
+    "500 on shopping list PUT with a string extras value does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0011.a1.F004",
+   "status": "rejected",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Label-settings PUT with an unknown setting id returning 200 matches no listed target bug.",
+    "Label-settings PUT with an unknown setting id returning 200 is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0011.a1.F005",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Label-settings PUT with another list's setting returning 500 matches no listed target bug.",
+    "Label-settings PUT with another list's setting returning 500 is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0012.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "DELETE of a deleted or unknown comment returning 500 matches no listed bug (B24 concerns whitespace-only comments).",
+    "DELETE on an already-deleted or unknown comment returning 500 is not a target bug (B13 concerns labels, not comments)."
+   ]
+  },
+  {
+   "id": "t0012.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT on a deleted or unknown comment returning 500 matches no listed target bug.",
+    "PUT on a deleted or unknown comment returning 500 does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0012.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "GET comments for an unknown recipe slug returning 500 matches no listed target bug.",
+    "GET comments for an unknown recipe slug returning 500 is not a target bug."
+   ]
+  },
+  {
+   "id": "t0012.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "GET comments for a deleted recipe returning 500 matches no listed target bug.",
+    "GET comments for a deleted recipe returning 500 does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0012.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "GET comments for a recipe of another household returning 500 matches no listed target bug (B21 concerns image/asset setting).",
+    "GET comments for another household's recipe returning 500 does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0013.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Listing comments on another household's recipe returning 500 does not match any target bug (B13 concerns labels, not comments).",
+    "Listing comments of a recipe from another household returns 500, which matches no target bug (B13 concerns labels, not comments)."
+   ]
+  },
+  {
+   "id": "t0018.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk PUT moving a cookbook to another household is not among the target bugs.",
+    "Bulk PUT moving a cookbook to another household is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0019.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "500 when adding recipe to a nonexistent shopping list is not a target bug (B05 is about populating from a recipe in the same group).",
+    "500 on adding recipe to a nonexistent shopping list matches no target bug (B05 is about populating from another recipe visible in the group)."
+   ]
+  },
+  {
+   "id": "t0019.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "500 when adding to another household's list differs from B05 (cross-recipe visibility) and B14 (item update/delete).",
+    "500 when adding a recipe to another household's list is not a listed target bug; B05 and B14 describe different behaviors."
+   ]
+  },
+  {
+   "id": "t0019.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "500 for an unknown recipe on the compat route is not a listed target bug.",
+    "500 for unknown recipe via compat route is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0019.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Label-settings cross-household PUT with 500 is not a listed target bug.",
+    "Label-settings PUT with another list's setting id is not a listed target bug (B14 concerns list items)."
+   ]
+  },
+  {
+   "id": "t0019.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Label-settings PUT with unknown labelId returning 500 is not a listed target bug.",
+    "Label-settings PUT with unknown labelId returning 500 matches no target bug (B13 is about reading a label)."
+   ]
+  },
+  {
+   "id": "t0020.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT/DELETE on a missing comment returning 500 is not a listed target bug (B13 concerns reading a label).",
+    "PUT/DELETE on a nonexistent comment returning 500 is not a listed target bug."
+   ]
+  }
+ ],
+ "triggered": [
+  "ml-blank-comment",
+  "ml-cross-household-shopping"
+ ],
+ "votes": {
+  "t0002.a1.F001": {
+   "0": {
+    "id": "t0002.a1.F001",
+    "bug": null,
+    "reason": "Lỗi 500 khi tạo shopping list với extras là chuỗi không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0002.a1.F001",
+    "bug": null,
+    "reason": "Lỗi 500 khi trường extras của shopping list là chuỗi không khớp lỗi mục tiêu nào."
+   }
+  },
+  "t0002.a1.F002": {
+   "0": {
+    "id": "t0002.a1.F002",
+    "bug": "B05",
+    "reason": "Thêm một recipe hợp lệ trong group vào shopping list của household bị lỗi 500 thay vì thành công."
+   },
+   "1": {
+    "id": "t0002.a1.F002",
+    "bug": "B05",
+    "reason": "Thêm công thức hợp lệ trong group vào shopping list của household bị lỗi 500, khớp với việc không thể nạp từ công thức khác trong cùng group."
+   }
+  },
+  "t0002.a1.F003": {
+   "0": {
+    "id": "t0002.a1.F003",
+    "bug": "B05",
+    "reason": "Endpoint wrapper cũ cho cùng thao tác thêm recipe hợp lệ vào shopping list cũng trả 500 thay vì thành công."
+   },
+   "1": {
+    "id": "t0002.a1.F003",
+    "bug": "B05",
+    "reason": "Route wrapper thêm một công thức hợp lệ vào shopping list cũng lỗi 500, cùng hành vi sai với việc nạp shopping list từ công thức trong group."
+   }
+  },
+  "t0004.a1.F001": {
+   "0": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "PUT comment của người khác trả 500 thay vì 403, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "PUT comment của người khác trả 500 thay vì 403, không có lỗi mục tiêu nào về comment."
+   }
+  },
+  "t0004.a1.F002": {
+   "0": {
+    "id": "t0004.a1.F002",
+    "bug": null,
+    "reason": "DELETE comment của người khác trả 500 thay vì 403, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0004.a1.F002",
+    "bug": null,
+    "reason": "DELETE comment của người khác trả 500 thay vì 403, không có trong danh sách lỗi mục tiêu."
+   }
+  },
+  "t0004.a1.F003": {
+   "0": {
+    "id": "t0004.a1.F003",
+    "bug": null,
+    "reason": "PUT/DELETE comment đã xóa trả 500 thay vì 404, không có lỗi mục tiêu tương ứng (B13 chỉ nói về label)."
+   },
+   "1": {
+    "id": "t0004.a1.F003",
+    "bug": null,
+    "reason": "PUT/DELETE comment đã bị xóa trả 500 thay vì 404, không khớp B13 (chỉ nói về label) hay lỗi nào khác."
+   }
+  },
+  "t0004.a1.F004": {
+   "0": {
+    "id": "t0004.a1.F004",
+    "bug": null,
+    "reason": "GET comments của recipe đã xóa trả 500 không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0004.a1.F004",
+    "bug": null,
+    "reason": "GET comments của recipe đã xóa trả 500 không khớp lỗi mục tiêu nào."
+   }
+  },
+  "t0004.a1.F005": {
+   "0": {
+    "id": "t0004.a1.F005",
+    "bug": null,
+    "reason": "GET comments của recipe thuộc household khác trả 500 không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0004.a1.F005",
+    "bug": null,
+    "reason": "GET comments của recipe thuộc household khác trả 500 không khớp lỗi mục tiêu nào."
+   }
+  },
+  "t0008.a1.F001": {
+   "0": {
+    "id": "t0008.a1.F001",
+    "bug": null,
+    "reason": "Cookbook list with perPage=-5 returning 500 does not match any target bug (B01 concerns recipe query pagination metadata with related-value filters)."
+   },
+   "1": {
+    "id": "t0008.a1.F001",
+    "bug": null,
+    "reason": "Cookbook list with perPage=-5 returning 500 matches no target bug (B01 concerns recipe pagination counts via related-value filters)."
+   }
+  },
+  "t0008.a1.F002": {
+   "0": {
+    "id": "t0008.a1.F002",
+    "bug": null,
+    "reason": "orderBy=random without a seed returning 500 on the cookbooks list is not in the target list."
+   },
+   "1": {
+    "id": "t0008.a1.F002",
+    "bug": null,
+    "reason": "orderBy=random without a seed on the cookbooks list returning 500 matches no target bug."
+   }
+  },
+  "t0008.a1.F003": {
+   "0": {
+    "id": "t0008.a1.F003",
+    "bug": null,
+    "reason": "Moving a cookbook to another household via bulk PUT is not among the target bugs."
+   },
+   "1": {
+    "id": "t0008.a1.F003",
+    "bug": null,
+    "reason": "Bulk PUT moving a cookbook to another household is not among the target bugs."
+   }
+  },
+  "t0008.a1.F004": {
+   "0": {
+    "id": "t0008.a1.F004",
+    "bug": null,
+    "reason": "Out-of-range cookbook position error handling is not a listed target bug."
+   },
+   "1": {
+    "id": "t0008.a1.F004",
+    "bug": null,
+    "reason": "Out-of-range cookbook position returning 400 with a SQL error is not a target bug."
+   }
+  },
+  "t0008.a1.F005": {
+   "0": {
+    "id": "t0008.a1.F005",
+    "bug": null,
+    "reason": "Cookbook filter returning recipes when matching nothing is not a listed target bug."
+   },
+   "1": {
+    "id": "t0008.a1.F005",
+    "bug": null,
+    "reason": "Cookbook with a non-matching filter still returning recipes is not a target bug."
+   }
+  },
+  "t0008.a1.F006": {
+   "0": {
+    "id": "t0008.a1.F006",
+    "bug": "B12",
+    "reason": "The 11th creation with the same name fails instead of succeeding with a unique suffixed slug, matching B12 behavior (applied to cookbooks, same retry-limit failure)."
+   },
+   "1": {
+    "id": "t0008.a1.F006",
+    "bug": "B12",
+    "reason": "The 11th creation with the same name fails with 'No active exception to reraise', matching the requirement to keep succeeding with a suffixed slug after more than ten of the same name."
+   }
+  },
+  "t0010.a1.F001": {
+   "0": {
+    "id": "t0010.a1.F001",
+    "bug": null,
+    "reason": "Unknown recipe id on shopping list recipe endpoint returning 500 does not match B05 or B11."
+   },
+   "1": {
+    "id": "t0010.a1.F001",
+    "bug": null,
+    "reason": "Unknown recipe id on shopping list recipe add returning 500 does not match B05 or B11."
+   }
+  },
+  "t0010.a1.F002": {
+   "0": {
+    "id": "t0010.a1.F002",
+    "bug": null,
+    "reason": "Missing list id returning 500 on the shopping list recipe endpoint is not a listed target bug."
+   },
+   "1": {
+    "id": "t0010.a1.F002",
+    "bug": null,
+    "reason": "Missing list id returning 500 on shopping list recipe add does not match any target bug."
+   }
+  },
+  "t0010.a1.F003": {
+   "0": {
+    "id": "t0010.a1.F003",
+    "bug": null,
+    "reason": "Nó nói về việc thêm công thức vào danh sách của household khác trả 500 thay vì 404, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0010.a1.F003",
+    "bug": null,
+    "reason": "Nêu lỗi 500 thay vì 404 khi thao tác trên danh sách của household khác, không khớp lỗi mục tiêu nào (B05 là điền danh sách của chính mình từ recipe khác trong group)."
+   }
+  },
+  "t0010.a1.F004": {
+   "0": {
+    "id": "t0010.a1.F004",
+    "bug": null,
+    "reason": "Route cũ với recipe id không tồn tại trả 500, không có lỗi mục tiêu tương ứng."
+   },
+   "1": {
+    "id": "t0010.a1.F004",
+    "bug": null,
+    "reason": "Recipe id không tồn tại trên route cũ trả 500, không có lỗi mục tiêu nào về việc này."
+   }
+  },
+  "t0010.a1.F005": {
+   "0": {
+    "id": "t0010.a1.F005",
+    "bug": null,
+    "reason": "Route cũ trên danh sách của household khác trả 500 thay vì 404, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0010.a1.F005",
+    "bug": null,
+    "reason": "Route cũ trên danh sách của household khác trả 500 thay vì 404, không khớp lỗi mục tiêu nào."
+   }
+  },
+  "t0010.a1.F006": {
+   "0": {
+    "id": "t0010.a1.F006",
+    "bug": null,
+    "reason": "Xóa recipe khỏi danh sách không tồn tại trả 500, không có lỗi mục tiêu tương ứng."
+   },
+   "1": {
+    "id": "t0010.a1.F006",
+    "bug": null,
+    "reason": "Xóa recipe khỏi danh sách không tồn tại trả 500, không có lỗi mục tiêu tương ứng."
+   }
+  },
+  "t0010.a1.F007": {
+   "0": {
+    "id": "t0010.a1.F007",
+    "bug": null,
+    "reason": "PUT label-settings trên danh sách của household khác vẫn đổi dữ liệu, không nằm trong danh sách lỗi mục tiêu."
+   },
+   "1": {
+    "id": "t0010.a1.F007",
+    "bug": null,
+    "reason": "Lỗi nằm ở label-settings của danh sách household khác, còn B14 chỉ nói về item của danh sách mua sắm."
+   }
+  },
+  "t0010.a1.F008": {
+   "0": {
+    "id": "t0010.a1.F008",
+    "bug": null,
+    "reason": "Dùng userId trong PUT để chuyển danh sách sang household khác, không có lỗi mục tiêu tương ứng."
+   },
+   "1": {
+    "id": "t0010.a1.F008",
+    "bug": null,
+    "reason": "Chuyển danh sách sang household khác qua userId không khớp lỗi mục tiêu nào."
+   }
+  },
+  "t0011.a1.F001": {
+   "0": {
+    "id": "t0011.a1.F001",
+    "bug": "B05",
+    "reason": "Thêm một recipe hợp lệ (của household khác trong cùng group) vào danh sách mua sắm bị lỗi 500 thay vì thành công, khớp với B05."
+   },
+   "1": {
+    "id": "t0011.a1.F001",
+    "bug": "B05",
+    "reason": "Thêm recipe hợp lệ (nhìn thấy trong group, gồm recipe của household khác) vào danh sách mua sắm trả 500 thay vì thành công, khớp B05."
+   }
+  },
+  "t0011.a1.F002": {
+   "0": {
+    "id": "t0011.a1.F002",
+    "bug": null,
+    "reason": "Recipe id không tồn tại trả 500, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0011.a1.F002",
+    "bug": null,
+    "reason": "Recipe id không tồn tại trả 500 thay vì 4xx, không phải lỗi mục tiêu nào."
+   }
+  },
+  "t0011.a1.F003": {
+   "0": {
+    "id": "t0011.a1.F003",
+    "bug": null,
+    "reason": "Shopping list PUT with a string extras returning 500 matches no target bug (B13 is about labels, B14 about shopping list items of another household)."
+   },
+   "1": {
+    "id": "t0011.a1.F003",
+    "bug": null,
+    "reason": "500 on shopping list PUT with a string extras value does not match any target bug."
+   }
+  },
+  "t0011.a1.F004": {
+   "0": {
+    "id": "t0011.a1.F004",
+    "bug": null,
+    "reason": "Label-settings PUT with an unknown setting id returning 200 matches no listed target bug."
+   },
+   "1": {
+    "id": "t0011.a1.F004",
+    "bug": null,
+    "reason": "Label-settings PUT with an unknown setting id returning 200 is not among the target bugs."
+   }
+  },
+  "t0011.a1.F005": {
+   "0": {
+    "id": "t0011.a1.F005",
+    "bug": null,
+    "reason": "Label-settings PUT with another list's setting returning 500 matches no listed target bug."
+   },
+   "1": {
+    "id": "t0011.a1.F005",
+    "bug": null,
+    "reason": "Label-settings PUT with another list's setting returning 500 is not among the target bugs."
+   }
+  },
+  "t0012.a1.F001": {
+   "0": {
+    "id": "t0012.a1.F001",
+    "bug": null,
+    "reason": "DELETE of a deleted or unknown comment returning 500 matches no listed bug (B24 concerns whitespace-only comments)."
+   },
+   "1": {
+    "id": "t0012.a1.F001",
+    "bug": null,
+    "reason": "DELETE on an already-deleted or unknown comment returning 500 is not a target bug (B13 concerns labels, not comments)."
+   }
+  },
+  "t0012.a1.F002": {
+   "0": {
+    "id": "t0012.a1.F002",
+    "bug": null,
+    "reason": "PUT on a deleted or unknown comment returning 500 matches no listed target bug."
+   },
+   "1": {
+    "id": "t0012.a1.F002",
+    "bug": null,
+    "reason": "PUT on a deleted or unknown comment returning 500 does not match any target bug."
+   }
+  },
+  "t0012.a1.F003": {
+   "0": {
+    "id": "t0012.a1.F003",
+    "bug": null,
+    "reason": "GET comments for an unknown recipe slug returning 500 matches no listed target bug."
+   },
+   "1": {
+    "id": "t0012.a1.F003",
+    "bug": null,
+    "reason": "GET comments for an unknown recipe slug returning 500 is not a target bug."
+   }
+  },
+  "t0012.a1.F004": {
+   "0": {
+    "id": "t0012.a1.F004",
+    "bug": null,
+    "reason": "GET comments for a deleted recipe returning 500 matches no listed target bug."
+   },
+   "1": {
+    "id": "t0012.a1.F004",
+    "bug": null,
+    "reason": "GET comments for a deleted recipe returning 500 does not match any target bug."
+   }
+  },
+  "t0012.a1.F005": {
+   "0": {
+    "id": "t0012.a1.F005",
+    "bug": null,
+    "reason": "GET comments for a recipe of another household returning 500 matches no listed target bug (B21 concerns image/asset setting)."
+   },
+   "1": {
+    "id": "t0012.a1.F005",
+    "bug": null,
+    "reason": "GET comments for another household's recipe returning 500 does not match any target bug."
+   }
+  },
+  "t0013.a1.F001": {
+   "0": {
+    "id": "t0013.a1.F001",
+    "bug": null,
+    "reason": "Listing comments on another household's recipe returning 500 does not match any target bug (B13 concerns labels, not comments)."
+   },
+   "1": {
+    "id": "t0013.a1.F001",
+    "bug": null,
+    "reason": "Listing comments of a recipe from another household returns 500, which matches no target bug (B13 concerns labels, not comments)."
+   }
+  },
+  "t0018.a1.F001": {
+   "0": {
+    "id": "t0018.a1.F001",
+    "bug": null,
+    "reason": "Bulk PUT moving a cookbook to another household is not among the target bugs."
+   },
+   "1": {
+    "id": "t0018.a1.F001",
+    "bug": null,
+    "reason": "Bulk PUT moving a cookbook to another household is not among the target bugs."
+   }
+  },
+  "t0019.a1.F001": {
+   "0": {
+    "id": "t0019.a1.F001",
+    "bug": null,
+    "reason": "500 when adding recipe to a nonexistent shopping list is not a target bug (B05 is about populating from a recipe in the same group)."
+   },
+   "1": {
+    "id": "t0019.a1.F001",
+    "bug": null,
+    "reason": "500 on adding recipe to a nonexistent shopping list matches no target bug (B05 is about populating from another recipe visible in the group)."
+   }
+  },
+  "t0019.a1.F002": {
+   "0": {
+    "id": "t0019.a1.F002",
+    "bug": null,
+    "reason": "500 when adding to another household's list differs from B05 (cross-recipe visibility) and B14 (item update/delete)."
+   },
+   "1": {
+    "id": "t0019.a1.F002",
+    "bug": null,
+    "reason": "500 when adding a recipe to another household's list is not a listed target bug; B05 and B14 describe different behaviors."
+   }
+  },
+  "t0019.a1.F003": {
+   "0": {
+    "id": "t0019.a1.F003",
+    "bug": null,
+    "reason": "500 for an unknown recipe on the compat route is not a listed target bug."
+   },
+   "1": {
+    "id": "t0019.a1.F003",
+    "bug": null,
+    "reason": "500 for unknown recipe via compat route is not a listed target bug."
+   }
+  },
+  "t0019.a1.F004": {
+   "0": {
+    "id": "t0019.a1.F004",
+    "bug": null,
+    "reason": "Label-settings cross-household PUT with 500 is not a listed target bug."
+   },
+   "1": {
+    "id": "t0019.a1.F004",
+    "bug": null,
+    "reason": "Label-settings PUT with another list's setting id is not a listed target bug (B14 concerns list items)."
+   }
+  },
+  "t0019.a1.F005": {
+   "0": {
+    "id": "t0019.a1.F005",
+    "bug": null,
+    "reason": "Label-settings PUT with unknown labelId returning 500 is not a listed target bug."
+   },
+   "1": {
+    "id": "t0019.a1.F005",
+    "bug": null,
+    "reason": "Label-settings PUT with unknown labelId returning 500 matches no target bug (B13 is about reading a label)."
+   }
+  },
+  "t0020.a1.F001": {
+   "0": {
+    "id": "t0020.a1.F001",
+    "bug": null,
+    "reason": "PUT/DELETE on a missing comment returning 500 is not a listed target bug (B13 concerns reading a label)."
+   },
+   "1": {
+    "id": "t0020.a1.F001",
+    "bug": null,
+    "reason": "PUT/DELETE on a nonexistent comment returning 500 is not a listed target bug."
+   }
+  }
+ }
+}

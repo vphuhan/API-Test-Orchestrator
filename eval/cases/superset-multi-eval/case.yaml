@@ -1,0 +1,34 @@
+id: superset-multi-eval
+project: superset
+issue: multi
+source: "build nhiều lỗi Apache Superset 5.0.0 cho tập eval (23/11/2026); phiên dựng case không có ngữ cảnh tune"
+version: "image chính thức apache/superset:5.0.0, không overlay (lỗi có sẵn trên nền); driver psycopg2-binary 2.9.10 mount chỉ đọc"
+split: eval  # build nhiều lỗi của tập đo; người chỉnh agent không xem oracle
+spec: openapi.json
+spec_path: /api/v1/_openapi  # Superset phục vụ spec ở đây (Mealie: /openapi.json)
+agent_input: agent_input
+oracle: ../../private/superset-multi-eval/oracle/oracle.py  # đáp án ở eval/private, không đọc khi chỉnh agent
+tool_env:
+  AUTH_HEADER: "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzk1NDQxNTA2LCJqdGkiOiJiZjQ0YzZjNi00ZGFlLTRkZjktYjMyMS05ZDE2NjFmNWYwZTgiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoiMSIsIm5iZiI6MTc5NTQ0MTUwNiwiY3NyZiI6ImU0MDU4NDUzLTgyNDAtNDFkNS05ZjA2LTE5OTNkNjIxMGY4NCIsImV4cCI6MjExMDgwMTUwNn0.nXzGyfFI_MMHEoJRjp6VLaFjQW4YASfU6c2L3U1muxA"
+env:
+  compose: env/compose.yml
+  upstream: http://sut:8088
+  init: env/init.sh
+  reset: env/reset.sh
+  health:
+    path: /api/v1/database/
+    headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzk1NDQxNTA2LCJqdGkiOiJiZjQ0YzZjNi00ZGFlLTRkZjktYjMyMS05ZDE2NjFmNWYwZTgiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoiMSIsIm5iZiI6MTc5NTQ0MTUwNiwiY3NyZiI6ImU0MDU4NDUzLTgyNDAtNDFkNS05ZjA2LTE5OTNkNjIxMGY4NCIsImV4cCI6MjExMDgwMTUwNn0.nXzGyfFI_MMHEoJRjp6VLaFjQW4YASfU6c2L3U1muxA"}
+    expect: 200
+    timeout_s: 240
+proxy_port: 19028  # khác cổng của repo cũ (18028) để chạy song song
+
+# Tài khoản nằm sẵn trong fixture (JWT dài hạn 10 năm, khóa ký cố định ở env/secret); không cần accounts_setup.
+# tools/build_superset_multi_fixture.sh thay token ở đây và trong service.md mỗi lần dựng lại fixture.
+accounts:
+  - {name: admin, role: admin, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzk1NDQxNTA2LCJqdGkiOiJiZjQ0YzZjNi00ZGFlLTRkZjktYjMyMS05ZDE2NjFmNWYwZTgiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoiMSIsIm5iZiI6MTc5NTQ0MTUwNiwiY3NyZiI6ImU0MDU4NDUzLTgyNDAtNDFkNS05ZjA2LTE5OTNkNjIxMGY4NCIsImV4cCI6MjExMDgwMTUwNn0.nXzGyfFI_MMHEoJRjp6VLaFjQW4YASfU6c2L3U1muxA"}}
+  - {name: alice, role: alpha, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzk1NDQxNTA2LCJqdGkiOiJiM2Q2ODc1OC00MmEzLTRkODAtYTVjYS1iMDhkODYyZTBmYzYiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoiMiIsIm5iZiI6MTc5NTQ0MTUwNiwiY3NyZiI6ImUzM2RjNmRiLWUzNGEtNDk1OC1hZjNiLTA0MWE4ZGVmMzM4MSIsImV4cCI6MjExMDgwMTUwNn0.JvE40v8S-FK2dDzSHJn0yxLul6BLCm4pAo4rnJUhs6k"}}
+  - {name: bob, role: alpha, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzk1NDQxNTA2LCJqdGkiOiI2OWY3ZTk4OC04MDA2LTRhZTEtODc0MC1jYTQ3MjExMmE3MGMiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoiMyIsIm5iZiI6MTc5NTQ0MTUwNiwiY3NyZiI6ImFjNjhjMTAxLWRkYTYtNDZhMi1iNzQ3LTMxMmViMjdkNTg3YSIsImV4cCI6MjExMDgwMTUwNn0.Wn--aUEBKNareJx-26jgkP7jx1wMxuhAGHPY5Bz7uk0"}}
+  - {name: gina, role: gamma, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzk1NDQxNTA3LCJqdGkiOiJmMDMxZjkwYy1jNWU3LTQ4NWItYmI4OS1jNGQ1ODMyYjlhMDkiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoiNCIsIm5iZiI6MTc5NTQ0MTUwNywiY3NyZiI6IjIzM2E5YmZhLTE4YTctNDc1MS04ZTk3LThhNWJmMmExNDczMiIsImV4cCI6MjExMDgwMTUwN30.oNXVixqmBwCVJpat46xRtfL4knZvKjc81P-nv8PEV7k"}}
+
+# Tài liệu sản phẩm thật, chỉ đưa cho agent ở điều kiện input_docs: real.
+docs_source: "thư mục docs/docs của repo apache/superset tại tag 5.0.0, lấy 23/11/2026; xem build/superset-multi-eval/README.md phần 1"

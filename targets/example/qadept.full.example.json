@@ -1,0 +1,29 @@
+{
+  "department": "service-a",
+  "mode": "full",
+  "workspace": "ws",
+  "spec": "input/openapi.yaml",
+  "areas": ["<area chọn từ analysis report>", "<area thứ hai>"],
+  "area_sizing": true,
+  "analyst": true,
+  "review": true,
+  "reopen_returned": true,
+  "aspects": ["K2", "K3", "K4", "K5", "K6"],
+  "sources": {"repos": {"service-a": "<thư mục clone repo>"}, "docs": {"wiki": "../docs/wiki"}},
+  "sandbox": {"image": "bench-agent:3", "input_dir": "input", "kit_dir": "../../../src/agent_kit",
+              "spec_name": "openapi.yaml", "model": "claude-haiku-5-5", "effort": "high"},
+  "role_models": {"analyst": "claude-sonnet-5-5", "reviewer": "claude-sonnet-5-5"},
+  "target": {
+    "upstream": "https://<gateway stg của service>",
+    "base_path": "",
+    "accounts_file": "~/.qadept/app-stg/accounts.json",
+    "allow_hosts": ["<host của auth-server stg>"],
+    "env": ["APP_ORG_ADMIN_A_PASSWORD", "APP_VIEWER_A_PASSWORD", "APP_ORG_ADMIN_B_PASSWORD", "APP_DEVICE_A_SECRET"],
+    "health_path": "/",
+    "guard": {"write_scope": "own", "rate_per_sec": 3, "max_concurrency": 2, "allow_ids": [], "block": []}
+  },
+  "auth": {"mode": "env", "vars": ["ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY",
+                                   "CLAUDE_CODE_OAUTH_TOKEN"]},
+  "budget": {"task": {"usd": 3, "minutes": 20}, "hard_usd": 15, "task_units": 8,
+             "analyst": {"usd": 1.0, "minutes": 15}, "review": {"usd": 1.0, "minutes": 10}, "poll_seconds": 5}
+}

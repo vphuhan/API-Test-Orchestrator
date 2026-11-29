@@ -6,14 +6,23 @@ from . import spec as _spec
 from . import units as _units
 
 
-def plan_skeleton(ledger, department, spec, area_ids=None, aspects=("K3", "K5"), actor="planning"):
+def plan_skeleton(ledger, department, spec, area_ids=None, aspects=("K3", "K5"), actor="planning", sizing=False):
     """Ghi area và skeleton unit còn thiếu vào ledger, chuyển unit mới sang `ready`.
 
     `area_ids`: chỉ lập cho các area này (None: mọi area). Chạy lại không sinh event thừa.
+    `sizing`: gộp hoặc tách area cho vừa 5 đến 15 operation (F12); `area_ids` khi đó nhận cả id area theo tag.
     Trả {"areas": [...], "new_units": n, "counts": {(area, aspect): n}}.
     """
     ops = _spec.operations(spec)
     built = _areas.build(ops)
+    if sizing:
+        built = _areas.size(built)
+        if area_ids is not None:  # id theo tag cũ thành area chứa nó
+            alias = {}
+            for aid, a in built.items():
+                for p in a.get("parts", []):
+                    alias.setdefault(p, []).append(aid)  # area theo tag bị tách thì gồm mọi phần
+            area_ids = list(dict.fromkeys(x for a in area_ids for x in ([a] if a in built else alias.get(a, [a]))))
     if area_ids is not None:
         unknown = set(area_ids) - set(built)
         if unknown:

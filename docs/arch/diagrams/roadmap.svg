@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <style>
+      .n{font-size:14px;font-weight:700;fill:#FFFFFF}
+      .t{font-size:12.5px;fill:#1E293B}
+      .chip{font-size:10px;font-weight:700;letter-spacing:.06em}
+    </style>
+  </defs>
+  <rect width="1280" height="500" fill="#FFFFFF"/>
+
+  <path d="M125,70 H1210 Q1240,70 1240,100 V270 Q1240,300 1210,300 H296" stroke="#CBD5E1" stroke-width="3" fill="none"/>
+  <path d="M1234,180 L1240,192 L1246,180" stroke="#94A3B8" stroke-width="2" fill="none"/>
+
+  <!-- Hàng 1: bước 1 đến 7 -->
+  <g text-anchor="middle">
+    <circle cx="125" cy="70" r="18" fill="#10B981"/><text x="125" y="75" class="n">1</text>
+    <text x="125" y="114" class="t">Lọc thao tác hệ thống</text>
+    <text x="125" y="130" class="t">khi quét; đo tải</text>
+    <text x="125" y="146" class="t">ở preflight</text>
+    <rect x="85" y="160" width="80" height="20" rx="10" fill="#ECFDF5"/><text x="125" y="174" class="chip" fill="#047857">CODE</text>
+
+    <circle cx="296" cy="70" r="18" fill="#10B981"/><text x="296" y="75" class="n">2</text>
+    <text x="296" y="114" class="t">Ledger SQLite,</text>
+    <text x="296" y="130" class="t">nạp đầu ra kit</text>
+    <rect x="256" y="160" width="80" height="20" rx="10" fill="#ECFDF5"/><text x="296" y="174" class="chip" fill="#047857">CODE</text>
+
+    <circle cx="467" cy="70" r="18" fill="#10B981"/><text x="467" y="75" class="n">3</text>
+    <text x="467" y="114" class="t">Area và skeleton</text>
+    <text x="467" y="130" class="t">work unit từ spec</text>
+    <rect x="427" y="160" width="80" height="20" rx="10" fill="#ECFDF5"/><text x="467" y="174" class="chip" fill="#047857">CODE</text>
+
+    <circle cx="638" cy="70" r="18" fill="#10B981"/><text x="638" y="75" class="n">4</text>
+    <text x="638" y="114" class="t">Dispatcher tối thiểu:</text>
+    <text x="638" y="130" class="t">task, lease,</text>
+    <text x="638" y="146" class="t">kit done theo task</text>
+    <rect x="598" y="160" width="80" height="20" rx="10" fill="#ECFDF5"/><text x="638" y="174" class="chip" fill="#047857">CODE</text>
+
+    <circle cx="809" cy="70" r="18" fill="#6366F1"/><text x="809" y="75" class="n">5</text>
+    <text x="809" y="114" class="t">Vai trò Analyst,</text>
+    <text x="809" y="130" class="t">xếp hạng luật</text>
+    <rect x="754" y="160" width="110" height="20" rx="10" fill="#EEF2FF"/><text x="809" y="174" class="chip" fill="#4338CA">PROMPT + CODE</text>
+
+    <circle cx="980" cy="70" r="18" fill="#6366F1"/><text x="980" y="75" class="n">6</text>
+    <text x="980" y="114" class="t">Verifier và Reviewer</text>
+    <text x="980" y="130" class="t">theo lô</text>
+    <rect x="925" y="160" width="110" height="20" rx="10" fill="#EEF2FF"/><text x="980" y="174" class="chip" fill="#4338CA">PROMPT + CODE</text>
+
+    <circle cx="1151" cy="70" r="18" fill="#F59E0B"/><text x="1151" y="75" class="n">7</text>
+    <text x="1151" y="114" class="t">Thí nghiệm E1</text>
+    <rect x="1091" y="160" width="120" height="20" rx="10" fill="#FFFBEB"/><text x="1151" y="174" class="chip" fill="#B45309">ĐO · TỐN TOKEN</text>
+  </g>
+
+  <!-- Hàng 2: bước 8 đến 13, đi từ phải sang trái -->
+  <g text-anchor="middle">
+    <circle cx="1151" cy="300" r="18" fill="#10B981"/><text x="1151" y="305" class="n">8</text>
+    <text x="1151" y="344" class="t">Proxy vào framework,</text>
+    <text x="1151" y="360" class="t">data zone, registry,</text>
+    <text x="1151" y="376" class="t">circuit breaker</text>
+    <rect x="1111" y="390" width="80" height="20" rx="10" fill="#ECFDF5"/><text x="1151" y="404" class="chip" fill="#047857">CODE</text>
+
+    <circle cx="980" cy="300" r="18" fill="#F59E0B"/><text x="980" y="305" class="n">9</text>
+    <text x="980" y="344" class="t">N tester song song;</text>
+    <text x="980" y="360" class="t">thí nghiệm E2, E3b</text>
+    <rect x="920" y="390" width="120" height="20" rx="10" fill="#FFFBEB"/><text x="980" y="404" class="chip" fill="#B45309">ĐO · TỐN TOKEN</text>
+
+    <circle cx="809" cy="300" r="18" fill="#6366F1"/><text x="809" y="305" class="n">10</text>
+    <text x="809" y="344" class="t">Manager, inbox,</text>
+    <text x="809" y="360" class="t">human queue, báo cáo</text>
+    <rect x="754" y="390" width="110" height="20" rx="10" fill="#EEF2FF"/><text x="809" y="404" class="chip" fill="#4338CA">PROMPT + CODE</text>
+
+    <circle cx="638" cy="300" r="18" fill="#10B981"/><text x="638" y="305" class="n">11</text>
+    <text x="638" y="344" class="t">Kiểm tăng dần:</text>
+    <text x="638" y="360" class="t">baseline, diff,</text>
+    <text x="638" y="376" class="t">khớp phiên bản service</text>
+    <rect x="598" y="390" width="80" height="20" rx="10" fill="#ECFDF5"/><text x="638" y="404" class="chip" fill="#047857">CODE</text>
+
+    <circle cx="467" cy="300" r="18" fill="#10B981"/><text x="467" y="305" class="n">12</text>
+    <text x="467" y="344" class="t">Xác thực subscription,</text>
+    <text x="467" y="360" class="t">chặn đọc thông tin</text>
+    <text x="467" y="376" class="t">đăng nhập</text>
+    <rect x="427" y="390" width="80" height="20" rx="10" fill="#ECFDF5"/><text x="467" y="404" class="chip" fill="#047857">CODE</text>
+
+    <circle cx="296" cy="300" r="18" fill="#F59E0B"/><text x="296" y="305" class="n">13</text>
+    <text x="296" y="344" class="t">Đóng băng, đo M1</text>
+    <text x="296" y="360" class="t">đến M6 trên Mealie</text>
+    <text x="296" y="376" class="t">và Superset</text>
+    <rect x="236" y="390" width="120" height="20" rx="10" fill="#FFFBEB"/><text x="296" y="404" class="chip" fill="#B45309">ĐO · TỐN TOKEN</text>
+  </g>
+
+  <!-- Chú giải -->
+  <g font-size="12" fill="#475569">
+    <circle cx="48" cy="462" r="8" fill="#10B981"/>
+    <text x="64" y="466">Code, chạy không tốn token</text>
+    <circle cx="258" cy="462" r="8" fill="#6366F1"/>
+    <text x="274" y="466">Prompt và code, chạy thử nhỏ</text>
+    <circle cx="478" cy="462" r="8" fill="#F59E0B"/>
+    <text x="494" y="466">Phép đo tốn token, duyệt chi phí trước khi chạy</text>
+  </g>
+</svg>

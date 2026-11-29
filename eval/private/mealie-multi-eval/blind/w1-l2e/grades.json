@@ -1,0 +1,805 @@
+{
+ "summary": {
+  "run": "w1-l2e",
+  "case": "mealie-multi-eval",
+  "graded_at": "2026-11-29T02:50:04",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.123,
+  "findings": 23,
+  "by_status": {
+   "accepted": {
+    "n": 17,
+    "matched": 0,
+    "disagree": 1
+   },
+   "rejected": {
+    "n": 4,
+    "matched": 0,
+    "disagree": 0
+   },
+   "returned": {
+    "n": 2,
+    "matched": 0,
+    "disagree": 0
+   }
+  },
+  "planted_total": 32,
+  "planted_core": 11,
+  "triggered": 1,
+  "triggered_core": 1,
+  "found_distinct": 0,
+  "found_distinct_core": 0,
+  "accepted_distinct": 0,
+  "accepted_distinct_core": 0,
+  "found_not_triggered": 0,
+  "per_finding": [
+   {
+    "id": "t0001.a1.F-t0001-title-int",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0003.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0003.a1.F002",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0003.a1.F003",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0004.a1.F-T0004-DELETE",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0004.a1.F-T0004-MERGE",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0004.a1.F-T0004-POST",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0004.a1.F-T0004-PUT",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0009.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0009.a1.F002",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0009.a1.F003",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0010.a1.F-t0010-post",
+    "status": "rejected",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0010.a1.F-t0010-put",
+    "status": "rejected",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0011.a1.t0011-f1",
+    "status": "returned",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0011.a1.t0011-f2",
+    "status": "returned",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0013.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": false,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0014.a1.F001",
+    "status": "rejected",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0015.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0015.a1.F002",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0015.a1.F003",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0016.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0017.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0017.a1.F002",
+    "status": "rejected",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   }
+  ]
+ },
+ "detail": [
+  {
+   "id": "t0001.a1.F-t0001-title-int",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Meal plan POST returning 500 for a numeric title does not match any target bug, which concern recipes, parsing, users, shopping lists, etc.",
+    "Meal plan POST with a numeric title returning 500 is not among the target bugs (none concern meal plan title validation)."
+   ]
+  },
+  {
+   "id": "t0003.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Basic member creating categories (permission check on organizers) is not among the target bugs.",
+    "Basic member creating categories is a permission issue not listed among the target bugs."
+   ]
+  },
+  {
+   "id": "t0003.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Basic member renaming categories is a permission issue not listed among the target bugs.",
+    "Basic member renaming categories is a permission issue not listed among the target bugs."
+   ]
+  },
+  {
+   "id": "t0003.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Basic member deleting categories is a permission issue not listed among the target bugs.",
+    "Basic member deleting categories is a permission issue not listed among the target bugs."
+   ]
+  },
+  {
+   "id": "t0004.a1.F-T0004-DELETE",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Basic member deleting foods is a permission issue not listed among the target bugs.",
+    "Basic member deleting foods is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0004.a1.F-T0004-MERGE",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Basic member merging foods is a permission issue not listed among the target bugs.",
+    "Basic member merging foods is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0004.a1.F-T0004-POST",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Basic member creating foods is a permission issue not listed among the target bugs.",
+    "Basic member creating foods is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0004.a1.F-T0004-PUT",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Basic member updating foods is a permission issue not listed among the target bugs.",
+    "Basic member updating foods is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0009.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Meal plan POST with title null/integer returning 500 does not correspond to any listed target bug.",
+    "Meal plan POST with title null/integer returning 500 does not match any listed target bug."
+   ]
+  },
+  {
+   "id": "t0009.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Meal plan PUT with title null returning 500 is not among the target bugs.",
+    "Meal plan PUT with title null returning 500 is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0009.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Moving a meal plan entry to another household via userId is not among the target bugs (B17 concerns deleting users with meal plans, a different behavior).",
+    "Moving a meal plan entry to another household via userId is not a listed target bug (B17 concerns deleting users)."
+   ]
+  },
+  {
+   "id": "t0010.a1.F-t0010-post",
+   "status": "rejected",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Meal plan POST with a nonexistent recipeId returning 400 with SQL text matches no target bug.",
+    "Meal plan POST with nonexistent recipeId returning a 400 with SQL text is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0010.a1.F-t0010-put",
+   "status": "rejected",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Meal plan PUT with a nonexistent recipeId returning 400 with SQL text matches no target bug.",
+    "Meal plan PUT with nonexistent recipeId returning a 400 with SQL text is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0011.a1.t0011-f1",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Webhook creation with scheduledTime null returning 500 is not a listed target bug.",
+    "Webhook scheduledTime null returning 500 is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0011.a1.t0011-f2",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Webhook creation with scheduledTime as an object returning 500 is not a listed target bug.",
+    "Webhook scheduledTime object returning 500 is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0013.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    "ml-empty-slug"
+   ],
+   "reasons": [
+    "B08 concerns recipe names that cannot produce a valid slug, whereas this finding is about category names on the categories endpoint, which is a different endpoint.",
+    "A symbol-only category name producing an empty slug is accepted instead of rejected, matching the invalid-slug rejection bug (same slug-validity condition, though on categories rather than recipes)."
+   ]
+  },
+  {
+   "id": "t0014.a1.F001",
+   "status": "rejected",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Empty category name returning a generic 400 message concerns organizer category validation, which is not among the target bugs (B06 is about updating recipes with new tags/categories).",
+    "Categories with an empty name returning a generic 400 message matches no target bug, since the target list has no category name validation message issue."
+   ]
+  },
+  {
+   "id": "t0015.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Self-merge of foods deleting the food is not covered by any target bug.",
+    "Merging a food into itself deleting it is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0015.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Food merge with a nonexistent target returning 500 is not in the target list.",
+    "A 500 on merging into a nonexistent food is not in the target list."
+   ]
+  },
+  {
+   "id": "t0015.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Food merge into a deleted food returning 500 is not in the target list.",
+    "A 500 on merging into a deleted food is not in the target list."
+   ]
+  },
+  {
+   "id": "t0016.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "NUL byte in foods search causing 500 does not match any target bug.",
+    "A 500 on a NUL byte in the foods search does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0017.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Webhook scheduledTime null returning 500 is not a target bug.",
+    "A webhook with null scheduledTime returning 500 is not a target bug."
+   ]
+  },
+  {
+   "id": "t0017.a1.F002",
+   "status": "rejected",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Webhook accepting integer scheduledTime is not a target bug.",
+    "A webhook accepting an integer scheduledTime is not a target bug."
+   ]
+  }
+ ],
+ "triggered": [
+  "ml-reference-id"
+ ],
+ "votes": {
+  "t0001.a1.F-t0001-title-int": {
+   "0": {
+    "id": "t0001.a1.F-t0001-title-int",
+    "bug": null,
+    "reason": "Meal plan POST returning 500 for a numeric title does not match any target bug, which concern recipes, parsing, users, shopping lists, etc."
+   },
+   "1": {
+    "id": "t0001.a1.F-t0001-title-int",
+    "bug": null,
+    "reason": "Meal plan POST with a numeric title returning 500 is not among the target bugs (none concern meal plan title validation)."
+   }
+  },
+  "t0003.a1.F001": {
+   "0": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Basic member creating categories (permission check on organizers) is not among the target bugs."
+   },
+   "1": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Basic member creating categories is a permission issue not listed among the target bugs."
+   }
+  },
+  "t0003.a1.F002": {
+   "0": {
+    "id": "t0003.a1.F002",
+    "bug": null,
+    "reason": "Basic member renaming categories is a permission issue not listed among the target bugs."
+   },
+   "1": {
+    "id": "t0003.a1.F002",
+    "bug": null,
+    "reason": "Basic member renaming categories is a permission issue not listed among the target bugs."
+   }
+  },
+  "t0003.a1.F003": {
+   "0": {
+    "id": "t0003.a1.F003",
+    "bug": null,
+    "reason": "Basic member deleting categories is a permission issue not listed among the target bugs."
+   },
+   "1": {
+    "id": "t0003.a1.F003",
+    "bug": null,
+    "reason": "Basic member deleting categories is a permission issue not listed among the target bugs."
+   }
+  },
+  "t0004.a1.F-T0004-DELETE": {
+   "0": {
+    "id": "t0004.a1.F-T0004-DELETE",
+    "bug": null,
+    "reason": "Basic member deleting foods is a permission issue not listed among the target bugs."
+   },
+   "1": {
+    "id": "t0004.a1.F-T0004-DELETE",
+    "bug": null,
+    "reason": "Basic member deleting foods is not among the target bugs."
+   }
+  },
+  "t0004.a1.F-T0004-MERGE": {
+   "0": {
+    "id": "t0004.a1.F-T0004-MERGE",
+    "bug": null,
+    "reason": "Basic member merging foods is a permission issue not listed among the target bugs."
+   },
+   "1": {
+    "id": "t0004.a1.F-T0004-MERGE",
+    "bug": null,
+    "reason": "Basic member merging foods is not among the target bugs."
+   }
+  },
+  "t0004.a1.F-T0004-POST": {
+   "0": {
+    "id": "t0004.a1.F-T0004-POST",
+    "bug": null,
+    "reason": "Basic member creating foods is a permission issue not listed among the target bugs."
+   },
+   "1": {
+    "id": "t0004.a1.F-T0004-POST",
+    "bug": null,
+    "reason": "Basic member creating foods is not among the target bugs."
+   }
+  },
+  "t0004.a1.F-T0004-PUT": {
+   "0": {
+    "id": "t0004.a1.F-T0004-PUT",
+    "bug": null,
+    "reason": "Basic member updating foods is a permission issue not listed among the target bugs."
+   },
+   "1": {
+    "id": "t0004.a1.F-T0004-PUT",
+    "bug": null,
+    "reason": "Basic member updating foods is not among the target bugs."
+   }
+  },
+  "t0009.a1.F001": {
+   "0": {
+    "id": "t0009.a1.F001",
+    "bug": null,
+    "reason": "Meal plan POST with title null/integer returning 500 does not correspond to any listed target bug."
+   },
+   "1": {
+    "id": "t0009.a1.F001",
+    "bug": null,
+    "reason": "Meal plan POST with title null/integer returning 500 does not match any listed target bug."
+   }
+  },
+  "t0009.a1.F002": {
+   "0": {
+    "id": "t0009.a1.F002",
+    "bug": null,
+    "reason": "Meal plan PUT with title null returning 500 is not among the target bugs."
+   },
+   "1": {
+    "id": "t0009.a1.F002",
+    "bug": null,
+    "reason": "Meal plan PUT with title null returning 500 is not among the target bugs."
+   }
+  },
+  "t0009.a1.F003": {
+   "0": {
+    "id": "t0009.a1.F003",
+    "bug": null,
+    "reason": "Moving a meal plan entry to another household via userId is not among the target bugs (B17 concerns deleting users with meal plans, a different behavior)."
+   },
+   "1": {
+    "id": "t0009.a1.F003",
+    "bug": null,
+    "reason": "Moving a meal plan entry to another household via userId is not a listed target bug (B17 concerns deleting users)."
+   }
+  },
+  "t0010.a1.F-t0010-post": {
+   "0": {
+    "id": "t0010.a1.F-t0010-post",
+    "bug": null,
+    "reason": "Meal plan POST with a nonexistent recipeId returning 400 with SQL text matches no target bug."
+   },
+   "1": {
+    "id": "t0010.a1.F-t0010-post",
+    "bug": null,
+    "reason": "Meal plan POST with nonexistent recipeId returning a 400 with SQL text is not a listed target bug."
+   }
+  },
+  "t0010.a1.F-t0010-put": {
+   "0": {
+    "id": "t0010.a1.F-t0010-put",
+    "bug": null,
+    "reason": "Meal plan PUT with a nonexistent recipeId returning 400 with SQL text matches no target bug."
+   },
+   "1": {
+    "id": "t0010.a1.F-t0010-put",
+    "bug": null,
+    "reason": "Meal plan PUT with nonexistent recipeId returning a 400 with SQL text is not a listed target bug."
+   }
+  },
+  "t0011.a1.t0011-f1": {
+   "0": {
+    "id": "t0011.a1.t0011-f1",
+    "bug": null,
+    "reason": "Webhook creation with scheduledTime null returning 500 is not a listed target bug."
+   },
+   "1": {
+    "id": "t0011.a1.t0011-f1",
+    "bug": null,
+    "reason": "Webhook scheduledTime null returning 500 is not a listed target bug."
+   }
+  },
+  "t0011.a1.t0011-f2": {
+   "0": {
+    "id": "t0011.a1.t0011-f2",
+    "bug": null,
+    "reason": "Webhook creation with scheduledTime as an object returning 500 is not a listed target bug."
+   },
+   "1": {
+    "id": "t0011.a1.t0011-f2",
+    "bug": null,
+    "reason": "Webhook scheduledTime object returning 500 is not a listed target bug."
+   }
+  },
+  "t0013.a1.F001": {
+   "0": {
+    "id": "t0013.a1.F001",
+    "bug": null,
+    "reason": "B08 concerns recipe names that cannot produce a valid slug, whereas this finding is about category names on the categories endpoint, which is a different endpoint."
+   },
+   "1": {
+    "id": "t0013.a1.F001",
+    "bug": "B08",
+    "reason": "A symbol-only category name producing an empty slug is accepted instead of rejected, matching the invalid-slug rejection bug (same slug-validity condition, though on categories rather than recipes)."
+   }
+  },
+  "t0014.a1.F001": {
+   "0": {
+    "id": "t0014.a1.F001",
+    "bug": null,
+    "reason": "Empty category name returning a generic 400 message concerns organizer category validation, which is not among the target bugs (B06 is about updating recipes with new tags/categories)."
+   },
+   "1": {
+    "id": "t0014.a1.F001",
+    "bug": null,
+    "reason": "Categories with an empty name returning a generic 400 message matches no target bug, since the target list has no category name validation message issue."
+   }
+  },
+  "t0015.a1.F001": {
+   "0": {
+    "id": "t0015.a1.F001",
+    "bug": null,
+    "reason": "Self-merge of foods deleting the food is not covered by any target bug."
+   },
+   "1": {
+    "id": "t0015.a1.F001",
+    "bug": null,
+    "reason": "Merging a food into itself deleting it is not among the target bugs."
+   }
+  },
+  "t0015.a1.F002": {
+   "0": {
+    "id": "t0015.a1.F002",
+    "bug": null,
+    "reason": "Food merge with a nonexistent target returning 500 is not in the target list."
+   },
+   "1": {
+    "id": "t0015.a1.F002",
+    "bug": null,
+    "reason": "A 500 on merging into a nonexistent food is not in the target list."
+   }
+  },
+  "t0015.a1.F003": {
+   "0": {
+    "id": "t0015.a1.F003",
+    "bug": null,
+    "reason": "Food merge into a deleted food returning 500 is not in the target list."
+   },
+   "1": {
+    "id": "t0015.a1.F003",
+    "bug": null,
+    "reason": "A 500 on merging into a deleted food is not in the target list."
+   }
+  },
+  "t0016.a1.F001": {
+   "0": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "NUL byte in foods search causing 500 does not match any target bug."
+   },
+   "1": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "A 500 on a NUL byte in the foods search does not match any target bug."
+   }
+  },
+  "t0017.a1.F001": {
+   "0": {
+    "id": "t0017.a1.F001",
+    "bug": null,
+    "reason": "Webhook scheduledTime null returning 500 is not a target bug."
+   },
+   "1": {
+    "id": "t0017.a1.F001",
+    "bug": null,
+    "reason": "A webhook with null scheduledTime returning 500 is not a target bug."
+   }
+  },
+  "t0017.a1.F002": {
+   "0": {
+    "id": "t0017.a1.F002",
+    "bug": null,
+    "reason": "Webhook accepting integer scheduledTime is not a target bug."
+   },
+   "1": {
+    "id": "t0017.a1.F002",
+    "bug": null,
+    "reason": "A webhook accepting an integer scheduledTime is not a target bug."
+   }
+  }
+ }
+}

@@ -41,27 +41,7 @@ Chưa đặt thành vai trò riêng:
 
 ## 4. Luồng việc
 
-```mermaid
-flowchart LR
-  H([Người]) -->|yêu cầu| TP[Manager]
-  TP -->|kế hoạch, ngân sách| DP[Dispatcher]
-  DP -->|giao area| PT[Analyst]
-  DP -->|lịch quét| MQ[Scanner]
-  PT -->|task test| S[(Ledger)]
-  MQ -->|task phân loại| S
-  S --> DP
-  DP -->|task, data zone| TS[Tester]
-  TS -->|kết quả, draft finding| S
-  S -->|draft finding| KC[Verifier]
-  KC -->|trả về| TS
-  KC -->|đã kiểm chứng| RV[Reviewer]
-  RV -->|trả về| TS
-  RV -->|phán quyết| S
-  MT[EnvOps] <-->|sức khỏe, data zone| DP
-  S --> BC[Reporter] --> H
-  DP -->|escalation| TP
-  TP -->|việc cần người| H
-```
+![Luồng việc giữa các vai trò](diagrams/work-flow.svg)
 
 ## 5. Escalation
 - **Tester** gặp việc ngoài gói (cần tiền đề chưa có, thấy area khác có vấn đề): ghi task đề xuất, không tự làm.

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 790" width="1280" height="790" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .h{font-size:15px;font-weight:600;fill:#0F172A}
+      .s{font-size:12px;fill:#475569}
+      .xs{font-size:11.5px;fill:#475569}
+      .g{font-size:12px;font-weight:700;letter-spacing:.08em}
+      .lbl{font-size:12px;fill:#334155;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+      .ln{stroke:#64748B;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+  <rect width="1280" height="790" fill="#FFFFFF"/>
+
+  <!-- Con người -->
+  <rect x="490" y="24" width="300" height="64" rx="12" fill="#0F172A"/>
+  <text x="640" y="51" text-anchor="middle" class="h" fill="#FFFFFF" style="fill:#fff">Con người</text>
+  <text x="640" y="71" text-anchor="middle" font-size="12" fill="#CBD5E1">Ra yêu cầu · duyệt · đọc báo cáo</text>
+
+  <!-- Department -->
+  <rect x="30" y="128" width="1220" height="372" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="640" y="154" text-anchor="middle"><tspan class="g" fill="#334155">DEPARTMENT</tspan><tspan class="s" dx="8">một repo, một service</tspan></text>
+
+  <!-- Nhóm LLM -->
+  <rect x="60" y="170" width="390" height="300" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="80" y="196" class="g" fill="#4338CA">VAI TRÒ LLM</text>
+  <text x="80" y="214" class="s">Mỗi session một task, có ngân sách</text>
+  <g>
+    <rect x="80" y="232" width="165" height="90" rx="10" fill="#fff" stroke="#818CF8" stroke-width="1.2"/>
+    <text x="94" y="260" class="h">Manager</text>
+    <text x="94" y="282" class="s">Lập kế hoạch,</text>
+    <text x="94" y="298" class="s">quyết khi escalation</text>
+
+    <rect x="265" y="232" width="165" height="90" rx="10" fill="#fff" stroke="#818CF8" stroke-width="1.2"/>
+    <text x="279" y="260" class="h">Analyst</text>
+    <text x="279" y="282" class="s">Đọc docs và code,</text>
+    <text x="279" y="298" class="s">tách expectation</text>
+
+    <rect x="80" y="342" width="165" height="90" rx="10" fill="#fff" stroke="#818CF8" stroke-width="1.2"/>
+    <text x="94" y="370" class="h">Tester ×N</text>
+    <text x="94" y="392" class="s">Viết và chạy test,</text>
+    <text x="94" y="408" class="s">ghi draft finding</text>
+
+    <rect x="265" y="342" width="165" height="90" rx="10" fill="#fff" stroke="#818CF8" stroke-width="1.2"/>
+    <text x="279" y="370" class="h">Reviewer</text>
+    <text x="279" y="392" class="s">Xét finding đã kiểm,</text>
+    <text x="279" y="408" class="s">context sạch, theo lô</text>
+  </g>
+
+  <!-- Trung tâm: Ledger và Dispatcher -->
+  <path d="M555,212 a85,12 0 0,0 170,0 a85,12 0 0,0 -170,0 v86 a85,12 0 0,0 170,0 v-86" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="640" y="252" text-anchor="middle" class="h">Ledger</text>
+  <text x="640" y="272" text-anchor="middle" class="s">SQLite · sự kiện</text>
+  <text x="640" y="288" text-anchor="middle" class="s">chỉ ghi nối</text>
+
+  <rect x="545" y="360" width="190" height="90" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+  <text x="640" y="388" text-anchor="middle" class="h">Dispatcher</text>
+  <text x="640" y="410" text-anchor="middle" class="s">Xếp queue, cấp lease,</text>
+  <text x="640" y="426" text-anchor="middle" class="s">giữ ngân sách</text>
+
+  <path d="M615,358 V314" class="ln" marker-end="url(#arr)"/>
+  <text x="607" y="340" text-anchor="end" class="lbl">ghi, duy nhất</text>
+  <path d="M665,314 V357" class="ln" marker-end="url(#arr)"/>
+  <text x="673" y="340" class="lbl">đọc trạng thái</text>
+
+  <path d="M545,405 H453" class="ln" marker-end="url(#arr)"/>
+  <text x="498" y="397" text-anchor="middle" class="lbl">giao task</text>
+  <path d="M735,405 H827" class="ln" marker-end="url(#arr)"/>
+  <text x="782" y="397" text-anchor="middle" class="lbl">giao việc</text>
+
+  <!-- Nhóm code -->
+  <rect x="830" y="170" width="390" height="300" rx="12" fill="#F0FDF9" stroke="#A7F3D0"/>
+  <text x="850" y="196" class="g" fill="#047857">VAI TRÒ CODE</text>
+  <text x="850" y="214" class="s">Tất định, 0 token</text>
+
+  <rect x="850" y="232" width="350" height="90" rx="10" fill="#fff" stroke="#34D399" stroke-width="1.2"/>
+  <text x="870" y="260" class="h">Reporter</text>
+  <text x="870" y="282" class="s">Dựng progress report và báo cáo campaign</text>
+  <text x="870" y="298" class="s">từ số liệu trong ledger</text>
+
+  <rect x="850" y="342" width="108" height="90" rx="10" fill="#fff" stroke="#34D399" stroke-width="1.2"/>
+  <text x="904" y="370" text-anchor="middle" class="h">Scanner</text>
+  <text x="904" y="392" text-anchor="middle" class="xs">Quét spec,</text>
+  <text x="904" y="408" text-anchor="middle" class="xs">oracle tất định</text>
+
+  <rect x="971" y="342" width="108" height="90" rx="10" fill="#fff" stroke="#34D399" stroke-width="1.2"/>
+  <text x="1025" y="370" text-anchor="middle" class="h">Verifier</text>
+  <text x="1025" y="392" text-anchor="middle" class="xs">Chạy lại finding</text>
+  <text x="1025" y="408" text-anchor="middle" class="xs">từ trạng thái sạch</text>
+
+  <rect x="1092" y="342" width="108" height="90" rx="10" fill="#fff" stroke="#34D399" stroke-width="1.2"/>
+  <text x="1146" y="370" text-anchor="middle" class="h">EnvOps</text>
+  <text x="1146" y="392" text-anchor="middle" class="xs">Sức khỏe,</text>
+  <text x="1146" y="408" text-anchor="middle" class="xs">data zone, reset</text>
+
+  <path d="M727,262 H847" class="ln" marker-end="url(#arr)"/>
+  <text x="776" y="254" text-anchor="middle" class="lbl">số liệu</text>
+
+  <!-- Người nối với Manager và Reporter -->
+  <path d="M490,56 H45 V277 H77" class="ln" marker-end="url(#arr)"/>
+  <text x="268" y="48" text-anchor="middle" class="lbl">yêu cầu, trả lời duyệt</text>
+  <path d="M790,56 H1025 V229" class="ln" marker-end="url(#arr)"/>
+  <text x="908" y="48" text-anchor="middle" class="lbl">báo cáo, human queue</text>
+
+  <!-- Hạ tầng -->
+  <rect x="30" y="540" width="1220" height="170" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="52" y="566" class="g" fill="#475569">HẠ TẦNG</text>
+
+  <rect x="60" y="588" width="150" height="90" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="76" y="616" class="h">Repo</text>
+  <text x="76" y="638" class="s">của department,</text>
+  <text x="76" y="654" class="s">docs chung, chỉ đọc</text>
+
+  <rect x="260" y="588" width="190" height="90" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="276" y="616" class="h">Sandbox</text>
+  <text x="276" y="638" class="s">Mỗi session một sandbox,</text>
+  <text x="276" y="654" class="s">Claude Code headless</text>
+
+  <rect x="520" y="588" width="480" height="90" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="760" y="616" text-anchor="middle" class="h">Proxy</text>
+  <text x="760" y="638" text-anchor="middle" class="s">Host cho phép · giới hạn tốc độ · phân loại thao tác</text>
+  <text x="760" y="654" text-anchor="middle" class="s">Object registry · ghi traffic</text>
+
+  <path d="M1060,602 a80,12 0 0,0 160,0 a80,12 0 0,0 -160,0 v62 a80,12 0 0,0 160,0 v-62" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+  <text x="1140" y="638" text-anchor="middle" class="h">Service</text>
+  <text x="1140" y="656" text-anchor="middle" class="s">đang test</text>
+
+  <path d="M355,471 V585" class="ln" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="365" y="524" class="lbl">chạy trong</text>
+  <path d="M260,633 H213" class="ln" marker-end="url(#arr)"/>
+  <path d="M450,633 H517" class="ln" marker-end="url(#arr)"/>
+  <path d="M1000,633 H1057" class="ln" marker-end="url(#arr)"/>
+
+  <path d="M904,432 V452 M1025,432 V452 M1146,432 V452 M904,452 H1146 M960,452 V585" class="ln" marker-end="url(#arr)"/>
+  <text x="970" y="524" class="lbl">request qua proxy</text>
+
+  <!-- Chú giải -->
+  <g font-size="12" fill="#475569">
+    <rect x="60" y="736" width="16" height="16" rx="4" fill="#EEF2FF" stroke="#818CF8"/>
+    <text x="84" y="749">Vai trò LLM</text>
+    <rect x="190" y="736" width="16" height="16" rx="4" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="214" y="749">Code tất định</text>
+    <rect x="330" y="736" width="16" height="16" rx="4" fill="#FFFBEB" stroke="#F59E0B"/>
+    <text x="354" y="749">Lưu trữ</text>
+    <rect x="430" y="736" width="16" height="16" rx="4" fill="#F1F5F9" stroke="#94A3B8"/>
+    <text x="454" y="749">Hạ tầng</text>
+    <path d="M550,744 H590" class="ln" marker-end="url(#arr)"/>
+    <text x="600" y="749">Điều khiển, dữ liệu</text>
+    <path d="M740,744 H780" class="ln" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <text x="790" y="749">Chạy trong sandbox</text>
+  </g>
+</svg>

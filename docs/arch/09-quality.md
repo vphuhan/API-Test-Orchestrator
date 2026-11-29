@@ -4,6 +4,9 @@ Bước 9 của kế hoạch kiến trúc, cho vai trò Verifier và Reviewer (`
 
 ## 1. Quality funnel
 
+![Quality funnel](diagrams/funnel.svg)
+
+
 | Tầng | Ai | Kiểm gì | Không đạt thì |
 | --- | --- | --- | --- |
 | 1. Task gate | Code (`kit done` theo task) | Mỗi unit có kết luận; mỗi finding có test, expectation có loại nguồn, đã chạy lại một lần | Tester sửa trong cùng session |

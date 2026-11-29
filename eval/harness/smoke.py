@@ -38,12 +38,15 @@ def main():
         with backend_docker.DockerBackend(c, run_dir, kit_dir=ROOT / "src" / "agent_kit", repo_dir=c["dir"] / "source",
                                           service_md=c["dir"] / c.get("agent_input", "agent_input") / "service.md", auth=False) as be:
             sh = be.sh
-            rc, o = sh("curl -s -m 10 -o /dev/null -w '%{http_code}' http://bench-target:8000/api/app/about")
-            check("gọi service qua proxy", o.strip() == "200", o.strip())
-            rc, o = sh("curl -s -m 10 -o /dev/null -w '%{http_code}' http://bench-target:8000/openapi.json")
-            check("proxy cho /openapi.json đi qua", o.strip() == "200", o.strip())
+            hc = c["env"]["health"]
+            hdr = " ".join(f"-H '{k}: {v}'" for k, v in (hc.get("headers") or {}).items())
+            up = c["env"]["upstream"].rstrip("/")
+            rc, o = sh(f"curl -s -m 10 -o /dev/null -w '%{{http_code}}' {hdr} http://bench-target:8000{hc['path']}")
+            check("gọi service qua proxy", o.strip() == str(hc.get("expect", 200)), o.strip())
+            rc, o = sh(f"curl -s -m 10 -o /dev/null -w '%{{http_code}}' {hdr} http://bench-target:8000{env.spec_url_path(c)}")
+            check(f"proxy cho {env.spec_url_path(c)} đi qua", o.strip() == "200", o.strip())
             check("spec đã chụp vào input", (be.work / "input" / c["spec"]).exists())
-            rc, o = sh("curl -s -m 5 -o /dev/null -w '%{http_code}' http://sut:9000/api/app/about; echo rc=$?")
+            rc, o = sh(f"curl -s -m 5 -o /dev/null -w '%{{http_code}}' {hdr} {up}{hc['path']}; echo rc=$?")
             check("không gọi thẳng service", "200" not in o.split("rc=")[0], o.strip())
             rc, o = sh("curl -s -m 5 -o /dev/null -w '%{http_code}' http://db:5432; echo rc=$?")
             check("không thấy DB", "rc=0" not in o or o.startswith("000"), o.strip())

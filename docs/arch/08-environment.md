@@ -2,6 +2,8 @@
 
 Bước 8 của kế hoạch kiến trúc, cho vai trò EnvOps (`03-organization.md`). Tài liệu gồm nguyên nhân service treo ở t1 đến t3, hai chế độ có và không có reset, cách cho nhiều tester chạy chung một service, và hợp đồng cho bên nhận.
 
+![Môi trường, proxy và phân loại thao tác](diagrams/environment.svg)
+
 ## 1. Nguyên nhân service treo (đã tìm từ traffic, 0 token)
 - Ở cả ba lượt, trong khoảng 10 đến 40 giây đầu của bước `kit st-scan`, Schemathesis gọi **`POST /api/admin/backups/{tên}/restore`** với một bản sao lưu nó vừa tạo.
   - t1: 12:29:33. t2: 12:49:04. t3: 13:01:21.

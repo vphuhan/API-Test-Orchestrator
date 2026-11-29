@@ -1,0 +1,27 @@
+# Mạng svc là internal: chỉ proxy benchmark nối vào được, agent không gọi thẳng service.
+networks:
+  svc:
+    internal: true
+services:
+  db:
+    image: postgres:15
+    environment: {POSTGRES_DB: superset, POSTGRES_USER: superset, POSTGRES_PASSWORD: superset}
+    networks: [svc]
+  sut:
+    image: apache/superset:5.0.0
+    depends_on: [db]
+    # Image lean 5.0.0 không có driver Postgres: giải nén wheel psycopg2-binary (env/vendor, chỉ đọc) vào /tmp rồi
+    # chạy server như entrypoint gốc. Không build image mới.
+    entrypoint: ["sh", "-c", "python -m zipfile -e /app/bench/vendor/psycopg2_binary-2.9.10-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl /tmp/vendor && exec /app/docker/entrypoints/run-server.sh"]
+    environment:
+      PYTHONPATH: /app/pythonpath:/tmp/vendor
+      SUPERSET_PORT: "8088"
+      SERVER_WORKER_AMOUNT: "2"
+      SERVER_THREADS_AMOUNT: "8"
+      GUNICORN_TIMEOUT: "120"
+      TZ: UTC
+    volumes:
+      - ./superset_config.py:/app/pythonpath/superset_config.py:ro
+      - ./secret:/app/bench/secret:ro
+      - ./vendor:/app/bench/vendor:ro
+    networks: [svc]

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .h{font-size:14px;font-weight:600;fill:#0F172A}
+      .s{font-size:12px;fill:#475569}
+      .tag{font-size:10.5px;font-weight:700;letter-spacing:.06em}
+      .g{font-size:12px;font-weight:700;letter-spacing:.08em;fill:#0F172A}
+      .ln{stroke:#64748B;stroke-width:1.6;fill:none}
+      .code{fill:#ECFDF5;stroke:#34D399;stroke-width:1.2}
+      .llm{fill:#EEF2FF;stroke:#818CF8;stroke-width:1.2}
+      .mix{fill:#FFFFFF;stroke:#64748B;stroke-width:1.2}
+    </style>
+  </defs>
+  <rect width="1280" height="500" fill="#FFFFFF"/>
+
+  <!-- Campaign đầu -->
+  <text x="40" y="38" class="g">CAMPAIGN ĐẦU TRÊN MỘT SERVICE</text>
+
+  <rect x="40" y="56" width="150" height="110" rx="10" class="code"/>
+  <text x="54" y="78" class="tag" fill="#047857">1 · CODE</text>
+  <text x="54" y="102" class="h">Preflight</text>
+  <text x="54" y="124" class="s">Kiểm cấu hình,</text>
+  <text x="54" y="140" class="s">đo sức chịu tải</text>
+
+  <rect x="215" y="56" width="150" height="110" rx="10" class="code"/>
+  <text x="229" y="78" class="tag" fill="#047857">2 · CODE</text>
+  <text x="229" y="102" class="h">Area, skeleton</text>
+  <text x="229" y="124" class="s">Sinh work unit</text>
+  <text x="229" y="140" class="s">từ spec</text>
+
+  <rect x="390" y="56" width="150" height="110" rx="10" class="llm"/>
+  <text x="404" y="78" class="tag" fill="#4338CA">3 · LLM</text>
+  <text x="404" y="102" class="h">Lập kế hoạch</text>
+  <text x="404" y="124" class="s">Manager chia ngân</text>
+  <text x="404" y="140" class="s">sách theo rủi ro</text>
+
+  <rect x="565" y="56" width="150" height="110" rx="10" class="mix"/>
+  <text x="579" y="78" class="tag" fill="#334155">4 · CODE + LLM</text>
+  <text x="579" y="102" class="h">Chạy song song</text>
+  <text x="579" y="124" class="s">Scanner, Analyst</text>
+  <text x="579" y="140" class="s">và Tester</text>
+
+  <rect x="740" y="56" width="150" height="110" rx="10" class="mix"/>
+  <text x="754" y="78" class="tag" fill="#334155">5 · CODE + LLM</text>
+  <text x="754" y="102" class="h">Phễu finding</text>
+  <text x="754" y="124" class="s">Task gate, Verifier,</text>
+  <text x="754" y="140" class="s">Reviewer, người</text>
+
+  <rect x="915" y="56" width="150" height="110" rx="10" class="code"/>
+  <text x="929" y="78" class="tag" fill="#047857">6 · CODE</text>
+  <text x="929" y="102" class="h">Budget checkpoint</text>
+  <text x="929" y="124" class="s">Ở 25%, 50%, 75%</text>
+  <text x="929" y="140" class="s">ngân sách</text>
+
+  <rect x="1090" y="56" width="150" height="110" rx="10" class="code"/>
+  <text x="1104" y="78" class="tag" fill="#047857">7 · CODE</text>
+  <text x="1104" y="102" class="h">Báo cáo</text>
+  <text x="1104" y="124" class="s">Campaign report,</text>
+  <text x="1104" y="140" class="s">thêm test vào</text>
+  <text x="1104" y="156" class="s">regression suite</text>
+
+  <path d="M1065,111 H1087" class="ln" marker-end="url(#arr)"/>
+  <path d="M190,111 H212" class="ln" marker-end="url(#arr)"/>
+  <path d="M365,111 H387" class="ln" marker-end="url(#arr)"/>
+  <path d="M540,111 H562" class="ln" marker-end="url(#arr)"/>
+  <path d="M715,111 H737" class="ln" marker-end="url(#arr)"/>
+  <path d="M890,111 H912" class="ln" marker-end="url(#arr)"/>
+
+  <path d="M565,176 V186 H1065 V176" stroke="#94A3B8" stroke-width="1.4" fill="none"/>
+  <text x="815" y="206" text-anchor="middle" class="s">Lặp liên tục tới khi đạt mục tiêu, hết ngân sách hoặc hết việc có giá trị</text>
+
+  <!-- Bản phát hành mới -->
+  <text x="40" y="262" class="g">KHI CÓ BẢN PHÁT HÀNH MỚI</text>
+
+  <rect x="40" y="280" width="280" height="96" rx="10" class="code"/>
+  <text x="56" y="302" class="tag" fill="#047857">1 · CODE</text>
+  <text x="56" y="326" class="h">So baseline snapshot</text>
+  <text x="56" y="348" class="s">Hash spec, file code, câu trích,</text>
+  <text x="56" y="364" class="s">phiên bản service</text>
+
+  <rect x="347" y="280" width="280" height="96" rx="10" class="code"/>
+  <text x="363" y="302" class="tag" fill="#047857">2 · CODE</text>
+  <text x="363" y="326" class="h">Đánh dấu stale</text>
+  <text x="363" y="348" class="s">Chỉ unit có basis chạm</text>
+  <text x="363" y="364" class="s">phần đã đổi</text>
+
+  <rect x="653" y="280" width="280" height="96" rx="10" class="code"/>
+  <text x="669" y="302" class="tag" fill="#047857">3 · CODE</text>
+  <text x="669" y="326" class="h">Hồi quy toàn bộ</text>
+  <text x="669" y="348" class="s">Chạy lại regression suite,</text>
+  <text x="669" y="364" class="s">retest finding cũ</text>
+
+  <rect x="960" y="280" width="280" height="96" rx="10" class="llm"/>
+  <text x="976" y="302" class="tag" fill="#4338CA">4 · LLM</text>
+  <text x="976" y="326" class="h">Khám phá lại phần đổi</text>
+  <text x="976" y="348" class="s">Analyst chỉ đọc diff; Tester chỉ</text>
+  <text x="976" y="364" class="s">làm unit mà test cũ chưa đủ</text>
+
+  <path d="M320,328 H344" class="ln" marker-end="url(#arr)"/>
+  <path d="M627,328 H650" class="ln" marker-end="url(#arr)"/>
+  <path d="M933,328 H957" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="40" y="392" width="893" height="30" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+  <text x="486" y="412" text-anchor="middle" font-size="12.5" font-weight="600" fill="#047857">0 token: chỉ là code và gửi HTTP</text>
+  <rect x="960" y="392" width="280" height="30" rx="8" fill="#EEF2FF" stroke="#6366F1"/>
+  <text x="1100" y="412" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4338CA">Tốn token, chỉ cho phần đổi</text>
+
+  <!-- Chú giải -->
+  <g font-size="12" fill="#475569">
+    <rect x="40" y="458" width="16" height="16" rx="4" fill="#ECFDF5" stroke="#34D399"/>
+    <text x="64" y="471">Code tất định</text>
+    <rect x="180" y="458" width="16" height="16" rx="4" fill="#EEF2FF" stroke="#818CF8"/>
+    <text x="204" y="471">Vai trò LLM</text>
+    <rect x="310" y="458" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#64748B"/>
+    <text x="334" y="471">Cả code và LLM</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "_doc": "Mẫu file tài khoản cho proxy (docs/features/F31-target-proxy.md mục 2.2). Chép ra ngoài repo, ví dụ ~/.qadept/app-stg/accounts.json, chmod 600. Giá trị bí mật để dạng {\"env\": \"TÊN\"} và khai tên biến trong target.env của qadept.json.",
+  "accounts": [
+    {"name": "org_admin_a", "role": "ORG_ADMIN", "org": "A",
+     "auth": {"type": "oauth", "token_url": "https://<auth-server stg>/oauth2/token", "grant_type": "password",
+              "client_id": "<client id của môi trường test>",
+              "params": {"username": "<tài khoản test>", "password": {"env": "APP_ORG_ADMIN_A_PASSWORD"}}}},
+    {"name": "viewer_a", "role": "VIEWER", "org": "A",
+     "auth": {"type": "oauth", "token_url": "https://<auth-server stg>/oauth2/token", "grant_type": "password",
+              "client_id": "<client id>", "params": {"username": "<tài khoản>", "password": {"env": "APP_VIEWER_A_PASSWORD"}}}},
+    {"name": "org_admin_b", "role": "ORG_ADMIN", "org": "B",
+     "auth": {"type": "oauth", "token_url": "https://<auth-server stg>/oauth2/token", "grant_type": "password",
+              "client_id": "<client id>", "params": {"username": "<tài khoản>", "password": {"env": "APP_ORG_ADMIN_B_PASSWORD"}}}},
+    {"name": "device_a", "role": "DEVICE", "org": "A",
+     "auth": {"type": "oauth", "token_url": "https://<auth-server stg>/oauth2/token", "grant_type": "client_credentials",
+              "client_id": "<device client id>", "client_secret": {"env": "APP_DEVICE_A_SECRET"}}},
+    {"name": "portal_admin_a", "role": "ORG_ADMIN", "org": "A",
+     "auth": {"type": "command", "command": "python3 login_portal.py portal_admin_a"}}
+  ]
+}

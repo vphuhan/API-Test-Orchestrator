@@ -12,6 +12,8 @@ class Operation:
     path: str
     tags: tuple = field(default_factory=tuple)
     secured: bool = False
+    body_fields: tuple = field(default_factory=tuple)      # tên trường cấp đầu của request body (F12)
+    response_fields: tuple = field(default_factory=tuple)  # tên trường cấp đầu của response 2xx đầu tiên (F12)
 
     @property
     def subject(self):
@@ -41,5 +43,57 @@ def operations(spec):
             # Không suy từ việc spec có securitySchemes: nhiều framework (ví dụ FastAPI) bỏ trống security ở endpoint
             # công khai.
             secured = bool(op.get("security", default))
-            out.append(Operation(m.upper(), path, tuple(op.get("tags") or ()), secured))
+            out.append(Operation(m.upper(), path, tuple(op.get("tags") or ()), secured,
+                                 tuple(_body_fields(spec, op)), tuple(_response_fields(spec, op))))
     return out
+
+
+def _resolve(spec, node, depth=0):
+    """Giải `$ref` nội bộ (`#/...`). Trả dict hoặc {}."""
+    while isinstance(node, dict) and "$ref" in node and depth < 20:
+        ref = node["$ref"]
+        if not ref.startswith("#/"):
+            return {}
+        cur = spec
+        for part in ref[2:].split("/"):
+            cur = cur.get(part.replace("~1", "/").replace("~0", "~"), {}) if isinstance(cur, dict) else {}
+        node, depth = cur, depth + 1
+    return node if isinstance(node, dict) else {}
+
+
+def schema_fields(spec, schema, depth=0):
+    """Tên trường cấp đầu của schema: gộp `allOf`, `anyOf`, `oneOf`; mảng thì lấy trường của phần tử."""
+    s = _resolve(spec, schema)
+    if depth > 6 or not s:
+        return []
+    out = list((s.get("properties") or {}).keys())
+    for k in ("allOf", "anyOf", "oneOf"):
+        for sub in s.get(k) or []:
+            out += schema_fields(spec, sub, depth + 1)
+    if s.get("type") == "array" and s.get("items"):
+        out += schema_fields(spec, s["items"], depth + 1)
+    return list(dict.fromkeys(out))
+
+
+def _media_schema(content):
+    for mt, v in (content or {}).items():
+        if isinstance(v, dict) and "json" in mt and v.get("schema"):
+            return v["schema"]
+    for v in (content or {}).values():
+        if isinstance(v, dict) and v.get("schema"):
+            return v["schema"]
+    return None
+
+
+def _body_fields(spec, op):
+    body = _resolve(spec, op.get("requestBody") or {})
+    sch = _media_schema(body.get("content"))
+    return schema_fields(spec, sch) if sch else []
+
+
+def _response_fields(spec, op):
+    for code, r in sorted((op.get("responses") or {}).items()):
+        if str(code).startswith("2"):
+            sch = _media_schema(_resolve(spec, r).get("content"))
+            return schema_fields(spec, sch) if sch else []
+    return []
