@@ -95,7 +95,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 ### W5. Bản mới
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
-| F25 | Baseline snapshot, diff, `stale`, regression suite chạy lại, retest, kiểm phiên bản khớp | nhỏ | phần 1 `qadept retest` kiểm L0 (`docs/features/F25-retest.md`); snapshot, diff chưa làm |
+| F25 | Baseline snapshot, diff, `stale`, regression suite chạy lại, retest, kiểm phiên bản khớp | nhỏ | phần 1 `qadept retest` kiểm (chạy thật trên VAmPI bản vá; `docs/features/F25-retest.md`); snapshot, diff chưa làm |
 
 ### W6. Bàn giao
 | Mã | Tính năng | Token | Trạng thái |

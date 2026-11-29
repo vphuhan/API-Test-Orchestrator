@@ -1,6 +1,6 @@
 # F25 (phần 1). Retest finding cũ trên bản mới: `qadept retest`
 
-Trạng thái: kiểm (L0; chưa chạy trên service thật) · Mốc: W5, Khi rảnh 8 đêm 30/11 · Kiến trúc liên quan: `docs/arch/07-incremental.md` mục 3.1 (hồi quy tất định, retest finding cũ)
+Trạng thái: kiểm · Mốc: W5, Khi rảnh 8 đêm 30/11 · Kiến trúc liên quan: `docs/arch/07-incremental.md` mục 3.1 (hồi quy tất định, retest finding cũ)
 
 ## 1. Mục tiêu
 - Trên dự án thật không có "bản vá upstream" để so như Mealie. Bằng chứng lỗi thật đến khi dev sửa: test của finding FAIL trên bản cũ, PASS trên bản mới (DECISIONS 30/11). Cần chạy lại test của finding cũ mỗi khi có bản mới, 0 token.
@@ -25,8 +25,10 @@ Trạng thái: kiểm (L0; chưa chạy trên service thật) · Mốc: W5, Khi 
 ## 5. Kiểm thử
 - **30/11, L0** (0 token): 130/130 đạt. **Tiêu chí 1, 3 đạt.**
 
+- **30/11, chạy thật trên VAmPI bản vá** (`vampi-fixed:local`, ledger `f36-vampi-base`, 0 token): `qadept retest --label vampi-fixed`: **đã sửa 7, còn lỗi 7**, không ổn định 0; khớp `upstream_check.py` trên cùng lượt (7 PASS trên bản vá). **Tiêu chí 2 đạt.**
+
 ## 6. Đánh giá theo phần
 
 ## 7. Còn mở
-- Chạy thật (tiêu chí 2); report và UI hiện kết quả retest.
+- Report Markdown và HTML hiện kết quả retest (UI đã hiện).
 - Baseline snapshot, diff spec và code, unit `stale` (`arch/07` mục 1, 2).
