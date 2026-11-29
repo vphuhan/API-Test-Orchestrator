@@ -81,6 +81,8 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 | F22 | Manager: kế hoạch campaign, budget checkpoint, escalation | nhỏ | phần intake kiểm (`docs/features/F22-intake.md`: `qadept intake`, `brief`, `run --brief`); budget checkpoint, escalation chưa làm |
 | F23 | Inbox, human queue, autonomy level theo cấu hình, lệnh `queue` và `decide` | 0 | kiểm bản gọn: human queue, `queue`, `decide` (`docs/features/F23-human-queue.md`); inbox và autonomy theo cấu hình chưa làm |
 | F24 | Progress report, coverage ledger, cost ledger | 0 | chưa làm |
+| F38 | UI web tối thiểu (`qadept serve`): campaign, finding, unit, human queue, test brief | 0 | kiểm (`docs/features/F38-ui.md`) |
+| F37 | `kit cross-account`, `kit mass-assign` cho K3, K4, K6 | 0 | kiểm (`docs/features/F37-authz-tools.md`) |
 
 **Nháp cho F22 (anh nêu 29/11, chưa thiết kế):** test plan theo yêu cầu người dùng, thay cho plan do code lập.
 - Hiện tại: code sinh unit theo khuôn, Dispatcher lấy việc theo role rồi id; `priority` từ risk của Analyst chỉ có tác dụng trong area; budget chỉ có trần mỗi task và trần campaign.

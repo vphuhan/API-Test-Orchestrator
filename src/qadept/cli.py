@@ -472,6 +472,9 @@ def main(argv=None):
     dc.add_argument("id")
     dc.add_argument("answer")
     dc.add_argument("--by", default="human", help="tên người trả lời")
+    sv = sub.add_parser("serve", help="UI web trên 127.0.0.1 (F38)")
+    sv.add_argument("--config", required=True)
+    sv.add_argument("--port", type=int, default=8780)
     pd = sub.add_parser("prepare-docs", help="chuyển tài liệu xuất (HTML) thành văn bản cho Analyst")
     pd.add_argument("src")
     pd.add_argument("dest")
@@ -495,6 +498,9 @@ def main(argv=None):
             return cmd_brief(cfg, a.action, a.id, a.by)
         if a.cmd == "status":
             return cmd_status(cfg)
+        if a.cmd == "serve":
+            from .ui.server import serve
+            return serve(cfg["workspace"], cfg["sandbox"]["input_dir"], a.port)
         if a.cmd == "queue":
             return cmd_queue(cfg, a.refresh, a.all)
         if a.cmd == "decide":
