@@ -1,6 +1,6 @@
 # F35. Prompt Tester và Analyst hướng vào lỗi tool quét bỏ sót
 
-Trạng thái: build (branch `feature/F35-logic-focus`, chờ đo) · Mốc: sau bàn giao 30/11 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1 (aspect), `docs/arch/09-quality.md` mục 3
+Trạng thái: kiểm (branch `feature/F35-logic-focus`, đo đạt, chờ anh duyệt merge) · Mốc: sau bàn giao 30/11 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1 (aspect), `docs/arch/09-quality.md` mục 3
 
 ## 1. Mục tiêu
 - 29/32 finding được chấp nhận ở `w1-l2c` và `f31-l2-mealie` có bước hỏng là 5xx; chỉ 3 lỗi logic. Phần lớn 5xx do đầu vào sai, loại Schemathesis cũng bắt được (F33 mục 1).
@@ -42,9 +42,29 @@ Một lượt chỉ là tín hiệu (REPORT-2811 mục 3: lặp lại một cấ
 
 ## 5. Kiểm thử
 - **30/11, L0** (0 token): 108/108 đạt trên branch. Không có test nào phụ thuộc câu chữ prompt đã đổi.
-- Lượt L2: chưa chạy, chờ anh duyệt chi phí.
+- **30/11, L2 lần 1 `f35-l2`, không đạt (lỗi cấu hình của em):** `--hard-usd 3` bằng ngân sách một task Tester (`--task-usd` mặc định 3), mà Dispatcher chỉ giao task khi `đã tiêu + ngân sách task <= trần`. Sau 3 session Analyst (0,97 USD) không giao được task Tester nào; campaign dừng `budget`. Analyst sinh 81 rule unit (L2c: khoảng 31), tổng 109 unit (L2c 59): K4 28, K6 24, K3 22, K7 18, K5 17, không K2.
+- **30/11, L2 lần 2:** chạy tiếp cùng ledger (`campaign.resumed` ghi tay), `--hard-usd 4.5 --task-usd 1`; 56 phút cả hai lần, tổng **2,11 USD** (Analyst 0,97, Tester 0,49, Reviewer 0,65), 23 session. Kết quả `eval/results/f35-l2/`, report `ws/reports/c01.{md,html}`.
+  - Unit: 109; passed 49, defect 29, inconclusive 29 (phần lớn K3 `ambiguous_expectation` như L2c), blocked 2. Finding 27: accepted 24, rejected 2, review_returned 1.
+  - So với L2c (`compare_runs.py`, phân loại theo F33):
+
+    | # | Chỉ số | L2c | F35 | Tiêu chí |
+    | --- | --- | --- | --- | --- |
+    | 1 | Lỗi logic accepted | 3 | 8 | đạt (từ 6) |
+    | 2 | Tỷ lệ logic | 3/23 (13%) | 8/24 (33%) | đạt (từ 30%) |
+    | 3 | Finding 5xx loại "một request" | 4 | 1 | đạt |
+    | 4 | Lỗi cài sẵn kích hoạt trên traffic | | | chưa đo: phần cơ học nằm chung với judge trong `blind_grade.py` |
+    | 5 | Chi phí | 1,78 USD | 2,11 USD | đạt |
+    | | Gốc lỗi (gộp `merge_with`) | 15 | 11 | giảm |
+
+  - 7/8 lỗi logic là `multi_account`: ghi xuyên household mà request bị từ chối (404 hoặc 500) nhưng dữ liệu vẫn đổi (label-settings, thêm item, thêm recipe vào list của household khác), bulk PUT cookbook trả 404 nhưng đổi tên, cookbook chuyển sang household khác. Hai finding label-settings (`t0002.a1.F001`, `t0013.a1.F001`) là một lỗi mà Reviewer không gộp.
+- **30/11, kiểm trên Mealie v3.31.0** (`upstream_check.py --run f35-l2`, 0 token, `eval/results/upstream-v3.31.0/f35-l2.json`): **12/24 finding accepted đã được upstream sửa** (bằng chứng lỗi thật), trong đó **5/8 lỗi logic**; 12 còn FAIL trên cả hai bản. Đối chiếu `w1-l2c-rework` (L2c cộng vòng làm lại, 30 accepted): 11/30 đã sửa, lỗi logic 1/5. Số lỗi chứng minh được là thật tăng (11 lên 12) dù số accepted ít hơn; lỗi logic chứng minh được tăng từ 1 lên 5.
 
 ## 6. Đánh giá theo phần
+- **Hướng vào lỗi logic:** đạt rõ trên một lượt: lỗi logic gấp gần 3 lần, 5/8 có bằng chứng thật từ upstream. Một lượt chỉ là tín hiệu (REPORT-2811 mục 3), nhưng mức chênh lớn hơn dao động đã thấy.
+- **Giảm 5xx do đầu vào sai:** đạt (4 xuống 1).
+- **Gốc lỗi giảm (15 xuống 11):** phần mất chủ yếu là 5xx do đầu vào sai mà prompt mới bỏ (đúng chủ ý, để cho Scanner). Khi chưa có Scanner, các lỗi đó không còn ai bắt.
+- **Analyst sinh nhiều unit hơn** (81 so với khoảng 31): chi phí Tester chỉ 0,49 USD cho 109 unit nhờ Haiku; chi phí lớn nhất là Analyst và Reviewer.
+- **Chưa đo:** lỗi cài sẵn kích hoạt (cần tách phần cơ học khỏi judge), độ dao động (một lượt).
 
 ## 7. Còn mở
 - Đối chiếu thật với Schemathesis: chạy Schemathesis trên cùng 3 area (0 token) và đếm finding của department mà Schemathesis không có. Cần Scanner (W2) hoặc chạy tay `kit st-scan`.
