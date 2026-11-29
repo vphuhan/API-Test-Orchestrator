@@ -47,6 +47,7 @@ class DispatchConfig:
     analyze_only: bool = False       # F30: chỉ task Analyst; campaign xong khi mọi area đã map
     areas: tuple = None              # F30: campaign chỉ làm trong các area này (None: mọi area trong ledger)
     analyst_aspects: tuple = ("K3", "K4", "K5", "K6", "K7")  # F34: aspect Analyst được sinh
+    end_hook: object = None          # F18: gọi một lần khi hết việc, trước khi kết thúc; trả số unit mới
 
 
 def _iso(t):
@@ -228,6 +229,10 @@ class Dispatcher:
             return False
         ready = sum(1 for u in self.led.query("SELECT area FROM units WHERE status IN ('ready', 'in_progress')")
                     if self.cfg.areas is None or u["area"] in self.cfg.areas)
+        if ready == 0 and open_tasks is None and self.cfg.end_hook and not getattr(self, "_end_hook_done", False):
+            self._end_hook_done = True
+            if self.cfg.end_hook(self.led, self.cfg.campaign):  # có triage unit mới: chạy tiếp một vòng
+                return False
         if ready == 0 and open_tasks is None:
             self._append("campaign.ended", {"id": self.cfg.campaign, "status": "done",
                                             "spent_usd": round(self.spent_usd(), 4)})

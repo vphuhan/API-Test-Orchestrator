@@ -70,6 +70,9 @@ def main():
     ap.add_argument("--task-minutes", type=float, default=20)
     ap.add_argument("--hard-usd", type=float, default=5.0)
     ap.add_argument("--keep-up", action="store_true")
+    ap.add_argument("--scanner", action="store_true", help="F17: Scanner quét các area trước Tester")
+    ap.add_argument("--scan-minutes", type=float, default=2, help="F17: phút quét mỗi area")
+    ap.add_argument("--traffic-review", action="store_true", help="F18: rà traffic cuối campaign")
     a = ap.parse_args()
     c = env.load_case(a.case)
     started = not env.is_up(c)
@@ -119,6 +122,8 @@ def main():
             "budget": {"task": {"usd": a.task_usd, "minutes": a.task_minutes}, "hard_usd": a.hard_usd,
                        "task_units": 8, "poll_seconds": 2, "review": {"usd": a.review_usd, "minutes": 10},
                        "analyst": {"usd": a.analyst_usd, "minutes": 15}},
+            "scanner": {"enabled": a.scanner, "minutes_per_area": a.scan_minutes},
+            "traffic_review": {"enabled": a.traffic_review, "path": "traffic.jsonl"},
         }
         (run_dir / "qadept.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1))
         from qadept.cli import main as qmain

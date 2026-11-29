@@ -79,6 +79,9 @@ def load_config(path):
     if srcs.get("docs") and cfg["sandbox"].get("docs_dir"):
         raise ConfigError("dùng sources.docs hoặc sandbox.docs_dir, không dùng cả hai")
     cfg["sources"] = srcs
+    tr = cfg.get("traffic_review") or {}
+    if tr.get("path"):
+        tr["path"] = p(tr["path"])
     t = cfg.get("target")
     if t is not None:
         if not isinstance(t, dict) or not str(t.get("upstream", "")).startswith(("http://", "https://")):
@@ -220,6 +223,23 @@ def cmd_run(cfg, goal):
             verifier = Verifier(led, tool, cid, sources=QuoteIndex(sb.input_dir, sb.docs_dir, sb.repo_dir, cfg["spec"]),
                                 repo_dir=sb.repo_dir)
         b = cfg.get("budget") or {}
+        areas = tuple(plan["areas"]) if cfg.get("areas") else None
+        if not analyze and (cfg.get("scanner") or {}).get("enabled"):  # F17
+            from .scan import run_scanner
+            run_scanner(led, tool, cid, cfg["scanner"], areas, cfg["department"], api_url=sb.api_url or "",
+                        input_dir=sb.input_dir, log=lambda m: print(m, flush=True))
+        end_hook = None
+        tr = cfg.get("traffic_review") or {}
+        if not analyze and tr.get("enabled"):  # F18
+            from .scan import review_traffic
+            from .scan.common import load_accounts
+            tpath = tr.get("path") or str(ws / "proxy" / "log" / "traffic.jsonl")
+
+            def end_hook(led_, cid_):
+                n = review_traffic(led_, cid_, cfg["department"], tpath, areas, load_accounts(sb.input_dir),
+                                   (cfg.get("target") or {}).get("base_path") or "", int(tr.get("max_units", 10)))
+                print(f"rà traffic: {n or 0} triage unit mới", flush=True)
+                return n
         d = Dispatcher(led, DockerSessionBackend(sb),
                        DispatchConfig(campaign=cid, workspace=ws, task_units=b.get("task_units", 8),
                                       task_budget=b.get("task", {"usd": 2.0, "minutes": 20}),
@@ -232,7 +252,7 @@ def cmd_run(cfg, goal):
                                       department=cfg["department"],
                                       analyst_budget=b.get("analyst", {"usd": 2.0, "minutes": 15}),
                                       analyst_roots=analyst_roots(cfg, sb),
-                                      analyst_aspects=allowed_aspects(cfg.get("aspects")),
+                                      analyst_aspects=allowed_aspects(cfg.get("aspects")), end_hook=end_hook,
                                       review_budget=b.get("review", {"usd": 1.0, "minutes": 10}),
                                       mounts=tuple((str(h), t) for h, t in ((sb.input_dir, "/work/input"),
                                                                             (sb.repo_dir, "/work/repo"),

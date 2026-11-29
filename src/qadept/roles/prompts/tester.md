@@ -45,6 +45,11 @@ write whose effect a later read does not show; a delete that leaves broken refer
 - **K6, relations and integrity.** References must point to existing objects the caller may use; deleting a referenced
   object must not leave broken references or 5xx on the referrer.
 - **K7, business rule from docs.** The unit carries the rule's quote and source. Test exactly that rule.
+- **Units with `basis.scanner` or `basis.traffic`** are signals from a scanner or from earlier traffic: a request
+  that failed a check (a 5xx, an invalid input accepted, a response that differs from the spec). Reproduce the example
+  first. Then find the expectation: the spec can be wrong or outdated, so a mismatch with the spec alone is not a bug.
+  Conclude `defect` with a finding when a source says the behavior is wrong, `passed` when the behavior is right and
+  only the spec or the scanner was wrong (say why in the note), `inconclusive` when you cannot tell.
 
 ## For each unit
 1. Find the expectation, with its source. Code tells you what the system does, not what it should do.

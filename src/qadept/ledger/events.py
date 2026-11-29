@@ -250,7 +250,9 @@ KINDS = {
     "finding.returned": (("id", "reason"), False, _finding_status("returned")),
     "finding.reviewed": (("id", "verdict", "reason"), False, p_finding_reviewed),
     "unit.reviewed": (("id", "verdict", "reason"), False, lambda c, e: True),
-    "unit.reopened": (("id", "finding", "reason"), False, lambda c, e: True),  # chỉ ghi; trạng thái đổi bằng unit.status  # F15: rà mẫu passed, chỉ ghi event
+    "unit.reopened": (("id", "finding", "reason"), False, lambda c, e: True),
+    "scan.completed": (("campaign",), False, lambda c, e: True),  # F17: chỉ ghi
+    "traffic.reviewed": (("campaign",), False, lambda c, e: True),  # F18: chỉ ghi  # chỉ ghi; trạng thái đổi bằng unit.status  # F15: rà mẫu passed, chỉ ghi event
 }
 
 

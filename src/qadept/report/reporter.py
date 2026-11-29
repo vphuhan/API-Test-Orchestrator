@@ -88,7 +88,8 @@ def campaign_report(led, campaign):
         r = _last_payload(led, "finding.reviewed", f["id"])
         src = d.get("expect_from") or "-"
         info = [("Trạng thái", f"{f['status']}" + (f" · độ tin {f['confidence']}" if f["confidence"] else "")),
-                ("Người báo", f"Tester (task {f['id'].split('.')[0]})"),
+                ("Người báo", "Scanner (Schemathesis), Verifier chạy lại" if d.get("origin") == "scanner"
+                 else f"Tester (task {f['id'].split('.')[0]})"),
                 ("Unit", "; ".join(f"{x['aspect']} {x['subject']}" for x in subj if x)),
                 ("Vị trí code", f"`{d['code']}`" if d.get("code") else "-"),
                 ("Mong đợi", d.get("expected")), ("Thực tế", f["observed"]),
