@@ -59,6 +59,8 @@ Một lượt chỉ là tín hiệu (REPORT-2811 mục 3: lặp lại một cấ
   - 7/8 lỗi logic là `multi_account`: ghi xuyên household mà request bị từ chối (404 hoặc 500) nhưng dữ liệu vẫn đổi (label-settings, thêm item, thêm recipe vào list của household khác), bulk PUT cookbook trả 404 nhưng đổi tên, cookbook chuyển sang household khác. Hai finding label-settings (`t0002.a1.F001`, `t0013.a1.F001`) là một lỗi mà Reviewer không gộp.
 - **30/11, kiểm trên Mealie v3.31.0** (`upstream_check.py --run f35-l2`, 0 token, `eval/results/upstream-v3.31.0/f35-l2.json`): **12/24 finding accepted đã được upstream sửa** (bằng chứng lỗi thật), trong đó **5/8 lỗi logic**; 12 còn FAIL trên cả hai bản. Đối chiếu `w1-l2c-rework` (L2c cộng vòng làm lại, 30 accepted): 11/30 đã sửa, lỗi logic 1/5. Số lỗi chứng minh được là thật tăng (11 lên 12) dù số accepted ít hơn; lỗi logic chứng minh được tăng từ 1 lên 5.
 
+- **30/11, 4 area khác** (`f35-l2e-areas`: organizer-categories, households-mealplans, recipes-foods, households-webhooks; cấu hình develop, song song 2, 2,01 USD): 16 accepted (14 logic), **12 đã được upstream sửa** (75%); lỗi cài sẵn kích hoạt 1 (1 chính). Lượt `w1-l2e` cũ trên cùng 4 area (prompt trước F35, có vòng làm lại): 17 accepted, 7 đã sửa. Cấu hình mới mang sang area khác vẫn tốt hơn.
+
 ## 6. Đánh giá theo phần
 - **Hướng vào lỗi logic:** đạt rõ trên một lượt: lỗi logic gấp gần 3 lần, 5/8 có bằng chứng thật từ upstream. Một lượt chỉ là tín hiệu (REPORT-2811 mục 3), nhưng mức chênh lớn hơn dao động đã thấy.
 - **Giảm 5xx do đầu vào sai:** đạt (4 xuống 1).
