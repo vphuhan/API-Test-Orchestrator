@@ -53,6 +53,8 @@ Có skill so với không skill (prompt F35, không có dòng đọc skill), cù
   | Finding ở operation của lỗi công bố | 6 | 7 (trước khi lọc theo bản vá: 10) |
   | Lỗi công bố phát hiện (9) | 2: V3 BOLA, V5 lộ dữ liệu qua debug | 2: V1 SQL injection, V3 BOLA |
 
+  Lượt lặp nền (`f36-vampi-base-rep`, không skill, song song 2, 0,75 USD): 13 accepted, 6 PASS trên bản vá, **3/9** lỗi công bố (V1, V3, V5). Hai lượt nền 2/9 và 3/9, có skill 2/9: dao động khoảng một lỗi, VAmPI không phân biệt được hai cấu hình.
+
   Chưa thấy khác biệt rõ: cùng 2/9, khác lỗi. Có skill thì nhiều finding nằm ở operation của lỗi công bố hơn (10 so với 6), nhưng 3 cái (đăng nhập, email) vẫn FAIL trên bản vá nên không tính. Một lượt mỗi bên chỉ là tín hiệu.
 
 - **30/11, Mealie, mỗi bên một lượt** (3 area như `f35-l2`, cùng model, aspect K3 đến K6; lượt có skill chạy `--parallel 2`; chấm bằng `upstream_check.py` v3.31.0 và `blind_grade.py --mechanical-only`, 0 token):
