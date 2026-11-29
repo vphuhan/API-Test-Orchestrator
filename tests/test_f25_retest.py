@@ -31,3 +31,12 @@ def test_retest_phan_loai(tmp_path):
     assert out == {"fixed": 1, "still_fails": 0, "unstable": 1, "no_test": 0}
     assert latest_retest(led, "t1.a1.F001")["result"] == "fixed" and latest_retest(led, "t1.a1.F001")["label"] == "v2"
     assert led.one("SELECT status FROM findings WHERE id = 't1.a1.F001'")["status"] == "verified"  # người quyết đóng
+
+
+def test_report_hien_retest(tmp_path):
+    from qadept.report import campaign_report
+    from qadept.report.html import campaign_html
+    led = _ledger(tmp_path)
+    led.append("finding.retested", "retest", {"id": "t1.a1.F001", "result": "fixed", "label": "v2"})
+    assert "| Retest | đã sửa (v2) |" in campaign_report(led, "c1")
+    assert "đã sửa" in campaign_html(led, "c1")

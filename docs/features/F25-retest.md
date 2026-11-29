@@ -30,5 +30,5 @@ Trạng thái: kiểm · Mốc: W5, Khi rảnh 8 đêm 30/11 · Kiến trúc li�
 ## 6. Đánh giá theo phần
 
 ## 7. Còn mở
-- Report Markdown và HTML hiện kết quả retest (UI đã hiện).
+- ~~Report hiện retest~~: Markdown (dòng Retest trong bảng thông tin) và HTML đã hiện (30/11, `test_report_hien_retest`).
 - Baseline snapshot, diff spec và code, unit `stale` (`arch/07` mục 1, 2).
