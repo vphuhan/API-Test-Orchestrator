@@ -59,6 +59,7 @@
 - `scripts/setup.sh`, `pyproject.toml` (lệnh `qadept`), `docker/agent.Dockerfile`: cài một lệnh cho người nhận; đã vào `main`.
 
 ## Việc tiếp theo (theo thứ tự)
+0. (30/11) Anh duyệt: không merge F36; có đưa `develop` (F17 đến F39) vào `main` không. Xem `notes/NIGHT-3011.md` phần tóm tắt.
 1. Anh xem branch `explore/w1-quality-2811`, duyệt quyết định 28/11, quyết cách commit.
 2. Chấm mù 29/11 đã chạy (`eval/harness/blind_grade.py`, 0,35 USD, F15 mục 5): chỉ 4 trong 63 finding khớp lỗi cài sẵn (2 lỗi khác nhau, đều thuộc nhóm chính, không bị Reviewer loại); 44/47 finding accept nằm ngoài bộ cài sẵn vì 7 area đã chạy chỉ chạm 3 đến 4 lỗi. Đã chạy test trên Mealie v3.31.0 (`eval/harness/upstream_check.py`, image đã tải, stack đã hạ): 18/47 finding accept đã được upstream sửa (cận dưới 38%), 3/4 finding khớp lỗi cài sẵn PASS (kiểm chứng phương pháp). Việc tiếp: xem mẫu 29 finding accept FAIL trên cả hai bản.
 3. Human queue cho câu hỏi quyền theo resource (nhiều unit K3 `ambiguous_expectation`), gom một câu hỏi cho nhiều unit (W4).
