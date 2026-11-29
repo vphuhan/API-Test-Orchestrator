@@ -2,20 +2,21 @@
 
 Kế hoạch: `notes/NIGHT-PLAN-3011.md`. Chi phí LLM cộng dồn (relay): xem dòng "Tổng chi" ở mỗi mốc. Trần 50 USD.
 
-## Tóm tắt (nháp 05:55, cập nhật lúc kết thúc)
-Mọi thứ trên `develop` (đã push); `main` không đổi. Chi phí LLM đêm nay khoảng 9 USD (trần 50), chỉ qua relay.
+## Tóm tắt (07:00)
+Mọi thứ trên `develop` (đã push); `main` không đổi. Chi phí LLM đêm nay khoảng 17 USD (trần 50), chỉ qua relay. Test L0 134/134.
 
 | Việc | Kết quả |
 | --- | --- |
-| 1. Scanner (F17, F18) | Xong, kiểm L0, L1, L2. `f17-l2`: 28 finding đã xác minh, 13 đã được Mealie bản mới sửa; Scanner 3 finding thẳng, Tester kết luận 12/13 triage unit của Scanner là không phải lỗi; rà traffic bắt 1 nhóm bị bỏ sót ở `f35-l2`. Mặc định tắt. |
-| 2. Manager bản gọn | F23 human queue (`queue`, `decide`; 22 unit gom thành 7 câu hỏi), F22 intake (`intake`, `brief approve`, `run --brief`; 3 yêu cầu thử, 0,27 USD). |
-| 3. Skill theo aspect | Research có nguồn (`research_notes/aspects/`), skill K3 đến K8 (branch `feature/F36-aspect-skills`), tool `kit cross-account`, `kit mass-assign` (F37), bench `vampi-eval`. Đo: VAmPI hòa, Mealie kém hơn (lỗi thật 6 so với 12). **Không merge F36.** |
-| 4. UI | F38 `qadept serve`: campaign, finding, unit, trả lời câu hỏi, duyệt brief; kiểm trên trình duyệt. |
-| Khi rảnh | Chấm cơ học tách khỏi judge; F21 song song (lượt thật 25 phút so với 56); F25 `qadept retest` (chạy thật khớp upstream_check); F39 `qadept cleanup`; analysis report HTML; `upstream_check` dùng được cho case khác; Superset 1 lượt (12 lỗi logic accepted); đo F29 trên hệ thống đích. |
+| 1. Scanner (F17, F18) | Xong (mặc định tắt). `f17-l2`: 28 finding đã xác minh, 13 đã được Mealie bản mới sửa; Scanner 3 finding thẳng; Tester kết luận 12/13 triage unit của Scanner không phải lỗi; rà traffic bắt 1 nhóm 5xx bị bỏ sót ở `f35-l2`. Scanner không làm tăng lỗi logic (4 so với 8 khi không bật). |
+| 2. Manager bản gọn | F23 human queue (`queue`, `decide`; 22 unit thiếu kỳ vọng gom thành 7 câu hỏi). F22 intake (`intake`, `--refine`, `brief approve`, `run --brief`; 4 lượt thử, 0,34 USD). |
+| 3. Skill theo aspect | Research có nguồn (`research_notes/aspects/`). Skill K3 đến K8 (branch `feature/F36-aspect-skills`), tool F37 `kit cross-account`, `kit mass-assign`, bench `vampi-eval`. Đo: VAmPI không phân biệt được (2/9, 3/9 không skill; 2/9 có skill); **Mealie: có skill 6 lỗi thật, không skill 12 và 12 (hai lượt)**. Không merge F36. Bản skill ngắn đang thử (`research/F36-short-skills`). |
+| 4. UI | F38 `qadept serve`: campaign, finding, unit, trả lời câu hỏi, duyệt brief, tự tải lại khi campaign chạy; kiểm trên trình duyệt. |
+| Bằng chứng cho cấu hình hiện tại (F33 đến F35) | Hai lượt cùng 3 area: 12 và 12 finding đã được upstream sửa; 4 area khác: 12/16 (lượt cũ 7/17); Superset 12 lỗi logic accepted, 2/10 lỗi cài sẵn kích hoạt. |
+| Khi rảnh | Chấm cơ học tách khỏi judge (cả Superset); F21 song song (25 phút so với 56); F25 `qadept retest` (chạy thật khớp upstream_check); F39 `qadept cleanup`; analysis report HTML; `upstream_check` cho case khác Mealie; đo F29 trên hệ thống đích. |
 
-Vướng: Docker hết dải mạng (chỉ chạy được hai lượt eval cùng lúc; 8 mạng không dùng thuộc repo cũ hoặc dự án khác, em không xóa); phiên dừng 03:08 đến 05:20 vì hạn mức.
+Vướng: Docker hết dải mạng (chỉ hai lượt eval cùng lúc; 8 mạng không dùng thuộc repo cũ hoặc dự án khác, em không xóa); phiên dừng 03:08 đến 05:20 vì hạn mức.
 
-Cần anh: duyệt quyết định không merge F36; xem có dọn 8 mạng Docker không dùng; quyết có đưa `develop` vào `main` không.
+Cần anh: duyệt quyết định không merge F36; có dọn 8 mạng Docker không dùng không; có đưa `develop` vào `main` không (đề xuất: có, cấu hình hiện tại ổn định và Scanner, UI, queue, intake mặc định không đổi hành vi cũ).
 
 ## Nhật ký
 - **02:15** Bắt đầu. Trước đó trong tối: F33, F34, F35 (merge `develop` và `main`), đóng gói (`scripts/setup.sh`), F17 và F18 đã build và kiểm 0 token (`f17-l1`: 4 finding Scanner xác minh, 13 triage unit; Scanner chỉ chạm 1/9 operation có lỗi của `f35-l2`). Tổng chi đêm nay: 0 USD (lượt `f35-l2` 2,11 USD chạy trước khi bắt đầu kế hoạch).
