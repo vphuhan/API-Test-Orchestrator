@@ -130,6 +130,7 @@ def main():
     ap.add_argument("--label", required=True)
     ap.add_argument("--run", action="append", required=True)
     ap.add_argument("--control-image", default="ghcr.io/mealie-recipes/mealie:v3.0.0")
+    ap.add_argument("--port-offset", type=int, default=0, help="cộng vào cổng 19031, 19032 khi chạy song song")
     a = ap.parse_args()
     c = env.load_case(a.case)
     out_dir = env.RESULTS / f"upstream-{a.label}"
@@ -139,8 +140,8 @@ def main():
         for f in load_findings(env.RESULTS / run / a.case):
             items.append({**f, "run": run, "key": f"{run}.{f['id']}"})
     env.log(f"{len(items)} finding có test")
-    up = run_phase(c, a.image, "upstream", 19032, items, 2, out_dir, upgrade=True)  # trước: bản mới hỏng thì dừng sớm
-    ctrl = run_phase(c, a.control_image, "control", 19031, items, 1, out_dir, upgrade=False)
+    up = run_phase(c, a.image, "upstream", 19032 + a.port_offset, items, 2, out_dir, upgrade=True)  # trước: bản mới hỏng thì dừng sớm
+    ctrl = run_phase(c, a.control_image, "control", 19031 + a.port_offset, items, 1, out_dir, upgrade=False)
     table = {}
     for run in a.run:
         blind = env.RESULTS / run / a.case / "blind-summary.json"
