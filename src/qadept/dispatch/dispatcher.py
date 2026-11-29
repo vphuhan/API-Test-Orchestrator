@@ -178,8 +178,10 @@ class Dispatcher:
         if not rows or self.cfg.max_parallel <= 1:
             return rows[0] if rows else None
         pending_areas = set()
-        for t in self.led.query("SELECT units FROM tasks WHERE campaign = ? AND role = 'analyst' AND status != 'done'",
-                                (self.cfg.campaign,)):
+        # chỉ Analyst còn có thể chạy (chưa xong, chưa hết lượt): Analyst hỏng hẳn thì Tester làm không có area map
+        for t in self.led.query("SELECT units FROM tasks WHERE campaign = ? AND role = 'analyst' AND (status IN "
+                                "('ready', 'in_progress') OR (status = 'failed' AND attempt < ?))",
+                                (self.cfg.campaign, self.cfg.max_attempts)):
             pending_areas.update(json.loads(t["units"] or "[]"))
         for t in rows:
             if t["role"] == "tester" and pending_areas:
