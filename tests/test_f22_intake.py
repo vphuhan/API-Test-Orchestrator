@@ -65,3 +65,13 @@ def test_run_brief_chua_duyet_bi_tu_choi(tmp_path):
     cfg = {"workspace": str(tmp_path / "ws"), "department": "d", "spec": str(tmp_path / "s.json"), "mode": "full"}
     with pytest.raises(RuntimeError, match="chưa duyệt"):
         cmd_run(cfg, "g", "B001")
+
+
+def test_refine_dua_brief_truoc_va_tra_loi_vao_task(tmp_path):
+    t = intake.build_intake_task("kiểm giúp", AREAS, previous={"intent": "x"}, answers="admin xóa được")
+    assert t["previous_brief"] == {"intent": "x"} and t["developer_answers"] == "admin xóa được"
+    led = Ledger(tmp_path / "l.db")
+    b, d = intake.validate_brief(RAW, AREAS)
+    intake.record_brief(led, "r", b, d)
+    intake.record_brief(led, "r", b, d, parent="B001")
+    assert intake.briefs(led)["B002"]["parent"] == "B001"

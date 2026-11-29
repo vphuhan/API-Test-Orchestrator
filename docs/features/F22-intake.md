@@ -49,13 +49,15 @@ Intake, test brief đã có trong glossary (mục Điểm vào).
   - B003 "fix bug thêm recipe vào list của household khác" (0,07 USD): 2 area; luật gồm không ghi gì khi bị từ chối, list không có, operation anh em (remove-recipe, label-settings) và hồi quy cho chủ list.
   - **Tiêu chí 2 đạt.** Điểm yếu: nhiều luật ghi `source: diff` dù không có diff (agent lấy từ code và area map); cần prompt phân biệt "code" với "diff".
 
+- **30/11, refine** (`qadept intake --refine B001 "<trả lời của dev>"`, relay, 0,07 USD): B004 từ B001 với 4 câu trả lời (household manager không được sửa, admin chỉ trong group của mình, id không có trả 404, PUT chỉ đổi text): luật cập nhật đúng, 0 câu hỏi còn lại, thêm một mục không kiểm; nguồn luật đọc từ code giờ ghi `area-map` (sửa prompt trước đó có tác dụng). L0 thêm `test_refine_dua_brief_truoc_va_tra_loi_vao_task`.
+
 ## 6. Đánh giá theo phần
 - **Chọn phạm vi:** tốt khi yêu cầu cụ thể (B001, B003); rộng khi yêu cầu mơ hồ (B002), nhưng agent tự hỏi lại.
 - **Luật:** đúng hướng lỗi tool quét bỏ sót (quyền, chủ sở hữu, không ghi khi bị từ chối). Nguồn chưa chuẩn (`diff` khi không có diff). Luật dựa trên area map có thể mang giả thuyết của Analyst vào brief; đây là ý muốn (kiểm cả operation anh em) nhưng cần ghi nguồn là `area-map`.
 - **Chạy theo brief:** chỉ kiểm ở L0; chưa chạy campaign thật theo brief.
 
 ## 7. Còn mở
-- Trò chuyện nhiều lượt với dev (hỏi lại trước khi ra brief).
+- Trò chuyện nhiều lượt với dev: có bản một lượt trả lời (`--refine`, 30/11); chưa có hỏi đáp liên tục.
 - Brief tự suy từ MR trong CI.
 - Chi phí intake chưa tính vào ngân sách campaign.
 - Nguồn luật: thêm `code` và `area-map`, không ghi `diff` khi không có diff.
