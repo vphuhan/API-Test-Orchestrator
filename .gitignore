@@ -13,3 +13,7 @@ eval/cases/*/env/secret
 
 # workspace của qadept khi chạy trên target thật (ledger, session, report)
 targets/*/*/ws/
+
+# môi trường Python do scripts/setup.sh tạo
+.venv/
+*.egg-info/
