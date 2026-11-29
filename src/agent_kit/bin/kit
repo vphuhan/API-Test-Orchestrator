@@ -122,6 +122,18 @@ def main():
     lc.add_argument("--minutes", type=float, default=3)
     lc.add_argument("--max-fields", type=int, default=12)
     lc.add_argument("--account")
+    ca = sub.add_parser("cross-account", help="gửi cùng request bằng tài khoản chủ và tài khoản khác, so kết quả (K3, K4)")
+    ca.add_argument("--request", required=True, help="'METHOD /path [json body]'")
+    ca.add_argument("--owner", required=True, help="tài khoản sở hữu object")
+    ca.add_argument("--others", help="danh sách tài khoản khác, phân cách dấu phẩy; `none` là không xác thực")
+    ca.add_argument("--read", help="request đọc lại (chủ gọi) trước và sau mỗi lần, để thấy dữ liệu có đổi không")
+    ma = sub.add_parser("mass-assign", help="tạo object kèm trường do server quản lý, đọc lại xem server có nhận không (K6)")
+    ma.add_argument("--create", required=True, help="'POST /path {json body hợp lệ}'")
+    ma.add_argument("--account", help="tài khoản tạo")
+    ma.add_argument("--read", help="'GET /path/{id}' để đọc lại; {tên} thay bằng giá trị trong body gửi đi hoặc response")
+    ma.add_argument("--read-account", help="tài khoản đọc lại (mặc định tài khoản tạo)")
+    ma.add_argument("--fields", help="trường cần thử; mặc định trường có trong response mà không có trong body")
+    ma.add_argument("--id-field", default="id")
     tg = sub.add_parser("st-triage", help="gom failure của st-scan và authz-matrix thành nhóm, phân loại, giao khía cạnh (mode Triage)")
     tg.add_argument("--per-aspect", default="8", help="số nhóm tối đa giao cho mỗi khía cạnh")
     tg.add_argument("--show", type=int, default=10)
@@ -237,6 +249,9 @@ def main():
         elif a.cmd == "doctor":
             import doctor
             doctor.run(a)
+        elif a.cmd in ("cross-account", "mass-assign"):
+            import authztools
+            {"cross-account": authztools.cross_account, "mass-assign": authztools.mass_assign}[a.cmd](a)
         elif a.cmd in ("surface", "invariants"):
             mod = __import__(a._mod)
             mod.run(a)
