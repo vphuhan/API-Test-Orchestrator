@@ -178,7 +178,7 @@ setInterval(async () => {
   const st = document.querySelector(".props .tag");
   if (!st || !/running|budget|paused/.test(st.textContent)) return;
   const open = [...document.querySelectorAll("tr.det:not([hidden])")].map(d => d.previousElementSibling.dataset.f);
-  await if (!window.PAGES_DEFER) route();
+  await route();
   open.forEach(id => { const r = document.querySelector(`tr.row[data-f="${CSS.escape(id)}"]`); if (r) r.nextElementSibling.hidden = false; });
 }, 15000);
 if (!window.PAGES_DEFER) route();

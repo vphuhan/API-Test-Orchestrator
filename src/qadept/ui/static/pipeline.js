@@ -78,6 +78,7 @@ PAGES.setup = async () => {
   const s = c.summary || {};
   const fmt = v => v == null || (Array.isArray(v) && !v.length) ? `<span class="muted">chưa đặt</span>`
     : typeof v === "object" ? `<code>${esc(Array.isArray(v) ? v.join(", ") : Object.entries(v).map(([k, x]) => `${k}: ${x}`).join(" · "))}</code>`
+    : String(v).length > 42 && String(v).includes("/") ? `<code title="${esc(v)}">…/${esc(String(v).split("/").slice(-2).join("/"))}</code>`
     : `<code>${esc(v)}</code>`;
   return `<div class="kind">THIẾT LẬP</div><h1>Thiết lập môi trường</h1>
   ${c.error ? `<p class="err">Cấu hình hiện tại chưa nạp được: ${esc(c.error)}</p>` : ""}

@@ -158,7 +158,7 @@ class Ops:
         except (ProcessLookupError, OSError):
             info["running"] = False
         log = Path(info.get("log") or "")
-        info["tail"] = log.read_text(errors="replace").splitlines()[-60:] if log.exists() else []
+        info["tail"] = log.read_text(errors="replace").splitlines()[-60:] if info.get("log") and log.is_file() else []
         return info
 
     def run(self, body):
