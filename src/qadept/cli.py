@@ -283,6 +283,16 @@ def cmd_run(cfg, goal, brief=None):
                                    (cfg.get("target") or {}).get("base_path") or "", int(tr.get("max_units", 10)))
                 print(f"rà traffic: {n or 0} triage unit mới", flush=True)
                 return n
+        breaker = None
+        hc = cfg.get("health") or {}
+        if hc.get("url"):  # F20: circuit breaker, URL phải gọi được từ máy chạy qadept
+            from .env.health import CircuitBreaker, http_probe
+            breaker = CircuitBreaker(http_probe(hc["url"], float(hc.get("timeout", 5))),
+                                     interval=float(hc.get("interval_seconds", 15)),
+                                     fail_threshold=int(hc.get("fail_threshold", 3)),
+                                     base_retry=float(hc.get("retry_seconds", 30)),
+                                     max_open=float(hc.get("max_open_minutes", 30)) * 60,
+                                     on_event=lambda k, p: led.append(k, "envops", p, ref=cid, campaign=cid))
         d = Dispatcher(led, DockerSessionBackend(sb),
                        DispatchConfig(campaign=cid, workspace=ws, task_units=b.get("task_units", 8),
                                       task_budget=b.get("task", {"usd": 2.0, "minutes": 20}),
@@ -298,6 +308,7 @@ def cmd_run(cfg, goal, brief=None):
                                       analyst_aspects=allowed_aspects(cfg.get("aspects")), end_hook=end_hook,
                                       analyst_followup=bool(cfg.get("analyst_followup")),
                                       clarify=bool(cfg.get("clarify")),
+                                      health=breaker,
                                       clarify_batch_min=int(cfg.get("clarify_batch_min", 6)),
                                       max_parallel=int(b.get("max_parallel", 1)),
                                       review_budget=b.get("review", {"usd": 1.0, "minutes": 10}),

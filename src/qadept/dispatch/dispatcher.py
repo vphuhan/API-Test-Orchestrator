@@ -52,6 +52,7 @@ class DispatchConfig:
     analyst_followup: bool = False   # F40: Analyst vòng hai cho area Tester đã xong
     clarify: bool = False            # F46: Tester hỏi, Analyst trả lời câu hỏi về expectation mơ hồ
     clarify_batch_min: int = 6       # F46: số câu mở để giao Analyst trước khi Tester xong area
+    health: object = None            # F20: CircuitBreaker; mở thì không giao task cần service
 
 
 def _iso(t):
@@ -129,6 +130,9 @@ class Dispatcher:
                                              followup=task.get("role") == followup.ROLE)
             else:
                 ing = ingest_tester(self.led, task, r["out"], actor="ingest")
+                h = self.cfg.health
+                if h is not None and h.opened_at is not None and h.opened_at >= r.get("started", 0) - 1:
+                    self._env_requeue(task)   # F20: kết quả trong lúc service hỏng không dùng làm kết luận
             if ing.get("stale"):
                 continue
             if ing["ok"]:
@@ -140,6 +144,14 @@ class Dispatcher:
                 # unit giữ in_progress: task sẽ được giao lại với attempt mới, hoặc hết lượt thì thành inconclusive
                 self._append("task.failed", {"id": task["task_id"], "reason": "; ".join(ing["errors"])[:2000],
                                              "exit_code": res.exit_code}, attempt=task["attempt"])
+
+    def _env_requeue(self, task):
+        """F20: unit đã kết luận trong task chạy lúc breaker mở về ready, lý do môi trường."""
+        for u in task.get("units") or []:
+            uid = u["id"] if isinstance(u, dict) else u
+            row = self.led.one("SELECT status FROM units WHERE id = ?", (uid,))
+            if row and row["status"] in ("passed", "defect", "inconclusive", "blocked"):
+                self._append("unit.requeued", {"id": uid, "reason": "không kết luận: môi trường (circuit breaker mở)"})
 
     def _release_unconcluded(self, task_id):
         """Task xong mà còn unit chưa kết luận: trả unit về ready để gom vào task mới."""
@@ -188,6 +200,9 @@ class Dispatcher:
                               "WHEN 'analyst_clarify' THEN 0 "
                               "WHEN 'tester' THEN 1 ELSE 2 END, id",
                               (self.cfg.campaign, self.cfg.max_attempts))
+        if self.cfg.health is not None and self.cfg.health.open:  # F20: chỉ việc không cần service
+            from ..env.health import SERVICE_ROLES
+            rows = [t for t in rows if t["role"] not in SERVICE_ROLES]
         if not rows or self.cfg.max_parallel <= 1:
             return rows[0] if rows else None
         pending_areas = set()
@@ -270,7 +285,7 @@ class Dispatcher:
         self._append("session.started", {"id": sid, "task": t["id"], "role": t["role"], "model": model,
                                          "workdir": str(sdir)})
         handle = self.be.run_session(SessionSpec(sid, t["role"], sdir / "task", sdir / "out", budget, model))
-        self.running[sid] = {"handle": handle, "task": task, "out": sdir / "out"}
+        self.running[sid] = {"handle": handle, "task": task, "out": sdir / "out", "started": self.clock()}
         return True
 
     # ---- 6. kết thúc
@@ -312,7 +327,12 @@ class Dispatcher:
             return True
         self._check_leases()
         self._exhausted()
-        if self.verifier and not self.running and self.verifier.drafts():
+        if self.cfg.health is not None:  # F20
+            self.cfg.health.tick()
+            if self.cfg.health.too_long() and not self.running:
+                self._pause = f"service hỏng quá {int(self.cfg.health.max_open // 60)} phút (circuit breaker)"
+        healthy = self.cfg.health is None or not self.cfg.health.open
+        if healthy and self.verifier and not self.running and self.verifier.drafts():
             self.verifier.verify_drafts()
         self._over_budget = False
         if self.cfg.reopen_returned and not self.running:

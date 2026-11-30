@@ -342,6 +342,8 @@ KINDS = {
     "traffic.reviewed": (("campaign",), False, lambda c, e: True),  # F18: chỉ ghi  # chỉ ghi; trạng thái đổi bằng unit.status  # F15: rà mẫu passed, chỉ ghi event
     "progress.reported": (("campaign",), False, lambda c, e: True),  # F24: chỉ ghi, mốc cho lần báo sau
     "snapshot.taken": (("id", "path"), False, lambda c, e: True),  # F25: chỉ ghi, ảnh chụp nằm ở ws/snapshots
+    "circuit.opened": (("reason",), False, lambda c, e: True),  # F20: chỉ ghi
+    "circuit.closed": (("reason",), False, lambda c, e: True),  # F20: chỉ ghi
 }
 
 

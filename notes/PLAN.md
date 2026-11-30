@@ -67,7 +67,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
 | F19 | Proxy trong `qadept`: gắn session theo IP, rate limit, chặn system operation, object registry | 0 | chưa làm |
-| F20 | Data zone, dọn dẹp, health, circuit breaker | 0 | chưa làm |
+| F20 | Data zone, dọn dẹp, health, circuit breaker | 0 | kiểm (circuit breaker nối Dispatcher, L0 và L1 VAmPI; data zone dựa vào F31, F39; `docs/features/F20-env-health.md`) |
 | F21 | N session song song | nhỏ | kiểm (L0, lượt thật N=2: 25 phút so với 56; `docs/features/F21-parallel.md`) |
 | F31 | Proxy cho target thật: tài khoản ngoài tầm agent, làm mới token, write scope `own`, chặn system operation, giới hạn tốc độ (một phần F19, làm sớm cho bàn giao) | 0 | kiểm (L0, L1 đạt; L2 Mealie qua proxy đạt, 9 finding verified; chưa chạy trên hệ thống đích; `docs/features/F31-target-proxy.md`) |
 | F35 | Prompt Tester và Analyst hướng vào lỗi tool quét bỏ sót  | nhỏ | xong (L2 `f35-l2`: lỗi logic 3 lên 8, 12/24 đã được upstream sửa; `docs/features/F35-logic-focus.md`) |
