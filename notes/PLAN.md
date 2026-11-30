@@ -119,13 +119,12 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | F45 | Nhiều run trong một campaign: `run --request` theo yêu cầu tùy ý của người dùng, run brief, campaign summary, Analyst, Tester, Reviewer nhận lịch sử theo phạm vi | nhỏ | kiểm, L2 đạt (run 2: 30 bug key tích lũy so với hợp 2 lượt độc lập 26 đến 27; `docs/features/F45-continuation.md`) |
 | F47 | Miss analysis: bug card, detection funnel G0 đến G8, miss cause theo aspect, loại lỗi, mức tài liệu; differential replay; đo tác động theo khâu cho từng tính năng | 0 (catalog lỗi upstream chưa ai tìm ra: nhỏ, hỏi anh) | build (branch `feature/F47-miss-analysis`; `docs/features/F47-miss-analysis.md`) |
 
-## Việc tiếp theo (30/11 chiều)
-1. **Hiệu chỉnh bench F41:** xong (F41 mục 5). Core 43% (đạt), nhiễu ±2,6 bug key với 3 lượt (hơi trên ngưỡng 2): so cấu hình cần nhiều lượt hoặc so theo tail và theo area.
-2. **F45:** code trong repo, L0 165/165, L1 `f45-l1b` đạt. Tiếp: L2 (tốn token, mục 3).
-2b. **F46:** xong phần 0 token (30/11 tối): patch đã áp lên repo, L0 175/175, L1 Mealie `f46-l1-mealie` đạt. Còn L2 (mục 3).
-3. **Đo trên bench** (tốn token, hỏi anh từng mục): F45 run 2 trên `f41-cal-1` (khoảng 4 USD); F40 component `followup` (khoảng 3 USD); F43 component `tester` có `--standards` (khoảng 3 USD); F42 L2 có Scanner (khoảng 4 USD); F46 component `tester` có `--clarify` trên ledger hiệu chỉnh cắt ở stage `followup` (khoảng 3 USD; ngưỡng ở tiêu chí 6 của F46, anh đã chốt).
-4. **Commit:** xong 30/11 tối trên branch `feature/F41-F46-bench` (tách từ đầu branch F40, 5 commit, chưa push; file dùng chung gom ở commit F45, F46) và `feature/F47-miss-analysis` (từ `develop`). Merge vào `develop` sau khi anh duyệt kết quả đo.
-5. Cập nhật `notes/HANDOFF.md` khi kết thúc phiên.
+## Việc tiếp theo (01/12 sáng, sau đêm làm việc; chi tiết `notes/REPORT-0112.md`)
+1. **Anh duyệt:** bật F40 mặc định (đạt trên bench, +65% chi phí); tiêu chí M1 đến M6 (đang dùng tạm bản đề xuất của `arch/10`); merge `develop` vào `main`.
+2. **Đo tiếp (tốn token):** L2 của F29 phần 2 (`cross_area`, nhắm lỗi quan hệ và chuỗi nhiều bước, hiện bắt 54% và 0%) và Manager (F22); lượt thứ ba của F43 nếu muốn kết luận; E1 (task size); M1, M3, M4, M6.
+3. **Cải tiến theo chẩn đoán F47:** lỗi giá trị cụ thể (49%) cần K2 có luật từ Analyst, không phải thêm quét (F42 không thêm lỗi); lỗi quyền theo vai trò không có trong docs cần người trả lời human queue (G0, G7 `blocked_by_doubt`).
+4. **F41:** gộp bug key theo chữ ký replay để bỏ nhiễu do lệch aspect.
+5. **Môi trường đo:** dừng các stack của repo cũ trước lượt đo dài (đã gây hết bộ nhớ một lần).
 
 ## Việc để sau (anh duyệt 30/11)
 - F41: bản vá đối chứng cho Superset (một bản phát hành sau) để case giữ lại có lỗi thật.
