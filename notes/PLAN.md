@@ -116,7 +116,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | F42 | Scanner dùng id thật (id lấy từ GET cho tham số path và trường id trong body, `enum` cho fuzzing) và pha stateful riêng mỗi area | 0 | kiểm (L0 đạt; L1 sạch `f42-l1c`: 2xx của Scanner 1% lên 56%, 422 46% xuống 17%, lỗi cài sẵn Scanner kích hoạt 1 lên 2; chưa L2; `docs/features/F42-scanner-real-ids.md`) |
 | F43 | Standard invariant: danh mục kỳ vọng chung có nguồn chuẩn (RFC 9110, RFC 5789, OWASP API 2023, RESTler), dùng làm nguồn expectation | 0 rồi nhỏ | build (danh mục 16 rule, nối Analyst, Tester, Verifier, Reviewer; L0 đạt; chưa đo bench; `docs/features/F43-standard-invariants.md`) |
 | F44 | Cách ly lượt chạy: tên tool container theo workspace, khóa theo case trong harness | 0 | kiểm (L0 đạt, thử chạy chồng bị chặn; `docs/features/F44-run-isolation.md`) |
-| F45 | Nhiều run trong một campaign: `run --request` theo yêu cầu tùy ý của người dùng, run brief, campaign summary, Analyst, Tester, Reviewer nhận lịch sử theo phạm vi | nhỏ | kiểm (L0 165/165, L1 `f45-l1b` đạt; chưa L2; `docs/features/F45-continuation.md`) |
+| F45 | Nhiều run trong một campaign: `run --request` theo yêu cầu tùy ý của người dùng, run brief, campaign summary, Analyst, Tester, Reviewer nhận lịch sử theo phạm vi | nhỏ | kiểm, L2 đạt (run 2: 30 bug key tích lũy so với hợp 2 lượt độc lập 26 đến 27; `docs/features/F45-continuation.md`) |
 | F47 | Miss analysis: bug card, detection funnel G0 đến G8, miss cause theo aspect, loại lỗi, mức tài liệu; differential replay; đo tác động theo khâu cho từng tính năng | 0 (catalog lỗi upstream chưa ai tìm ra: nhỏ, hỏi anh) | build (branch `feature/F47-miss-analysis`; `docs/features/F47-miss-analysis.md`) |
 
 ## Việc tiếp theo (30/11 chiều)
