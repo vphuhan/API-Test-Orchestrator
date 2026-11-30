@@ -69,6 +69,8 @@ Bước 10 của kế hoạch kiến trúc. Ba phần: department tự ghi lại
 - tầng 4: số lỗi đã cài bị bắt, tách theo nhóm chính và thách thức, và theo mức tài liệu;
 - chi phí, thời gian, số mục trong human queue.
 
+**Đánh giá chẩn đoán** (F47, thêm 01/12): ngoài đếm lỗi, mỗi lỗi đã biết bị bỏ sót được gán khâu đầu tiên làm rơi nó trong detection funnel: G0 nguồn, G1 phạm vi, G2 nhắm tới, G3 luật, G4 thực thi, G5 chạm, G6 kích hoạt, G7 nhận ra, G8 giữ được. Kích hoạt lỗi upstream xác định bằng differential replay (chạy lại mọi test của lượt trên bản lỗi và bản vá). Lớp chung chỉ có số đếm theo khâu, aspect, defect class, mức tài liệu, yêu cầu kích hoạt; chi tiết từng lỗi ở `eval/private`. Scorecard mỗi lượt: recall theo catalog, miss cause, precision, độ phủ (F24), chi phí (F24), độ ổn định qua lượt lặp. Mỗi tính năng đổi hành vi agent khai khâu mục tiêu và đo bằng component run (F41) trên khâu đó (`docs/features/TEMPLATE.md`, mục "Đo tác động").
+
 **Tiêu chí đề xuất** (chốt trước khi đo):
 
 | Phép đo | Tiêu chí |
