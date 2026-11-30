@@ -54,6 +54,9 @@ def load_cards(base, case):
         if isinstance(data, dict):
             data = data.get("cards") or []
         cards += [c for c in data if isinstance(c, dict) and c.get("id") and c.get("operations")]
+    # card pool cùng gốc với lỗi cài sẵn (`same_as`, grader ghi): giữ card lỗi cài sẵn, không đếm hai lần
+    ids = {c["id"] for c in cards}
+    cards = [c for c in cards if not (c.get("same_as") and c["same_as"] in ids)]
     return cards
 
 
@@ -63,6 +66,9 @@ def run_one(base, case, run, cards, replay_label, triggered):
     traffic = ml.load_traffic(rdir / "traffic.jsonl")
     rp = base / "eval" / "results" / f"diff-replay-{replay_label}" / f"{run}.json"
     replay = json.loads(rp.read_text()) if rp.exists() else None
+    if triggered is None:   # lỗi cài sẵn: tập id đã kích hoạt theo oracle, grader session ghi theo lượt
+        tf = base / "eval" / "private" / case / "miss" / run / "triggered.json"
+        triggered = set(json.loads(tf.read_text())) if tf.exists() else None
     rows = []
     for c in cards:
         r = ml.attribute(c, run_data, traffic, replay=replay, triggered=triggered, run_name=run, siblings=cards)
@@ -92,6 +98,16 @@ def cmd_cards_from_pool(a, base):
     cards = ml.cards_from_pool(pool)
     out = Path(a.out or base / "eval" / "private" / a.case / "catalog" / "pool-cards.json")
     out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():   # gộp: giữ trường grader đã điền, cập nhật evidence, tier, repro; thêm card mới
+        old = {c["id"]: c for c in json.loads(out.read_text())}
+        for c in cards:
+            if c["id"] in old:
+                keep = old[c["id"]]
+                keep.update({k: c[k] for k in ("evidence", "tier", "repro") if c.get(k) is not None})
+                old[c["id"]] = keep
+            else:
+                old[c["id"]] = c
+        cards = list(old.values())
     out.write_text(json.dumps(cards, ensure_ascii=False, indent=1))
     print(f"{len(cards)} card -> {out}")
 
