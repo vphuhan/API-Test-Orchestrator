@@ -309,6 +309,8 @@ def cmd_run(cfg, goal, brief=None):
                                       analyst_followup=bool(cfg.get("analyst_followup")),
                                       clarify=bool(cfg.get("clarify")),
                                       health=breaker,
+                                      soft_usd=b.get("soft_usd"),
+                                      checkpoint_hook=_checkpoint_report,
                                       clarify_batch_min=int(cfg.get("clarify_batch_min", 6)),
                                       max_parallel=int(b.get("max_parallel", 1)),
                                       review_budget=b.get("review", {"usd": 1.0, "minutes": 10}),
@@ -379,6 +381,13 @@ def cmd_summary(cfg, campaign=None):
     (d / f"{row['id']}-summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1))
     print(text)
     return 0
+
+
+def _checkpoint_report(led, campaign, pct):
+    """F22: progress report (F24) ở mỗi budget checkpoint."""
+    from .report.progress import write_progress
+    p = write_progress(led, campaign, Path(led.path).parent, label=f"checkpoint {pct:.0%}")
+    print(f"budget checkpoint {pct:.0%}: {p}", flush=True)
 
 
 def cmd_progress(cfg, campaign=None, label=None):

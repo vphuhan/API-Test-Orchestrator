@@ -344,6 +344,8 @@ KINDS = {
     "snapshot.taken": (("id", "path"), False, lambda c, e: True),  # F25: chỉ ghi, ảnh chụp nằm ở ws/snapshots
     "circuit.opened": (("reason",), False, lambda c, e: True),  # F20: chỉ ghi
     "circuit.closed": (("reason",), False, lambda c, e: True),  # F20: chỉ ghi
+    "budget.checkpoint": (("campaign", "pct"), False, lambda c, e: True),  # F22: chỉ ghi
+    "budget.soft_cap": (("campaign", "usd"), False, lambda c, e: True),  # F22: chỉ ghi
 }
 
 

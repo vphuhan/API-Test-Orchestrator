@@ -74,6 +74,7 @@ def main():
     ap.add_argument("--task-usd", type=float, default=3.0)
     ap.add_argument("--task-minutes", type=float, default=20)
     ap.add_argument("--hard-usd", type=float, default=5.0)
+    ap.add_argument("--soft-usd", type=float, help="F22: soft cap; chạm thì báo người, chỉ làm tiếp unit rủi ro cao")
     ap.add_argument("--keep-up", action="store_true")
     ap.add_argument("--scanner", action="store_true", help="F17: Scanner quét các area trước Tester")
     ap.add_argument("--standards", action="store_true", help="F43: bật standard invariant trong prompt và kit")
@@ -132,7 +133,7 @@ def main():
             "analyst": a.analyst, "analyst_followup": a.analyst_followup, "standards": a.standards,
             "run_brief_auto_approve": bool(a.request), "reopen_returned": a.rework, "clarify": a.clarify, **({"health": {"url": a.health_url, "interval_seconds": 5, "retry_seconds": 10}} if a.health_url else {}),
             "environment": {"reset_cmd": f"{sys.executable} {HERE / 'reset_case.py'} --case {a.case}"},
-            "budget": {"task": {"usd": a.task_usd, "minutes": a.task_minutes}, "hard_usd": a.hard_usd,
+            "budget": {"task": {"usd": a.task_usd, "minutes": a.task_minutes}, "hard_usd": a.hard_usd, **({"soft_usd": a.soft_usd} if a.soft_usd else {}),
                        "task_units": 8, "poll_seconds": 2, "max_parallel": a.parallel, "review": {"usd": a.review_usd, "minutes": 10},
                        "analyst": {"usd": a.analyst_usd, "minutes": 15}},
             "scanner": {"enabled": a.scanner, "minutes_per_area": a.scan_minutes,
