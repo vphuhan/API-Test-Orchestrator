@@ -62,3 +62,4 @@
   - Hai lớp báo cáo: chi tiết từng lỗi ở `eval/private`, lớp chung chỉ số đếm, có kiểm tự động không lộ chuỗi riêng của case. Card lỗi cài sẵn do grader session riêng chuyển.
   - Catalog lỗi upstream chưa ai tìm ra làm sau, hỏi anh chi phí trước.
   - Tài liệu tính năng có mục "Đo tác động" (khâu mục tiêu, component run, chỉ số chính và chỉ số canh, ngưỡng nhận).
+- 01/12/2026 00:10 (anh chốt, kế hoạch đêm `notes/NIGHT-PLAN-0112.md`): làm tới 07:00, ưu tiên đủ tính năng ban đầu rồi cải tiến bắt lỗi theo benchmark. Tính năng qua L0 và có số đo thì Claude tự merge vào `develop`, `main` chờ anh. Được mở grader session riêng đọc `eval/private` (card lỗi cài sẵn, chấm mù, catalog lỗi upstream F47 phần E). Relay không giới hạn chi phí đêm nay, gồm F47 phần E và các thí nghiệm lớn; hết token thì chờ rồi chạy tiếp. Claude chọn (chờ anh duyệt sáng): tiêu chí đề xuất ở `docs/arch/10-observability-eval.md` mục 5 dùng làm tiêu chí của M1 đến M6.
