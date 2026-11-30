@@ -67,6 +67,7 @@ def main():
     ap.add_argument("--analyst-usd", type=float, default=2.0)
     ap.add_argument("--analyst-followup", action="store_true", help="F40: Analyst vòng hai sau khi Tester xong area")
     ap.add_argument("--clarify", action="store_true", help="F46: Tester hỏi, Analyst trả lời câu hỏi về expectation mơ hồ")
+    ap.add_argument("--cross-area", action="store_true", help="F29: Analyst xuyên area khi mọi area đã có area map")
     ap.add_argument("--health-url", help="F20: URL kiểm sức khỏe (gọi từ máy chạy qadept); bật circuit breaker")
     ap.add_argument("--fake-ask", action="store_true", help="F46, mode fake: Tester giả hỏi cho unit K3")
     ap.add_argument("--aspects", default="K3,K5", help="aspect sinh skeleton unit (F12), ví dụ K2,K3,K4,K5,K6")
@@ -130,7 +131,7 @@ def main():
                                       **({"QA_FAKE_ASK": "1"} if a.fake_ask else {})}},
             "auth": auth, "review": not a.no_review,
             "role_models": {k: v for k, v in (("reviewer", a.review_model), ("analyst", a.analyst_model)) if v},
-            "analyst": a.analyst, "analyst_followup": a.analyst_followup, "standards": a.standards,
+            "analyst": a.analyst, "analyst_followup": a.analyst_followup, "cross_area": a.cross_area, "standards": a.standards,
             "run_brief_auto_approve": bool(a.request), "reopen_returned": a.rework, "clarify": a.clarify, **({"health": {"url": a.health_url, "interval_seconds": 5, "retry_seconds": 10}} if a.health_url else {}),
             "environment": {"reset_cmd": f"{sys.executable} {HERE / 'reset_case.py'} --case {a.case}"},
             "budget": {"task": {"usd": a.task_usd, "minutes": a.task_minutes}, "hard_usd": a.hard_usd, **({"soft_usd": a.soft_usd} if a.soft_usd else {}),

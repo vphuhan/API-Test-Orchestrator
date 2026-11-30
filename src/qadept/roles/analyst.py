@@ -226,11 +226,14 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
             dropped_units.append({"subject": u["subject"], "aspect": u["aspect"], "reason": "trùng unit đã có"})
             continue
         risk = u.get("risk") if u.get("risk") in RISKS else None
-        cand.append({"id": uid, "area": area["id"], "subject_kind": "operation", "subject": u["subject"],
+        unit_area = (task.get("op_area") or {}).get(u["subject"], area["id"])  # F29: unit xuyên area về area sở hữu
+        cand.append({"id": uid, "area": unit_area, "subject_kind": "operation", "subject": u["subject"],
                      "aspect": u["aspect"], "origin": "analyst", "expectation": eid, "risk": risk,
                      "priority": rank(kept_exp[ex]["kind"] if isinstance(ex, int) else None, risk),
                      "basis": {"hypothesis": hyp, **({"run": task["run"]} if task.get("run") else {}), **({"round": 2, "followup_of": str(u.get("followup_of") or "gap")[:80]}
-                                                     if followup else {})}})
+                                                     if followup and not task.get("cross") else {}),
+                               **({"cross": [str(x) for x in (u.get("related_areas") or [])][:6]}
+                                  if task.get("cross") else {})}})
     # F34: cắt theo hạng, không theo thứ tự agent viết; sort ổn định giữ thứ tự viết trong cùng hạng
     cand.sort(key=lambda k: -k["priority"])
     cap = int(task.get("max_units") or MAX_UNITS) if followup else MAX_UNITS
@@ -253,7 +256,12 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
         for u in kept_units:
             ledger.append("unit.created", actor, u, campaign=camp)
             ledger.append("unit.status", actor, {"id": u["id"], "status": "ready"}, campaign=camp)
-        if followup:
+        if task.get("cross"):
+            ledger.append("campaign.cross_analyzed", actor, {"campaign": camp, "task": tid,
+                                                             "units": [u["id"] for u in kept_units],
+                                                             "dropped_expectations": dropped_exp,
+                                                             "dropped_units": dropped_units}, ref=camp, campaign=camp)
+        elif followup:
             ledger.append("area.followed_up", actor, {"id": area["id"], "campaign": camp, "task": tid,
                                                       "units": [u["id"] for u in kept_units],
                                                       "dropped_expectations": dropped_exp,

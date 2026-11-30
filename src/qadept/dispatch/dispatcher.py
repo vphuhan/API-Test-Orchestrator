@@ -14,7 +14,7 @@ from pathlib import Path
 
 from ..env.backend import SessionSpec
 from ..ledger.ingest import ingest_tester
-from ..roles import analyst, clarify, followup, reviewer
+from ..roles import analyst, clarify, cross, followup, reviewer
 from ..roles.tester import build_task, write_task_dir
 from . import queue, rework
 
@@ -57,6 +57,7 @@ class DispatchConfig:
     checkpoints: tuple = (0.25, 0.5, 0.75)  # F22: mốc theo hard_usd; mỗi mốc ghi event và gọi checkpoint_hook
     checkpoint_hook: object = None   # F22: hàm(led, campaign, pct) dựng progress report (F24)
     autonomy: dict = None            # F23: {loại decision: A|B|C|D}; None thì theo mặc định
+    cross_area: bool = False         # F29: task Analyst xuyên area khi mọi area đã có area map
 
 
 def _iso(t):
@@ -128,10 +129,10 @@ class Dispatcher:
                                                reopen_weak=self.cfg.review_reopen_weak)
             elif task.get("role") == clarify.ROLE:
                 ing = clarify.ingest_clarify(self.led, task, r["out"], self.cfg.analyst_roots, actor="ingest")
-            elif task.get("role") in (analyst.ROLE, followup.ROLE):
+            elif task.get("role") in (analyst.ROLE, followup.ROLE, cross.ROLE):
                 ing = analyst.ingest_analyst(self.led, task, r["out"], self.cfg.analyst_roots, self.cfg.department,
                                              Path(self.cfg.workspace) / "area-maps", actor="ingest",
-                                             followup=task.get("role") == followup.ROLE)
+                                             followup=task.get("role") in (followup.ROLE, cross.ROLE))
             else:
                 ing = ingest_tester(self.led, task, r["out"], actor="ingest")
                 h = self.cfg.health
@@ -201,7 +202,7 @@ class Dispatcher:
         area map phải chờ task Analyst của area đó xong."""
         rows = self.led.query("SELECT * FROM tasks WHERE campaign = ? AND (status = 'ready' OR (status = 'failed' AND "
                               "attempt < ?)) ORDER BY CASE role WHEN 'analyst' THEN 0 WHEN 'analyst_followup' THEN 0 "
-                              "WHEN 'analyst_clarify' THEN 0 "
+                              "WHEN 'analyst_clarify' THEN 0 WHEN 'analyst_cross' THEN 0 "
                               "WHEN 'tester' THEN 1 ELSE 2 END, id",
                               (self.cfg.campaign, self.cfg.max_attempts))
         if self.cfg.soft_usd and self._soft_hit() and self._budget_gate():  # F23 mức D: chờ người, không Tester
@@ -288,6 +289,8 @@ class Dispatcher:
                              self.cfg.max_attempts, areas=self.cfg.areas)
         if self.cfg.analyst or self.cfg.analyze_only:
             analyst.make_analyst_tasks(self.led, self.cfg.campaign, self.cfg.analyst_budget, scope=self.cfg.areas)
+        if self.cfg.analyst and self.cfg.cross_area and not self.cfg.analyze_only:  # F29
+            cross.make_cross_task(self.led, self.cfg.campaign, self.cfg.analyst_budget, scope=self.cfg.areas)
         if self.cfg.analyst and self.cfg.analyst_followup and not self.cfg.analyze_only:  # F40
             followup.make_followup_tasks(self.led, self.cfg.campaign, self.cfg.analyst_budget, scope=self.cfg.areas,
                                          max_attempts=self.cfg.max_attempts)
@@ -329,6 +332,8 @@ class Dispatcher:
             task = analyst.build_analyst_task(self.led, t["id"], self.cfg.analyst_aspects)
         elif t["role"] == followup.ROLE:
             task = followup.build_followup_task(self.led, t["id"], self.cfg.analyst_aspects)
+        elif t["role"] == cross.ROLE:
+            task = cross.build_cross_task(self.led, t["id"], self.cfg.analyst_aspects)
         elif t["role"] == clarify.ROLE:
             task = clarify.build_clarify_task(self.led, t["id"])
         else:
@@ -336,7 +341,7 @@ class Dispatcher:
         write_task_dir(sdir / "task", task)
         (sdir / "out").mkdir(parents=True, exist_ok=True)
         model = self.cfg.role_models.get(t["role"]) or (
-            self.cfg.role_models.get(analyst.ROLE) if t["role"] in (followup.ROLE, clarify.ROLE) else None) or self.cfg.model
+            self.cfg.role_models.get(analyst.ROLE) if t["role"] in (followup.ROLE, clarify.ROLE, cross.ROLE) else None) or self.cfg.model
         self._append("session.started", {"id": sid, "task": t["id"], "role": t["role"], "model": model,
                                          "workdir": str(sdir)})
         handle = self.be.run_session(SessionSpec(sid, t["role"], sdir / "task", sdir / "out", budget, model))

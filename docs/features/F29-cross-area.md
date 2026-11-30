@@ -1,6 +1,6 @@
 # F29. Ranh giới area và lỗi xuyên area
 
-Trạng thái: kiểm (phần 1) (bản nháp, chưa duyệt, chưa build) · Mốc: W1 (không chặn tiêu chí W1; cần trước khi chuyển case sang hệ thống đích) · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1 (subject loại luồng, K6), `docs/arch/06-workflow.md` mục 2, `docs/arch/03-organization.md` mục 4 (luồng xuyên service ngoài bản đầu)
+Trạng thái: kiểm (phần 1, phần 2 bước tổng hợp) (bản nháp, chưa duyệt, chưa build) · Mốc: W1 (không chặn tiêu chí W1; cần trước khi chuyển case sang hệ thống đích) · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1 (subject loại luồng, K6), `docs/arch/06-workflow.md` mục 2, `docs/arch/03-organization.md` mục 4 (luồng xuyên service ngoài bản đầu)
 
 ## 1. Mục tiêu
 Chia area (F04, F12) là cắt bài toán thành các phần vừa ngữ cảnh một session. Mỗi Analyst và Tester chỉ thấy area của mình, nên lỗi nằm ở quan hệ giữa hai area không có ai phụ trách: subject loại luồng và K6 hiện chỉ sinh trong một area.
@@ -52,6 +52,8 @@ Lệch kiến trúc: phương án 2 thêm một lượt Analyst cấp campaign c
 ## 4. Thay đổi code
 - Phần 1 (phương án bổ trợ 1, 0 token): `src/qadept/planning/areas.py`: `edges` (cạnh nối giữa area theo tag: trường tham chiếu `...Id` không phải trường phạm vi, và đoạn path trỏ tới resource chính của area khác; so khớp số ít, số nhiều chung), `cut_edges` (đếm cạnh bị cắt), `size(built, ops)` (area nhỏ lẻ loi ưu tiên gộp vào area nối mạnh nhất, khác họ cũng được, khi nối mạnh hơn host cùng họ). `src/qadept/planning/__init__.py` truyền `ops`. Chỉ áp khi `area_sizing` bật; bench F41 không bật nên không đổi.
 - `tests/test_f29_graph.py`: 2 test.
+- Phần 2 (phương án bổ trợ 2, bước tổng hợp): `src/qadept/roles/cross.py` (role `analyst_cross`: một task mỗi campaign khi mọi area trong phạm vi, ít nhất hai, đã có area map; task gồm area map của mọi area, cạnh nối phần 1, số unit theo aspect và trạng thái), `src/qadept/roles/prompts/analyst_cross.md`, `src/qadept/sessions/fake_analyst_cross.py`; `analyst.ingest_analyst` gắn unit về area sở hữu operation (`op_area`), `basis.cross` là các area liên quan, event `campaign.cross_analyzed`; Dispatcher `cross_area` (cấu hình `cross_area: true`, harness `--cross-area`), mặc định tắt. Aspect của bước này: K4, K5, K6, K7.
+- `tests/test_f29_cross.py`: 2 test.
 
 ## 5. Kiểm thử
 - **29/11, đo hiện trạng** (script tạm chạy `areas.build`, `areas.size` trên ba spec hệ thống đích, 0 token): bảng và vấn đề ở mục 1. Không ghi file vào repo cũ.
@@ -70,6 +72,9 @@ Lệch kiến trúc: phương án 2 thêm một lượt Analyst cấp campaign c
   | Superset | 239 | 35 | 589 | 30, 577 | 29, 563 |
 
   Giảm rõ khi spec có nhiều tag nhỏ (hệ thống đích access, giảm 35%); không đổi khi tag lớn phải tách (hệ thống đích admin, core: cạnh giữa các tag lớn luôn bị cắt). Cạnh đếm rộng (một resource như user được tham chiếu khắp nơi), nên số tuyệt đối cao. **Tiêu chí 2 đạt** (đã ghi số). Phần LLM rà cách chia (2.0) và bước tổng hợp sinh unit xuyên area (phương án 2, tiêu chí 3) chưa làm.
+
+- **01/12, phần 2, L0** (0 token): 2 test đạt (chỉ tạo task khi mọi area có map và một lần; task có map của mọi area; unit gắn về area sở hữu, unit ngoài phạm vi bị bỏ, rebuild được).
+- **01/12, phần 2, L1** (VAmPI, session giả, `--analyst --cross-area`, area `users`, `books`): lần đầu với aspect K4 đến K6 campaign kết thúc ngay vì không có skeleton unit (không phải lỗi F29); lần hai với K3 đến K6 (`eval/results/f29-l1-cross-b/`): 2 task Analyst, 1 task `analyst_cross`, unit K6 ở area `users` có `basis.cross` `[books, users]`, Tester kết luận unit đó, campaign `done`. **Phần code của tiêu chí 3 đạt;** L2 đo số finding từ unit xuyên area chưa chạy (tốn token).
 
 ## 6. Đánh giá theo phần
 Chưa build.

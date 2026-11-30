@@ -234,7 +234,7 @@ def sandbox_from(cfg, mode=None):
                                                                  if not n.endswith("BASE_URL")],
         model=sbc.get("model", "claude-opus-5-5"), effort=sbc.get("effort", "high"), mode=mode or sbc.get("mode", "claude"),
         prompt=render((PROMPTS / "tester.md").read_text(), fl),
-        prompts={r: render((PROMPTS / f"{r}.md").read_text(), fl) for r in ("tester", "reviewer", "analyst", "analyst_followup", "analyst_clarify",
+        prompts={r: render((PROMPTS / f"{r}.md").read_text(), fl) for r in ("tester", "reviewer", "analyst", "analyst_followup", "analyst_clarify", "analyst_cross",
                                                                  "intake")},
         extra_env=sbc.get("extra_env") or {}, name_prefix=_name_prefix(cfg), extra_mounts=source_mounts(cfg))
 
@@ -370,6 +370,7 @@ def cmd_run(cfg, goal, brief=None):
                                       analyst_roots=analyst_roots(cfg, sb),
                                       analyst_aspects=allowed_aspects(cfg.get("aspects")), end_hook=end_hook,
                                       analyst_followup=bool(cfg.get("analyst_followup")),
+                                      cross_area=bool(cfg.get("cross_area")),
                                       clarify=bool(cfg.get("clarify")),
                                       health=breaker,
                                       soft_usd=b.get("soft_usd"),
@@ -958,7 +959,7 @@ def main(argv=None):
             return cmd_cleanup(cfg, a.apply)
         if a.cmd == "serve":
             from .ui.server import serve
-            return serve(cfg["workspace"], cfg["sandbox"]["input_dir"], a.port)
+            return serve(cfg["workspace"], cfg["sandbox"]["input_dir"], a.port, cfg_path=a.config)
         if a.cmd == "queue":
             return cmd_queue(cfg, a.refresh, a.all)
         if a.cmd == "decide":

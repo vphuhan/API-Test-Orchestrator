@@ -331,6 +331,7 @@ KINDS = {
     "unit.reopened": (("id", "finding", "reason"), False, lambda c, e: True),
     "scan.completed": (("campaign",), False, lambda c, e: True),  # F17: chỉ ghi
     "area.followed_up": (("id", "campaign", "task"), False, lambda c, e: True),  # F40: chỉ ghi
+    "campaign.cross_analyzed": (("campaign", "task"), False, lambda c, e: True),  # F29: chỉ ghi
     "decision.raised": (("id", "question"), False, p_decision_raised),  # F23
     "clarification.raised": (("id", "area", "question", "units"), False, p_clarification_raised),  # F46
     "clarification.answered": (("id", "status"), False, p_clarification_answered),  # F46

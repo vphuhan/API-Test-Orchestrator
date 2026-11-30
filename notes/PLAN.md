@@ -55,7 +55,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | F16 | Chuyển case `superset-multi-eval` sang repo này; smoke 12/12 | 0 | xong (`docs/features/F16-superset-case.md`) |
 | E1 | Thí nghiệm task size và chi phí area (`arch/11`) | lớn (khoảng 35 USD) | chưa làm |
 | F40 | Follow-up analysis: Analyst vòng hai sau khi Tester xong area | nhỏ | kiểm (L0, L1 đạt; hai lượt trên 3 area cũ: bug key khác nhau 11 so với 8,5, trong dao động, chi phí +63%; mặc định tắt, đo tiếp trên bench v2 F41; `docs/features/F40-analyst-followup.md`) |
-| F29 | Ranh giới area theo quan hệ resource; unit xuyên area (không chặn W1, cần trước khi sang hệ thống đích) | 0 rồi nhỏ | kiểm phần 1 (gộp theo đồ thị quan hệ, cạnh bị cắt hệ thống đích access 52 xuống 34; LLM rà cách chia và unit xuyên area chưa làm; `docs/features/F29-cross-area.md`) |
+| F29 | Ranh giới area theo quan hệ resource; unit xuyên area (không chặn W1, cần trước khi sang hệ thống đích) | 0 rồi nhỏ | kiểm (phần 1 gộp theo đồ thị, hệ thống đích access cạnh bị cắt 52 xuống 34; phần 2 `analyst_cross` L0, L1 đạt, chưa L2; LLM rà cách chia chưa làm; `docs/features/F29-cross-area.md`) |
 
 ### W2. Quét và rà
 | Mã | Tính năng | Token | Trạng thái |

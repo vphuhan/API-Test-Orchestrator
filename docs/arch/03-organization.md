@@ -74,3 +74,6 @@ Chưa đặt thành vai trò riêng:
 - Số session song song tối đa và cách chia data zone (bước 6, 8).
 - Analyst có nên chạy lại giữa campaign khi tester báo bản đồ sai không (bước 6).
 - **Đã chốt (27/11/2026):** luồng đi qua nhiều service nằm ngoài phạm vi bản đầu. Department ghi phụ thuộc vào service khác như một tiền đề. Nghi vấn ở service khác được ghi thành mục "nghi vấn ở service X" trong báo cáo, department không tự kiểm.
+
+
+**Bổ sung 01/12 (F29 phần 2):** thêm một lượt Analyst cấp campaign (`analyst_cross`), chạy một lần khi mọi area trong phạm vi đã có area map. Lượt này đọc các area map và cạnh nối giữa area, sinh unit cho hành vi trải qua nhiều area; unit gắn vào area sở hữu operation và giao cho Tester như unit thường. Mặc định tắt.
