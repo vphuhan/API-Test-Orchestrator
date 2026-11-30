@@ -138,6 +138,19 @@ Kết quả:
 - **Dọn object đã tạo** (F39): `qadept cleanup --config ...` liệt kê object department tạo mà chưa xóa; thêm `--apply` để xóa qua proxy bằng đúng tài khoản đã tạo.
 - **Công cụ cho Tester** (F37): `kit cross-account`, `kit mass-assign` (agent dùng trong container).
 
+## 5c. Lệnh thêm (01/12)
+- **Bắt đầu nhanh** (F26): `qadept init --dir <thư mục> --name <department>` tạo `qadept.yaml` mẫu có chú thích, `input/`, `ws/`. Cấu hình viết YAML hoặc JSON, cùng schema. `qadept preflight` kiểm thêm workspace ghi được, mức tự quyết, URL kiểm sức khỏe.
+- **UI cho cả pipeline** (F48): `qadept serve --config ...` có Trợ lý (gõ yêu cầu bằng lời thường thành test brief; `tiến độ`, `chi phí` trả lời ngay), Chạy campaign (mới, thêm run, từ inbox, chạy tiếp, dừng, log), Inbox, Thiết lập môi trường (preflight, sửa cấu hình), tab Tiến độ và chi phí của campaign.
+- **Thêm một run vào campaign** (F45): `qadept run --config ... --request "<yêu cầu>"`. Run mới nhận lịch sử của các run trước; trên bench, run 2 ra nhiều lỗi hơn chạy lại từ đầu với chi phí tương đương.
+- **Inbox** (F23): `qadept inbox --config ... "<yêu cầu>"`, rồi `qadept run --config ... --from-inbox`.
+- **Mức tự quyết** (F23): `autonomy: {question: C, budget: C}`; A tự quyết, B tự quyết có báo trong report, C làm theo mặc định và chờ người, D chặn việc liên quan tới khi người trả lời.
+- **Ngân sách** (F22, F24): `budget.soft_usd` (chạm thì hỏi người, chỉ làm tiếp unit rủi ro cao); progress report ở 25, 50, 75% `hard_usd` trong `ws/reports/`; `qadept progress` và `qadept coverage` xem bất cứ lúc nào (0 token). Campaign report có mục 10, độ phủ và chi phí theo role, area.
+- **Sức khỏe service** (F20): `health: {url: http://127.0.0.1:<cổng>/...}` bật circuit breaker: service hỏng thì ngừng giao việc cho Tester, kết quả trong lúc hỏng không tính, hỏng quá 30 phút thì tạm dừng campaign.
+- **Bản mới của service** (F25): `qadept snapshot --config ... --version 1.0` trước; khi có bản mới, `qadept diff --config ... --version 1.1` xem phần đổi, `--apply` đưa unit bị ảnh hưởng về làm lại; rồi `qadept retest` và `qadept run --request "Kiểm lại phần đổi."`.
+- **Gửi về để gỡ lỗi** (F28): `qadept bundle --config ...` ra một file zip đã lọc bí mật (ledger, log session, traffic, cấu hình, preflight, phiên bản).
+- **Cờ thử nghiệm, mặc định tắt:** `analyst_followup` (F40, Analyst vòng hai), `standards` (F43, kỳ vọng chung có nguồn RFC, OWASP), `clarify` (F46, Tester hỏi Analyst), `cross_area` (F29, Analyst xuyên area). Số đo ở `notes/REPORT-0112.md`.
+- **Bí mật** (F27): agent nhìn thấy token model (cần để chạy); không thấy tài khoản của target (proxy giữ). Dùng token relay có hạn mức và thu hồi được.
+
 ## 6. Chi phí tham khảo (case thử Mealie, 28/11)
 | Việc | Chi phí |
 | --- | --- |
@@ -146,7 +159,7 @@ Kết quả:
 | Analyze cả `service-c` (23 area) | ước 6,9 USD |
 
 ## 7. Giới hạn đã biết
-- Chia area theo tag và path; trên spec lớn, resource liên quan có thể rơi vào hai area (F29). Lỗi xuyên area chưa có ai phụ trách.
+- Chia area theo tag và path; với `area_sizing` area nhỏ được gộp theo quan hệ resource (F29). Lỗi xuyên area có bước `cross_area` (thử nghiệm, chưa đo).
 - Mặc định mỗi lúc một session; ba area full mode mất khoảng 55 phút, hoặc khoảng 25 phút với `budget.max_parallel: 2`.
 - Agent vẫn ra được Internet (cần cho API model); nó không có thông tin xác thực của target nên không gọi được API có bảo vệ ngoài proxy.
 - Kết quả một lượt dao động lớn; một lượt chỉ là tín hiệu.
