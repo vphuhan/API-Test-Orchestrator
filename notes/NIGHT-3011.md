@@ -2,14 +2,14 @@
 
 Kế hoạch: `notes/NIGHT-PLAN-3011.md`. Chi phí LLM cộng dồn (relay): xem dòng "Tổng chi" ở mỗi mốc. Trần 50 USD.
 
-## Tóm tắt (07:00)
-Mọi thứ trên `develop` (đã push); `main` không đổi. Chi phí LLM đêm nay khoảng 17 USD (trần 50), chỉ qua relay. Test L0 134/134.
+## Tóm tắt (07:55)
+Mọi thứ trên `develop` (đã push); `main` không đổi. Chi phí LLM đêm nay khoảng 21 USD (trần 50), chỉ qua relay. Test L0 134/134.
 
 | Việc | Kết quả |
 | --- | --- |
 | 1. Scanner (F17, F18) | Xong (mặc định tắt). `f17-l2`: 28 finding đã xác minh, 13 đã được Mealie bản mới sửa; Scanner 3 finding thẳng; Tester kết luận 12/13 triage unit của Scanner không phải lỗi; rà traffic bắt 1 nhóm 5xx bị bỏ sót ở `f35-l2`. Scanner không làm tăng lỗi logic (4 so với 8 khi không bật). |
 | 2. Manager bản gọn | F23 human queue (`queue`, `decide`; 22 unit thiếu kỳ vọng gom thành 7 câu hỏi). F22 intake (`intake`, `--refine`, `brief approve`, `run --brief`; 4 lượt thử, 0,34 USD). |
-| 3. Skill theo aspect | Research có nguồn (`research_notes/aspects/`). Skill K3 đến K8 (branch `feature/F36-aspect-skills`), tool F37 `kit cross-account`, `kit mass-assign`, bench `vampi-eval`. Đo: VAmPI không phân biệt được (2/9, 3/9 không skill; 2/9 có skill); **Mealie: có skill 6 lỗi thật, không skill 12 và 12 (hai lượt)**. Không merge F36. Bản skill ngắn đang thử (`research/F36-short-skills`). |
+| 3. Skill theo aspect | Research có nguồn (`research_notes/aspects/`). Skill K3 đến K8 (branch `feature/F36-aspect-skills`), tool F37 `kit cross-account`, `kit mass-assign`, bench `vampi-eval`. Đo (lỗi thật = test FAIL trên Mealie v3.0.0, PASS trên v3.31.0): không skill 12 và 12; skill dài 6; skill ngắn (chỉ oracle và báo nhầm) 15 và 10. VAmPI không phân biệt được (2/9, 3/9 không skill; 2/9 có skill). **Không merge** (branch `feature/F36-aspect-skills`, `research/F36-short-skills` giữ lại). Bài học: dao động giữa hai lượt (khoảng 5 lỗi thật) lớn hơn hiệu ứng của skill; cần bench phân biệt tốt hơn trước khi đo tiếp. |
 | 4. UI | F38 `qadept serve`: campaign, finding, unit, trả lời câu hỏi, duyệt brief, tự tải lại khi campaign chạy; kiểm trên trình duyệt. |
 | Bằng chứng cho cấu hình hiện tại (F33 đến F35) | Hai lượt cùng 3 area: 12 và 12 finding đã được upstream sửa; 4 area khác: 12/16 (lượt cũ 7/17); Superset 12 lỗi logic accepted, 2/10 lỗi cài sẵn kích hoạt. |
 | Khi rảnh | Chấm cơ học tách khỏi judge (cả Superset); F21 song song (25 phút so với 56); F25 `qadept retest` (chạy thật khớp upstream_check); F39 `qadept cleanup`; analysis report HTML; `upstream_check` cho case khác Mealie; đo F29 trên hệ thống đích. |
@@ -40,3 +40,4 @@ Cần anh: duyệt quyết định không merge F36; có dọn 8 mạng Docker k
 - **06:40** Lặp F35 `f35-l2-rep`: 25 accepted (9 logic), 12 đã được upstream sửa (logic 6), như lượt đầu (24, 12, 5). F35 ổn định; lượt lặp cũng song song 2 nên kết quả kém của F36 (6) là do skill, không do chạy song song. Lượt 4 area L2e đang chạy. Tổng chi khoảng 13 USD.
 - **06:58** 4 area của L2e với cấu hình develop (`f35-l2e-areas`, 2,01 USD): 16 accepted (14 logic), 12 đã được upstream sửa (75%); lượt cũ `w1-l2e` cùng area: 17 accepted, 7 đã sửa. Tổng chi khoảng 15 USD.
 - **07:22** Bản skill ngắn (`research/F36-short-skills`, chỉ oracle và báo nhầm): `f36-mealie-short` 28 accepted (14 logic), 15 đã được upstream sửa (logic 9), so với không skill 12, 12 và skill dài 6. Đang chạy lượt lặp `f36-mealie-short-rep`. Tổng chi khoảng 19 USD.
+- **07:55** Lặp bản skill ngắn `f36-mealie-short-rep`: 20 accepted, 10 đã được upstream sửa (logic 3). Hai lượt bản ngắn 15 và 10, ngang không skill (12, 12). Kết luận F36: không merge. Thư mục làm việc về `develop`. Tổng chi khoảng 21 USD.
