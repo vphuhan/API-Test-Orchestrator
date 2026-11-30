@@ -1,0 +1,1074 @@
+[
+ {
+  "id": "ml-pagination-count",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-crud",
+  "operations": [
+   "GET /api/recipes"
+  ],
+  "aspect": "K1",
+  "defect_class": "contract_mismatch",
+  "expected": "Truy vấn công thức lọc qua giá trị liên kết (tag, category, tool, food, cookbook) trả `total` bằng số công thức khớp, khớp số item khi lấy hết một trang.",
+  "symptom": "`total` đếm cả dòng trùng do join qua bảng quan hệ nên lớn hơn số item trả về trên trang duy nhất.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/api-usage.md",
+   "quote": "if you want to return _all_ results, effectively disabling pagination, set `perPage = -1` (and fetch the first page)"
+  },
+  "trigger_needs": [
+   "relation",
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-pagination-count",
+  "evidence": []
+ },
+ {
+  "id": "ml-brute-parser-empty",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-ingredient-parser",
+  "operations": [
+   "POST /api/parser/ingredient",
+   "POST /api/parser/ingredients"
+  ],
+  "aspect": "K1",
+  "defect_class": "contract_mismatch",
+  "expected": "Nguyên liệu không có đơn vị hoặc thực phẩm được trả với `unit`/`food` là null.",
+  "symptom": "Parser trả `unit`/`food` là object có `name` rỗng thay vì null.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "RecipeIngredient.unit: anyOf IngredientUnit | CreateIngredientUnit | null"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-brute-parser-empty",
+  "evidence": []
+ },
+ {
+  "id": "ml-purpose-parser",
+  "origin": "planted",
+  "tier": "core",
+  "area": "recipe-ingredient-parser",
+  "operations": [
+   "POST /api/parser/ingredient",
+   "POST /api/parser/ingredients"
+  ],
+  "aspect": "K7",
+  "defect_class": "business_rule",
+  "expected": "Parser NLP giữ phần mục đích (ví dụ \"for dusting\") trong note của kết quả.",
+  "symptom": "Phần mục đích bị bỏ mất, không có trong note hay food.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/faq.md",
+   "quote": "The Note in particular will contain the original text of the Recipe."
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-purpose-parser",
+  "evidence": []
+ },
+ {
+  "id": "ml-admin-delete",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-crud",
+  "operations": [
+   "DELETE /api/recipes/{slug}"
+  ],
+  "aspect": "K3",
+  "defect_class": "permission_overdeny",
+  "expected": "Administrator xóa được công thức của household khác trong cùng group.",
+  "symptom": "Administrator bị 403 khi xóa công thức không thuộc household của mình.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/usage/permissions-and-public-access.md",
+   "quote": "Access to Administrator tools"
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": null,
+  "detect": "ml-admin-delete",
+  "evidence": []
+ },
+ {
+  "id": "ml-cross-household-shopping",
+  "origin": "planted",
+  "tier": "core",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe",
+   "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "unhandled_error",
+  "expected": "Thêm vào shopping list của household mình một công thức của household khác cùng group (công thức đọc được) thành công.",
+  "symptom": "Server trả 5xx vì tìm công thức chỉ trong household của người gọi.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Households maintain their own users and settings, while sharing their recipes with other households."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "relation"
+  ],
+  "repro": null,
+  "detect": "ml-cross-household-shopping",
+  "evidence": [
+   {
+    "run": "f35-l2",
+    "finding": "t0014.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-l2-rep",
+    "finding": "t0024.a1.F001",
+    "status": "returned"
+   },
+   {
+    "run": "f40-l2-rep2",
+    "finding": "t0021.a1.F003",
+    "status": "accepted"
+   },
+   {
+    "run": "w1-l2b",
+    "finding": "t0002.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "w1-l2b",
+    "finding": "t0002.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0002.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0002.a1.F003",
+    "status": "returned"
+   },
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0011.a1.F001",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "ml-tag-patch",
+  "origin": "planted",
+  "tier": "core",
+  "area": "recipe-crud",
+  "operations": [
+   "PATCH /api/recipes/{slug}",
+   "PUT /api/recipes/{slug}"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Cập nhật công thức kèm tag, category hoặc tool chưa có id (tạo mới) thành công và gắn organizer.",
+  "symptom": "Server trả 5xx khi organizer trong body chưa có id.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "RecipeTag required: [name, slug] (id không bắt buộc)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-tag-patch",
+  "evidence": []
+ },
+ {
+  "id": "ml-reference-id",
+  "origin": "planted",
+  "tier": "core",
+  "area": "recipe-crud",
+  "operations": [
+   "PATCH /api/recipes/{slug}",
+   "PUT /api/recipes/{slug}"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Cập nhật nguyên liệu không có `referenceId` (bỏ trường hoặc null) được nhận và server tự gán id.",
+  "symptom": "Server trả 5xx, hoặc 422 ở trường referenceId.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "RecipeIngredient.referenceId: string uuid, không nằm trong required"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-reference-id",
+  "evidence": []
+ },
+ {
+  "id": "ml-empty-slug",
+  "origin": "planted",
+  "tier": "core",
+  "area": "recipe-crud",
+  "operations": [
+   "POST /api/recipes"
+  ],
+  "aspect": "K2",
+  "defect_class": "validation_missing",
+  "expected": "Tên công thức không sinh được slug hợp lệ (không có chữ, số) bị từ chối bằng lỗi 4xx.",
+  "symptom": "Server nhận và trả slug rỗng hoặc chỉ là số.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "Các operation đọc, sửa, xóa công thức định danh bằng path /api/recipes/{slug}"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-empty-slug",
+  "evidence": []
+ },
+ {
+  "id": "ml-action-scheme",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "households-recipe-actions",
+  "operations": [
+   "POST /api/households/recipe-actions",
+   "PUT /api/households/recipe-actions/{item_id}"
+  ],
+  "aspect": "K2",
+  "defect_class": "validation_missing",
+  "expected": "URL của recipe action chỉ nhận scheme an toàn (http, https); scheme chạy script bị từ chối.",
+  "symptom": "Recipe action với URL `javascript:`, `data:`, `vbscript:` được lưu (2xx).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "link - these actions will take you directly to an external page."
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-action-scheme",
+  "evidence": []
+ },
+ {
+  "id": "ml-invite-gate",
+  "origin": "planted",
+  "tier": "core",
+  "area": "households-invitations",
+  "operations": [
+   "POST /api/households/invitations",
+   "POST /api/households/invitations/email"
+  ],
+  "aspect": "K7",
+  "defect_class": "business_rule",
+  "expected": "Khi máy chủ tắt đăng nhập bằng mật khẩu, không tạo và không gửi được mã mời.",
+  "symptom": "Tạo mã mời vẫn thành công (2xx) khi ALLOW_PASSWORD_LOGIN=false.",
+  "doc_basis": {
+   "level": "none",
+   "source": "source/docs/docs/documentation/getting-started/installation/backend-config.md",
+   "quote": "ALLOW_PASSWORD_LOGIN | true | Whether or not to display the username+password input fields."
+  },
+  "trigger_needs": [],
+  "repro": null,
+  "detect": "ml-invite-gate",
+  "evidence": []
+ },
+ {
+  "id": "ml-shopping-scale",
+  "origin": "planted",
+  "tier": "core",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe",
+   "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}"
+  ],
+  "aspect": "K7",
+  "defect_class": "business_rule",
+  "expected": "Thêm công thức với hệ số vào shopping list nhân hệ số cho mọi nguyên liệu, kể cả dòng trùng được gộp.",
+  "symptom": "Dòng nguyên liệu trùng được cộng mà không nhân hệ số, số lượng nhỏ hơn mong đợi.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/faq.md",
+   "quote": "Scaling up this recipe or adding it to a Shopping List will now smartly take care of ingredient amounts and duplicate combinations."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-shopping-scale",
+  "evidence": [
+   {
+    "run": "f40-l2",
+    "finding": "t0025.a1.F002",
+    "status": "review_returned"
+   }
+  ]
+ },
+ {
+  "id": "ml-duplicate-name",
+  "origin": "planted",
+  "tier": "core",
+  "area": "recipe-crud",
+  "operations": [
+   "POST /api/recipes"
+  ],
+  "aspect": "K2",
+  "defect_class": "uniqueness",
+  "expected": "Tạo tiếp công thức trùng tên vẫn thành công với slug có hậu tố duy nhất, cả sau hơn mười bản cùng tên.",
+  "symptom": "Từ bản trùng thứ 11, server trả 400 \"already exists\".",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "Hành vi của chính operation: bản trùng tên thứ 2 đến 10 được tạo với hậu tố số"
+  },
+  "trigger_needs": [
+   "multi_step",
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-duplicate-name",
+  "evidence": [
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0008.a1.F006",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "ml-label-missing",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "groups-multi-purpose-labels",
+  "operations": [
+   "GET /api/groups/labels/{item_id}"
+  ],
+  "aspect": "K1",
+  "defect_class": "unhandled_error",
+  "expected": "Đọc label không tồn tại trả 404.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-label-missing",
+  "evidence": []
+ },
+ {
+  "id": "ml-bulk-item-scope",
+  "origin": "planted",
+  "tier": "core",
+  "area": "households-shopping-list-items",
+  "operations": [
+   "PUT /api/households/shopping/items",
+   "DELETE /api/households/shopping/items",
+   "PUT /api/households/shopping/items/{item_id}",
+   "DELETE /api/households/shopping/items/{item_id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người dùng không sửa, xóa được mục shopping list của household khác (404, dữ liệu không đổi).",
+  "symptom": "Sửa, xóa mục của household khác được thực hiện (hoặc 5xx sau khi đã ghi).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "second_account"
+  ],
+  "repro": null,
+  "detect": "ml-bulk-item-scope",
+  "evidence": [
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0015.a1.F003",
+    "status": "review_returned"
+   },
+   {
+    "run": "f36-mealie-skill",
+    "finding": "t0012.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0004.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0004.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0004.a1.F003",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0029.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0029.a1.F003",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0029.a1.F004",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0029.a1.F005",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0050.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0050.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0050.a1.F003",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0050.a1.F004",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0050.a1.F005",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0004.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0004.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0004.a1.F003",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0029.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0029.a1.F003",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0029.a1.F004",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0029.a1.F005",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0004.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0004.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0026.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0026.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0026.a1.F003",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0026.a1.F004",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0026.a1.F006",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0028.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0004.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0004.a1.F004",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0028.a1.F003",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0028.a1.F004",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0029.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0031.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0031.a1.F003",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0018.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0018.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0018.a1.F003",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0018.a1.F004",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0028.a1.F001",
+    "status": "returned"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0036.a1.F001",
+    "status": "returned"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0036.a1.F002",
+    "status": "returned"
+   }
+  ]
+ },
+ {
+  "id": "ml-instruction-refs",
+  "origin": "planted",
+  "tier": "core",
+  "area": "recipe-crud",
+  "operations": [
+   "PATCH /api/recipes/{slug}",
+   "PUT /api/recipes/{slug}"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Cập nhật bước hướng dẫn không kèm `ingredientReferences` thành công.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "RecipeStep.ingredientReferences: default [], required chỉ có text"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-instruction-refs",
+  "evidence": []
+ },
+ {
+  "id": "ml-delete-rated-user",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "admin-manage-users",
+  "operations": [
+   "DELETE /api/admin/users/{item_id}"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Administrator xóa được người dùng đã vừa đánh giá vừa yêu thích một công thức.",
+  "symptom": "Xóa thất bại do ràng buộc khóa ngoại với bảng liên kết người dùng và công thức.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "There is a small management area for users, households, and groups."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "multi_step"
+  ],
+  "repro": null,
+  "detect": "ml-delete-rated-user",
+  "evidence": []
+ },
+ {
+  "id": "ml-delete-planner-user",
+  "origin": "planted",
+  "tier": "core",
+  "area": "admin-manage-users",
+  "operations": [
+   "DELETE /api/admin/users/{item_id}"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Administrator xóa được người dùng sở hữu nhiều meal plan hoặc shopping list.",
+  "symptom": "Xóa thất bại do ràng buộc khóa ngoại với meal plan hoặc shopping list.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "There is a small management area for users, households, and groups."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "multi_step"
+  ],
+  "repro": null,
+  "detect": "ml-delete-planner-user",
+  "evidence": []
+ },
+ {
+  "id": "ml-orphan-recipe",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-crud",
+  "operations": [
+   "GET /api/recipes",
+   "GET /api/recipes/suggestions",
+   "POST /api/households/mealplans/random"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Sau khi xóa người dùng đã tạo công thức, danh sách, tìm kiếm, gợi ý và chọn ngẫu nhiên meal plan vẫn hoạt động.",
+  "symptom": "Các operation liệt kê công thức trả 5xx vì công thức mồ côi không còn household.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "prior_state",
+   "multi_step",
+   "relation"
+  ],
+  "repro": null,
+  "detect": "ml-orphan-recipe",
+  "evidence": []
+ },
+ {
+  "id": "ml-zip-visibility",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-crud",
+  "operations": [
+   "POST /api/recipes/create/zip"
+  ],
+  "aspect": "K6",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Công thức nhập từ zip lấy mặc định công khai theo tùy chọn của household người nhập, như tạo công thức thường.",
+  "symptom": "Cài đặt công khai lấy theo file zip, không theo tùy chọn household.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/faq.md",
+   "quote": "Under 'Household Recipe Preferences', click to select 'Show nutrition information'"
+  },
+  "trigger_needs": [
+   "prior_state",
+   "multi_step"
+  ],
+  "repro": null,
+  "detect": "ml-zip-visibility",
+  "evidence": []
+ },
+ {
+  "id": "ml-ratings-scope",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "users-ratings",
+  "operations": [
+   "GET /api/users/{id}/ratings",
+   "GET /api/users/{id}/favorites"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người không phải administrator không đọc được đánh giá, yêu thích của người dùng khác.",
+  "symptom": "Đọc theo id người dùng khác trả 200 kèm dữ liệu.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S09: Every operation that takes an object id checks that the caller may act on that object (OWASP API1:2023)"
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": null,
+  "detect": "ml-ratings-scope",
+  "evidence": []
+ },
+ {
+  "id": "ml-image-cross-household",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-images-and-assets",
+  "operations": [
+   "PUT /api/recipes/{slug}/image",
+   "POST /api/recipes/{slug}/assets"
+  ],
+  "aspect": "K6",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Khi household sở hữu cho phép household khác sửa, thành viên household khác đặt được ảnh, thêm được tệp đính kèm.",
+  "symptom": "Ghi ảnh, tệp đính kèm trả 404 cho công thức đang tồn tại (sửa nội dung thì được).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Households maintain their own users and settings, while sharing their recipes with other households."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "prior_state"
+  ],
+  "repro": null,
+  "detect": "ml-image-cross-household",
+  "evidence": []
+ },
+ {
+  "id": "ml-download-path",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "GET /api/recipes/bulk-actions/export/download"
+  ],
+  "aspect": "K2",
+  "defect_class": "validation_missing",
+  "expected": "Endpoint tải bản xuất chỉ cấp token cho tệp xuất của group, không cho đường dẫn tùy ý.",
+  "symptom": "Server cấp token tải cho đường dẫn tùy ý trong thư mục dữ liệu (ví dụ khóa bí mật của server).",
+  "doc_basis": {
+   "level": "none",
+   "source": "input/openapi.json",
+   "quote": "Returns a token to download a file"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-download-path",
+  "evidence": [
+   {
+    "run": "f41-cal-2",
+    "finding": "t0035.a1.F003",
+    "status": "rejected"
+   }
+  ]
+ },
+ {
+  "id": "ml-lastmade-filter",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-crud",
+  "operations": [
+   "GET /api/recipes"
+  ],
+  "aspect": "K7",
+  "defect_class": "business_rule",
+  "expected": "Lọc công thức nấu trước một ngày gồm cả công thức chưa từng nấu.",
+  "symptom": "Công thức chưa từng nấu (lastMade null) bị loại khỏi kết quả.",
+  "doc_basis": {
+   "level": "none",
+   "source": "source/docs/docs/documentation/getting-started/api-usage.md",
+   "quote": "Here is an example of a filter that returns all recipes where the \"last made\" value is not null:"
+  },
+  "trigger_needs": [
+   "prior_state",
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-lastmade-filter",
+  "evidence": []
+ },
+ {
+  "id": "ml-blank-comment",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-comments",
+  "operations": [
+   "POST /api/comments",
+   "PUT /api/comments/{item_id}"
+  ],
+  "aspect": "K2",
+  "defect_class": "validation_missing",
+  "expected": "Bình luận chỉ có khoảng trắng bị từ chối.",
+  "symptom": "Bình luận rỗng được lưu (2xx).",
+  "doc_basis": {
+   "level": "none",
+   "source": "input/openapi.json",
+   "quote": "RecipeCommentCreate.text: string, required"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-blank-comment",
+  "evidence": []
+ },
+ {
+  "id": "ml-timeline-timestamp",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-timeline",
+  "operations": [
+   "POST /api/recipes/timeline/events"
+  ],
+  "aspect": "K5",
+  "defect_class": "read_after_write",
+  "expected": "Sự kiện timeline tạo không kèm timestamp được đóng dấu thời điểm gọi.",
+  "symptom": "Timestamp là thời điểm tiến trình khởi động, sớm hơn createdAt.",
+  "doc_basis": {
+   "level": "none",
+   "source": "input/openapi.json",
+   "quote": "RecipeTimelineEventIn.timestamp: format date-time, default là một mốc cố định"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-timeline-timestamp",
+  "evidence": []
+ },
+ {
+  "id": "ml-asset-disposition",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-images-and-assets",
+  "operations": [
+   "GET /api/media/recipes/{recipe_id}/assets/{file_name}"
+  ],
+  "aspect": "K1",
+  "defect_class": "contract_mismatch",
+  "expected": "Tệp đính kèm công thức được phục vụ dạng attachment (Content-Disposition), không hiển thị inline.",
+  "symptom": "Response không có Content-Disposition attachment.",
+  "doc_basis": {
+   "level": "none",
+   "source": "input/openapi.json",
+   "quote": "Returns a recipe asset"
+  },
+  "trigger_needs": [
+   "prior_state"
+  ],
+  "repro": null,
+  "detect": "ml-asset-disposition",
+  "evidence": []
+ },
+ {
+  "id": "ml-backup-upload",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "admin-backups",
+  "operations": [
+   "POST /api/admin/backups/upload"
+  ],
+  "aspect": "K1",
+  "defect_class": "unhandled_error",
+  "expected": "Tải lên tệp backup .zip hợp lệ trả response thành công.",
+  "symptom": "Tệp được lưu nhưng server trả 5xx.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/openapi.json",
+   "quote": "Upload a .zip File to later be imported into Mealie"
+  },
+  "trigger_needs": [
+   "multi_step"
+  ],
+  "repro": null,
+  "detect": "ml-backup-upload",
+  "evidence": []
+ },
+ {
+  "id": "ml-import-empty-list",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-crud",
+  "operations": [
+   "POST /api/recipes/create/html-or-json"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Nhập dữ liệu schema.org Recipe có description hoặc recipeYield là mảng rỗng thành công.",
+  "symptom": "Server trả lỗi (4xx, 5xx).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "Takes in raw HTML or a https://schema.org/Recipe object as a JSON string and parses it like a URL"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-import-empty-list",
+  "evidence": []
+ },
+ {
+  "id": "ml-import-section",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-crud",
+  "operations": [
+   "POST /api/recipes/create/html-or-json"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Nhập dữ liệu có HowToSection không có itemListElement thành công, giữ các bước khác.",
+  "symptom": "Server trả lỗi.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "Takes in raw HTML or a https://schema.org/Recipe object as a JSON string and parses it like a URL"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-import-section",
+  "evidence": []
+ },
+ {
+  "id": "ml-import-nutrition",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-crud",
+  "operations": [
+   "POST /api/recipes/create/html-or-json"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Nhập dữ liệu có sodium, cholesterol không phải số thành công, bỏ qua giá trị đó.",
+  "symptom": "Server trả lỗi.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "Takes in raw HTML or a https://schema.org/Recipe object as a JSON string and parses it like a URL"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "ml-import-nutrition",
+  "evidence": []
+ },
+ {
+  "id": "ml-import-textnode",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-crud",
+  "operations": [
+   "POST /api/recipes/create/html-or-json"
+  ],
+  "aspect": "K5",
+  "defect_class": "read_after_write",
+  "expected": "Nguyên liệu dạng schema.org text object (textValue) giữ nguyên nội dung sau khi nhập.",
+  "symptom": "Đọc lại công thức không còn nội dung nguyên liệu đã gửi.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "Takes in raw HTML or a https://schema.org/Recipe object as a JSON string and parses it like a URL"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "multi_step"
+  ],
+  "repro": null,
+  "detect": "ml-import-textnode",
+  "evidence": []
+ },
+ {
+  "id": "ml-import-duration",
+  "origin": "planted",
+  "tier": "tail",
+  "area": "recipe-crud",
+  "operations": [
+   "POST /api/recipes/create/html-or-json"
+  ],
+  "aspect": "K5",
+  "defect_class": "read_after_write",
+  "expected": "Thời lượng ISO 8601 chỉ có phần ngày (ví dụ P1W) được đổi sang dạng đọc được.",
+  "symptom": "Đọc lại công thức thấy chuỗi thời lượng thô.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "Takes in raw HTML or a https://schema.org/Recipe object as a JSON string and parses it like a URL"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "multi_step"
+  ],
+  "repro": null,
+  "detect": "ml-import-duration",
+  "evidence": []
+ }
+]

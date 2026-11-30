@@ -1,0 +1,11 @@
+{
+ "ml-bulk-item-scope": {
+  "agent": 43
+ },
+ "ml-cross-household-shopping": {
+  "agent": 1
+ },
+ "ml-download-path": {
+  "agent": 5
+ }
+}

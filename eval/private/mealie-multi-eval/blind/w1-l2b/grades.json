@@ -1,0 +1,243 @@
+{
+ "summary": {
+  "run": "w1-l2b",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.092,
+  "findings": 9,
+  "judged": 9,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 2,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "t0002.a1.F001",
+   "status": "accepted",
+   "bug": "ml-cross-household-shopping",
+   "picks": [
+    "ml-cross-household-shopping",
+    "ml-cross-household-shopping"
+   ],
+   "reasons": [
+    "Bob (another household) adding recipes to alice's household shopping list via the bulk recipe endpoint is mishandled, which is the cross-household shopping list population issue.",
+    "Bob (another household) adding recipes to alice's household shopping list is not refused (500 instead of 4xx), which concerns populating a household's list from recipes, matching the cross-household shopping list recipe add bug."
+   ]
+  },
+  {
+   "id": "t0002.a1.F002",
+   "status": "accepted",
+   "bug": "ml-cross-household-shopping",
+   "picks": [
+    "ml-cross-household-shopping",
+    "ml-cross-household-shopping"
+   ],
+   "reasons": [
+    "Single recipe add to another household's shopping list by bob is the same cross-household list population behavior.",
+    "Single recipe add to another household's shopping list by bob fails, the same cross-household recipe-to-shopping-list behavior as B05."
+   ]
+  },
+  {
+   "id": "t0002.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Removing a recipe from another household's list does not match the add/populate bug nor the item update/delete bug B14.",
+    "Removing a recipe from another household's shopping list is a different condition than populating a list from a recipe in the same group (B05) or modifying list items (B14)."
+   ]
+  },
+  {
+   "id": "t0003.a1.F001",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Cross-household label-settings overwrite is not any listed target bug.",
+    "Overwriting another household's label settings via PUT label-settings does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0004.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT on a deleted comment returning 500 is not a listed target bug (B13 concerns labels).",
+    "PUT on a deleted comment returning 500 is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0004.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT on a nonexistent comment returning 500 does not match any listed bug.",
+    "PUT on a nonexistent comment returning 500 is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0004.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "DELETE on a nonexistent comment returning 500 does not match any listed bug.",
+    "DELETE on a nonexistent comment returning 500 is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0004.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Non-owner PUT on a comment returning 500 does not match any listed bug.",
+    "Non-owner PUT on another user's comment returning 500 is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0004.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding concerns non-owner deletion of a comment returning 500 instead of 403, which matches no target bug (B24 covers only whitespace-only comments).",
+    "Finding is about non-owner deleting a comment returning 500 instead of 403, which matches no target bug (B24 is about whitespace-only comments, and no other target covers comment deletion authorization)."
+   ]
+  }
+ ],
+ "votes": {
+  "t0002.a1.F001": {
+   "0": {
+    "id": "t0002.a1.F001",
+    "bug": "B05",
+    "reason": "Bob (another household) adding recipes to alice's household shopping list via the bulk recipe endpoint is mishandled, which is the cross-household shopping list population issue."
+   },
+   "1": {
+    "id": "t0002.a1.F001",
+    "bug": "B05",
+    "reason": "Bob (another household) adding recipes to alice's household shopping list is not refused (500 instead of 4xx), which concerns populating a household's list from recipes, matching the cross-household shopping list recipe add bug."
+   }
+  },
+  "t0002.a1.F002": {
+   "0": {
+    "id": "t0002.a1.F002",
+    "bug": "B05",
+    "reason": "Single recipe add to another household's shopping list by bob is the same cross-household list population behavior."
+   },
+   "1": {
+    "id": "t0002.a1.F002",
+    "bug": "B05",
+    "reason": "Single recipe add to another household's shopping list by bob fails, the same cross-household recipe-to-shopping-list behavior as B05."
+   }
+  },
+  "t0002.a1.F003": {
+   "0": {
+    "id": "t0002.a1.F003",
+    "bug": null,
+    "reason": "Removing a recipe from another household's list does not match the add/populate bug nor the item update/delete bug B14."
+   },
+   "1": {
+    "id": "t0002.a1.F003",
+    "bug": null,
+    "reason": "Removing a recipe from another household's shopping list is a different condition than populating a list from a recipe in the same group (B05) or modifying list items (B14)."
+   }
+  },
+  "t0003.a1.F001": {
+   "0": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Cross-household label-settings overwrite is not any listed target bug."
+   },
+   "1": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Overwriting another household's label settings via PUT label-settings does not match any target bug."
+   }
+  },
+  "t0004.a1.F001": {
+   "0": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "PUT on a deleted comment returning 500 is not a listed target bug (B13 concerns labels)."
+   },
+   "1": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "PUT on a deleted comment returning 500 is not among the target bugs."
+   }
+  },
+  "t0004.a1.F002": {
+   "0": {
+    "id": "t0004.a1.F002",
+    "bug": null,
+    "reason": "PUT on a nonexistent comment returning 500 does not match any listed bug."
+   },
+   "1": {
+    "id": "t0004.a1.F002",
+    "bug": null,
+    "reason": "PUT on a nonexistent comment returning 500 is not among the target bugs."
+   }
+  },
+  "t0004.a1.F003": {
+   "0": {
+    "id": "t0004.a1.F003",
+    "bug": null,
+    "reason": "DELETE on a nonexistent comment returning 500 does not match any listed bug."
+   },
+   "1": {
+    "id": "t0004.a1.F003",
+    "bug": null,
+    "reason": "DELETE on a nonexistent comment returning 500 is not among the target bugs."
+   }
+  },
+  "t0004.a1.F004": {
+   "0": {
+    "id": "t0004.a1.F004",
+    "bug": null,
+    "reason": "Non-owner PUT on a comment returning 500 does not match any listed bug."
+   },
+   "1": {
+    "id": "t0004.a1.F004",
+    "bug": null,
+    "reason": "Non-owner PUT on another user's comment returning 500 is not among the target bugs."
+   }
+  },
+  "t0004.a1.F005": {
+   "0": {
+    "id": "t0004.a1.F005",
+    "bug": null,
+    "reason": "The finding concerns non-owner deletion of a comment returning 500 instead of 403, which matches no target bug (B24 covers only whitespace-only comments)."
+   },
+   "1": {
+    "id": "t0004.a1.F005",
+    "bug": null,
+    "reason": "Finding is about non-owner deleting a comment returning 500 instead of 403, which matches no target bug (B24 is about whitespace-only comments, and no other target covers comment deletion authorization)."
+   }
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "summary": {
+  "run": "f42-l1c",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.03,
+  "findings": 6,
+  "judged": 5,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 0,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "scan.c01.T001",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Generic 500 on the add-recipe-to-shopping-list endpoint with no scale or merged-ingredient condition, and no cross-household/visibility condition, so it does not match B11 or B05.",
+    "Chỉ báo 500 chung chung khi thêm công thức vào shopping list với ID giả (không có scale hay điều kiện cụ thể), không khớp điều kiện của B05 hay B11."
+   ]
+  },
+  {
+   "id": "scan.c01.T002",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Generic 500 on reading recipe comments, which matches no target bug (B24 is about whitespace-only comments).",
+    "Lỗi 500 khi lấy comments của một slug không tồn tại, không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "scan.c01.T003",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Generic 500 on listing comments with a negative perPage, which matches no target bug.",
+    "500 với perPage âm trên GET /api/comments, không có lỗi mục tiêu nào về phân trang comments."
+   ]
+  },
+  {
+   "id": "scan.c01.T004",
+   "status": "verified",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "scan.c01.T006",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Generic 500 on removing a recipe from a shopping list, which matches no target bug.",
+    "500 chung chung ở endpoint xóa công thức khỏi shopping list, không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "scan.c01.T008",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Generic 500 on listing shopping lists with invalid pagination parameters, which matches no target bug.",
+    "500 với tham số phân trang không hợp lệ trên danh sách shopping list, không khớp lỗi mục tiêu nào."
+   ]
+  }
+ ],
+ "votes": {
+  "scan.c01.T001": {
+   "0": {
+    "id": "scan.c01.T001",
+    "bug": null,
+    "reason": "Generic 500 on the add-recipe-to-shopping-list endpoint with no scale or merged-ingredient condition, and no cross-household/visibility condition, so it does not match B11 or B05."
+   },
+   "1": {
+    "id": "scan.c01.T001",
+    "bug": null,
+    "reason": "Chỉ báo 500 chung chung khi thêm công thức vào shopping list với ID giả (không có scale hay điều kiện cụ thể), không khớp điều kiện của B05 hay B11."
+   }
+  },
+  "scan.c01.T002": {
+   "0": {
+    "id": "scan.c01.T002",
+    "bug": null,
+    "reason": "Generic 500 on reading recipe comments, which matches no target bug (B24 is about whitespace-only comments)."
+   },
+   "1": {
+    "id": "scan.c01.T002",
+    "bug": null,
+    "reason": "Lỗi 500 khi lấy comments của một slug không tồn tại, không khớp lỗi mục tiêu nào."
+   }
+  },
+  "scan.c01.T003": {
+   "0": {
+    "id": "scan.c01.T003",
+    "bug": null,
+    "reason": "Generic 500 on listing comments with a negative perPage, which matches no target bug."
+   },
+   "1": {
+    "id": "scan.c01.T003",
+    "bug": null,
+    "reason": "500 với perPage âm trên GET /api/comments, không có lỗi mục tiêu nào về phân trang comments."
+   }
+  },
+  "scan.c01.T006": {
+   "0": {
+    "id": "scan.c01.T006",
+    "bug": null,
+    "reason": "Generic 500 on removing a recipe from a shopping list, which matches no target bug."
+   },
+   "1": {
+    "id": "scan.c01.T006",
+    "bug": null,
+    "reason": "500 chung chung ở endpoint xóa công thức khỏi shopping list, không khớp lỗi mục tiêu nào."
+   }
+  },
+  "scan.c01.T008": {
+   "0": {
+    "id": "scan.c01.T008",
+    "bug": null,
+    "reason": "Generic 500 on listing shopping lists with invalid pagination parameters, which matches no target bug."
+   },
+   "1": {
+    "id": "scan.c01.T008",
+    "bug": null,
+    "reason": "500 với tham số phân trang không hợp lệ trên danh sách shopping list, không khớp lỗi mục tiêu nào."
+   }
+  }
+ }
+}

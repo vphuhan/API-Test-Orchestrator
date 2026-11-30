@@ -1,0 +1,87 @@
+{
+ "runs": {
+  "m2-vampi-scanner": {
+   "triggered": [
+    "V1",
+    "V3",
+    "V5"
+   ],
+   "found_accepted": []
+  },
+  "f36-vampi-base": {
+   "triggered": [
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "found_accepted": [
+    "V3",
+    "V5"
+   ]
+  },
+  "f36-vampi-base-rep": {
+   "triggered": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "found_accepted": [
+    "V1",
+    "V3",
+    "V5"
+   ]
+  },
+  "f36-vampi-skill": {
+   "triggered": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "found_accepted": [
+    "V1",
+    "V3"
+   ]
+  }
+ },
+ "scanner_returned_match": [
+  "V1"
+ ],
+ "only_department_triggered": [
+  "V2",
+  "V4",
+  "V6"
+ ],
+ "only_scanner_triggered": [],
+ "only_department_found": [
+  "V1",
+  "V3",
+  "V5"
+ ],
+ "only_scanner_found": [],
+ "note": "Scanner kích hoạt V1, V3, V5 bằng traffic probe; finding accepted duy nhất (GET /me 5xx) không khớp lỗi công bố; 3 finding returned của Scanner, 1 khớp V1 theo nội dung nhưng không được báo.",
+ "by_class": {
+  "only_department_triggered": [
+   "account_enumeration",
+   "object_ownership",
+   "property_authz"
+  ],
+  "only_scanner_triggered": [],
+  "only_department_found": [
+   "injection",
+   "object_ownership",
+   "property_authz"
+  ],
+  "only_scanner_found": [],
+  "scanner_returned_match": [
+   "injection"
+  ]
+ }
+}

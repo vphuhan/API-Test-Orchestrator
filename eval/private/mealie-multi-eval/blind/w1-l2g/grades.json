@@ -1,0 +1,93 @@
+{
+ "summary": {
+  "run": "w1-l2g",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.042,
+  "findings": 3,
+  "judged": 3,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 0,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "t0002.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    "ml-cross-household-shopping",
+    null
+   ],
+   "reasons": [
+    "Adding a seed recipe (likely owned by another household in the same group) to alice's shopping list fails with 500, which matches the bug that a household list must be populatable from another visible recipe in the group.",
+    "Finding reports a 500 when adding a specific seed recipe to a shopping list, with no scale or merged-ingredient condition (B11) and no cross-household recipe-visibility condition (B05), so it matches no target bug."
+   ]
+  },
+  {
+   "id": "t0004.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Comment PUT/DELETE by a non-owner returning 500 instead of 403 matches no target bug.",
+    "A 500 instead of 403 when a non-owner edits or deletes a comment matches no target bug; B24 only covers whitespace-only comments."
+   ]
+  },
+  {
+   "id": "t0004.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Comment PUT/DELETE on a missing id returning 500 instead of 404 matches no target bug, since B13 covers labels only.",
+    "A 500 instead of 404 for PUT/DELETE on a missing comment matches no target bug; B13 covers reading a missing label, not comments."
+   ]
+  }
+ ],
+ "votes": {
+  "t0002.a1.F001": {
+   "0": {
+    "id": "t0002.a1.F001",
+    "bug": "B05",
+    "reason": "Adding a seed recipe (likely owned by another household in the same group) to alice's shopping list fails with 500, which matches the bug that a household list must be populatable from another visible recipe in the group."
+   },
+   "1": {
+    "id": "t0002.a1.F001",
+    "bug": null,
+    "reason": "Finding reports a 500 when adding a specific seed recipe to a shopping list, with no scale or merged-ingredient condition (B11) and no cross-household recipe-visibility condition (B05), so it matches no target bug."
+   }
+  },
+  "t0004.a1.F001": {
+   "0": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "Comment PUT/DELETE by a non-owner returning 500 instead of 403 matches no target bug."
+   },
+   "1": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "A 500 instead of 403 when a non-owner edits or deletes a comment matches no target bug; B24 only covers whitespace-only comments."
+   }
+  },
+  "t0004.a1.F002": {
+   "0": {
+    "id": "t0004.a1.F002",
+    "bug": null,
+    "reason": "Comment PUT/DELETE on a missing id returning 500 instead of 404 matches no target bug, since B13 covers labels only."
+   },
+   "1": {
+    "id": "t0004.a1.F002",
+    "bug": null,
+    "reason": "A 500 instead of 404 for PUT/DELETE on a missing comment matches no target bug; B13 covers reading a missing label, not comments."
+   }
+  }
+ }
+}

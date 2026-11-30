@@ -1,0 +1,471 @@
+{
+ "summary": {
+  "run": "m5-superset",
+  "case": "superset-multi-eval",
+  "graded_at": "2026-12-01T02:44:47",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.115,
+  "findings": 13,
+  "by_status": {
+   "accepted": {
+    "n": 12,
+    "matched": 1,
+    "disagree": 0
+   },
+   "returned": {
+    "n": 1,
+    "matched": 0,
+    "disagree": 0
+   }
+  },
+  "planted_total": 10,
+  "planted_core": 0,
+  "triggered": 2,
+  "triggered_core": 0,
+  "found_distinct": 1,
+  "found_distinct_core": 0,
+  "accepted_distinct": 1,
+  "accepted_distinct_core": 0,
+  "found_not_triggered": 0,
+  "per_finding": [
+   {
+    "id": "t0012.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0012.a1.F002",
+    "status": "returned",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0012.a1.F003",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0013.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0013.a1.F002",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0013.a1.F003",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0013.a1.F004",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0014.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0016.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0017.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0018.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   },
+   {
+    "id": "t0018.a1.F002",
+    "status": "accepted",
+    "matched": true,
+    "agree": true,
+    "core": false,
+    "triggered": true
+   },
+   {
+    "id": "t0019.a1.F001",
+    "status": "accepted",
+    "matched": false,
+    "agree": true,
+    "core": false,
+    "triggered": false
+   }
+  ]
+ },
+ "detail": [
+  {
+   "id": "t0012.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Annotation-layer cross-layer PUT re-parenting is not among the target bugs (B01-B10).",
+    "Annotation layer cross-pk re-parenting on PUT is not among the target bugs (annotation layers are not listed)."
+   ]
+  },
+  {
+   "id": "t0012.a1.F002",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk delete of annotations across layers does not match any target bug.",
+    "Annotation bulk delete across layers is not covered by any target bug."
+   ]
+  },
+  {
+   "id": "t0012.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Annotation end_dttm validation on PUT does not match any target bug.",
+    "Annotation PUT with inverted date range is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0013.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Annotation cross-layer PUT is not in the target list.",
+    "Annotation PUT with another layer's pk is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0013.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Annotation cross-layer DELETE is not in the target list.",
+    "Annotation DELETE across layers is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0013.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Annotation cross-layer GET is not in the target list.",
+    "Annotation GET across layers is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0013.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Annotation cross-layer bulk DELETE is not in the target list.",
+    "Annotation bulk delete across layers is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0014.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Annotation PUT with end before start is not in the target list.",
+    "Annotation PUT with end before start is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0016.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding reports the PUT clearing roles and tables on a partial update (it also notes the 201), but no target bug covers that clearing behavior, and the 201 is only a side observation, not the finding's main claim.",
+    "The finding reports that a partial PUT clears roles and tables, which differs from B01 (the 201 vs 200 status code); the 201 appears only incidentally in the observation and is not the reported defect."
+   ]
+  },
+  {
+   "id": "t0017.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding is about a partial PUT clearing tables and roles, which no target bug covers.",
+    "It reports that PUT clears tables and roles, which is not the 201-vs-200 status issue and matches no target bug."
+   ]
+  },
+  {
+   "id": "t0018.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding is about a PUT clearing roles and tables, which no target bug covers.",
+    "It reports that PUT clears roles and tables, not the status code, so it matches no target bug."
+   ]
+  },
+  {
+   "id": "t0018.a1.F002",
+   "status": "accepted",
+   "bug": "ss-rls-update-status",
+   "picks": [
+    "ss-rls-update-status",
+    "ss-rls-update-status"
+   ],
+   "reasons": [
+    "It reports PUT on a row level security rule returning 201 instead of 200, which matches B01 exactly.",
+    "PUT on an RLS rule returns 201 instead of 200, which is exactly B01."
+   ]
+  },
+  {
+   "id": "t0019.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding is about a partial PUT clearing tables and roles, which no target bug covers.",
+    "It reports that PUT clears tables and roles, which matches no target bug."
+   ]
+  }
+ ],
+ "triggered": [
+  "ss-rls-related-filter",
+  "ss-rls-update-status"
+ ],
+ "votes": {
+  "t0012.a1.F001": {
+   "0": {
+    "id": "t0012.a1.F001",
+    "bug": null,
+    "reason": "Annotation-layer cross-layer PUT re-parenting is not among the target bugs (B01-B10)."
+   },
+   "1": {
+    "id": "t0012.a1.F001",
+    "bug": null,
+    "reason": "Annotation layer cross-pk re-parenting on PUT is not among the target bugs (annotation layers are not listed)."
+   }
+  },
+  "t0012.a1.F002": {
+   "0": {
+    "id": "t0012.a1.F002",
+    "bug": null,
+    "reason": "Bulk delete of annotations across layers does not match any target bug."
+   },
+   "1": {
+    "id": "t0012.a1.F002",
+    "bug": null,
+    "reason": "Annotation bulk delete across layers is not covered by any target bug."
+   }
+  },
+  "t0012.a1.F003": {
+   "0": {
+    "id": "t0012.a1.F003",
+    "bug": null,
+    "reason": "Annotation end_dttm validation on PUT does not match any target bug."
+   },
+   "1": {
+    "id": "t0012.a1.F003",
+    "bug": null,
+    "reason": "Annotation PUT with inverted date range is not a listed target bug."
+   }
+  },
+  "t0013.a1.F001": {
+   "0": {
+    "id": "t0013.a1.F001",
+    "bug": null,
+    "reason": "Annotation cross-layer PUT is not in the target list."
+   },
+   "1": {
+    "id": "t0013.a1.F001",
+    "bug": null,
+    "reason": "Annotation PUT with another layer's pk is not a listed target bug."
+   }
+  },
+  "t0013.a1.F002": {
+   "0": {
+    "id": "t0013.a1.F002",
+    "bug": null,
+    "reason": "Annotation cross-layer DELETE is not in the target list."
+   },
+   "1": {
+    "id": "t0013.a1.F002",
+    "bug": null,
+    "reason": "Annotation DELETE across layers is not a listed target bug."
+   }
+  },
+  "t0013.a1.F003": {
+   "0": {
+    "id": "t0013.a1.F003",
+    "bug": null,
+    "reason": "Annotation cross-layer GET is not in the target list."
+   },
+   "1": {
+    "id": "t0013.a1.F003",
+    "bug": null,
+    "reason": "Annotation GET across layers is not a listed target bug."
+   }
+  },
+  "t0013.a1.F004": {
+   "0": {
+    "id": "t0013.a1.F004",
+    "bug": null,
+    "reason": "Annotation cross-layer bulk DELETE is not in the target list."
+   },
+   "1": {
+    "id": "t0013.a1.F004",
+    "bug": null,
+    "reason": "Annotation bulk delete across layers is not a listed target bug."
+   }
+  },
+  "t0014.a1.F001": {
+   "0": {
+    "id": "t0014.a1.F001",
+    "bug": null,
+    "reason": "Annotation PUT with end before start is not in the target list."
+   },
+   "1": {
+    "id": "t0014.a1.F001",
+    "bug": null,
+    "reason": "Annotation PUT with end before start is not a listed target bug."
+   }
+  },
+  "t0016.a1.F001": {
+   "0": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "The finding reports the PUT clearing roles and tables on a partial update (it also notes the 201), but no target bug covers that clearing behavior, and the 201 is only a side observation, not the finding's main claim."
+   },
+   "1": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "The finding reports that a partial PUT clears roles and tables, which differs from B01 (the 201 vs 200 status code); the 201 appears only incidentally in the observation and is not the reported defect."
+   }
+  },
+  "t0017.a1.F001": {
+   "0": {
+    "id": "t0017.a1.F001",
+    "bug": null,
+    "reason": "The finding is about a partial PUT clearing tables and roles, which no target bug covers."
+   },
+   "1": {
+    "id": "t0017.a1.F001",
+    "bug": null,
+    "reason": "It reports that PUT clears tables and roles, which is not the 201-vs-200 status issue and matches no target bug."
+   }
+  },
+  "t0018.a1.F001": {
+   "0": {
+    "id": "t0018.a1.F001",
+    "bug": null,
+    "reason": "The finding is about a PUT clearing roles and tables, which no target bug covers."
+   },
+   "1": {
+    "id": "t0018.a1.F001",
+    "bug": null,
+    "reason": "It reports that PUT clears roles and tables, not the status code, so it matches no target bug."
+   }
+  },
+  "t0018.a1.F002": {
+   "0": {
+    "id": "t0018.a1.F002",
+    "bug": "B01",
+    "reason": "It reports PUT on a row level security rule returning 201 instead of 200, which matches B01 exactly."
+   },
+   "1": {
+    "id": "t0018.a1.F002",
+    "bug": "B01",
+    "reason": "PUT on an RLS rule returns 201 instead of 200, which is exactly B01."
+   }
+  },
+  "t0019.a1.F001": {
+   "0": {
+    "id": "t0019.a1.F001",
+    "bug": null,
+    "reason": "The finding is about a partial PUT clearing tables and roles, which no target bug covers."
+   },
+   "1": {
+    "id": "t0019.a1.F001",
+    "bug": null,
+    "reason": "It reports that PUT clears tables and roles, which matches no target bug."
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "summary": {
+  "run": "m2-vampi-scanner",
+  "findings": 1,
+  "upstream_checked": false,
+  "fixed_on_safe": 0,
+  "vulns_found": [],
+  "vulns_total": 9,
+  "findings_on_vuln": 0
+ },
+ "rows": [
+  {
+   "id": "t0003.a1.F001",
+   "op": "GET /me",
+   "upstream": null,
+   "vuln": null
+  }
+ ]
+}

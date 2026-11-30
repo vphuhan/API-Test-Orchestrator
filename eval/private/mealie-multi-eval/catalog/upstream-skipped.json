@@ -1,0 +1,20 @@
+{
+ "fb05f2da": "trùng lỗi cài sẵn (scale khi gộp nguyên liệu trùng)",
+ "3e306638": "trùng lỗi cài sẵn (scheme URL của recipe action)",
+ "f2873227": "trùng lỗi cài sẵn (phạm vi sửa, xóa hàng loạt mục mua sắm)",
+ "eddb0c30": "trùng lỗi cài sẵn (Content-Disposition), ngoài 6 area",
+ "6cbc308d": "trùng lỗi cài sẵn (thêm công thức household khác vào list)",
+ "7b325082": "trùng lỗi cài sẵn (đếm phân trang)",
+ "d02023e1": "trùng lỗi cài sẵn (công thức mồ côi, random meal plan)",
+ "72c62e8c": "trùng lỗi cài sẵn (công khai khi nhập zip), ngoài 6 area",
+ "6f03010f/download": "trùng lỗi cài sẵn (đường dẫn tải bản xuất)",
+ "cf0c0f4f": "trùng gốc card pool (PUT đổi household/người dùng ở recipe action, meal plan, list, notifier)",
+ "64d8786d/permission": "trùng gốc card pool (bulk delete bỏ qua khóa sửa)",
+ "14cfa574/permission": "trùng gốc card pool (bulk tag, settings, categorize bỏ qua khóa sửa)",
+ "f4b4f87e/tools+PUT": "trùng gốc card pool (basic member ghi tool, sửa recipe action)",
+ "7c524255/not_found": "trùng gốc card pool (test notifier đã xóa trả 500)",
+ "6911655c": "chỉ thêm cấu hình, mặc định không đổi hành vi",
+ "fb221afa": "gộp vào ứng viên 4ab0d730 (cùng endpoint trigger)",
+ "e52a887e": "không quan sát được qua REST (sự kiện nội bộ)",
+ "be7ad5f2, 2f46ac25": "hiệu năng, không đổi hành vi"
+}

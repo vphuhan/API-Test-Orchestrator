@@ -1,0 +1,93 @@
+{
+ "summary": {
+  "run": "w1-l2h",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.035,
+  "findings": 3,
+  "judged": 3,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 0,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "t0004.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT/DELETE on a deleted comment returning 500 is not among the target bugs (B13 only covers reading a nonexistent label, not comments).",
+    "PUT/DELETE on a deleted comment returning 500 is not among the target bugs (B13 concerns reading a nonexistent label, not comments)."
+   ]
+  },
+  {
+   "id": "t0004.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "500 on a non-owner PUT/DELETE of a comment does not match any target bug.",
+    "Non-owner PUT/DELETE on another user's comment returning 500 matches no target bug."
+   ]
+  },
+  {
+   "id": "t0004.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "500 on GET recipe comments for a basic member does not match any listed target bug.",
+    "500 on GET recipe comments for a basic member matches no target bug."
+   ]
+  }
+ ],
+ "votes": {
+  "t0004.a1.F001": {
+   "0": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "PUT/DELETE on a deleted comment returning 500 is not among the target bugs (B13 only covers reading a nonexistent label, not comments)."
+   },
+   "1": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "PUT/DELETE on a deleted comment returning 500 is not among the target bugs (B13 concerns reading a nonexistent label, not comments)."
+   }
+  },
+  "t0004.a1.F002": {
+   "0": {
+    "id": "t0004.a1.F002",
+    "bug": null,
+    "reason": "500 on a non-owner PUT/DELETE of a comment does not match any target bug."
+   },
+   "1": {
+    "id": "t0004.a1.F002",
+    "bug": null,
+    "reason": "Non-owner PUT/DELETE on another user's comment returning 500 matches no target bug."
+   }
+  },
+  "t0004.a1.F003": {
+   "0": {
+    "id": "t0004.a1.F003",
+    "bug": null,
+    "reason": "500 on GET recipe comments for a basic member does not match any listed target bug."
+   },
+   "1": {
+    "id": "t0004.a1.F003",
+    "bug": null,
+    "reason": "500 on GET recipe comments for a basic member matches no target bug."
+   }
+  }
+ }
+}

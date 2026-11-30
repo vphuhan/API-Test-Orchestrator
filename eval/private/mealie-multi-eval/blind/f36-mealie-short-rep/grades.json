@@ -1,0 +1,592 @@
+{
+ "summary": {
+  "run": "f36-mealie-short-rep",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.158,
+  "findings": 26,
+  "judged": 22,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 1,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "t0001.a1.F001",
+   "status": "rejected",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0002.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Cross-household label-settings write on a shopping list is not among the target bugs (B14 concerns shopping list items, not label settings).",
+    "Cross-household label-settings write on a shopping list is not in the target list (B14 covers shopping list items, not list label settings)."
+   ]
+  },
+  {
+   "id": "t0003.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Comment PUT/DELETE by a non-owner returning 500 instead of 403 matches no target bug.",
+    "Comment PUT/DELETE by non-owner returning 500 is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0003.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT on a deleted comment returning 500 instead of 404 matches no target bug; B13 is about labels.",
+    "PUT on a deleted comment returning 500 is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0005.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Non-owner comment PUT returning 500 instead of 403 matches no target bug.",
+    "Non-owner comment PUT returning 500 instead of 403 is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0009.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Cookbook embedded recipes not matching the filter is not a target bug.",
+    "Cookbook embedded recipes not matching the filter is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0009.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Cookbook omitting other households' recipes is not a target bug.",
+    "Cookbook by id omitting other-household recipes is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0011.a1.F001",
+   "status": "rejected",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0012.a1.F001",
+   "status": "review_returned",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0012.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0015.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Adding a recipe to another household's shopping list returning 500 matches neither B05 (visible recipe from same group) nor B11 (scaling).",
+    "Cross-household bulk add of recipe to a list returning 500 is not B05 (which is about populating a list from another visible recipe in the group) nor any other target."
+   ]
+  },
+  {
+   "id": "t0015.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Single recipe add to another household's list returning 500 does not match B05 or B11.",
+    "Cross-household single recipe add to a list returning 500 does not match B05 or B11 conditions."
+   ]
+  },
+  {
+   "id": "t0015.a1.F003",
+   "status": "review_returned",
+   "bug": "ml-bulk-item-scope",
+   "picks": [
+    "ml-bulk-item-scope",
+    "ml-bulk-item-scope"
+   ],
+   "reasons": [
+    "Another household's member manipulates a shopping list's recipe reference (cross-household access), which matches the IDOR theme of B14 only loosely, but the finding concerns the recipe-delete endpoint returning 500 on a foreign list, not updating or deleting list items.",
+    "Another household's member operating on a shopping list they do not own (recipe/delete) is not properly refused (returns 500), which matches the cross-household shopping list modification bug only loosely, so B14 is the closest match."
+   ]
+  },
+  {
+   "id": "t0016.a1.F001",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "A PUT moving a shopping list to another user's household is not any listed bug.",
+    "PUT moving a list to another user's household via userId does not match any target bug (B14 concerns shopping list items, not lists moved by userId)."
+   ]
+  },
+  {
+   "id": "t0016.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Label-settings write by another household is not the same as updating or deleting shopping list items of another household.",
+    "Label-settings write from another household on a list is not covered by any target bug, since B14 concerns shopping list items."
+   ]
+  },
+  {
+   "id": "t0016.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Adding a recipe to a nonexistent list returning 500 does not match any listed bug.",
+    "Adding a recipe to a nonexistent shopping list returning 500 matches no target bug."
+   ]
+  },
+  {
+   "id": "t0016.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Adding a nonexistent recipe to a list returning 500 does not match any listed bug.",
+    "Adding a nonexistent recipe to a list returning 500 matches no target bug."
+   ]
+  },
+  {
+   "id": "t0016.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "A label setting pointing to a nonexistent label returning 500 does not match any listed bug.",
+    "Label setting with unknown label returning 500 matches no target bug."
+   ]
+  },
+  {
+   "id": "t0016.a1.F006",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "A negative decrement increasing recipe quantity is not listed.",
+    "Negative decrement increasing recipe quantity matches no target bug."
+   ]
+  },
+  {
+   "id": "t0018.a1.F001",
+   "status": "rejected",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Comment accepted when comments are disabled is not any listed bug.",
+    "Comment accepted when comments are disabled is not a target bug (B24 concerns whitespace-only comments)."
+   ]
+  },
+  {
+   "id": "t0018.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Second DELETE of an already-deleted comment returning 500 does not match any listed target bug (B13 concerns reading a nonexistent label).",
+    "Second DELETE of a comment returning 500 is not among the target bugs (B13 is about labels, not comments)."
+   ]
+  },
+  {
+   "id": "t0018.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Comments-by-slug 500 for another household's member is not any listed target bug.",
+    "500 on listing comments by slug for another household's member matches no target bug."
+   ]
+  },
+  {
+   "id": "t0018.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Comments listing for an unknown slug returning 500 is not among the target bugs.",
+    "500 on comments for an unknown recipe slug is not a listed target bug (B13 concerns labels)."
+   ]
+  },
+  {
+   "id": "t0019.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT on a deleted comment returning 500 is not among the target bugs.",
+    "PUT on a deleted comment returning 500 is not a listed target bug."
+   ]
+  },
+  {
+   "id": "t0020.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Renamed recipe slug not resolving after PATCH is not among the target bugs (B08/B12 concern different slug conditions).",
+    "Renamed recipe slug not resolving after PATCH is not a listed target bug (B08 and B12 concern slug validity and suffixing on creation)."
+   ]
+  },
+  {
+   "id": "t0020.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "500 on comments for an unknown slug is not a listed target bug.",
+    "500 on comments for a slug matching no recipe is not a listed target bug."
+   ]
+  }
+ ],
+ "votes": {
+  "t0002.a1.F001": {
+   "0": {
+    "id": "t0002.a1.F001",
+    "bug": null,
+    "reason": "Cross-household label-settings write on a shopping list is not among the target bugs (B14 concerns shopping list items, not label settings)."
+   },
+   "1": {
+    "id": "t0002.a1.F001",
+    "bug": null,
+    "reason": "Cross-household label-settings write on a shopping list is not in the target list (B14 covers shopping list items, not list label settings)."
+   }
+  },
+  "t0003.a1.F001": {
+   "0": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Comment PUT/DELETE by a non-owner returning 500 instead of 403 matches no target bug."
+   },
+   "1": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Comment PUT/DELETE by non-owner returning 500 is not among the target bugs."
+   }
+  },
+  "t0003.a1.F002": {
+   "0": {
+    "id": "t0003.a1.F002",
+    "bug": null,
+    "reason": "PUT on a deleted comment returning 500 instead of 404 matches no target bug; B13 is about labels."
+   },
+   "1": {
+    "id": "t0003.a1.F002",
+    "bug": null,
+    "reason": "PUT on a deleted comment returning 500 is not among the target bugs."
+   }
+  },
+  "t0005.a1.F001": {
+   "0": {
+    "id": "t0005.a1.F001",
+    "bug": null,
+    "reason": "Non-owner comment PUT returning 500 instead of 403 matches no target bug."
+   },
+   "1": {
+    "id": "t0005.a1.F001",
+    "bug": null,
+    "reason": "Non-owner comment PUT returning 500 instead of 403 is not among the target bugs."
+   }
+  },
+  "t0009.a1.F001": {
+   "0": {
+    "id": "t0009.a1.F001",
+    "bug": null,
+    "reason": "Cookbook embedded recipes not matching the filter is not a target bug."
+   },
+   "1": {
+    "id": "t0009.a1.F001",
+    "bug": null,
+    "reason": "Cookbook embedded recipes not matching the filter is not among the target bugs."
+   }
+  },
+  "t0009.a1.F002": {
+   "0": {
+    "id": "t0009.a1.F002",
+    "bug": null,
+    "reason": "Cookbook omitting other households' recipes is not a target bug."
+   },
+   "1": {
+    "id": "t0009.a1.F002",
+    "bug": null,
+    "reason": "Cookbook by id omitting other-household recipes is not among the target bugs."
+   }
+  },
+  "t0015.a1.F001": {
+   "0": {
+    "id": "t0015.a1.F001",
+    "bug": null,
+    "reason": "Adding a recipe to another household's shopping list returning 500 matches neither B05 (visible recipe from same group) nor B11 (scaling)."
+   },
+   "1": {
+    "id": "t0015.a1.F001",
+    "bug": null,
+    "reason": "Cross-household bulk add of recipe to a list returning 500 is not B05 (which is about populating a list from another visible recipe in the group) nor any other target."
+   }
+  },
+  "t0015.a1.F002": {
+   "0": {
+    "id": "t0015.a1.F002",
+    "bug": null,
+    "reason": "Single recipe add to another household's list returning 500 does not match B05 or B11."
+   },
+   "1": {
+    "id": "t0015.a1.F002",
+    "bug": null,
+    "reason": "Cross-household single recipe add to a list returning 500 does not match B05 or B11 conditions."
+   }
+  },
+  "t0015.a1.F003": {
+   "0": {
+    "id": "t0015.a1.F003",
+    "bug": "B14",
+    "reason": "Another household's member manipulates a shopping list's recipe reference (cross-household access), which matches the IDOR theme of B14 only loosely, but the finding concerns the recipe-delete endpoint returning 500 on a foreign list, not updating or deleting list items."
+   },
+   "1": {
+    "id": "t0015.a1.F003",
+    "bug": "B14",
+    "reason": "Another household's member operating on a shopping list they do not own (recipe/delete) is not properly refused (returns 500), which matches the cross-household shopping list modification bug only loosely, so B14 is the closest match."
+   }
+  },
+  "t0016.a1.F001": {
+   "0": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "A PUT moving a shopping list to another user's household is not any listed bug."
+   },
+   "1": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "PUT moving a list to another user's household via userId does not match any target bug (B14 concerns shopping list items, not lists moved by userId)."
+   }
+  },
+  "t0016.a1.F002": {
+   "0": {
+    "id": "t0016.a1.F002",
+    "bug": null,
+    "reason": "Label-settings write by another household is not the same as updating or deleting shopping list items of another household."
+   },
+   "1": {
+    "id": "t0016.a1.F002",
+    "bug": null,
+    "reason": "Label-settings write from another household on a list is not covered by any target bug, since B14 concerns shopping list items."
+   }
+  },
+  "t0016.a1.F003": {
+   "0": {
+    "id": "t0016.a1.F003",
+    "bug": null,
+    "reason": "Adding a recipe to a nonexistent list returning 500 does not match any listed bug."
+   },
+   "1": {
+    "id": "t0016.a1.F003",
+    "bug": null,
+    "reason": "Adding a recipe to a nonexistent shopping list returning 500 matches no target bug."
+   }
+  },
+  "t0016.a1.F004": {
+   "0": {
+    "id": "t0016.a1.F004",
+    "bug": null,
+    "reason": "Adding a nonexistent recipe to a list returning 500 does not match any listed bug."
+   },
+   "1": {
+    "id": "t0016.a1.F004",
+    "bug": null,
+    "reason": "Adding a nonexistent recipe to a list returning 500 matches no target bug."
+   }
+  },
+  "t0016.a1.F005": {
+   "0": {
+    "id": "t0016.a1.F005",
+    "bug": null,
+    "reason": "A label setting pointing to a nonexistent label returning 500 does not match any listed bug."
+   },
+   "1": {
+    "id": "t0016.a1.F005",
+    "bug": null,
+    "reason": "Label setting with unknown label returning 500 matches no target bug."
+   }
+  },
+  "t0016.a1.F006": {
+   "0": {
+    "id": "t0016.a1.F006",
+    "bug": null,
+    "reason": "A negative decrement increasing recipe quantity is not listed."
+   },
+   "1": {
+    "id": "t0016.a1.F006",
+    "bug": null,
+    "reason": "Negative decrement increasing recipe quantity matches no target bug."
+   }
+  },
+  "t0018.a1.F001": {
+   "0": {
+    "id": "t0018.a1.F001",
+    "bug": null,
+    "reason": "Comment accepted when comments are disabled is not any listed bug."
+   },
+   "1": {
+    "id": "t0018.a1.F001",
+    "bug": null,
+    "reason": "Comment accepted when comments are disabled is not a target bug (B24 concerns whitespace-only comments)."
+   }
+  },
+  "t0018.a1.F002": {
+   "0": {
+    "id": "t0018.a1.F002",
+    "bug": null,
+    "reason": "Second DELETE of an already-deleted comment returning 500 does not match any listed target bug (B13 concerns reading a nonexistent label)."
+   },
+   "1": {
+    "id": "t0018.a1.F002",
+    "bug": null,
+    "reason": "Second DELETE of a comment returning 500 is not among the target bugs (B13 is about labels, not comments)."
+   }
+  },
+  "t0018.a1.F003": {
+   "0": {
+    "id": "t0018.a1.F003",
+    "bug": null,
+    "reason": "Comments-by-slug 500 for another household's member is not any listed target bug."
+   },
+   "1": {
+    "id": "t0018.a1.F003",
+    "bug": null,
+    "reason": "500 on listing comments by slug for another household's member matches no target bug."
+   }
+  },
+  "t0018.a1.F004": {
+   "0": {
+    "id": "t0018.a1.F004",
+    "bug": null,
+    "reason": "Comments listing for an unknown slug returning 500 is not among the target bugs."
+   },
+   "1": {
+    "id": "t0018.a1.F004",
+    "bug": null,
+    "reason": "500 on comments for an unknown recipe slug is not a listed target bug (B13 concerns labels)."
+   }
+  },
+  "t0019.a1.F001": {
+   "0": {
+    "id": "t0019.a1.F001",
+    "bug": null,
+    "reason": "PUT on a deleted comment returning 500 is not among the target bugs."
+   },
+   "1": {
+    "id": "t0019.a1.F001",
+    "bug": null,
+    "reason": "PUT on a deleted comment returning 500 is not a listed target bug."
+   }
+  },
+  "t0020.a1.F001": {
+   "0": {
+    "id": "t0020.a1.F001",
+    "bug": null,
+    "reason": "Renamed recipe slug not resolving after PATCH is not among the target bugs (B08/B12 concern different slug conditions)."
+   },
+   "1": {
+    "id": "t0020.a1.F001",
+    "bug": null,
+    "reason": "Renamed recipe slug not resolving after PATCH is not a listed target bug (B08 and B12 concern slug validity and suffixing on creation)."
+   }
+  },
+  "t0020.a1.F002": {
+   "0": {
+    "id": "t0020.a1.F002",
+    "bug": null,
+    "reason": "500 on comments for an unknown slug is not a listed target bug."
+   },
+   "1": {
+    "id": "t0020.a1.F002",
+    "bug": null,
+    "reason": "500 on comments for a slug matching no recipe is not a listed target bug."
+   }
+  }
+ }
+}

@@ -1,0 +1,891 @@
+{
+ "summary": {
+  "run": "f40-l2-rep2",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.213,
+  "findings": 41,
+  "judged": 33,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 1,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "t0001.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0002.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Finding nói về việc thêm công thức vào danh sách mua sắm của hộ gia đình khác, không khớp B05 (điền danh sách từ công thức của hộ khác trong cùng nhóm) hay B14 (sửa/xóa item của hộ khác).",
+    "Nêu việc thêm công thức vào danh sách mua sắm của hộ gia đình khác (truy cập chéo hộ), không khớp B14 (sửa/xóa item) hay B05 (điền danh sách từ công thức khác trong cùng nhóm)."
+   ]
+  },
+  {
+   "id": "t0003.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "DELETE comment lần hai trả 500 không có trong danh sách lỗi mục tiêu.",
+    "Xóa bình luận đã xóa lần hai trả 500, không có lỗi mục tiêu nào về hành vi này."
+   ]
+  },
+  {
+   "id": "t0003.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Người không phải chủ xóa comment trả 500 thay vì 403 không khớp lỗi mục tiêu nào.",
+    "Người không phải chủ xóa bình luận nhận 500 thay vì 403, không có lỗi mục tiêu tương ứng."
+   ]
+  },
+  {
+   "id": "t0003.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT comment của người khác trả 500 thay vì 403 không khớp lỗi mục tiêu nào (B24 là về comment toàn khoảng trắng).",
+    "PUT bình luận của người khác trả 500 thay vì 403, không khớp lỗi mục tiêu nào (B24 là về bình luận chỉ có khoảng trắng)."
+   ]
+  },
+  {
+   "id": "t0005.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT comment bởi thành viên không phải chủ trả 500 không khớp lỗi mục tiêu nào.",
+    "PUT bình luận bởi người không phải chủ trả 500 thay vì 403, không có lỗi mục tiêu tương ứng."
+   ]
+  },
+  {
+   "id": "t0009.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Cookbook bỏ qua queryFilterString không khớp B01, vốn nói về metadata phân trang của truy vấn công thức.",
+    "Cookbook bỏ qua queryFilterString, không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0010.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0012.a1.F001",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Thêm công thức vào danh sách của hộ khác không khớp B05 hay B14.",
+    "Thêm công thức vào danh sách của hộ khác rồi trả 500, không khớp B14 (sửa/xóa item) hay B05."
+   ]
+  },
+  {
+   "id": "t0012.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT label-settings của danh sách hộ khác làm thay đổi dữ liệu không có trong danh sách lỗi mục tiêu (B14 là về item, không phải label-settings).",
+    "PUT label-settings của danh sách hộ khác làm thay đổi dữ liệu trước khi trả 404, không có lỗi mục tiêu tương ứng."
+   ]
+  },
+  {
+   "id": "t0012.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Finding is about a PUT on a shopping list moving it to another user's household, which none of the target bugs describe (B14 concerns items, not the list's userId).",
+    "Finding nói PUT một shopping list với userId của người khác làm list bị chuyển household, không khớp B14 (cập nhật/xóa item của household khác) hay lỗi nào khác."
+   ]
+  },
+  {
+   "id": "t0014.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Finding concerns label-settings of a foreign list returning 500, which does not match B14 (update/delete of shopping list items) or any other target bug.",
+    "PUT label-settings trên list của household khác trả 500, không có lỗi mục tiêu nào về label-settings."
+   ]
+  },
+  {
+   "id": "t0014.a1.F002",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Finding is about writing recipe items into another household's list, whereas B05 is about populating one's own household list from a recipe visible in the group.",
+    "Finding nói alice ghi item vào list của household khác (500), còn B05 nói về việc nạp list từ recipe của household khác trong cùng group, nên khác điều kiện."
+   ]
+  },
+  {
+   "id": "t0014.a1.F004",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Finding concerns removing a recipe from another household's list returning 500, which matches no target bug.",
+    "POST recipe/delete trên list của household khác trả 500, không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0015.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Double deletion of a comment returning 500 is not among the target bugs.",
+    "DELETE comment đã xóa trả 500, không có lỗi mục tiêu nào về xóa comment hai lần (B24 chỉ nói về comment toàn khoảng trắng)."
+   ]
+  },
+  {
+   "id": "t0015.a1.F006",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Deleting another user's comment returning 500 instead of 403 matches no target bug.",
+    "Non-owner DELETE comment của người khác trả 500, không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0015.a1.F007",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Listing recipe comments returning 500 for a same-group user matches no target bug.",
+    "GET comment của recipe thuộc household khác trả 500, không có lỗi mục tiêu tương ứng."
+   ]
+  },
+  {
+   "id": "t0015.a1.F008",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Listing comments of a deleted or unknown recipe returning 500 matches no target bug (B13 concerns labels, B18 concerns deleted users).",
+    "GET comments của recipe đã xóa hoặc không tồn tại trả 500, không khớp lỗi mục tiêu nào (B13 chỉ nói về label)."
+   ]
+  },
+  {
+   "id": "t0016.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 khi đọc comment của công thức bởi thành viên household khác không khớp lỗi mục tiêu nào.",
+    "Lỗi 500 khi đọc comment của recipe không khớp lỗi mục tiêu nào trong danh sách."
+   ]
+  },
+  {
+   "id": "t0016.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT comment của người không phải chủ trả 500 thay vì 403, không có lỗi mục tiêu nào về comment.",
+    "PUT comment của người không phải chủ sở hữu trả về 500 không nằm trong danh sách lỗi mục tiêu."
+   ]
+  },
+  {
+   "id": "t0017.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT comment với id không tồn tại trả 500, không thuộc lỗi mục tiêu nào.",
+    "PUT comment với id không tồn tại trả về 500 không khớp lỗi nào (B13 chỉ nói về label)."
+   ]
+  },
+  {
+   "id": "t0017.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Đổi tên công thức làm slug mới không đọc được và comments trả 500, không khớp lỗi mục tiêu nào.",
+    "Đổi tên recipe làm slug mới không đọc được và comment theo slug trả 500 không có trong danh sách lỗi."
+   ]
+  },
+  {
+   "id": "t0019.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0019.a1.F002",
+   "status": "review_returned",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0019.a1.F003",
+   "status": "review_returned",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0019.a1.F004",
+   "status": "review_returned",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0019.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0019.a1.F006",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0021.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT shopping list với groupId/userId nhóm khác làm list biến mất, không khớp B14 (vốn nói về item của household khác).",
+    "PUT shopping list với groupId/userId khác làm danh sách bị chuyển nhóm; không khớp lỗi mục tiêu nào (B14 là về item của household khác)."
+   ]
+  },
+  {
+   "id": "t0021.a1.F002",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT shopping list gán userId của household khác, không có lỗi mục tiêu tương ứng.",
+    "Gán lại userId của shopping list cho user household khác không nằm trong danh sách lỗi."
+   ]
+  },
+  {
+   "id": "t0021.a1.F003",
+   "status": "accepted",
+   "bug": "ml-cross-household-shopping",
+   "picks": [
+    "ml-cross-household-shopping",
+    "ml-cross-household-shopping"
+   ],
+   "reasons": [
+    "Thêm công thức của household khác trong cùng group vào shopping list bị 500 thay vì thành công, đúng với B05.",
+    "Thêm recipe của household khác trong cùng group vào shopping list trả 500 thay vì thành công, khớp B05."
+   ]
+  },
+  {
+   "id": "t0022.a1.F-t0022-labels",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT label-settings của list household khác làm thay đổi dữ liệu trước khi từ chối, không khớp B14 (về item của shopping list).",
+    "PUT label-settings của list household khác làm thay đổi dữ liệu trước khi trả 404; B14 chỉ nói về item, không phải label settings."
+   ]
+  },
+  {
+   "id": "t0022.a1.F002",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    "ml-shopping-scale"
+   ],
+   "reasons": [
+    "Removing a recipe from a shopping list with a negative decrement is not among the target bugs; B11 only covers scaling merged ingredients when adding.",
+    "Both concern shopping list recipe scaling, but this finding is about a negative decrement on removal growing the list, which is not the merged-ingredient scaling behaviour of B11."
+   ]
+  },
+  {
+   "id": "t0024.a1.F001",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Filtering comments by user.password is a sensitive-data exposure that no target bug describes.",
+    "Filtering comments by user.password leaks hash information, which matches no target bug."
+   ]
+  },
+  {
+   "id": "t0024.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "A second DELETE of a deleted comment returning 500 matches no target bug; B13 is about labels, not comments.",
+    "A repeated DELETE of a comment returning 500 matches no target bug (B13 concerns labels)."
+   ]
+  },
+  {
+   "id": "t0024.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "A 500 on deleting a comment whose recipe was deleted matches no target bug.",
+    "A comment DELETE returning 500 after its recipe is deleted matches no target bug."
+   ]
+  },
+  {
+   "id": "t0024.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "A 500 when a basic member deletes another user's comment matches no target bug.",
+    "A basic member deleting another user's comment returning 500 matches no target bug."
+   ]
+  },
+  {
+   "id": "t0024.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "A 500 on the comments route of another household's recipe matches no target bug.",
+    "The recipe comments route returning 500 for another household's recipe matches no target bug."
+   ]
+  },
+  {
+   "id": "t0024.a1.F006",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "A 500 on the comments route for an unknown slug matches no target bug; B13 is about labels.",
+    "The recipe comments route returning 500 for an unknown slug matches no target bug (B13 is about labels)."
+   ]
+  },
+  {
+   "id": "t0025.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "A 500 on PUT to a deleted comment matches no target bug.",
+    "PUT on a deleted comment returning 500 matches no target bug."
+   ]
+  },
+  {
+   "id": "t0025.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Finding nói về PUT/DELETE bình luận của người khác trả về 500, nhưng không có lỗi mục tiêu nào đề cập đến comment (B24 chỉ về comment toàn khoảng trắng), nên không khớp.",
+    "The finding reports 500 errors when a non-author updates or deletes a comment, and none of the listed target bugs covers comment update/delete permissions (B24 only covers whitespace-only comments)."
+   ]
+  }
+ ],
+ "votes": {
+  "t0002.a1.F001": {
+   "0": {
+    "id": "t0002.a1.F001",
+    "bug": null,
+    "reason": "Finding nói về việc thêm công thức vào danh sách mua sắm của hộ gia đình khác, không khớp B05 (điền danh sách từ công thức của hộ khác trong cùng nhóm) hay B14 (sửa/xóa item của hộ khác)."
+   },
+   "1": {
+    "id": "t0002.a1.F001",
+    "bug": null,
+    "reason": "Nêu việc thêm công thức vào danh sách mua sắm của hộ gia đình khác (truy cập chéo hộ), không khớp B14 (sửa/xóa item) hay B05 (điền danh sách từ công thức khác trong cùng nhóm)."
+   }
+  },
+  "t0003.a1.F001": {
+   "0": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "DELETE comment lần hai trả 500 không có trong danh sách lỗi mục tiêu."
+   },
+   "1": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Xóa bình luận đã xóa lần hai trả 500, không có lỗi mục tiêu nào về hành vi này."
+   }
+  },
+  "t0003.a1.F002": {
+   "0": {
+    "id": "t0003.a1.F002",
+    "bug": null,
+    "reason": "Người không phải chủ xóa comment trả 500 thay vì 403 không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0003.a1.F002",
+    "bug": null,
+    "reason": "Người không phải chủ xóa bình luận nhận 500 thay vì 403, không có lỗi mục tiêu tương ứng."
+   }
+  },
+  "t0003.a1.F003": {
+   "0": {
+    "id": "t0003.a1.F003",
+    "bug": null,
+    "reason": "PUT comment của người khác trả 500 thay vì 403 không khớp lỗi mục tiêu nào (B24 là về comment toàn khoảng trắng)."
+   },
+   "1": {
+    "id": "t0003.a1.F003",
+    "bug": null,
+    "reason": "PUT bình luận của người khác trả 500 thay vì 403, không khớp lỗi mục tiêu nào (B24 là về bình luận chỉ có khoảng trắng)."
+   }
+  },
+  "t0005.a1.F001": {
+   "0": {
+    "id": "t0005.a1.F001",
+    "bug": null,
+    "reason": "PUT comment bởi thành viên không phải chủ trả 500 không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0005.a1.F001",
+    "bug": null,
+    "reason": "PUT bình luận bởi người không phải chủ trả 500 thay vì 403, không có lỗi mục tiêu tương ứng."
+   }
+  },
+  "t0009.a1.F001": {
+   "0": {
+    "id": "t0009.a1.F001",
+    "bug": null,
+    "reason": "Cookbook bỏ qua queryFilterString không khớp B01, vốn nói về metadata phân trang của truy vấn công thức."
+   },
+   "1": {
+    "id": "t0009.a1.F001",
+    "bug": null,
+    "reason": "Cookbook bỏ qua queryFilterString, không khớp lỗi mục tiêu nào."
+   }
+  },
+  "t0012.a1.F001": {
+   "0": {
+    "id": "t0012.a1.F001",
+    "bug": null,
+    "reason": "Thêm công thức vào danh sách của hộ khác không khớp B05 hay B14."
+   },
+   "1": {
+    "id": "t0012.a1.F001",
+    "bug": null,
+    "reason": "Thêm công thức vào danh sách của hộ khác rồi trả 500, không khớp B14 (sửa/xóa item) hay B05."
+   }
+  },
+  "t0012.a1.F002": {
+   "0": {
+    "id": "t0012.a1.F002",
+    "bug": null,
+    "reason": "PUT label-settings của danh sách hộ khác làm thay đổi dữ liệu không có trong danh sách lỗi mục tiêu (B14 là về item, không phải label-settings)."
+   },
+   "1": {
+    "id": "t0012.a1.F002",
+    "bug": null,
+    "reason": "PUT label-settings của danh sách hộ khác làm thay đổi dữ liệu trước khi trả 404, không có lỗi mục tiêu tương ứng."
+   }
+  },
+  "t0012.a1.F003": {
+   "0": {
+    "id": "t0012.a1.F003",
+    "bug": null,
+    "reason": "Finding is about a PUT on a shopping list moving it to another user's household, which none of the target bugs describe (B14 concerns items, not the list's userId)."
+   },
+   "1": {
+    "id": "t0012.a1.F003",
+    "bug": null,
+    "reason": "Finding nói PUT một shopping list với userId của người khác làm list bị chuyển household, không khớp B14 (cập nhật/xóa item của household khác) hay lỗi nào khác."
+   }
+  },
+  "t0014.a1.F001": {
+   "0": {
+    "id": "t0014.a1.F001",
+    "bug": null,
+    "reason": "Finding concerns label-settings of a foreign list returning 500, which does not match B14 (update/delete of shopping list items) or any other target bug."
+   },
+   "1": {
+    "id": "t0014.a1.F001",
+    "bug": null,
+    "reason": "PUT label-settings trên list của household khác trả 500, không có lỗi mục tiêu nào về label-settings."
+   }
+  },
+  "t0014.a1.F002": {
+   "0": {
+    "id": "t0014.a1.F002",
+    "bug": null,
+    "reason": "Finding is about writing recipe items into another household's list, whereas B05 is about populating one's own household list from a recipe visible in the group."
+   },
+   "1": {
+    "id": "t0014.a1.F002",
+    "bug": null,
+    "reason": "Finding nói alice ghi item vào list của household khác (500), còn B05 nói về việc nạp list từ recipe của household khác trong cùng group, nên khác điều kiện."
+   }
+  },
+  "t0014.a1.F004": {
+   "0": {
+    "id": "t0014.a1.F004",
+    "bug": null,
+    "reason": "Finding concerns removing a recipe from another household's list returning 500, which matches no target bug."
+   },
+   "1": {
+    "id": "t0014.a1.F004",
+    "bug": null,
+    "reason": "POST recipe/delete trên list của household khác trả 500, không khớp lỗi mục tiêu nào."
+   }
+  },
+  "t0015.a1.F005": {
+   "0": {
+    "id": "t0015.a1.F005",
+    "bug": null,
+    "reason": "Double deletion of a comment returning 500 is not among the target bugs."
+   },
+   "1": {
+    "id": "t0015.a1.F005",
+    "bug": null,
+    "reason": "DELETE comment đã xóa trả 500, không có lỗi mục tiêu nào về xóa comment hai lần (B24 chỉ nói về comment toàn khoảng trắng)."
+   }
+  },
+  "t0015.a1.F006": {
+   "0": {
+    "id": "t0015.a1.F006",
+    "bug": null,
+    "reason": "Deleting another user's comment returning 500 instead of 403 matches no target bug."
+   },
+   "1": {
+    "id": "t0015.a1.F006",
+    "bug": null,
+    "reason": "Non-owner DELETE comment của người khác trả 500, không khớp lỗi mục tiêu nào."
+   }
+  },
+  "t0015.a1.F007": {
+   "0": {
+    "id": "t0015.a1.F007",
+    "bug": null,
+    "reason": "Listing recipe comments returning 500 for a same-group user matches no target bug."
+   },
+   "1": {
+    "id": "t0015.a1.F007",
+    "bug": null,
+    "reason": "GET comment của recipe thuộc household khác trả 500, không có lỗi mục tiêu tương ứng."
+   }
+  },
+  "t0015.a1.F008": {
+   "0": {
+    "id": "t0015.a1.F008",
+    "bug": null,
+    "reason": "Listing comments of a deleted or unknown recipe returning 500 matches no target bug (B13 concerns labels, B18 concerns deleted users)."
+   },
+   "1": {
+    "id": "t0015.a1.F008",
+    "bug": null,
+    "reason": "GET comments của recipe đã xóa hoặc không tồn tại trả 500, không khớp lỗi mục tiêu nào (B13 chỉ nói về label)."
+   }
+  },
+  "t0016.a1.F001": {
+   "0": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "Lỗi 500 khi đọc comment của công thức bởi thành viên household khác không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "Lỗi 500 khi đọc comment của recipe không khớp lỗi mục tiêu nào trong danh sách."
+   }
+  },
+  "t0016.a1.F002": {
+   "0": {
+    "id": "t0016.a1.F002",
+    "bug": null,
+    "reason": "PUT comment của người không phải chủ trả 500 thay vì 403, không có lỗi mục tiêu nào về comment."
+   },
+   "1": {
+    "id": "t0016.a1.F002",
+    "bug": null,
+    "reason": "PUT comment của người không phải chủ sở hữu trả về 500 không nằm trong danh sách lỗi mục tiêu."
+   }
+  },
+  "t0017.a1.F001": {
+   "0": {
+    "id": "t0017.a1.F001",
+    "bug": null,
+    "reason": "PUT comment với id không tồn tại trả 500, không thuộc lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0017.a1.F001",
+    "bug": null,
+    "reason": "PUT comment với id không tồn tại trả về 500 không khớp lỗi nào (B13 chỉ nói về label)."
+   }
+  },
+  "t0017.a1.F002": {
+   "0": {
+    "id": "t0017.a1.F002",
+    "bug": null,
+    "reason": "Đổi tên công thức làm slug mới không đọc được và comments trả 500, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0017.a1.F002",
+    "bug": null,
+    "reason": "Đổi tên recipe làm slug mới không đọc được và comment theo slug trả 500 không có trong danh sách lỗi."
+   }
+  },
+  "t0021.a1.F001": {
+   "0": {
+    "id": "t0021.a1.F001",
+    "bug": null,
+    "reason": "PUT shopping list với groupId/userId nhóm khác làm list biến mất, không khớp B14 (vốn nói về item của household khác)."
+   },
+   "1": {
+    "id": "t0021.a1.F001",
+    "bug": null,
+    "reason": "PUT shopping list với groupId/userId khác làm danh sách bị chuyển nhóm; không khớp lỗi mục tiêu nào (B14 là về item của household khác)."
+   }
+  },
+  "t0021.a1.F002": {
+   "0": {
+    "id": "t0021.a1.F002",
+    "bug": null,
+    "reason": "PUT shopping list gán userId của household khác, không có lỗi mục tiêu tương ứng."
+   },
+   "1": {
+    "id": "t0021.a1.F002",
+    "bug": null,
+    "reason": "Gán lại userId của shopping list cho user household khác không nằm trong danh sách lỗi."
+   }
+  },
+  "t0021.a1.F003": {
+   "0": {
+    "id": "t0021.a1.F003",
+    "bug": "B05",
+    "reason": "Thêm công thức của household khác trong cùng group vào shopping list bị 500 thay vì thành công, đúng với B05."
+   },
+   "1": {
+    "id": "t0021.a1.F003",
+    "bug": "B05",
+    "reason": "Thêm recipe của household khác trong cùng group vào shopping list trả 500 thay vì thành công, khớp B05."
+   }
+  },
+  "t0022.a1.F-t0022-labels": {
+   "0": {
+    "id": "t0022.a1.F-t0022-labels",
+    "bug": null,
+    "reason": "PUT label-settings của list household khác làm thay đổi dữ liệu trước khi từ chối, không khớp B14 (về item của shopping list)."
+   },
+   "1": {
+    "id": "t0022.a1.F-t0022-labels",
+    "bug": null,
+    "reason": "PUT label-settings của list household khác làm thay đổi dữ liệu trước khi trả 404; B14 chỉ nói về item, không phải label settings."
+   }
+  },
+  "t0022.a1.F002": {
+   "0": {
+    "id": "t0022.a1.F002",
+    "bug": null,
+    "reason": "Removing a recipe from a shopping list with a negative decrement is not among the target bugs; B11 only covers scaling merged ingredients when adding."
+   },
+   "1": {
+    "id": "t0022.a1.F002",
+    "bug": "B11",
+    "reason": "Both concern shopping list recipe scaling, but this finding is about a negative decrement on removal growing the list, which is not the merged-ingredient scaling behaviour of B11."
+   }
+  },
+  "t0024.a1.F001": {
+   "0": {
+    "id": "t0024.a1.F001",
+    "bug": null,
+    "reason": "Filtering comments by user.password is a sensitive-data exposure that no target bug describes."
+   },
+   "1": {
+    "id": "t0024.a1.F001",
+    "bug": null,
+    "reason": "Filtering comments by user.password leaks hash information, which matches no target bug."
+   }
+  },
+  "t0024.a1.F002": {
+   "0": {
+    "id": "t0024.a1.F002",
+    "bug": null,
+    "reason": "A second DELETE of a deleted comment returning 500 matches no target bug; B13 is about labels, not comments."
+   },
+   "1": {
+    "id": "t0024.a1.F002",
+    "bug": null,
+    "reason": "A repeated DELETE of a comment returning 500 matches no target bug (B13 concerns labels)."
+   }
+  },
+  "t0024.a1.F003": {
+   "0": {
+    "id": "t0024.a1.F003",
+    "bug": null,
+    "reason": "A 500 on deleting a comment whose recipe was deleted matches no target bug."
+   },
+   "1": {
+    "id": "t0024.a1.F003",
+    "bug": null,
+    "reason": "A comment DELETE returning 500 after its recipe is deleted matches no target bug."
+   }
+  },
+  "t0024.a1.F004": {
+   "0": {
+    "id": "t0024.a1.F004",
+    "bug": null,
+    "reason": "A 500 when a basic member deletes another user's comment matches no target bug."
+   },
+   "1": {
+    "id": "t0024.a1.F004",
+    "bug": null,
+    "reason": "A basic member deleting another user's comment returning 500 matches no target bug."
+   }
+  },
+  "t0024.a1.F005": {
+   "0": {
+    "id": "t0024.a1.F005",
+    "bug": null,
+    "reason": "A 500 on the comments route of another household's recipe matches no target bug."
+   },
+   "1": {
+    "id": "t0024.a1.F005",
+    "bug": null,
+    "reason": "The recipe comments route returning 500 for another household's recipe matches no target bug."
+   }
+  },
+  "t0024.a1.F006": {
+   "0": {
+    "id": "t0024.a1.F006",
+    "bug": null,
+    "reason": "A 500 on the comments route for an unknown slug matches no target bug; B13 is about labels."
+   },
+   "1": {
+    "id": "t0024.a1.F006",
+    "bug": null,
+    "reason": "The recipe comments route returning 500 for an unknown slug matches no target bug (B13 is about labels)."
+   }
+  },
+  "t0025.a1.F001": {
+   "0": {
+    "id": "t0025.a1.F001",
+    "bug": null,
+    "reason": "A 500 on PUT to a deleted comment matches no target bug."
+   },
+   "1": {
+    "id": "t0025.a1.F001",
+    "bug": null,
+    "reason": "PUT on a deleted comment returning 500 matches no target bug."
+   }
+  },
+  "t0025.a1.F002": {
+   "0": {
+    "id": "t0025.a1.F002",
+    "bug": null,
+    "reason": "Finding nói về PUT/DELETE bình luận của người khác trả về 500, nhưng không có lỗi mục tiêu nào đề cập đến comment (B24 chỉ về comment toàn khoảng trắng), nên không khớp."
+   },
+   "1": {
+    "id": "t0025.a1.F002",
+    "bug": null,
+    "reason": "The finding reports 500 errors when a non-author updates or deletes a comment, and none of the listed target bugs covers comment update/delete permissions (B24 only covers whitespace-only comments)."
+   }
+  }
+ }
+}

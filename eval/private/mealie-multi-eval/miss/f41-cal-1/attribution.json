@@ -1,5 +1,215 @@
 [
  {
+  "card": "ml-pagination-count",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-brute-parser-empty",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-purpose-parser",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-admin-delete",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-cross-household-shopping",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-tag-patch",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-reference-id",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-empty-slug",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-action-scheme",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "ml-invite-gate",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-shopping-scale",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-duplicate-name",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-label-missing",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-bulk-item-scope",
+  "stage": "found",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-instruction-refs",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-delete-rated-user",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-delete-planner-user",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-orphan-recipe",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K5"
+   ],
+   "rule": "generic",
+   "origins": [
+    "analyst",
+    "skeleton"
+   ],
+   "probe_reached": false
+  }
+ },
+ {
+  "card": "ml-zip-visibility",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-ratings-scope",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-image-cross-household",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-download-path",
+  "stage": "G0",
+  "sub": "G2",
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K5"
+   ]
+  }
+ },
+ {
+  "card": "ml-lastmade-filter",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-blank-comment",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-timeline-timestamp",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-asset-disposition",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-backup-upload",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-import-empty-list",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-import-section",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-import-nutrition",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-import-textnode",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "ml-import-duration",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
   "card": "U-378b7044",
   "stage": "out",
   "sub": null,
@@ -55,8 +265,8 @@
  },
  {
   "card": "U-77a9a774",
-  "stage": "G7",
-  "sub": "noticed_not_reported",
+  "stage": "G0",
+  "sub": "G7",
   "extra": {
    "near_aspects": [
     "K3",
@@ -102,18 +312,6 @@
   "extra": {}
  },
  {
-  "card": "U-5b08e192",
-  "stage": "found",
-  "sub": null,
-  "extra": {}
- },
- {
-  "card": "U-f080e487",
-  "stage": "found",
-  "sub": null,
-  "extra": {}
- },
- {
   "card": "U-78c9bb0a",
   "stage": "found",
   "sub": null,
@@ -129,24 +327,6 @@
   "card": "U-857e69e9",
   "stage": "found",
   "sub": null,
-  "extra": {}
- },
- {
-  "card": "U-95a733f4",
-  "stage": "found",
-  "sub": null,
-  "extra": {}
- },
- {
-  "card": "U-120ef07d",
-  "stage": "found",
-  "sub": null,
-  "extra": {}
- },
- {
-  "card": "U-ea3ba2a5",
-  "stage": "found_alias",
-  "sub": "same_test",
   "extra": {}
  },
  {
@@ -210,24 +390,6 @@
   "extra": {}
  },
  {
-  "card": "U-2d301207",
-  "stage": "out",
-  "sub": null,
-  "extra": {}
- },
- {
-  "card": "U-21a05711",
-  "stage": "out",
-  "sub": null,
-  "extra": {}
- },
- {
-  "card": "U-0c49ca21",
-  "stage": "out",
-  "sub": null,
-  "extra": {}
- },
- {
   "card": "U-f4111c8b",
   "stage": "out",
   "sub": null,
@@ -235,12 +397,6 @@
  },
  {
   "card": "U-06733517",
-  "stage": "out",
-  "sub": null,
-  "extra": {}
- },
- {
-  "card": "U-c28adc87",
   "stage": "out",
   "sub": null,
   "extra": {}
@@ -423,6 +579,286 @@
   "card": "U-ee2b6313",
   "stage": "out",
   "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "U-54d32578",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-01",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K4",
+    "K5",
+    "K6",
+    "K7"
+   ],
+   "rule": "generic",
+   "origins": [
+    "skeleton"
+   ],
+   "probe_reached": false
+  }
+ },
+ {
+  "card": "UP-02",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-03",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-04",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-05",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-06",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-07",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K4",
+    "K5",
+    "K6",
+    "K7"
+   ],
+   "rule": "generic",
+   "origins": [
+    "skeleton"
+   ],
+   "probe_reached": false
+  }
+ },
+ {
+  "card": "UP-08",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "rule": "generic",
+   "origins": [
+    "skeleton"
+   ],
+   "probe_reached": false
+  }
+ },
+ {
+  "card": "UP-09",
+  "stage": "G0",
+  "sub": "G2",
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K7"
+   ]
+  }
+ },
+ {
+  "card": "UP-10",
+  "stage": "G7",
+  "sub": "noticed_not_reported",
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K5",
+    "K6"
+   ],
+   "rule": "generic",
+   "origins": [
+    "skeleton"
+   ],
+   "probe_reached": false,
+   "trigger_tests": [
+    "t0002/t0002-k6-create-with-unknown-recipe",
+    "t0020/t0020-mp-dangling-recipe",
+    "t0020/t0020-mp-entry-slug-after-rename",
+    "t0020/t0020-mp-recipe-delete"
+   ]
+  }
+ },
+ {
+  "card": "UP-11",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ]
+  }
+ },
+ {
+  "card": "UP-12",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "rule": "generic",
+   "origins": [
+    "skeleton"
+   ],
+   "probe_reached": false
+  }
+ },
+ {
+  "card": "UP-13",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "rule": "generic",
+   "origins": [
+    "skeleton"
+   ],
+   "probe_reached": false
+  }
+ },
+ {
+  "card": "UP-14",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K4",
+    "K5",
+    "K6",
+    "K7"
+   ],
+   "rule": "generic",
+   "origins": [
+    "skeleton"
+   ],
+   "probe_reached": false
+  }
+ },
+ {
+  "card": "UP-15",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-16",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K4",
+    "K5"
+   ],
+   "rule": "generic",
+   "origins": [
+    "skeleton"
+   ],
+   "probe_reached": false
+  }
+ },
+ {
+  "card": "UP-17",
+  "stage": "G0",
+  "sub": "found_alias",
+  "extra": {}
+ },
+ {
+  "card": "UP-18",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-19",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-22",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-23",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-24",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K5"
+   ]
+  }
+ },
+ {
+  "card": "UP-28",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ]
+  }
+ },
+ {
+  "card": "UP-26",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-27",
+  "stage": "found_alias",
+  "sub": "same_test",
   "extra": {}
  }
 ]
