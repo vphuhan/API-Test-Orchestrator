@@ -23,6 +23,10 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
             if ex:
                 item["expectation"] = {"id": ex["id"], "quote": ex["quote"], "kind": ex["kind"],
                                        "source": f"{ex['source_path']}:{ex['source_line'] or ''}".rstrip(":")}
+        from ..human import human_answers  # F23
+        answers = human_answers(ledger, uid)
+        if answers:
+            item["human_answer"] = answers
         notes = _previous_notes(ledger, uid)
         if notes:
             item["notes"] = notes
@@ -37,6 +41,7 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
     out = {"task_id": task_id, "attempt": t["attempt"], "role": t["role"], "campaign": t["campaign"],
            "budget": json.loads(t["budget"] or "{}"), "area": {"id": area, "map": area_map},
            "units": units, "knowledge": knowledge or [], "data_zone": data_zone or {},
+           **({"brief": _brief(ledger, t["campaign"])} if _brief(ledger, t["campaign"]) else {}),
            "outputs": ["task-result.json", "findings.jsonl", "tests/"]}
     if files:
         out["_files"] = files
@@ -59,12 +64,18 @@ def _previous_notes(ledger, uid):
     return "; ".join(notes)
 
 
+def _brief(ledger, campaign):
+    from .intake import task_brief  # F22
+    return task_brief(ledger, campaign)
+
+
 def write_task_dir(path, task):
     """Ghi task.json; file kèm (`_files`, ví dụ area map) ghi cạnh nó và không nằm trong task.json."""
     d = Path(path)
     d.mkdir(parents=True, exist_ok=True)
     task = dict(task)
     for name, text in (task.pop("_files", None) or {}).items():
+        (d / name).parent.mkdir(parents=True, exist_ok=True)
         (d / name).write_text(text)
     (d / "task.json").write_text(json.dumps(task, ensure_ascii=False, indent=1))
     return d / "task.json"

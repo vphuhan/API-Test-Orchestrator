@@ -224,6 +224,29 @@ def p_finding_reviewed(c, e):
     return True
 
 
+def p_decision_raised(c, e):
+    p = e["payload"]
+    c.execute("""INSERT INTO decisions(id, kind, level, question, "default", status, resolution, actor, last_seq)
+                 VALUES (?,?,?,?,?,?,?,?,?)""",
+              (p["id"], p.get("kind", "question"), p.get("level", "C"), p["question"], p.get("default"), "open", None,
+               None, e["seq"]))
+    for u in p.get("units") or []:
+        c.execute("INSERT OR IGNORE INTO decision_units(decision, unit) VALUES (?, ?)", (p["id"], u))
+    return True
+
+
+def p_decision_resolved(c, e):
+    p = e["payload"]
+    row = c.execute("SELECT status FROM decisions WHERE id = ?", (p["id"],)).fetchone()
+    if row is None:
+        raise LedgerError(f"decision không tồn tại: {p['id']}")
+    if row["status"] != "open":
+        raise LedgerError(f"decision {p['id']} đã {row['status']}")
+    c.execute("UPDATE decisions SET status = 'resolved', resolution = ?, actor = ?, last_seq = ? WHERE id = ?",
+              (p["resolution"], p.get("by"), e["seq"], p["id"]))
+    return True
+
+
 # kind -> (trường bắt buộc trong payload, cần attempt?, hàm projection)
 KINDS = {
     "campaign.created": (("id", "goal"), False, p_campaign_created),
@@ -250,7 +273,14 @@ KINDS = {
     "finding.returned": (("id", "reason"), False, _finding_status("returned")),
     "finding.reviewed": (("id", "verdict", "reason"), False, p_finding_reviewed),
     "unit.reviewed": (("id", "verdict", "reason"), False, lambda c, e: True),
-    "unit.reopened": (("id", "finding", "reason"), False, lambda c, e: True),  # chỉ ghi; trạng thái đổi bằng unit.status  # F15: rà mẫu passed, chỉ ghi event
+    "unit.reopened": (("id", "finding", "reason"), False, lambda c, e: True),
+    "scan.completed": (("campaign",), False, lambda c, e: True),  # F17: chỉ ghi
+    "decision.raised": (("id", "question"), False, p_decision_raised),  # F23
+    "brief.drafted": (("id", "brief"), False, lambda c, e: True),  # F22 intake: chỉ ghi
+    "finding.retested": (("id", "result"), False, lambda c, e: True),  # F25: chỉ ghi, người quyết đóng finding
+    "brief.approved": (("id",), False, lambda c, e: True),
+    "decision.resolved": (("id", "resolution"), False, p_decision_resolved),
+    "traffic.reviewed": (("campaign",), False, lambda c, e: True),  # F18: chỉ ghi  # chỉ ghi; trạng thái đổi bằng unit.status  # F15: rà mẫu passed, chỉ ghi event
 }
 
 
@@ -333,6 +363,6 @@ class Ledger:
         """Toàn bộ bảng trạng thái, sắp theo khóa: dùng để so trước và sau rebuild."""
         out = {}
         for table in STATE:
-            key = "name" if table == "tests" else "id"
+            key = "name" if table == "tests" else "decision, unit" if table == "decision_units" else "id"
             out[table] = self.query(f"SELECT * FROM {table} ORDER BY {key}")
         return out

@@ -35,7 +35,15 @@ def _area_of(ledger, finding):
 
 def pending(ledger, campaign):
     used = _reviewed_or_queued(ledger, campaign)
-    return [f for f in ledger.query("SELECT * FROM findings WHERE status = 'verified' ORDER BY id") if f["id"] not in used]
+    return [f for f in ledger.query("SELECT * FROM findings WHERE status = 'verified' ORDER BY id")
+            if f["id"] not in used and _origin(f) != "scanner"]  # F17: finding thẳng của Scanner không qua LLM
+
+
+def _origin(f):
+    try:
+        return (json.loads(f["detail"] or "{}") or {}).get("origin")
+    except ValueError:
+        return None
 
 
 def pending_passed(ledger, campaign, sample):

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>qadept</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+    <nav class="sidebar">
+      <div class="brand">qadept</div>
+      <a href="#/" data-nav="campaigns">Campaign</a>
+      <a href="#/queue" data-nav="queue">Câu hỏi chờ người <span class="cnt" id="qcnt"></span></a>
+      <a href="#/briefs" data-nav="briefs">Test brief <span class="cnt" id="bcnt"></span></a>
+      <div class="side-foot muted small">Đọc ledger của workspace; trả lời câu hỏi và duyệt brief ghi vào ledger.</div>
+    </nav>
+    <main id="main" class="page"></main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

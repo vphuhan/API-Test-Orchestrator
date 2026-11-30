@@ -1,0 +1,36 @@
+id: vampi-eval
+project: vampi
+issue: multi
+source: "OWASP-style vulnerable API VAmPI (erev0s/vampi, Docker Hub, kéo 30/11/2026); lỗi công bố trong README của dự án"
+version: "image erev0s/vampi:latest (kéo 30/11/2026); bản vá để đối chứng: cùng image với vulnerable=0 (docker-fixed/, tag vampi-fixed:local)"
+split: eval  # bench bảo mật cho đo skill theo aspect; không tune skill theo case này
+spec: openapi.json
+# Service tự phục vụ /openapi.json gồm cả /createdb (reset DB) và tên hàm Python; path dưới đây không có nên harness
+# dùng spec đã lọc trong agent_input.
+spec_path: /__use_local_spec__
+agent_input: agent_input
+env:
+  compose: env/compose.yml
+  upstream: http://sut:5000
+  init: env/init.sh
+  reset: env/reset.sh
+  health:
+    path: /me
+    headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjIxMTEzNDAzMjUsImlhdCI6MTc5NTk4MDMyNSwic3ViIjoibmFtZTEifQ.AnEVe34vYc23_QS1eZSVpQbZNA-1OSuA4XN4LrNmc94"}
+    expect: 200
+    timeout_s: 60
+proxy_port: 19035  # 19031, 19032 dành cho upstream_check
+
+# Token JWT sống 10 năm (tokentimetolive), khóa ký cố định của ứng dụng; token chỉ chứa tên người dùng nên còn hiệu
+# lực sau mỗi lần reset (/createdb tạo lại đúng ba người dùng).
+accounts:
+  - {name: admin, role: admin, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjIxMTEzNDAzMjUsImlhdCI6MTc5NTk4MDMyNSwic3ViIjoiYWRtaW4ifQ.oT-uxHcDAlR1anF5YCid2UrhGIP6qYOf1s7Jj4ZbDKs"}}
+  - {name: alice, role: user, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjIxMTEzNDAzMjUsImlhdCI6MTc5NTk4MDMyNSwic3ViIjoibmFtZTEifQ.AnEVe34vYc23_QS1eZSVpQbZNA-1OSuA4XN4LrNmc94"}}
+  - {name: bob, role: user, headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjIxMTEzNDAzMjUsImlhdCI6MTc5NTk4MDMyNSwic3ViIjoibmFtZTIifQ.fQQeECxFbENn36WCc7veWBo7xC9JzJoenylafXH4JAI"}}
+
+# upstream_check.py: bản lỗi (control) là erev0s/vampi:latest, bản vá là vampi-fixed:local (vulnerable=0); không có
+# DB cần nâng schema.
+upstream_check:
+  compose: env/compose.yml
+  image_var: VAMPI_IMAGE
+  freeze: false

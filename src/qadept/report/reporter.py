@@ -88,11 +88,17 @@ def campaign_report(led, campaign):
         r = _last_payload(led, "finding.reviewed", f["id"])
         src = d.get("expect_from") or "-"
         info = [("Trạng thái", f"{f['status']}" + (f" · độ tin {f['confidence']}" if f["confidence"] else "")),
-                ("Người báo", f"Tester (task {f['id'].split('.')[0]})"),
+                ("Người báo", "Scanner (Schemathesis), Verifier chạy lại" if d.get("origin") == "scanner"
+                 else f"Tester (task {f['id'].split('.')[0]})"),
                 ("Unit", "; ".join(f"{x['aspect']} {x['subject']}" for x in subj if x)),
                 ("Vị trí code", f"`{d['code']}`" if d.get("code") else "-"),
                 ("Mong đợi", d.get("expected")), ("Thực tế", f["observed"]),
                 ("Nguồn kỳ vọng", f"{src}: {d['quote']}" if d.get("quote") else src)]
+        from ..verify.retest import latest_retest  # F25
+        rt = latest_retest(led, f["id"])
+        if rt:
+            info.append(("Retest", {"fixed": "đã sửa", "still_fails": "còn lỗi"}.get(rt["result"], "không ổn định")
+                         + (f" ({rt['label']})" if rt.get("label") else "")))
         out = [f"### {f['id']}: {f['title']}", "", "| | |", "| --- | --- |"]
         out += [f"| {k} | {cell(x)} |" for k, x in info]
         out.append("")
@@ -165,6 +171,16 @@ def campaign_report(led, campaign):
 
     L += ["## 7. Session", "", "| Session | Role | Task | Chi phí (USD) | Mã thoát |", "| --- | --- | --- | --- | --- |"]
     L += [f"| {s['id']} | {s['role']} | {s['task']} | {s['cost_usd'] or 0:.2f} | {s['exit_code']} |" for s in sessions]
+    from ..human import open_decisions  # F23
+    qs = open_decisions(led)
+    L += ["## 8. Câu hỏi chờ người", "",
+          "Trả lời bằng `qadept decide --config <cfg> <mã> \"<câu trả lời>\"`; unit liên quan về ready cho campaign sau.",
+          ""]
+    for q in qs:
+        L += [f"### {q['id']} ({q['aspect']}, `{q['resource']}`, {len(q['units'])} unit)", "", q["question"], ""]
+    if not qs:
+        L += ["(không có)", ""]
+
     return "\n".join(L) + "\n"
 
 

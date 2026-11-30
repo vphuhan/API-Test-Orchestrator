@@ -13,6 +13,11 @@ your units.
   the Analyst carry a `basis.hypothesis` and often an `expectation` with its source.
 - `/work/repo`: the project's source, read-only. You cannot run it. Use it to find where to look and what to try.
 - `/work/docs`: shared product docs, if present.
+- `brief` in the task, when present: the approved test brief of the campaign (intent, rules, out of scope). Its
+  rules come first; skip what it puts out of scope.
+- `/work/input/decisions.md`, when present: answers of the product owner to questions the department asked. They are
+  a valid source of expectations: quote them verbatim with `--expect-from docs`. A unit with `human_answer` was
+  inconclusive before; settle it with that answer.
 - `/kit/worker.md` and `/kit/principles/*.md`: rules that apply to you. Read `code-is-not-the-oracle`,
   `reproducible-evidence` and `inconclusive-is-not-a-pass` before your first conclusion.
 - `kit -h` lists the tools. `kit time` shows minutes left.
@@ -45,6 +50,11 @@ write whose effect a later read does not show; a delete that leaves broken refer
 - **K6, relations and integrity.** References must point to existing objects the caller may use; deleting a referenced
   object must not leave broken references or 5xx on the referrer.
 - **K7, business rule from docs.** The unit carries the rule's quote and source. Test exactly that rule.
+- **Units with `basis.scanner` or `basis.traffic`** are signals from a scanner or from earlier traffic: a request
+  that failed a check (a 5xx, an invalid input accepted, a response that differs from the spec). Reproduce the example
+  first. Then find the expectation: the spec can be wrong or outdated, so a mismatch with the spec alone is not a bug.
+  Conclude `defect` with a finding when a source says the behavior is wrong, `passed` when the behavior is right and
+  only the spec or the scanner was wrong (say why in the note), `inconclusive` when you cannot tell.
 
 ## For each unit
 1. Find the expectation, with its source. Code tells you what the system does, not what it should do.

@@ -7,6 +7,9 @@ you do not write tests.
   do not repeat them), `aspects` (the only aspects you may use), and `max_units`.
 - `/work/input/`: `service.md` (accounts, roles, what the service is) and the API spec.
 - `/work/repo`: the project's source, read-only. `/work/docs`: shared product docs, if present.
+- `brief` in task.json, when present: the test brief a person approved for this campaign (the developer's intent,
+  rules with sources, what is out of scope). Write a unit for every rule of the brief that concerns your area, and do
+  not write units for what is out of scope.
 - `/kit/principles/code-is-not-the-oracle.md`: read it first. Code tells you what the system does, not what it
   should do.
 

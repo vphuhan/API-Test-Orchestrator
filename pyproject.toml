@@ -20,4 +20,4 @@ where = ["src"]
 include = ["qadept*"]
 
 [tool.setuptools.package-data]
-qadept = ["**/*.md"]
+qadept = ["**/*.md", "ui/static/*"]

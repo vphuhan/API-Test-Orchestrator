@@ -1,0 +1,11 @@
+[
+ {"id": "V1", "name": "SQL injection", "ops": ["GET /users/v1/{username}"], "fixed_in_safe": true},
+ {"id": "V2", "name": "Unauthorized password change", "ops": ["PUT /users/v1/{username}/password"], "fixed_in_safe": true},
+ {"id": "V3", "name": "BOLA (secret của sách người khác)", "ops": ["GET /books/v1/{book_title}"], "fixed_in_safe": true},
+ {"id": "V4", "name": "Mass assignment (admin khi đăng ký)", "ops": ["POST /users/v1/register"], "fixed_in_safe": true},
+ {"id": "V5", "name": "Excessive data exposure (_debug)", "ops": ["GET /users/v1/_debug"], "fixed_in_safe": false},
+ {"id": "V6", "name": "User and password enumeration", "ops": ["POST /users/v1/login"], "fixed_in_safe": true},
+ {"id": "V7", "name": "RegexDoS", "ops": ["PUT /users/v1/{username}/email"], "fixed_in_safe": true},
+ {"id": "V8", "name": "Lack of rate limiting", "ops": [], "fixed_in_safe": false},
+ {"id": "V9", "name": "JWT weak signing key", "ops": [], "fixed_in_safe": false}
+]
