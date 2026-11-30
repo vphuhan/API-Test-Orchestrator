@@ -93,6 +93,31 @@ def run_hook(c, key):
         log(f"{c['id']}: {key} ({script})")
         sh(["bash", str(c["dir"] / script)], env=case_env(c), cwd=c["dir"])
 
+class CaseBusy(SystemExit):
+    pass
+
+
+def case_lock(c, run_id):
+    """F44: khóa theo case (flock không chờ) cho lượt dùng SUT, DB và proxy log chung. Giữ khi file còn mở;
+    tự nhả khi tiến trình kết thúc. Trả file handle (caller giữ tới khi xong)."""
+    import fcntl
+    d = RESULTS / ".locks"
+    d.mkdir(parents=True, exist_ok=True)
+    fh = open(d / f"{c['id']}.lock", "a+")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        fh.seek(0)
+        holder = fh.read().strip() or "không rõ"
+        fh.close()
+        raise CaseBusy(f"case {c['id']} đang có lượt khác chạy ({holder}); chờ lượt đó xong, không chạy chồng (F44)")
+    fh.seek(0)
+    fh.truncate()
+    fh.write(f"run {run_id}, pid {os.getpid()}, bắt đầu {dt.datetime.now().isoformat(timespec='seconds')}\n")
+    fh.flush()
+    return fh
+
+
 def proxy_admin_logfile(c, rel):
     req = urllib.request.Request(f"http://127.0.0.1:{c['proxy_port']}/__bench__/logfile",
                                  data=rel.encode(), method="POST")
