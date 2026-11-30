@@ -234,7 +234,7 @@ def sandbox_from(cfg, mode=None):
                                                                  if not n.endswith("BASE_URL")],
         model=sbc.get("model", "claude-opus-5-5"), effort=sbc.get("effort", "high"), mode=mode or sbc.get("mode", "claude"),
         prompt=render((PROMPTS / "tester.md").read_text(), fl),
-        prompts={r: render((PROMPTS / f"{r}.md").read_text(), fl) for r in ("tester", "reviewer", "analyst", "analyst_followup", "analyst_clarify", "analyst_cross",
+        prompts={r: render((PROMPTS / f"{r}.md").read_text(), fl) for r in ("tester", "reviewer", "analyst", "analyst_followup", "analyst_clarify", "analyst_cross", "manager",
                                                                  "intake")},
         extra_env=sbc.get("extra_env") or {}, name_prefix=_name_prefix(cfg), extra_mounts=source_mounts(cfg))
 
@@ -371,6 +371,7 @@ def cmd_run(cfg, goal, brief=None):
                                       analyst_aspects=allowed_aspects(cfg.get("aspects")), end_hook=end_hook,
                                       analyst_followup=bool(cfg.get("analyst_followup")),
                                       cross_area=bool(cfg.get("cross_area")),
+                                      manager=bool(cfg.get("manager")),
                                       clarify=bool(cfg.get("clarify")),
                                       health=breaker,
                                       soft_usd=b.get("soft_usd"),
