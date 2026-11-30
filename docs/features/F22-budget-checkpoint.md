@@ -26,7 +26,7 @@ Campaign chỉ có trần cứng (`hard_usd`): chạm thì dừng. Người khô
 
 ## 5. Kiểm thử
 - **01/12, L0** (0 token): 2 test mới đạt. **Tiêu chí 1 đạt.**
-- Tiêu chí 2: đo trong lượt F42 L2 (mục ghi sau).
+- **01/12, lượt thật** (`f40-c-followup-2`, relay, `hard_usd` 10): progress report tự dựng ở mốc 25% (`ws/reports/c01-progress-01.md`) và 50% (`c01-progress-02.md`), log in đường dẫn. **Tiêu chí 2 đạt.**
 
 - **01/12, Manager, L0** (0 token): 2 test (task ở mốc 50%, 75% một lần, không ở 25%; ingest bỏ area lạ; area bị `pause` không được giao). L1 với session giả không áp dụng được vì session giả tốn 0 USD nên không chạm mốc; cần L2.
 
