@@ -5,6 +5,7 @@
 - `build_analyst_task`: task.json cho một area.
 - `ingest_analyst`: kiểm output; expectation phải có nguyên văn trong file nó dẫn; ghi expectation, rule unit, area map.
 """
+import hashlib
 import json
 import re
 import shutil
@@ -123,8 +124,10 @@ def _verbatim(roots, source, quote):
     return all(f in text for f in frags), f"{m['root']}/{m['path']}", int(m["line"])
 
 
-def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ingest"):
-    """`roots`: {"repo": thư mục host hoặc {tên: thư mục}, "input": ..., "docs": ...}. `map_dir`: nơi lưu area map bền."""
+def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ingest", followup=False):
+    """`roots`: {"repo": thư mục host hoặc {tên: thư mục}, "input": ..., "docs": ...}. `map_dir`: nơi lưu area map bền.
+
+    `followup` (F40): Analyst vòng hai; không cần và không ghi đè area map, unit có `basis.round = 2`."""
     out = Path(out_dir)
     tid, att = task["task_id"], task["attempt"]
     row = ledger.one("SELECT attempt FROM tasks WHERE id = ?", (tid,))
@@ -133,8 +136,8 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
     if row["attempt"] != att:
         return {"ok": False, "stale": True, "errors": [f"attempt {att} đã cũ (hiện tại {row['attempt']})"]}
     errs = []
-    amap = out / "area-map.md"
-    if not amap.exists() or not amap.read_text(errors="replace").strip():
+    amap = out / ("followup.md" if followup else "area-map.md")
+    if not followup and (not amap.exists() or not amap.read_text(errors="replace").strip()):
         errs.append("thiếu area-map.md hoặc rỗng")
     exps, e1 = _jsonl(out / "expectations.jsonl")
     units, e2 = _jsonl(out / "units.jsonl")
@@ -173,7 +176,10 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
             dropped_units.append({"subject": u.get("subject"), "aspect": u.get("aspect"), "reason": reason})
             continue
         eid = kept_exp[ex]["id"] if isinstance(ex, int) else None
-        uid = unit_id(department, "operation", u["subject"], u["aspect"], eid)
+        hyp = (u.get("hypothesis") or "")[:600]
+        # F40: giả thuyết vòng hai không có expectation lấy mã theo giả thuyết, không thì trùng unit vòng một
+        uid = unit_id(department, "operation", u["subject"], u["aspect"],
+                      eid if eid or not followup else "fu:" + hashlib.sha1(hyp.encode("utf-8")).hexdigest()[:12])
         if uid in have or any(k["id"] == uid for k in cand):
             dropped_units.append({"subject": u["subject"], "aspect": u["aspect"], "reason": "trùng unit đã có"})
             continue
@@ -181,16 +187,23 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
         cand.append({"id": uid, "area": area["id"], "subject_kind": "operation", "subject": u["subject"],
                      "aspect": u["aspect"], "origin": "analyst", "expectation": eid, "risk": risk,
                      "priority": rank(kept_exp[ex]["kind"] if isinstance(ex, int) else None, risk),
-                     "basis": {"hypothesis": (u.get("hypothesis") or "")[:600]}})
+                     "basis": {"hypothesis": hyp, **({"round": 2, "followup_of": str(u.get("followup_of") or "gap")[:80]}
+                                                     if followup else {})}})
     # F34: cắt theo hạng, không theo thứ tự agent viết; sort ổn định giữ thứ tự viết trong cùng hạng
     cand.sort(key=lambda k: -k["priority"])
-    kept_units = cand[:MAX_UNITS]
-    dropped_units += [{"subject": k["subject"], "aspect": k["aspect"], "reason": f"quá {MAX_UNITS} unit (hạng thấp)"}
-                      for k in cand[MAX_UNITS:]]
+    cap = int(task.get("max_units") or MAX_UNITS) if followup else MAX_UNITS
+    kept_units = cand[:cap]
+    dropped_units += [{"subject": k["subject"], "aspect": k["aspect"], "reason": f"quá {cap} unit (hạng thấp)"}
+                      for k in cand[cap:]]
     map_dir = Path(map_dir)
     map_dir.mkdir(parents=True, exist_ok=True)
-    dest = map_dir / f"{area['id']}.md"
-    shutil.copy(amap, dest)
+    if followup:  # ghi chú vòng hai (nếu có) để cạnh area map, không ghi đè
+        dest = map_dir / f"{area['id']}.followup.md"
+        if amap.exists() and amap.read_text(errors="replace").strip():
+            shutil.copy(amap, dest)
+    else:
+        dest = map_dir / f"{area['id']}.md"
+        shutil.copy(amap, dest)
     camp = task.get("campaign")
     with ledger.transaction():
         for e in kept_exp.values():
@@ -198,9 +211,15 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
         for u in kept_units:
             ledger.append("unit.created", actor, u, campaign=camp)
             ledger.append("unit.status", actor, {"id": u["id"], "status": "ready"}, campaign=camp)
-        ledger.append("area.mapped", actor, {"id": area["id"], "map_path": str(dest), "task": tid,
-                                             "dropped_expectations": dropped_exp, "dropped_units": dropped_units},
-                      campaign=camp)
+        if followup:
+            ledger.append("area.followed_up", actor, {"id": area["id"], "campaign": camp, "task": tid,
+                                                      "units": [u["id"] for u in kept_units],
+                                                      "dropped_expectations": dropped_exp,
+                                                      "dropped_units": dropped_units}, campaign=camp)
+        else:
+            ledger.append("area.mapped", actor, {"id": area["id"], "map_path": str(dest), "task": tid,
+                                                 "dropped_expectations": dropped_exp, "dropped_units": dropped_units},
+                          campaign=camp)
     return {"ok": True, "errors": [], "units": len(kept_units), "tests": 0, "findings": 0,
             "expectations": len(kept_exp), "dropped_expectations": len(dropped_exp),
             "dropped_units": len(dropped_units)}

@@ -75,6 +75,7 @@ Code dùng term tiếng Anh. Docs viết nội dung bằng tiếng Việt nhưng
 | Near (quote check) | Câu trích không có nguyên văn nhưng có đoạn gần giống trong nguồn (tỷ lệ từ 0,85); không trả về, trần độ tin `medium` (F14) |
 | Confidence cap | Độ tin cao nhất mà bằng chứng cho phép; độ tin cuối là mức thấp hơn giữa Reviewer và trần (F15) |
 | Rule unit | Work unit do Analyst sinh từ một expectation hoặc giả thuyết, gắn mã expectation (F13) |
+| Follow-up analysis | Analyst vòng hai trên một area sau khi Tester xong area đó: đọc finding và kết luận unit để đặt giả thuyết mới (F40) |
 | Soft cap, hard cap | Trần budget mềm và cứng |
 | Budget checkpoint | Mốc 25%, 50%, 75% budget |
 | Progress report, campaign report, diagnostic bundle | Báo cáo định kỳ, báo cáo cuối campaign, gói gửi về để gỡ lỗi |

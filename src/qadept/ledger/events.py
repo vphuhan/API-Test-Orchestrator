@@ -275,6 +275,7 @@ KINDS = {
     "unit.reviewed": (("id", "verdict", "reason"), False, lambda c, e: True),
     "unit.reopened": (("id", "finding", "reason"), False, lambda c, e: True),
     "scan.completed": (("campaign",), False, lambda c, e: True),  # F17: chỉ ghi
+    "area.followed_up": (("id", "campaign", "task"), False, lambda c, e: True),  # F40: chỉ ghi
     "decision.raised": (("id", "question"), False, p_decision_raised),  # F23
     "brief.drafted": (("id", "brief"), False, lambda c, e: True),  # F22 intake: chỉ ghi
     "finding.retested": (("id", "result"), False, lambda c, e: True),  # F25: chỉ ghi, người quyết đóng finding

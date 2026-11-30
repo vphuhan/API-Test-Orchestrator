@@ -166,7 +166,8 @@ def sandbox_from(cfg, mode=None):
                                                                  if not n.endswith("BASE_URL")],
         model=sbc.get("model", "claude-opus-5-5"), effort=sbc.get("effort", "high"), mode=mode or sbc.get("mode", "claude"),
         prompt=(PROMPTS / "tester.md").read_text(),
-        prompts={r: (PROMPTS / f"{r}.md").read_text() for r in ("tester", "reviewer", "analyst", "intake")},
+        prompts={r: (PROMPTS / f"{r}.md").read_text() for r in ("tester", "reviewer", "analyst", "analyst_followup",
+                                                                 "intake")},
         extra_env=sbc.get("extra_env") or {}, name_prefix=_name_prefix(cfg), extra_mounts=source_mounts(cfg))
 
 
@@ -261,6 +262,7 @@ def cmd_run(cfg, goal, brief=None):
                                       analyst_budget=b.get("analyst", {"usd": 2.0, "minutes": 15}),
                                       analyst_roots=analyst_roots(cfg, sb),
                                       analyst_aspects=allowed_aspects(cfg.get("aspects")), end_hook=end_hook,
+                                      analyst_followup=bool(cfg.get("analyst_followup")),
                                       max_parallel=int(b.get("max_parallel", 1)),
                                       review_budget=b.get("review", {"usd": 1.0, "minutes": 10}),
                                       mounts=tuple((str(h), t) for h, t in ((sb.input_dir, "/work/input"),

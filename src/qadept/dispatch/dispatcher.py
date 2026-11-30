@@ -14,7 +14,7 @@ from pathlib import Path
 
 from ..env.backend import SessionSpec
 from ..ledger.ingest import ingest_tester
-from ..roles import analyst, reviewer
+from ..roles import analyst, followup, reviewer
 from ..roles.tester import build_task, write_task_dir
 from . import queue, rework
 
@@ -49,6 +49,7 @@ class DispatchConfig:
     analyst_aspects: tuple = ("K3", "K4", "K5", "K6", "K7")  # F34: aspect Analyst được sinh
     max_parallel: int = 1            # F21: số session chạy cùng lúc
     end_hook: object = None          # F18: gọi một lần khi hết việc, trước khi kết thúc; trả số unit mới
+    analyst_followup: bool = False   # F40: Analyst vòng hai cho area Tester đã xong
 
 
 def _iso(t):
@@ -113,9 +114,10 @@ class Dispatcher:
             if task.get("role") == reviewer.ROLE:
                 ing = reviewer.ingest_reviewer(self.led, task, r["out"], actor="ingest",
                                                reopen_weak=self.cfg.review_reopen_weak)
-            elif task.get("role") == analyst.ROLE:
+            elif task.get("role") in (analyst.ROLE, followup.ROLE):
                 ing = analyst.ingest_analyst(self.led, task, r["out"], self.cfg.analyst_roots, self.cfg.department,
-                                             Path(self.cfg.workspace) / "area-maps", actor="ingest")
+                                             Path(self.cfg.workspace) / "area-maps", actor="ingest",
+                                             followup=task.get("role") == followup.ROLE)
             else:
                 ing = ingest_tester(self.led, task, r["out"], actor="ingest")
             if ing.get("stale"):
@@ -173,7 +175,8 @@ class Dispatcher:
         """Task kế tiếp được giao (F21): như `queue.next_task`, nhưng khi có Analyst thì task Tester của area chưa có
         area map phải chờ task Analyst của area đó xong."""
         rows = self.led.query("SELECT * FROM tasks WHERE campaign = ? AND (status = 'ready' OR (status = 'failed' AND "
-                              "attempt < ?)) ORDER BY CASE role WHEN 'analyst' THEN 0 WHEN 'tester' THEN 1 ELSE 2 END, id",
+                              "attempt < ?)) ORDER BY CASE role WHEN 'analyst' THEN 0 WHEN 'analyst_followup' THEN 0 "
+                              "WHEN 'tester' THEN 1 ELSE 2 END, id",
                               (self.cfg.campaign, self.cfg.max_attempts))
         if not rows or self.cfg.max_parallel <= 1:
             return rows[0] if rows else None
@@ -205,6 +208,9 @@ class Dispatcher:
                              self.cfg.max_attempts, areas=self.cfg.areas)
         if self.cfg.analyst or self.cfg.analyze_only:
             analyst.make_analyst_tasks(self.led, self.cfg.campaign, self.cfg.analyst_budget, scope=self.cfg.areas)
+        if self.cfg.analyst and self.cfg.analyst_followup and not self.cfg.analyze_only:  # F40
+            followup.make_followup_tasks(self.led, self.cfg.campaign, self.cfg.analyst_budget, scope=self.cfg.areas,
+                                         max_attempts=self.cfg.max_attempts)
         while len(self.running) < max(1, self.cfg.max_parallel):
             t = self._eligible()
             if t is None and not self.running and self.cfg.review and not self.cfg.analyze_only and (
@@ -237,11 +243,14 @@ class Dispatcher:
             task = reviewer.build_review_task(self.led, t["id"], self.cfg.mounts)
         elif t["role"] == analyst.ROLE:
             task = analyst.build_analyst_task(self.led, t["id"], self.cfg.analyst_aspects)
+        elif t["role"] == followup.ROLE:
+            task = followup.build_followup_task(self.led, t["id"], self.cfg.analyst_aspects)
         else:
             task = build_task(self.led, t["id"])
         write_task_dir(sdir / "task", task)
         (sdir / "out").mkdir(parents=True, exist_ok=True)
-        model = self.cfg.role_models.get(t["role"]) or self.cfg.model
+        model = self.cfg.role_models.get(t["role"]) or (
+            self.cfg.role_models.get(analyst.ROLE) if t["role"] == followup.ROLE else None) or self.cfg.model
         self._append("session.started", {"id": sid, "task": t["id"], "role": t["role"], "model": model,
                                          "workdir": str(sdir)})
         handle = self.be.run_session(SessionSpec(sid, t["role"], sdir / "task", sdir / "out", budget, model))

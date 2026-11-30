@@ -64,6 +64,7 @@ def main():
     ap.add_argument("--analyst", action="store_true", help="F13: Analyst lập area map trước Tester")
     ap.add_argument("--analyst-model", help="model của Analyst; mặc định dùng --model")
     ap.add_argument("--analyst-usd", type=float, default=2.0)
+    ap.add_argument("--analyst-followup", action="store_true", help="F40: Analyst vòng hai sau khi Tester xong area")
     ap.add_argument("--aspects", default="K3,K5", help="aspect sinh skeleton unit (F12), ví dụ K2,K3,K4,K5,K6")
     ap.add_argument("--sizing", action="store_true", help="gộp hoặc tách area cho vừa 5 đến 15 operation (F12)")
     ap.add_argument("--task-usd", type=float, default=3.0)
@@ -119,7 +120,7 @@ def main():
                         "extra_env": {"QA_FAKE_DELAY": str(a.fake_delay)} if a.fake_delay else {}},
             "auth": auth, "review": not a.no_review,
             "role_models": {k: v for k, v in (("reviewer", a.review_model), ("analyst", a.analyst_model)) if v},
-            "analyst": a.analyst, "reopen_returned": a.rework,
+            "analyst": a.analyst, "analyst_followup": a.analyst_followup, "reopen_returned": a.rework,
             "environment": {"reset_cmd": f"{sys.executable} {HERE / 'reset_case.py'} --case {a.case}"},
             "budget": {"task": {"usd": a.task_usd, "minutes": a.task_minutes}, "hard_usd": a.hard_usd,
                        "task_units": 8, "poll_seconds": 2, "max_parallel": a.parallel, "review": {"usd": a.review_usd, "minutes": 10},

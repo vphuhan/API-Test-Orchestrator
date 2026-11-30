@@ -1,0 +1,74 @@
+# F40. Follow-up analysis: Analyst vòng hai sau khi Tester xong một area
+
+Trạng thái: kiểm · Mốc: sau bàn giao 30/11 · Kiến trúc liên quan: `docs/arch/06-workflow.md` (vòng Analyst, Tester), `docs/arch/12-entry-points.md` mục 6 (chạy nhiều vòng)
+
+## 1. Mục tiêu
+- Analyst quyết định kiểm cái gì: thêm Analyst thì gốc lỗi tăng từ 3 lên 15, đổi model Tester chỉ tăng từ 3 lên 5 (28/11, `notes/REPORT-2811.md`).
+- Analyst hiện chỉ chạy một lần mỗi area, trước Tester, và tự dừng sớm. Trên 5 lượt Mealie gần nhất (`f35-l2`, `f35-l2-rep`, `f35-l2e-areas`, `f17-l2-rep`, `f36-mealie-short`), mỗi session Analyst dùng 0,19 đến 0,43 USD trên trần 1 đến 2 USD, 1,3 đến 2,4 phút trên 15 phút, sinh 21 đến 36 unit trên trần 40. Nới ngân sách không làm nó nghĩ thêm.
+- Thứ Analyst chưa có là kết quả thật của Tester: lỗi đã tìm thấy (gợi ý lỗi cùng kiểu ở operation anh em), unit đã `passed` (chỗ đã chắc), unit `inconclusive` vì thiếu dữ liệu (chỗ cần cách dựng khác). Người làm QA đặt giả thuyết vòng sau từ kết quả vòng trước.
+- Đây cũng là bước đầu của chạy nhiều vòng: area đã có area map hiện không bao giờ có giả thuyết mới.
+
+## 2. Thiết kế
+### 2.1. Khi nào chạy
+- Cấu hình `"analyst_followup": true` (mặc định tắt tới khi đo xong). Chỉ ở full mode, khi `analyst` bật.
+- Mỗi area của campaign một lần mỗi campaign: khi area đã có area map, không còn unit `ready` hoặc `in_progress`, không còn task Tester mở chứa unit của area, và chưa có task follow-up của area trong campaign.
+- Task role mới `analyst_followup`; model theo `role_models.analyst_followup`, không có thì theo `role_models.analyst`. Ngân sách như Analyst.
+- Unit mới về `ready`, Tester làm như mọi rule unit; Reviewer chạy cuối campaign như cũ nên duyệt cả finding của vòng hai. Không có vòng ba.
+
+### 2.2. Đầu vào của task
+- Area (id, tên, operation), `aspects`, `brief` nếu có (như Analyst).
+- `area-map.md` của vòng một (chép vào thư mục task).
+- `units`: mọi unit của area với `subject`, `aspect`, `hypothesis`, `status`, `reason_code`, ghi chú kết luận (cắt 400 ký tự), mã finding nếu có.
+- `findings`: finding của area (mọi trạng thái trừ `rejected`): mã, tiêu đề, `observed`, request ở bước hỏng.
+- `max_units`: 20.
+
+### 2.3. Việc của Analyst vòng hai (prompt `analyst_followup.md`)
+1. **Mở rộng lỗi đã thấy.** Mỗi finding: cùng lỗ hổng có ở operation anh em không (cùng loại kiểm tra quyền, cùng cách lọc theo chủ sở hữu, cùng handler dùng chung); cùng operation với aspect khác; cùng thao tác với tài khoản hoặc vai trò khác. Đọc lại code ở chỗ finding chỉ ra.
+2. **Lấp chỗ trống.** Operation hoặc aspect chưa có unit nào, hoặc chỉ có skeleton.
+3. **Làm lại chỗ bị chặn.** Unit `inconclusive` vì `missing_data`, `env_error`: viết lại giả thuyết kèm cách dựng dữ liệu khác, nếu có cách.
+4. Không lặp unit `passed` hay `defect` đã có; không viết unit chỉ để thử đầu vào sai dạng.
+
+Mỗi unit mới ghi `followup_of`: mã finding, mã unit, hoặc `gap`.
+
+### 2.4. Ingest
+- Dùng chung phần kiểm của Analyst (expectation phải có nguyên văn, subject trong area, aspect trong cấu hình, K7 cần expectation, cắt theo hạng).
+- Không bắt buộc và không ghi đè `area-map.md`; ghi chú vòng hai (nếu có) lưu thành `area-maps/<area>.followup.md`.
+- **Mã unit:** unit vòng một không có expectation có mã theo (operation, aspect), nên mọi giả thuyết vòng hai không có expectation trên cùng operation và aspect sẽ bị bỏ vì "trùng unit đã có". Unit vòng hai không có expectation lấy mã theo (operation, aspect, `fu:` cộng hash của giả thuyết). Trùng ý với unit cũ do prompt tránh (task liệt kê đủ giả thuyết cũ).
+- `basis` có `round: 2`, `followup_of`; `origin` vẫn là `analyst` để xếp hạng như rule unit.
+- Event `area.followed_up` (area, task, số unit, unit bị bỏ) để không tạo lại task và để report đếm.
+
+### 2.5. Đo
+- Cấu hình như `f35-l2` (3 area: `households-shopping-lists`, `recipe-comments`, `households-cookbooks`; `--parallel 2`), thêm `--analyst-followup`. Hai lượt.
+- So với `f35-l2` và `f35-l2-rep` (12 và 12 lỗi thật, logic 5 và 6): số finding đã xác minh, lỗi thật trên Mealie v3.31.0 (`upstream_check.py`), tách theo nguồn: unit vòng một và unit vòng hai. Chi phí thêm.
+- Ước chi phí: khoảng 2,5 đến 3 USD mỗi lượt (vòng một khoảng 2,1; vòng hai thêm 3 session Analyst khoảng 0,3 mỗi cái và Tester cho unit mới).
+- Không tune prompt theo Mealie (không tên trường, path, giá trị của case).
+
+### 2.6. Term
+`Follow-up analysis` (glossary): Analyst vòng hai trên một area, đọc kết quả Tester để đặt giả thuyết mới.
+
+## 3. Tiêu chí xong
+1. L0: task follow-up chỉ tạo khi area đã có map và Tester xong area, mỗi area một lần mỗi campaign; không tạo khi tắt cấu hình hay ở analyze mode; task có `units` và `findings` của area; unit vòng hai không có expectation không trùng mã unit vòng một; `basis.round == 2`; không ghi đè area map.
+2. L1 (session giả, 0 token): một campaign 3 area đi hết vòng một, follow-up, Tester cho unit mới, Reviewer.
+3. Hai lượt đo trên Mealie có số so sánh, kể cả khi không tốt hơn. Nhận nếu lỗi thật của hai lượt cộng lại hơn `f35-l2` cộng `f35-l2-rep` (24) rõ hơn mức dao động (khoảng 5) và có lỗi thật đến từ unit vòng hai.
+4. Test cũ đạt.
+
+## 4. Thay đổi code
+- `src/qadept/roles/followup.py` (mới): `make_followup_tasks` (điều kiện ở 2.1, phải có ít nhất một unit của area được kết luận trong campaign), `build_followup_task` (area map, unit kèm kết luận, finding kèm request ở bước hỏng).
+- `src/qadept/roles/prompts/analyst_followup.md` (mới): prompt vòng hai.
+- `src/qadept/roles/analyst.py`: `ingest_analyst(..., followup=True)`: không cần area map, ghi chú vòng hai vào `area-maps/<area>.followup.md`, mã unit không expectation theo hash giả thuyết, `basis.round`, `basis.followup_of`, trần `max_units` của task, event `area.followed_up`.
+- `src/qadept/ledger/events.py`: event `area.followed_up` (chỉ ghi).
+- `src/qadept/dispatch/dispatcher.py`: `analyst_followup` trong cấu hình; tạo task vòng hai trong `_dispatch`; task vòng hai xếp cùng hạng với Analyst; model theo `role_models.analyst_followup` rồi `role_models.analyst`.
+- `src/qadept/cli.py`: khóa `analyst_followup`, prompt của role mới.
+- `src/qadept/sessions/fake_analyst_followup.py` (mới): session giả cho L1.
+- `eval/harness/qadept_run.py`: `--analyst-followup`.
+- `tests/test_f40_followup.py` (mới, 6 test).
+
+## 5. Kiểm thử
+- **30/11, L0** (0 token): 141/141 đạt, 6 test mới. Task vòng hai chỉ tạo khi area hết unit `ready` và hết task Tester mở, ngoài phạm vi campaign thì không tạo, mỗi area một lần, campaign chưa có unit nào được kết luận thì không tạo; task có area map, unit kèm `reason_code` và ghi chú, finding kèm request ở bước hỏng (tài khoản, status); unit vòng hai không có expectation không trùng mã unit vòng một cùng operation và aspect; giả thuyết trùng trong cùng output bị bỏ; area map vòng một không bị ghi đè; Dispatcher chạy Analyst, Tester, vòng hai, Tester cho unit mới rồi kết thúc; tắt cấu hình thì không có vòng hai; model vòng hai lấy theo Analyst. **Tiêu chí 1, 4 đạt.**
+- **30/11, L1** (`qadept_run.py --run-id f40-l1 --mode fake --analyst --analyst-followup --no-traffic-review`, 3 area như `f35-l2`, session giả, 0 token, khoảng 1 phút): 3 session Analyst, 11 session Tester, 3 session vòng hai (mỗi area một, chạy khi Tester của area đó xong, xen giữa Tester của area khác); 3 unit vòng hai được Tester làm (2 `passed`, 1 `blocked`); campaign `done`. Kết quả `eval/results/f40-l1/`. **Tiêu chí 2 đạt.**
+
+## 6. Đánh giá theo phần
+
+## 7. Còn mở
+- Vòng hai giữa các campaign (campaign sau trên cùng workspace), known finding.
+- Nhặt lại unit bị cắt vì quá `max_units` ở vòng một.
