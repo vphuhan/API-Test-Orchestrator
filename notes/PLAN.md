@@ -116,6 +116,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | F43 | Standard invariant: danh mục kỳ vọng chung có nguồn chuẩn (RFC 9110, RFC 5789, OWASP API 2023, RESTler), dùng làm nguồn expectation | 0 rồi nhỏ | build (danh mục 16 rule, nối Analyst, Tester, Verifier, Reviewer; L0 đạt; chưa đo bench; `docs/features/F43-standard-invariants.md`) |
 | F44 | Cách ly lượt chạy: tên tool container theo workspace, khóa theo case trong harness | 0 | kiểm (L0 đạt, thử chạy chồng bị chặn; `docs/features/F44-run-isolation.md`) |
 | F45 | Nhiều run trong một campaign: `run --request` theo yêu cầu tùy ý của người dùng, run brief, campaign summary, Analyst, Tester, Reviewer nhận lịch sử theo phạm vi | nhỏ | kiểm (L0 165/165, L1 `f45-l1b` đạt; chưa L2; `docs/features/F45-continuation.md`) |
+| F47 | Miss analysis: bug card, detection funnel G0 đến G8, miss cause theo aspect, loại lỗi, mức tài liệu; differential replay; đo tác động theo khâu cho từng tính năng | 0 (catalog lỗi upstream chưa ai tìm ra: nhỏ, hỏi anh) | build (branch `feature/F47-miss-analysis`; `docs/features/F47-miss-analysis.md`) |
 
 ## Việc tiếp theo (30/11 chiều)
 1. **Hiệu chỉnh bench F41:** xong (F41 mục 5). Core 43% (đạt), nhiễu ±2,6 bug key với 3 lượt (hơi trên ngưỡng 2): so cấu hình cần nhiều lượt hoặc so theo tail và theo area.

@@ -95,6 +95,13 @@ Code dùng term tiếng Anh. Docs viết nội dung bằng tiếng Việt nhưng
 | Core bug, tail bug | Bug key được ít nhất 75% lượt tham chiếu tìm ra, và phần còn lại (F41) |
 | Component run | Lượt đo chỉ chạy lại một phần (Analyst, Tester, hoặc follow-up) trên bản chép ledger của lượt tham chiếu (F41) |
 | Detection funnel | Chuỗi khâu một lỗi phải qua để được báo đúng: nguồn, phạm vi, nhắm tới, luật, thực thi, chạm, kích hoạt, nhận ra, giữ được (G0 đến G8, F47) |
+| Miss analysis | Phân tích lỗi đã biết mà một lượt bỏ sót: gán mỗi lỗi khâu đầu tiên làm rơi nó, gom theo loại lỗi, aspect, mức tài liệu (F47) |
+| Miss cause | Khâu đầu tiên của detection funnel mà một lỗi không qua trong một lượt (F47) |
+| Bug card | Mô tả một lỗi đã biết: vị trí, aspect, defect class, hành vi đúng, nguồn tài liệu, yêu cầu kích hoạt, test tái hiện (F47) |
+| Bug catalog | Tập bug card của một case: lỗi cài sẵn, lỗi trong bug pool, lỗi upstream đã kiểm; lưu ở `eval/private` (F47) |
+| Defect class | Loại lỗi mịn hơn aspect, theo danh mục chung (OWASP API 2023, RESTler), ví dụ `object_ownership` (F47) |
+| Differential replay | Chạy lại test của một lượt trên bản lỗi và bản vá, so từng bước để biết test nào kích hoạt lỗi (F47) |
+| Grader session | Session chấm, đọc được `eval/private`; tách khỏi session phát triển agent để chống overfit (F47) |
 
 ## Điểm vào (bản nháp, `docs/arch/12-entry-points.md`)
 | Term | Nghĩa |

@@ -11,6 +11,14 @@ Cách làm, các thành phần, lựa chọn đã cân nhắc và lý do chọn.
 ## 3. Tiêu chí xong
 Danh sách kiểm được, đo được. Viết trước khi build.
 
+### Đo tác động (tính năng tác động lên khả năng bắt lỗi)
+Bỏ mục này nếu tính năng không đổi hành vi của agent (công cụ, hạ tầng). Theo `docs/features/F47-miss-analysis.md` mục 2.12:
+- Khâu mục tiêu: khâu nào của detection funnel (G0 đến G8) tính năng định cải thiện.
+- Component run (F41): loại nào bỏ được nhiễu của phần không đổi.
+- Chỉ số chính: số lỗi rơi ở khâu mục tiêu giảm, tách theo trục liên quan (aspect, defect class, mức tài liệu).
+- Chỉ số canh: khâu khác không xấu đi; precision và chi phí trong ngưỡng.
+- Ngưỡng nhận, viết trước khi đo.
+
 ## 4. Thay đổi code
 File đã thêm hoặc sửa, mỗi file một dòng nói làm gì.
 

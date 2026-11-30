@@ -56,3 +56,9 @@
 - 30/11/2026 (anh chốt): F43, vi phạm standard invariant mức `DEF` không thành defect ngay; finding đi qua Reviewer như finding thường (trần độ tin `standard` là medium giữ nguyên).
 - 30/11/2026 (anh chốt): đo lại F40 (Analyst vòng hai) trước khi quyết merge vào `develop`. `f40-l2-rep` hỏng do chạy chồng với F42 L1, không tính.
 - 30/11/2026 (anh chốt theo đề xuất): F46 clarification. Các role vẫn không chat; Tester ghi câu hỏi vào ledger, Analyst trả lời theo lô với câu trích từ nguồn ngoài code của chính operation, câu không trả lời được lên human queue (F23). Ngưỡng đo L2 theo tiêu chí 6 của `docs/features/F46-clarification.md`. Frontend của repo chưa nhận làm nguồn. Câu trả lời dạng `lead` (dựa trên operation anh em) cho Tester chạy, finding phải có expectation riêng. Cờ `clarify` mặc định tắt.
+- 30/11/2026 (anh giao Claude tự quyết, F47 miss analysis, branch `feature/F47-miss-analysis` tách từ `develop`):
+  - Đánh giá thêm miss analysis: mỗi lỗi đã biết bị bỏ sót được gán khâu đầu tiên làm rơi (G0 nguồn đến G8 giữ được), gom theo aspect, defect class, mức tài liệu.
+  - Nhãn tất định, 0 token, theo quyết định hạn chế judge. Kích hoạt lỗi upstream xác định bằng differential replay: chạy lại mọi test của lượt trên bản lỗi và bản vá. Judge chỉ cho mức đúng sai của luật (G3) khi anh bảo.
+  - Hai lớp báo cáo: chi tiết từng lỗi ở `eval/private`, lớp chung chỉ số đếm, có kiểm tự động không lộ chuỗi riêng của case. Card lỗi cài sẵn do grader session riêng chuyển.
+  - Catalog lỗi upstream chưa ai tìm ra làm sau, hỏi anh chi phí trước.
+  - Tài liệu tính năng có mục "Đo tác động" (khâu mục tiêu, component run, chỉ số chính và chỉ số canh, ngưỡng nhận).
