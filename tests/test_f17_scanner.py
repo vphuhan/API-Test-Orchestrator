@@ -113,3 +113,10 @@ def test_ra_traffic_doan_tai_khoan_theo_header(tmp_path):
                    accounts=[{"name": "bob", "headers": {"Authorization": "Bearer b"}}])
     u = led.one("SELECT basis FROM units WHERE origin = 'traffic'")
     assert json.loads(u["basis"])["traffic"]["example"]["account"] == "bob"
+
+
+def test_ra_traffic_khong_co_file_thi_khong_loi(tmp_path):
+    # F18 mặc định bật: campaign không có proxy (không có file traffic) vẫn chạy bình thường
+    led = _ledger(tmp_path)
+    assert review_traffic(led, "c1", "d", str(tmp_path / "khong-co.jsonl")) == 0
+    assert review_traffic(led, "c1", "d", str(tmp_path / "khong-co.jsonl")) is None

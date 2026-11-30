@@ -60,7 +60,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
 | F17 | Scanner: st-scan theo area, 5xx thành finding thẳng (không LLM), phần cần phán đoán thành triage unit | 0 | kiểm (L1 `f17-l1`; `docs/features/F17-scanner.md`) |
-| F18 | Rà traffic tất định thành triage unit | 0 | kiểm (`docs/features/F18-traffic-review.md`) |
+| F18 | Rà traffic tất định thành triage unit | 0 | xong, mặc định bật (`docs/features/F18-traffic-review.md`) |
 
 ### W3. Song song và môi trường
 | Mã | Tính năng | Token | Trạng thái |

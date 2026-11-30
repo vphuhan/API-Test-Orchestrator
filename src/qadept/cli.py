@@ -238,7 +238,7 @@ def cmd_run(cfg, goal, brief=None):
                         input_dir=sb.input_dir, log=lambda m: print(m, flush=True))
         end_hook = None
         tr = cfg.get("traffic_review") or {}
-        if not analyze and tr.get("enabled"):  # F18
+        if not analyze and tr.get("enabled", True):  # F18, mặc định bật (0 token)
             from .scan import review_traffic
             from .scan.common import load_accounts
             tpath = tr.get("path") or str(ws / "proxy" / "log" / "traffic.jsonl")
