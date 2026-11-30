@@ -51,3 +51,4 @@
 - 30/11/2026 (Claude chọn khi anh vắng, anh duyệt sáng 30/11): không merge F36 (skill theo aspect). Đo một lượt mỗi bên: VAmPI hòa (2/9 lỗi công bố), Mealie kém hơn (lỗi thật chứng minh được 6 so với 12 của `f35-l2`). Giữ branch `feature/F36-aspect-skills` và research `research_notes/aspects/` để đo lặp và thử bản skill ngắn.
 - 30/11/2026 (Claude chọn khi anh vắng, anh duyệt sáng 30/11, cập nhật quyết định F36 ở trên): bản skill ngắn cũng không merge: hai lượt 15 và 10 lỗi thật, ngang không skill (12, 12). Dao động giữa các lượt cùng cấu hình khoảng 5 lỗi thật.
 - 30/11/2026 (anh duyệt): merge `develop` (F17 đến F39, kế hoạch đêm 30/11) vào `main`. Tính năng mới mặc định tắt hoặc không đổi hành vi cũ (Scanner, rà traffic, `max_parallel` 1). F36 không vào `main`.
+- 30/11/2026 (anh duyệt): rà traffic (F18) mặc định bật, vì không tốn token và bắt được 5xx Tester gặp mà không báo. Scanner (F17) giữ mặc định tắt.
