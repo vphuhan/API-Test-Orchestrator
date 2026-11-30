@@ -75,6 +75,8 @@ Mỗi unit mới ghi `followup_of`: mã finding, mã unit, hoặc `gap`.
 
 - **01/12, component run `followup` trên bench v2** (relay; ledger chép từ `f41-cal-1` cắt ở `followup`, bật `--analyst-followup`; thêm khoảng 2,8 USD: vòng hai 1,39, Reviewer 1,37). `bench_score.py` trên 6 area bench: **24 bug key** (vòng hai là nguồn của 4), so với `f41-cal-1` 22 và trung bình 3 lượt hiệu chỉnh 21,7 (+2,3). Finding `accepted` 45 lên 58. Một lượt, chưa kết luận; xếp thêm 2 lượt lặp (kế hoạch đêm 01/12).
 
+- **01/12, lượt lặp `f40-c-followup-2`** (cùng cấu hình; SUT bị kill vì hết bộ nhớ lúc 03:06, gần cuối lượt, sau khi Reviewer đã chạy; khoảng 2,7 USD thêm): **30 bug key** (vòng hai là nguồn của 8), 72 finding accepted. Hai lượt: 24 và 30, trung bình 27,0 so với 21,7 của 3 lượt hiệu chỉnh, **hiệu +5,3, khoảng tin 90% [1,7; 9,0]**. So với đối chứng cùng stage (`f46-c-clarify`, cắt ở `followup`, không F40: 22): +2 và +8. Theo tiêu chí 3: hai lượt cộng 54 so với 43,3 (+10,7, vượt mức dao động khoảng 5), có bug key từ vòng hai. **Tiêu chí 3 đạt trên bench v2.** Chi phí thêm khoảng 2,7 đến 2,8 USD mỗi campaign 6 area (khoảng +65%). Đề xuất bật mặc định, chờ anh duyệt vì đổi chi phí.
+
 ## 6. Đánh giá theo phần
 - **Tạo task và ingest:** đạt. Mỗi area một task vòng hai, chạy đúng lúc Tester xong area; không unit nào bị bỏ vì trùng mã (vòng một vẫn bỏ 4 đến 8 unit mỗi lượt vì lỗi mã cũ, xem 7).
 - **Chất lượng giả thuyết vòng hai:** tỉ lệ `defect` 11/30 và 16/38, cao hơn vòng một (khoảng 1/4). Phần lớn unit vòng hai mở rộng từ finding (`followup_of` là mã finding), phần còn lại lấp chỗ trống.
