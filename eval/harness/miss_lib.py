@@ -305,6 +305,12 @@ def summarize(rows, cards):
             t[str(v)][r["stage"]] += 1
         if set(t) != {"None"}:
             out["by"][ax] = {k: dict(v) for k, v in sorted(t.items())}
+    tn = defaultdict(Counter)   # yêu cầu kích hoạt: một card có thể cần nhiều điều kiện
+    for r in rows:
+        for need in byid[r["card"]].get("trigger_needs") or []:
+            tn[str(need)][r["stage"]] += 1
+    if tn:
+        out["by"]["trigger_needs"] = {k: dict(v) for k, v in sorted(tn.items())}
     extra = Counter()
     for r in rows:
         e = r.get("extra") or {}
