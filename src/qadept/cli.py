@@ -404,6 +404,56 @@ def cmd_coverage(cfg, campaign=None, as_json=False):
     return 0
 
 
+def _inc_inputs(cfg):
+    sb = sandbox_from(cfg)
+    return specmod.load(cfg["spec"]), analyst_roots(cfg, sb)
+
+
+def cmd_snapshot(cfg, version=None):
+    """F25: baseline snapshot (spec theo operation, file code, docs, câu trích, basis từng unit), 0 token."""
+    from . import incremental as inc
+    ws = Path(cfg["workspace"])
+    led = Ledger(ws / "ledger.db")
+    spec, roots = _inc_inputs(cfg)
+    snap = inc.take(led, spec, roots, ws, version)
+    c = led.one("SELECT id FROM campaigns ORDER BY started DESC")
+    sid, p = inc.save(led, snap, ws, c and c["id"])
+    led.close()
+    print(f"{sid}: {len(snap['spec_ops'])} operation, {len(snap['repo'])} file code, {len(snap['docs'])} file docs, "
+          f"{len(snap['units'])} unit có basis -> {p}")
+    return 0
+
+
+def cmd_diff(cfg, against=None, do_apply=False, version=None):
+    """F25: so bản hiện tại với snapshot (mặc định gần nhất); `--apply` đánh dấu stale, dropped và chụp mới."""
+    from . import incremental as inc
+    ws = Path(cfg["workspace"])
+    led = Ledger(ws / "ledger.db")
+    sid, old = inc.load(ws, against)
+    if old is None:
+        print("chưa có snapshot; chạy `qadept snapshot` trước")
+        led.close()
+        return 1
+    spec, roots = _inc_inputs(cfg)
+    new = inc.take(led, spec, roots, ws, version)
+    d = inc.diff(old, new)
+    aff = inc.impact(old, d, new)
+    print(f"So với {sid}:")
+    print(inc.format_diff(d, aff))
+    if do_apply:
+        c = led.one("SELECT id FROM campaigns ORDER BY started DESC")
+        n = inc.apply(led, aff, c and c["id"])
+        if d["ops"]["added"]:
+            from .planning import plan_skeleton
+            r = plan_skeleton(led, cfg["department"], spec, area_ids=None, aspects=tuple(cfg.get("aspects") or ("K3", "K5")),
+                              sizing=cfg.get("area_sizing", False))
+            print(f"skeleton cho operation mới: {r['new_units']} unit")
+        sid2, _ = inc.save(led, inc.take(led, spec, roots, ws, version), ws, c and c["id"])
+        print(f"đã ghi: stale {n['stale']} (về ready cho run sau), dropped {n['dropped']}; snapshot mới {sid2}")
+    led.close()
+    return 0
+
+
 def cmd_status(cfg):
     led = Ledger(Path(cfg["workspace"]) / "ledger.db")
     for c in led.query("SELECT id, status, goal FROM campaigns ORDER BY id"):
@@ -683,6 +733,14 @@ def main(argv=None):
     cv.add_argument("--config", required=True)
     cv.add_argument("--campaign")
     cv.add_argument("--json", action="store_true")
+    sn = sub.add_parser("snapshot", help="F25: baseline snapshot, 0 token")
+    sn.add_argument("--config", required=True)
+    sn.add_argument("--version", help="phiên bản service quan sát được")
+    df = sub.add_parser("diff", help="F25: so với snapshot, đánh dấu stale khi --apply, 0 token")
+    df.add_argument("--config", required=True)
+    df.add_argument("--against", help="mã snapshot, mặc định gần nhất")
+    df.add_argument("--apply", action="store_true")
+    df.add_argument("--version")
     s = sub.add_parser("status")
     s.add_argument("--config", required=True)
     rp = sub.add_parser("report")
@@ -748,6 +806,10 @@ def main(argv=None):
             return cmd_progress(cfg, a.campaign, a.label)
         if a.cmd == "coverage":
             return cmd_coverage(cfg, a.campaign, a.json)
+        if a.cmd == "snapshot":
+            return cmd_snapshot(cfg, a.version)
+        if a.cmd == "diff":
+            return cmd_diff(cfg, a.against, a.apply, a.version)
         if a.cmd == "status":
             return cmd_status(cfg)
         if a.cmd == "retest":

@@ -49,7 +49,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
 | F12 | Area cho mọi operation; skeleton unit K1 đến K6 | 0 | xong (`docs/features/F12-areas-aspects.md`) |
-| F13 | Analyst: area map, expectation mã ổn định, rule unit, basis, xếp hạng luật | nhỏ | kiểm (bản tối thiểu, chưa basis và xếp hạng; `docs/features/F13-analyst.md`) |
+| F13 | Analyst: area map, expectation mã ổn định, rule unit, basis, xếp hạng luật | nhỏ | kiểm (xếp hạng luật ở F34; basis của unit tính lúc snapshot ở F25 phần 2; `docs/features/F13-analyst.md`) |
 | F14 | Verifier kiểm lý do FAIL, câu trích nguyên văn, vị trí code; cổng nhận scenario | 0 | xong (`docs/features/F14-verifier-checks.md`) |
 | F15 | Reviewer theo lô: phân loại, độ tin, gộp tinh | nhỏ | xong (`docs/features/F15-reviewer.md`) |
 | F16 | Chuyển case `superset-multi-eval` sang repo này; smoke 12/12 | 0 | xong (`docs/features/F16-superset-case.md`) |
@@ -97,7 +97,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 ### W5. Bản mới
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
-| F25 | Baseline snapshot, diff, `stale`, regression suite chạy lại, retest, kiểm phiên bản khớp | nhỏ | phần 1 `qadept retest` kiểm (chạy thật trên VAmPI bản vá; `docs/features/F25-retest.md`); snapshot, diff chưa làm |
+| F25 | Baseline snapshot, diff, `stale`, regression suite chạy lại, retest, kiểm phiên bản khớp | nhỏ | kiểm: phần 1 `qadept retest` (`docs/features/F25-retest.md`); phần 2 `qadept snapshot`, `qadept diff --apply` với basis của unit (`docs/features/F25-incremental.md`, L0 và dữ liệu thật); còn hồi quy tự động sau diff |
 
 ### W6. Bàn giao
 | Mã | Tính năng | Token | Trạng thái |
