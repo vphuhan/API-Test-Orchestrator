@@ -18,6 +18,25 @@ Vướng: Docker hết dải mạng (chỉ hai lượt eval cùng lúc; 8 mạng
 
 Cần anh: duyệt quyết định không merge F36; có dọn 8 mạng Docker không dùng không; có đưa `develop` vào `main` không (đề xuất: có, cấu hình hiện tại ổn định và Scanner, UI, queue, intake mặc định không đổi hành vi cũ).
 
+## Đối chiếu với `notes/NIGHT-PLAN-3011.md` (08:30)
+| Mục trong kế hoạch | Trạng thái | Bằng chứng |
+| --- | --- | --- |
+| Việc 1, F17: st-scan, st-triage theo area; 5xx qua Verifier thành finding thẳng, không qua Reviewer; tín hiệu dễ báo nhầm thành triage unit có trần | Xong | `src/qadept/scan/scanner.py`, `docs/features/F17-scanner.md` |
+| Việc 1, F18: rà traffic, 5xx chưa thuộc finding thành triage unit, một lần mỗi campaign | Xong | `src/qadept/scan/traffic.py`, `docs/features/F18-traffic-review.md` |
+| Việc 1, kiểm: L0; quét thật 0 token; L2 nhỏ; đo finding `f35-l2` mà Schemathesis không bắt | Xong | `tests/test_f17_scanner.py`; `f17-l1`; `f17-l2`, `f17-l2-rep`; Schemathesis chạm 1/9 operation có lỗi của `f35-l2` |
+| Việc 2, human queue: gom theo resource, `qadept queue`, `qadept decide`, unit về ready với nguồn người | Xong | `src/qadept/human/queue.py`, `docs/features/F23-human-queue.md` |
+| Việc 2, intake: yêu cầu thành test brief, người duyệt, campaign theo brief; term vào glossary; thử 2 đến 3 yêu cầu | Xong | `src/qadept/roles/intake.py`, `docs/features/F22-intake.md` (4 lượt thử) |
+| Việc 3, research có nguồn ở `research_notes/aspects/` | Xong | 8 file |
+| Việc 3, skill K3 đến K8 trong kit, không tên của case | Xong (trên branch đo) | `feature/F36-aspect-skills`, `research/F36-short-skills` |
+| Việc 3, tool tất định hỗ trợ | Xong | `kit cross-account`, `kit mass-assign` (F37) |
+| Việc 3, bench lỗi bảo mật công bố, Docker | Xong | `eval/cases/vampi-eval` |
+| Việc 3, đo có và không skill trên Mealie và bench mới | Xong, kết quả: không tốt hơn, không merge | `docs/features/F36-aspect-skills.md` mục 5 |
+| Việc 4, đọc prototype repo cũ (chỉ đọc), thiết kế, build bản tối thiểu, kiểm trên trình duyệt với `f35-l2` | Xong | `docs/features/F38-ui.md`, `src/qadept/ui/` |
+| Khi rảnh 1 đến 10 | 1, 2, 3, 4, 6, 7, 8, 9, 10 xong; 5 (F29) đo, chưa build | Nhật ký dưới |
+| Luật chạy: develop, push sau mỗi tính năng, ghi tiến độ, trần 50 USD, chỉ relay, không judge LLM | Đạt | 53 commit trên `origin/develop`; khoảng 23 USD |
+
+Hết phạm vi kế hoạch đêm: merge `develop` vào `main` và duyệt quyết định không merge F36 là việc của anh (`CLAUDE.md`: `main` chỉ nhận merge khi anh duyệt).
+
 ## Nhật ký
 - **02:15** Bắt đầu. Trước đó trong tối: F33, F34, F35 (merge `develop` và `main`), đóng gói (`scripts/setup.sh`), F17 và F18 đã build và kiểm 0 token (`f17-l1`: 4 finding Scanner xác minh, 13 triage unit; Scanner chỉ chạm 1/9 operation có lỗi của `f35-l2`). Tổng chi đêm nay: 0 USD (lượt `f35-l2` 2,11 USD chạy trước khi bắt đầu kế hoạch).
 - **02:20** F23 human queue bản gọn xong (L0 117/117): `qadept queue`, `qadept decide`; câu trả lời ghi `input/decisions.md` làm nguồn kỳ vọng. Trên `f35-l2`: 22 unit thiếu kỳ vọng gom thành 7 câu hỏi. Lượt `f17-l2` (Scanner với Tester thật) đang chạy nền. Tổng chi: chưa tính (chờ `f17-l2`).
