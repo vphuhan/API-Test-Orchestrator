@@ -46,8 +46,14 @@ def data_root():
 
 def load_cards(base, case):
     cards = []
-    for f in sorted((base / "eval" / "private" / case / "catalog").glob("*.json")):
-        cards += json.loads(f.read_text())
+    for f in sorted((base / "eval" / "private" / case / "catalog").glob("*-cards.json")):
+        try:
+            data = json.loads(f.read_text())
+        except ValueError:
+            continue                      # file đang được ghi dở
+        if isinstance(data, dict):
+            data = data.get("cards") or []
+        cards += [c for c in data if isinstance(c, dict) and c.get("id") and c.get("operations")]
     return cards
 
 
