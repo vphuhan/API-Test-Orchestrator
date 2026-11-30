@@ -69,6 +69,8 @@ Mặc định tắt cho tới khi đo xong; `qadept_run.py --scanner` để bậ
 
 - **30/11, Scanner có lấy ngân sách Tester không** (0 token, so `f17-l2` với `f35-l2`, `f35-l2-rep`): không; mọi unit đều chạy, không chạm trần; chi phí Tester 0,54 so với 0,49 và 0,51 USD; rule unit của Analyst ra defect 20 so với 25 và 22 (trong dao động).
 
+- **30/11, lượt lặp `f17-l2-rep`** (song song 3, 1,95 USD, 26 session): Scanner 17 nhóm, 4 finding thẳng, 13 triage unit; 21 finding đã xác minh (7 logic), **9 đã được upstream sửa**. Hai lượt có Scanner: lỗi logic 4 và 7, lỗi thật 13 và 9; hai lượt không Scanner (`f35-l2`, `f35-l2-rep`, chỉ tính accepted): lỗi logic 8 và 9, lỗi thật 12 và 12. Chưa thấy Scanner giúp tăng lỗi thật; khác biệt nằm trong dao động. Giữ Scanner mặc định tắt.
+
 ## 6. Đánh giá theo phần
 - **Finding thẳng:** chạy được, bằng chứng là lần chạy lại của Verifier; chưa so với bản vá upstream.
 - **Triage unit:** đã tạo đúng loại; chưa đo Tester thật xử lý chúng thế nào (session giả). Nhóm `input` (ST202, đầu vào sai được nhận) chiếm phần lớn, có thể nhiều báo nhầm vì spec Mealie lỏng: trần 6 mỗi area giữ chi phí.

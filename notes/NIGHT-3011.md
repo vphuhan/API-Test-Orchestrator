@@ -2,12 +2,12 @@
 
 Kế hoạch: `notes/NIGHT-PLAN-3011.md`. Chi phí LLM cộng dồn (relay): xem dòng "Tổng chi" ở mỗi mốc. Trần 50 USD.
 
-## Tóm tắt (07:55)
-Mọi thứ trên `develop` (đã push); `main` không đổi. Chi phí LLM đêm nay khoảng 21 USD (trần 50), chỉ qua relay. Test L0 134/134.
+## Tóm tắt (08:25)
+Mọi thứ trên `develop` (đã push); `main` không đổi. Chi phí LLM đêm nay khoảng 23 USD (trần 50), chỉ qua relay. Test L0 134/134.
 
 | Việc | Kết quả |
 | --- | --- |
-| 1. Scanner (F17, F18) | Xong (mặc định tắt). `f17-l2`: 28 finding đã xác minh, 13 đã được Mealie bản mới sửa; Scanner 3 finding thẳng; Tester kết luận 12/13 triage unit của Scanner không phải lỗi; rà traffic bắt 1 nhóm 5xx bị bỏ sót ở `f35-l2`. Scanner không làm tăng lỗi logic (4 so với 8 khi không bật). |
+| 1. Scanner (F17, F18) | Xong (mặc định tắt). `f17-l2`: 28 finding đã xác minh, 13 đã được Mealie bản mới sửa; Scanner 3 finding thẳng; Tester kết luận 12/13 triage unit của Scanner không phải lỗi; rà traffic bắt 1 nhóm 5xx bị bỏ sót ở `f35-l2`. Lượt lặp có Scanner: 7 lỗi logic, 9 lỗi thật; so với không Scanner (8, 9 logic; 12, 12 lỗi thật) chưa thấy Scanner giúp. Giữ mặc định tắt. |
 | 2. Manager bản gọn | F23 human queue (`queue`, `decide`; 22 unit thiếu kỳ vọng gom thành 7 câu hỏi). F22 intake (`intake`, `--refine`, `brief approve`, `run --brief`; 4 lượt thử, 0,34 USD). |
 | 3. Skill theo aspect | Research có nguồn (`research_notes/aspects/`). Skill K3 đến K8 (branch `feature/F36-aspect-skills`), tool F37 `kit cross-account`, `kit mass-assign`, bench `vampi-eval`. Đo (lỗi thật = test FAIL trên Mealie v3.0.0, PASS trên v3.31.0): không skill 12 và 12; skill dài 6; skill ngắn (chỉ oracle và báo nhầm) 15 và 10. VAmPI không phân biệt được (2/9, 3/9 không skill; 2/9 có skill). **Không merge** (branch `feature/F36-aspect-skills`, `research/F36-short-skills` giữ lại). Bài học: dao động giữa hai lượt (khoảng 5 lỗi thật) lớn hơn hiệu ứng của skill; cần bench phân biệt tốt hơn trước khi đo tiếp. |
 | 4. UI | F38 `qadept serve`: campaign, finding, unit, trả lời câu hỏi, duyệt brief, tự tải lại khi campaign chạy; kiểm trên trình duyệt. |
@@ -42,3 +42,4 @@ Cần anh: duyệt quyết định không merge F36; có dọn 8 mạng Docker k
 - **07:22** Bản skill ngắn (`research/F36-short-skills`, chỉ oracle và báo nhầm): `f36-mealie-short` 28 accepted (14 logic), 15 đã được upstream sửa (logic 9), so với không skill 12, 12 và skill dài 6. Đang chạy lượt lặp `f36-mealie-short-rep`. Tổng chi khoảng 19 USD.
 - **07:55** Lặp bản skill ngắn `f36-mealie-short-rep`: 20 accepted, 10 đã được upstream sửa (logic 3). Hai lượt bản ngắn 15 và 10, ngang không skill (12, 12). Kết luận F36: không merge. Thư mục làm việc về `develop`. Tổng chi khoảng 21 USD.
 - **07:56** Kiểm 0 token: Scanner không lấy ngân sách Tester (`f17-l2` chạy hết unit, chi phí Tester như các lượt không Scanner); ít lỗi logic hơn nằm trong mức dao động. Kết thúc phần chạy; không còn lượt nào chạy nền, không còn stack `m2-` nào.
+- **08:25** Lặp F17 `f17-l2-rep` (song song 3, 1,95 USD): 4 finding Scanner, 7 lỗi logic, 9 đã được upstream sửa. Scanner giữ mặc định tắt. Kết thúc đêm: tổng chi khoảng 23 USD; mọi thứ đã push lên `develop`; `main` không đổi; không còn tiến trình hay stack nào chạy.
