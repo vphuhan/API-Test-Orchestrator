@@ -1,0 +1,91 @@
+<!doctype html><html lang=vi><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Báo cáo các lượt chạy đêm 30/11</title><style>
+:root{--bg:#fafafa;--fg:#1d2430;--muted:#667085;--card:#fff;--line:#e4e7ec;--soft:#f2f4f7;--accent:#3559c7;
+--ok:#1f7a4d;--okbg:#e3f4ea;--bad:#b42318;--badbg:#fde8e7;--warn:#9a6700;--warnbg:#fdf3d7;--info:#3559c7;--infobg:#e6ecfb}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e6e8eb;--muted:#9aa3af;--card:#1c1f24;--line:#2c3139;
+--soft:#23272e;--accent:#8aa6ff;--ok:#6fd39f;--okbg:#17352a;--bad:#ff8a80;--badbg:#3d1d1b;--warn:#f2c94c;
+--warnbg:#3a3117;--info:#8aa6ff;--infobg:#1e2747}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:28px 20px 60px}h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:34px 0 12px}h4{font-size:13px;margin:16px 0 6px}
+.muted{color:var(--muted);font-weight:normal}code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+word-break:break-all}small{color:var(--muted)}
+.meta{color:var(--muted);margin-bottom:18px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .n{font-size:24px;font-weight:600}.card .l{color:var(--muted);font-size:12px}
+.card .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.filters button{border:1px solid var(--line);
+background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:12px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ftable{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fhead,.frow>summary{display:grid;grid-template-columns:130px minmax(180px,2.2fr) 120px minmax(160px,1.6fr) 120px 70px 120px;
+gap:10px;padding:10px 14px;align-items:start}
+.fhead{background:var(--soft);font-size:12px;color:var(--muted);font-weight:600}
+.frow{border-top:1px solid var(--line)}.fgroup.multi{box-shadow:inset 3px 0 0 var(--accent)}.frow>summary{cursor:pointer;list-style:none}
+.frow>summary::-webkit-details-marker{display:none}.frow>summary:hover{background:var(--soft)}
+.frow[open]>summary{background:var(--soft)}.id{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.title{font-weight:600}.grp{display:inline-block;margin-left:4px;font:11px sans-serif;background:var(--infobg);
+color:var(--info);border-radius:4px;padding:0 5px}.bad{color:var(--bad)}
+.detail{padding:6px 18px 18px;border-top:1px dashed var(--line)}.kv{display:grid;grid-template-columns:110px 1fr;gap:10px;
+padding:3px 0}.kv b{color:var(--muted);font-weight:600;font-size:12px}q{font-style:italic}
+.tag{background:var(--soft);border-radius:4px;padding:0 6px;font-size:12px}
+table{border-collapse:collapse;width:100%;background:var(--card)}th,td{border-bottom:1px solid var(--line);
+padding:6px 8px;text-align:left;vertical-align:top}th{font-size:12px;color:var(--muted);background:var(--soft)}
+td.num,th.num{text-align:right}.steps tr.fail td{background:var(--badbg);font-weight:600}.steps tr.skip td{color:var(--muted)}
+.tablewrap{border:1px solid var(--line);border-radius:10px;overflow:auto}
+.pill,.st,.conf{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:600;background:var(--soft)}
+.pill.ok,.pill.accept,.st.accepted{background:var(--okbg);color:var(--ok)}
+.pill.fail,.pill.reject,.st.rejected,.st.returned,.pill.return{background:var(--badbg);color:var(--bad)}
+.st.review_returned,.pill.unchecked{background:var(--warnbg);color:var(--warn)}.st.verified{background:var(--infobg);color:var(--info)}
+.conf.high{background:var(--okbg);color:var(--ok)}.conf.medium{background:var(--infobg);color:var(--info)}
+.conf.low{background:var(--warnbg);color:var(--warn)}.checks{margin:0;padding-left:0;list-style:none}.checks li{padding:2px 0}
+.cov td.c{text-align:center}.cov .passed{background:var(--okbg);color:var(--ok)}.cov .defect{background:var(--badbg);color:var(--bad)}
+.cov .inconclusive,.cov .blocked{background:var(--warnbg);color:var(--warn)}
+.fsec{padding:8px 14px;background:var(--soft);border-top:2px solid var(--line);font-size:13px}
+.reach{display:inline-block;margin-top:3px;font:11px sans-serif;border-radius:4px;padding:0 5px;background:var(--soft)}
+.reach.multi_account{background:var(--okbg);color:var(--ok)}.reach.single{background:var(--warnbg);color:var(--warn)}
+.note{max-width:620px}pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px;
+overflow:auto;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre;margin:6px 0}pre.resp{white-space:pre-wrap;max-height:220px}
+.script{margin-top:12px;position:relative}.script>summary{cursor:pointer;font-weight:600}.copy{position:absolute;right:8px;
+top:30px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:2px 10px;cursor:pointer;
+font:inherit;font-size:12px}footer{margin-top:40px;color:var(--muted);font-size:12px}
+@media (max-width:900px){.fhead{display:none}.frow>summary{grid-template-columns:1fr}}
+</style></head><body><main><h1>Báo cáo các lượt chạy đêm 29/11 sang 30/11/2026</h1>
+<p>Phạm vi: 12 lượt campaign có gọi model và 4 lượt intake, chạy từ 00:42 đến 08:21 (giờ VN), cộng 1 lượt 0 token (<code>f17-l1</code>). Mọi lượt đi qua relay, không dùng subscription, không dùng judge LLM. Số liệu lấy từ ledger của từng lượt (<code>eval/results/&lt;run&gt;/&lt;case&gt;/ws/ledger.db</code>) và từ kết quả kiểm trên bản vá (<code>eval/results/upstream-v3.31.0/</code>, <code>eval/results/upstream-vampi-fixed/</code>). Nhật ký theo giờ ở <code>notes/NIGHT-3011.md</code>.</p>
+<h2>1. Tóm tắt</h2>
+<ul><li><b>Cấu hình hiện tại (F33 đến F35, đã vào <code>main</code>) ổn định.</b> Hai lượt cùng 3 area trên Mealie đều có 12 finding được Mealie v3.31.0 sửa (lỗi thật chứng minh được), lỗi logic 8 và 9. Trên 4 area khác: 12/16 finding đã được sửa, so với 7/17 của lượt cũ cùng area trước F35.</li><li><b>Scanner (F17) chưa cho thêm lỗi thật.</b> Hai lượt có Scanner: 13 và 9 lỗi thật, so với 12 và 12 không có Scanner. Tester kết luận 12/13 triage unit của Scanner không phải lỗi. Giữ mặc định tắt.</li><li><b>Skill theo aspect (F36) không tốt hơn.</b> Bản dài: 6 lỗi thật. Bản ngắn: 15 và 10. Không skill: 12 và 12. VAmPI không phân biệt được các cấu hình (2 đến 3 trên 9 lỗi công bố). Không merge.</li><li><b>Dao động giữa hai lượt cùng cấu hình khoảng 5 lỗi thật.</b> Mọi so sánh một lượt mỗi bên chỉ là tín hiệu.</li><li><b>Chi phí:</b> tổng chi phí session ghi trong ledger là 20,53 USD (12 lượt 20,19 USD, intake 0,34 USD), trong đó <code>f35-l2</code> (2,11 USD) chạy trước giờ bắt đầu kế hoạch đêm. Phần trong kế hoạch là 18,42 USD; nhật ký đêm ước khoảng 23 USD. Phần chênh không có trong ledger (có thể là lần chạy VAmPI đầu hỏng vì Docker hết mạng); em chưa đối chiếu được với relay.</li></ul>
+<h2>2. Cách đọc số</h2>
+<ul><li><b>Đã xác minh:</b> finding <code>accepted</code> (Reviewer chấp nhận) cộng <code>verified</code> (finding thẳng của Scanner, không qua Reviewer).</li><li><b>Lỗi logic, 5xx:</b> theo F33 (<code>kind.py</code>): bước hỏng trả 5xx là 5xx, còn lại là lỗi logic.</li><li><b>Lỗi thật:</b> test của finding FAIL trên bản cũ và PASS trên bản vá. Mealie: v3.0.0 so với v3.31.0. VAmPI: <code>vulnerable=1</code> so với <code>vulnerable=0</code> (với VAmPI, kết quả <code>drift</code>, bản vá chặn bằng 404, cũng tính là đã sửa). Finding còn FAIL trên cả hai bản giữ nhãn nghi vấn (DECISIONS 30/11), không phải báo nhầm chắc chắn.</li><li><b>Lỗi cài sẵn kích hoạt:</b> <code>blind_grade.py --mechanical-only</code>, đếm trên traffic (0 token). Mealie có 32 lỗi cài sẵn, 11 lỗi chính.</li></ul>
+<h2>3. Bảng các lượt</h2>
+<h3>3.1. Mealie, 3 area (<code>households-shopping-lists</code>, <code>recipe-comments</code>, <code>households-cookbooks</code>)</h3>
+<div class=tablewrap><table><thead><tr><th>Lượt</th><th>Cấu hình</th><th>USD</th><th>Session</th><th>Unit</th><th>Đã xác minh</th><th>Logic</th><th>5xx</th><th>Lỗi thật (logic)</th><th>Cài sẵn kích hoạt</th></tr></thead><tbody><tr><td><code>w1-l2c-rework</code> (28/11, đối chứng cũ)</td><td>Trước F33 đến F35</td><td>2,08</td><td>23</td><td>59</td><td>30</td><td>5</td><td>25</td><td>11 (1)</td><td>-</td></tr><tr><td><code>f35-l2</code></td><td>F35, tuần tự (56 phút)</td><td>2,11</td><td>23</td><td>109</td><td>24</td><td>8</td><td>16</td><td><b>12 (5)</b></td><td>2 (2 chính)</td></tr><tr><td><code>f35-l2-rep</code></td><td>Lặp <code>f35-l2</code>, song song 2</td><td>2,06</td><td>25</td><td>112</td><td>25</td><td>9</td><td>16</td><td><b>12 (6)</b></td><td>2 (2 chính)</td></tr><tr><td><code>f17-l1</code></td><td>Scanner, session giả</td><td>0</td><td>7</td><td>45</td><td>4</td><td>0</td><td>4</td><td>1 (0)</td><td>1 (1 chính)</td></tr><tr><td><code>f17-l2</code></td><td>F35 + Scanner + rà traffic</td><td>2,10</td><td>25</td><td>118</td><td>28</td><td>4</td><td>24</td><td>13 (2)</td><td>2 (2 chính)</td></tr><tr><td><code>f17-l2-rep</code></td><td>Lặp <code>f17-l2</code>, song song 3</td><td>1,95</td><td>26</td><td>127</td><td>21</td><td>7</td><td>14</td><td>9 (4)</td><td>2 (2 chính)</td></tr><tr><td><code>f36-mealie-skill</code></td><td>F35 + skill dài</td><td>2,03</td><td>22</td><td>101</td><td>22</td><td>7</td><td>15</td><td>6 (2)</td><td>2 (2 chính)</td></tr><tr><td><code>f36-mealie-short</code></td><td>F35 + skill ngắn</td><td>2,19</td><td>25</td><td>111</td><td>28</td><td>14</td><td>14</td><td>15 (9)</td><td>1 (1 chính)</td></tr><tr><td><code>f36-mealie-short-rep</code></td><td>Lặp skill ngắn</td><td>2,08</td><td>23</td><td>111</td><td>20</td><td>6</td><td>14</td><td>10 (3)</td><td>2 (2 chính)</td></tr></tbody></table></div>
+<h3>3.2. Mealie, 4 area khác (<code>organizer-categories</code>, <code>households-mealplans</code>, <code>recipes-foods</code>, <code>households-webhooks</code>)</h3>
+<div class=tablewrap><table><thead><tr><th>Lượt</th><th>Cấu hình</th><th>USD</th><th>Session</th><th>Unit</th><th>Đã xác minh</th><th>Logic</th><th>5xx</th><th>Lỗi thật (logic)</th><th>Cài sẵn kích hoạt</th></tr></thead><tbody><tr><td><code>w1-l2e</code> (28/11, đối chứng cũ)</td><td>Trước F33 đến F35</td><td>1,81</td><td>21</td><td>78</td><td>17</td><td>10</td><td>7</td><td>7 (7)</td><td>-</td></tr><tr><td><code>f35-l2e-areas</code></td><td>F35, song song 2</td><td>2,01</td><td>26</td><td>126</td><td>16</td><td>14</td><td>2</td><td><b>12 (12)</b></td><td>1 (1 chính)</td></tr></tbody></table></div>
+<h3>3.3. VAmPI (bench lỗi bảo mật công bố, 9 lỗi; bản vá <code>vulnerable=0</code>)</h3>
+<div class=tablewrap><table><thead><tr><th>Lượt</th><th>Cấu hình</th><th>USD</th><th>Session</th><th>Unit</th><th>Đã xác minh</th><th>Logic</th><th>5xx</th><th>Lỗi thật (logic)</th><th>Lỗi công bố tìm được</th></tr></thead><tbody><tr><td><code>f36-vampi-base</code></td><td>F35</td><td>0,76</td><td>13</td><td>55</td><td>14</td><td>10</td><td>4</td><td>7 (7)</td><td>2/9 (V3, V5)</td></tr><tr><td><code>f36-vampi-base-rep</code></td><td>Lặp</td><td>0,75</td><td>12</td><td>48</td><td>13</td><td>11</td><td>2</td><td>6 (6)</td><td>3/9 (V1, V3, V5)</td></tr><tr><td><code>f36-vampi-skill</code></td><td>F35 + skill dài</td><td>0,69</td><td>13</td><td>53</td><td>13</td><td>10</td><td>3</td><td>7 (7)</td><td>2/9 (V1, V3)</td></tr></tbody></table></div>
+<h3>3.4. Superset (case giữ lại, chỉ ghi số, không tune)</h3>
+<div class=tablewrap><table><thead><tr><th>Lượt</th><th>Cấu hình</th><th>USD</th><th>Session</th><th>Unit</th><th>Đã xác minh</th><th>Logic</th><th>5xx</th><th>Cài sẵn kích hoạt</th></tr></thead><tbody><tr><td><code>f35-superset</code></td><td>F35, song song 2</td><td>1,46</td><td>21</td><td>110</td><td>12</td><td>12</td><td>0</td><td>2/10</td></tr></tbody></table></div>
+<p>Superset chưa có bản vá đối chứng nên không có cột lỗi thật.</p>
+<h3>3.5. Intake (F22, Mealie)</h3>
+<div class=tablewrap><table><thead><tr><th>Lượt</th><th>Yêu cầu</th><th>USD</th><th>Kết quả</th></tr></thead><tbody><tr><td>B001</td><td>Sửa phân quyền comment</td><td>0,11</td><td>Đúng 1 area, 9 luật, 4 câu hỏi đúng chỗ mơ hồ</td></tr><tr><td>B002</td><td>Cookbook lọc theo tag, category</td><td>0,09</td><td>5 area (hơi rộng), agent tự xin diff</td></tr><tr><td>B003</td><td>Fix bug thêm recipe vào list household khác</td><td>0,07</td><td>2 area, có luật &quot;không ghi gì khi bị từ chối&quot;</td></tr><tr><td>B004</td><td>Refine B001 với 4 câu trả lời của dev</td><td>0,07</td><td>Luật cập nhật đúng, 0 câu hỏi còn lại</td></tr></tbody></table></div>
+<h2>4. Kết quả theo câu hỏi</h2>
+<h3>4.1. F35 có giữ được kết quả không</h3>
+<p>Có. Trên 3 area: 12 và 12 lỗi thật ở hai lượt, lỗi logic thật 5 và 6. Lượt cũ trước F35 có nhiều finding hơn (30) nhưng phần lớn là 5xx (25), chỉ 11 lỗi thật và 1 lỗi logic thật. Trên 4 area khác: tỷ lệ finding là lỗi thật lên 75% (12/16) so với 41% (7/17). Chạy song song 2 session không làm giảm kết quả (<code>f35-l2-rep</code> song song, <code>f35-l2</code> tuần tự).</p>
+<h3>4.2. Scanner có đáng bật không</h3>
+<p>Chưa. Phần Scanner làm được:</p>
+<ul><li>Mỗi lượt có 3 đến 4 finding 5xx thẳng, Verifier xác minh cả, không tốn token. Trên bản vá, 1/4 finding Scanner ở <code>f17-l1</code> và 1/4 ở <code>f17-l2-rep</code> đã được sửa; còn lại (<code>perPage</code> âm, slug không có) vẫn trả 500 trên v3.31.0.</li><li>Rà traffic (F18) bắt được 1 nhóm 5xx mà Tester bỏ sót ở <code>f35-l2</code>; trong lượt có Scanner thì 0 nhóm mới.</li></ul>
+<p>Phần không giúp:</p>
+<ul><li>Triage unit gần như toàn báo nhầm (12/13 kết luận <code>passed</code>), vì spec Mealie lỏng.</li><li>Lỗi logic 4 và 7, so với 8 và 9 khi không có Scanner; đã kiểm, Scanner không lấy ngân sách Tester, nên chênh lệch nằm trong dao động.</li><li>Schemathesis chỉ chạm 1/9 operation có lỗi của <code>f35-l2</code>: đúng hướng là department tìm lỗi tool quét bỏ sót, nhưng phần Scanner bổ sung nhỏ.</li></ul>
+<h3>4.3. Skill theo aspect có giúp không</h3>
+<p>Không thấy. Mealie: skill dài 6 lỗi thật (logic 2), kém rõ; skill ngắn 15 và 10, trung bình 12,5, ngang 12 của không skill. VAmPI: mọi cấu hình 2 đến 3 lỗi công bố, 6 đến 7 finding là lỗi thật, không phân biệt được. Research và skill giữ ở branch <code>feature/F36-aspect-skills</code>, <code>research/F36-short-skills</code>.</p>
+<h3>4.4. Dao động</h3>
+<p>Hai lượt cùng cấu hình: lỗi thật 12 và 12 (F35), 15 và 10 (skill ngắn), 13 và 9 (Scanner). Lỗi logic dao động mạnh hơn (14 và 6 ở skill ngắn). Muốn đo hiệu ứng nhỏ hơn 5 lỗi thật cần nhiều lượt mỗi bên hoặc bench có nhiều lỗi logic hơn.</p>
+<h3>4.5. Lỗi cài sẵn</h3>
+<p>Mọi lượt Mealie chỉ kích hoạt 1 đến 2 trong 32 lỗi cài sẵn, Superset 2/10. Lý do chính là 3 area được chọn chứa ít lỗi cài sẵn; số này không đo độ phủ của department.</p>
+<h2>5. Chi phí theo role (12 lượt và intake)</h2>
+<div class=tablewrap><table><thead><tr><th>Role</th><th>USD</th><th>Ghi chú</th></tr></thead><tbody><tr><td>Analyst (Sonnet)</td><td>8,93</td><td>Khoảng 0,3 USD mỗi area</td></tr><tr><td>Tester (Haiku)</td><td>5,30</td><td>15 đến 20 session mỗi lượt Mealie</td></tr><tr><td>Reviewer (Sonnet)</td><td>5,95</td><td></td></tr><tr><td>Intake (Sonnet)</td><td>0,34</td><td>4 lượt</td></tr></tbody></table></div>
+<p>Tổng: 20,53 USD. Tester rẻ nhất dù nhiều session nhất; hai role Sonnet chiếm khoảng 72% chi phí.</p>
+<h2>6. Việc nên làm tiếp</h2>
+<p>1. Bench phân biệt tốt hơn cho lỗi logic (nhiều lỗi quyền và chủ sở hữu có bản vá), trước khi đo thêm prompt hay skill.</p>
+<p>2. Phân loại 12 đến 16 finding còn FAIL trên cả hai bản Mealie mỗi lượt (nghi vấn), nếu anh muốn biết tỷ lệ báo nhầm.</p>
+<p>3. Chạy một campaign thật theo test brief (F22) trên Mealie: phần này mới kiểm ở L0.</p></main></body></html>
