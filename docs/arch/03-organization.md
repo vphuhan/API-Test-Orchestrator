@@ -46,6 +46,7 @@ Chưa đặt thành vai trò riêng:
 ## 5. Escalation
 - **Tester** gặp việc ngoài gói (cần tiền đề chưa có, thấy area khác có vấn đề): ghi task đề xuất, không tự làm.
   - Bị chặn: ghi lý do có mã (thiếu dữ liệu, thiếu quyền, service lỗi, expectation mơ hồ), không hỏi người trực tiếp.
+  - Expectation mơ hồ: Tester ghi câu hỏi thành clarification trong ledger. Analyst trả lời theo lô, mỗi câu trả lời phải có câu trích từ nguồn ngoài code của chính operation; unit được trả lời quay lại queue. Câu Analyst không trả lời được mới lên Manager hoặc human queue (F46, thêm 30/11).
 - **Dispatcher** xử lý theo luật những gì có luật: giao lại, chia nhỏ, chờ môi trường. Còn lại thì gọi Manager. Ví dụ: hai expectation mâu thuẫn, area tốn gấp đôi dự kiến, nhiều task bị chặn cùng lý do.
 - **Manager** tự quyết hoặc đưa việc vào human queue, theo autonomy level ở bước 4.
 

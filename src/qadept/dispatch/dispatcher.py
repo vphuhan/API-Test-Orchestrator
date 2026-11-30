@@ -14,7 +14,7 @@ from pathlib import Path
 
 from ..env.backend import SessionSpec
 from ..ledger.ingest import ingest_tester
-from ..roles import analyst, followup, reviewer
+from ..roles import analyst, clarify, followup, reviewer
 from ..roles.tester import build_task, write_task_dir
 from . import queue, rework
 
@@ -50,6 +50,8 @@ class DispatchConfig:
     max_parallel: int = 1            # F21: số session chạy cùng lúc
     end_hook: object = None          # F18: gọi một lần khi hết việc, trước khi kết thúc; trả số unit mới
     analyst_followup: bool = False   # F40: Analyst vòng hai cho area Tester đã xong
+    clarify: bool = False            # F46: Tester hỏi, Analyst trả lời câu hỏi về expectation mơ hồ
+    clarify_batch_min: int = 6       # F46: số câu mở để giao Analyst trước khi Tester xong area
 
 
 def _iso(t):
@@ -73,8 +75,13 @@ class Dispatcher:
         return self.led.append(kind, ACTOR, payload, attempt=attempt, campaign=self.cfg.campaign)
 
     def spent_usd(self):
+        """Chi phí tính vào trần `hard_usd`. F45: từ run thứ hai chỉ tính session của run hiện tại (trần theo run)."""
+        from .. import runs as runmod
+        run = runmod.current(self.led, self.cfg.campaign)
+        since = run["seq"] if run and run["id"] != "r01" else 0
         r = self.led.one("SELECT COALESCE(SUM(s.cost_usd), 0) AS usd FROM sessions s JOIN tasks t ON s.task = t.id "
-                         "WHERE t.campaign = ?", (self.cfg.campaign,))
+                         "JOIN events e ON e.kind = 'session.started' AND e.ref = s.id "
+                         "WHERE t.campaign = ? AND e.seq > ?", (self.cfg.campaign, since))
         return r["usd"]
 
     def campaign_status(self):
@@ -114,6 +121,8 @@ class Dispatcher:
             if task.get("role") == reviewer.ROLE:
                 ing = reviewer.ingest_reviewer(self.led, task, r["out"], actor="ingest",
                                                reopen_weak=self.cfg.review_reopen_weak)
+            elif task.get("role") == clarify.ROLE:
+                ing = clarify.ingest_clarify(self.led, task, r["out"], self.cfg.analyst_roots, actor="ingest")
             elif task.get("role") in (analyst.ROLE, followup.ROLE):
                 ing = analyst.ingest_analyst(self.led, task, r["out"], self.cfg.analyst_roots, self.cfg.department,
                                              Path(self.cfg.workspace) / "area-maps", actor="ingest",
@@ -176,6 +185,7 @@ class Dispatcher:
         area map phải chờ task Analyst của area đó xong."""
         rows = self.led.query("SELECT * FROM tasks WHERE campaign = ? AND (status = 'ready' OR (status = 'failed' AND "
                               "attempt < ?)) ORDER BY CASE role WHEN 'analyst' THEN 0 WHEN 'analyst_followup' THEN 0 "
+                              "WHEN 'analyst_clarify' THEN 0 "
                               "WHEN 'tester' THEN 1 ELSE 2 END, id",
                               (self.cfg.campaign, self.cfg.max_attempts))
         if not rows or self.cfg.max_parallel <= 1:
@@ -211,6 +221,10 @@ class Dispatcher:
         if self.cfg.analyst and self.cfg.analyst_followup and not self.cfg.analyze_only:  # F40
             followup.make_followup_tasks(self.led, self.cfg.campaign, self.cfg.analyst_budget, scope=self.cfg.areas,
                                          max_attempts=self.cfg.max_attempts)
+        if self.cfg.clarify and not self.cfg.analyze_only:  # F46
+            clarify.raise_clarifications(self.led, self.cfg.campaign, scope=self.cfg.areas)
+            clarify.make_clarify_tasks(self.led, self.cfg.campaign, self.cfg.analyst_budget, scope=self.cfg.areas,
+                                       max_attempts=self.cfg.max_attempts, batch_min=self.cfg.clarify_batch_min)
         while len(self.running) < max(1, self.cfg.max_parallel):
             t = self._eligible()
             if t is None and not self.running and self.cfg.review and not self.cfg.analyze_only and (
@@ -245,12 +259,14 @@ class Dispatcher:
             task = analyst.build_analyst_task(self.led, t["id"], self.cfg.analyst_aspects)
         elif t["role"] == followup.ROLE:
             task = followup.build_followup_task(self.led, t["id"], self.cfg.analyst_aspects)
+        elif t["role"] == clarify.ROLE:
+            task = clarify.build_clarify_task(self.led, t["id"])
         else:
             task = build_task(self.led, t["id"])
         write_task_dir(sdir / "task", task)
         (sdir / "out").mkdir(parents=True, exist_ok=True)
         model = self.cfg.role_models.get(t["role"]) or (
-            self.cfg.role_models.get(analyst.ROLE) if t["role"] == followup.ROLE else None) or self.cfg.model
+            self.cfg.role_models.get(analyst.ROLE) if t["role"] in (followup.ROLE, clarify.ROLE) else None) or self.cfg.model
         self._append("session.started", {"id": sid, "task": t["id"], "role": t["role"], "model": model,
                                          "workdir": str(sdir)})
         handle = self.be.run_session(SessionSpec(sid, t["role"], sdir / "task", sdir / "out", budget, model))

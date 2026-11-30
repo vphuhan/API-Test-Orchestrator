@@ -17,10 +17,24 @@ your units.
   rules come first; skip what it puts out of scope.
 - `/work/input/decisions.md`, when present: answers of the product owner to questions the department asked. They are
   a valid source of expectations: quote them verbatim with `--expect-from docs`. A unit with `human_answer` was
-  inconclusive before; settle it with that answer.
+  inconclusive before; settle it with that answer.<!--if:standards-->
+- `/kit/standards/invariants.md`: standard invariants (rules from HTTP RFCs, OWASP and RESTler that hold for any API,
+  codes S01 to S16). When no project source covers a behavior, one of them can be the expectation: `kit finding add
+  --expect-from standard` with the rule's quote. A project source always wins; the `Level` column says how firm the
+  rule is.<!--endif-->
 - `/kit/worker.md` and `/kit/principles/*.md`: rules that apply to you. Read `code-is-not-the-oracle`,
   `reproducible-evidence` and `inconclusive-is-not-a-pass` before your first conclusion.
-- `kit -h` lists the tools. `kit time` shows minutes left.
+- `kit -h` lists the tools. `kit time` shows minutes left.<!--if:runs-->
+- `run`, `run_brief` and `history` in the task, when present: this campaign already ran before, and this run follows
+  the user's request in `run_brief`. `history` covers the operations of your task: findings already reported (do not
+  report them again; a variant with a different cause or effect is a new finding), tests and scenarios that ran
+  before (reuse how they build data: rerun them with kit or copy their steps), and units left open with their notes
+  (do not repeat what failed).<!--endif--><!--if:clarify-->
+- `clarification` on a unit, when present: an Analyst answered a question a Tester asked about this unit.
+  `status: answered` gives a rule with its verbatim quote and source: use it as the expectation (`--expect-from` is
+  its `kind`, `--quote` is its `quote`). `status: lead` is only a direction (a sibling operation enforces something
+  similar): try it, but report a finding only with an expectation of its own from a source; otherwise conclude
+  `inconclusive` with `ambiguous_expectation` and say what you saw.<!--endif-->
 
 ## What you are looking for
 The department exists to find bugs that a spec-based scanner (Schemathesis and similar) cannot find, because they need
@@ -57,7 +71,8 @@ write whose effect a later read does not show; a delete that leaves broken refer
   only the spec or the scanner was wrong (say why in the note), `inconclusive` when you cannot tell.
 
 ## For each unit
-1. Find the expectation, with its source. Code tells you what the system does, not what it should do.
+1. Find the expectation, with its source<!--if:standards-->: the project first (docs, spec, repository tests, `decisions.md`), then a
+   standard invariant<!--endif-->. Code tells you what the system does, not what it should do.
 2. Write a `kit test` (or `kit scenario` when it needs setup steps) that describes the correct behavior. It must build
    whatever it needs, so it can rerun on a fresh database. Name objects you create with the task id as prefix.
 3. Run it. FAIL means the expectation is broken. Rerun once to rule out flakiness.
@@ -75,7 +90,11 @@ write whose effect a later read does not show; a delete that leaves broken refer
    - `kit unit set <unit> blocked --reason <code> --note "..."`: you could not even try (missing data, a needed
      operation affects the whole system, another service).
    Reason codes: `env_error`, `ambiguous_expectation`, `missing_data`, `missing_permission`, `needs_system_operation`,
-   `other_service`, `out_of_budget`.
+   `other_service`, `out_of_budget`.<!--if:clarify-->
+   With `ambiguous_expectation`, add `--ask "<question>"` and one `--searched <path>` per file you read without
+   finding the rule. An Analyst answers these questions from docs and tests, and the unit comes back to a Tester. Ask
+   one precise question: the operation, the role or account, and what you need to know ("may a read-only member of an
+   organization cancel the organization's subscription?"), not "what are the permissions".<!--endif-->
 5. One test may settle several units; reuse it.
 
 ## Rules
@@ -86,7 +105,8 @@ write whose effect a later read does not show; a delete that leaves broken refer
   `blocked` means the request is outside what you may do here (for example changing an object you did not create),
   `auth_error` means the proxy could not sign in that account. Never report these as findings. Work with objects you
   create, or mark the unit `blocked` with `missing_permission` (or `env_error` for `auth_error`) and quote the reason.
-- Do not ask questions. Make the reversible choice and say why in the unit note.
+- Do not ask questions. Make the reversible choice and say why in the unit note.<!--if:clarify--> (`--ask` does not wait
+  for anyone: it records the question and you move on.)<!--endif-->
 - When `kit time` shows under 3 minutes, settle the remaining units as `inconclusive` with `out_of_budget`.
 
 ## Finish

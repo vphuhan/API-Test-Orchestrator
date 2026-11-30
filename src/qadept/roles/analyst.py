@@ -12,16 +12,16 @@ import shutil
 from pathlib import Path
 
 from .. import contracts
-from ..ledger.ids import expectation_id, unit_id
+from ..ledger.ids import expectation_id, unit_id, last_task_seq
 from ..verify import checks as ck
 
 ROLE = "analyst"
 ASPECTS = ("K2", "K3", "K4", "K5", "K6", "K7")
-KINDS = ("docs", "tests", "spec")
+KINDS = ("docs", "tests", "spec", "standard")  # F43: standard invariant, nguồn ở kit/standards/sources/
 RISKS = ("high", "medium", "low")
 MAX_UNITS = 40  # F34: chỉ chặn sinh lan man; phần bị cắt là phần hạng thấp nhất
 DEFAULT_ASPECTS = ("K3", "K4", "K5", "K6", "K7")  # F34: K1, K2 để cho Scanner
-SOURCE_SCORE = {"docs": 3, "spec": 2, "tests": 2}
+SOURCE_SCORE = {"docs": 3, "spec": 2, "tests": 2, "standard": 1.5}  # F43: dưới nguồn của project, trên không nguồn
 RISK_SCORE = {"high": 2, "medium": 1, "low": 0}
 
 
@@ -35,7 +35,9 @@ def allowed_aspects(cfg_aspects=None):
     if not cfg_aspects:
         return DEFAULT_ASPECTS
     return tuple(a for a in ASPECTS if a in set(cfg_aspects) | {"K7"})
-SOURCE = re.compile(r"^(?P<root>repo|input|docs)/(?P<path>[^:]+):(?P<line>\d+)(?:-\d+)?$")
+KIT_DIR = Path(__file__).resolve().parents[2] / "agent_kit"  # F43: chỉ standards/sources/ được dẫn
+STANDARD_PREFIX = "standards/sources/"
+SOURCE = re.compile(r"^(?P<root>repo|input|docs|kit)/(?P<path>[^:]+):(?P<line>\d+)(?:-\d+)?$")
 
 
 def _has_task(ledger, campaign, area):
@@ -46,15 +48,29 @@ def _has_task(ledger, campaign, area):
 
 
 def make_analyst_tasks(ledger, campaign, budget, actor="dispatcher", scope=None):
-    """`scope`: chỉ các area của campaign (None: mọi area có unit `ready`)."""
-    areas = [r["area"] for r in ledger.query("SELECT DISTINCT area FROM units WHERE status = 'ready' ORDER BY area")
-             if scope is None or r["area"] in scope]
-    n = ledger.one("SELECT COUNT(*) AS n FROM tasks")["n"]
+    """`scope`: chỉ các area của campaign (None: mọi area có unit `ready`).
+
+    F45: từ run thứ hai, mỗi area trong phạm vi của run có một task Analyst mới (kể cả area đã có area map), một lần
+    mỗi run."""
+    from .. import runs as runmod
+    run = runmod.current(ledger, campaign)
+    if run and run["id"] != "r01":
+        areas = sorted(scope) if scope is not None else [
+            r["area"] for r in ledger.query("SELECT DISTINCT area FROM units ORDER BY area")]
+        done = set()
+        for t in ledger.query("SELECT e.seq, t.units FROM tasks t JOIN events e ON e.kind = 'task.created' "
+                              "AND e.ref = t.id WHERE t.campaign = ? AND t.role = ?", (campaign, ROLE)):
+            if t["seq"] > run["seq"]:
+                done.update(json.loads(t["units"] or "[]"))
+        areas = [a for a in areas if a not in done]
+    else:
+        areas = [r["area"] for r in ledger.query("SELECT DISTINCT area FROM units WHERE status = 'ready' ORDER BY area")
+                 if scope is None or r["area"] in scope]
+        areas = [a for a in areas if not ((ledger.one("SELECT map_path FROM areas WHERE id = ?", (a,)) or {})
+                                          .get("map_path") or _has_task(ledger, campaign, a))]
+    n = last_task_seq(ledger)
     new = []
     for a in areas:
-        row = ledger.one("SELECT map_path FROM areas WHERE id = ?", (a,))
-        if (row and row["map_path"]) or _has_task(ledger, campaign, a):
-            continue
         n += 1
         tid = f"t{n:04d}"
         ledger.append("task.created", actor, {"id": tid, "campaign": campaign, "role": ROLE, "units": [a],
@@ -81,7 +97,25 @@ def build_analyst_task(ledger, task_id, aspects=DEFAULT_ASPECTS):
             "area": {"id": aid, "name": a["name"] if a else aid, "operations": json.loads(a["operations"]) if a else []},
             "existing_units": units, "max_units": MAX_UNITS, "aspects": list(aspects),
             **({"brief": _brief(ledger, t["campaign"])} if _brief(ledger, t["campaign"]) else {}),
+            **_run_context(ledger, t["campaign"], aid),
             "outputs": ["area-map.md", "expectations.jsonl", "units.jsonl"]}
+
+
+def _run_context(ledger, campaign, area_id):
+    """F45: từ run thứ hai, task có `run`, `run_brief` và `history` của area (việc các run trước đã làm)."""
+    from .. import runs as runmod
+    from ..report.summary import analyst_history
+    from .intake import run_brief
+    run = runmod.current(ledger, campaign)
+    if not run or run["id"] == "r01":
+        return {}
+    hist, files = analyst_history(ledger, campaign, area_id, run["seq"])
+    out = {"run": run["id"], **({"run_brief": run_brief(ledger, campaign)} if run_brief(ledger, campaign) else {})}
+    if hist:
+        out["history"] = hist
+    if files:
+        out["_files"] = files
+    return out
 
 
 def _jsonl(path):
@@ -105,9 +139,11 @@ def _verbatim(roots, source, quote):
     src = (source or "").strip()
     src = src[len("/work/"):] if src.startswith("/work/") else src
     m = SOURCE.match(src)
-    if not m or not roots.get(m["root"]):
+    if not m:
         return False, None, None
-    root, rel = roots[m["root"]], m["path"].lstrip("/")
+    root, rel = (str(KIT_DIR) if m["root"] == "kit" else roots.get(m["root"])), m["path"].lstrip("/")
+    if not root or (m["root"] == "kit" and not rel.startswith(STANDARD_PREFIX)):
+        return False, None, None
     if isinstance(root, dict):  # F30: nhiều nguồn, `repo/<tên>/<path>`
         name, _, rel = rel.partition("/")
         if not root.get(name) or not rel:
@@ -150,9 +186,11 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
     for i, e in enumerate(exps):
         kind = e.get("kind")
         ok, path, line = _verbatim(roots, e.get("source"), e.get("quote") or "")
-        if kind not in KINDS or not ok:
+        std_src = str(e.get("source") or "").replace("/work/", "", 1).startswith("kit/")
+        if kind not in KINDS or not ok or (kind == "standard") != std_src:
             dropped_exp.append({"line": i, "source": e.get("source"), "reason": "kind lạ" if kind not in KINDS
-                                else "không có nguyên văn trong file dẫn"})
+                                else "không có nguyên văn trong file dẫn" if not ok
+                                else "kind standard phải dẫn kit/standards/sources/ và ngược lại"})
             continue
         kept_exp[i] = {"id": expectation_id(path, e["quote"]), "quote": e["quote"], "source_path": path,
                        "source_line": line, "kind": kind}
@@ -180,6 +218,10 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
         # F40: giả thuyết vòng hai không có expectation lấy mã theo giả thuyết, không thì trùng unit vòng một
         uid = unit_id(department, "operation", u["subject"], u["aspect"],
                       eid if eid or not followup else "fu:" + hashlib.sha1(hyp.encode("utf-8")).hexdigest()[:12])
+        if (uid in have or any(k["id"] == uid for k in cand)) and task.get("run") and not eid and hyp:
+            # F45: run sau, hypothesis mới trên (operation, aspect) đã có unit: mã theo hypothesis thay vì bỏ
+            uid = unit_id(department, "operation", u["subject"], u["aspect"],
+                          "h:" + hashlib.sha1(hyp.encode("utf-8")).hexdigest()[:12])
         if uid in have or any(k["id"] == uid for k in cand):
             dropped_units.append({"subject": u["subject"], "aspect": u["aspect"], "reason": "trùng unit đã có"})
             continue
@@ -187,7 +229,7 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
         cand.append({"id": uid, "area": area["id"], "subject_kind": "operation", "subject": u["subject"],
                      "aspect": u["aspect"], "origin": "analyst", "expectation": eid, "risk": risk,
                      "priority": rank(kept_exp[ex]["kind"] if isinstance(ex, int) else None, risk),
-                     "basis": {"hypothesis": hyp, **({"round": 2, "followup_of": str(u.get("followup_of") or "gap")[:80]}
+                     "basis": {"hypothesis": hyp, **({"run": task["run"]} if task.get("run") else {}), **({"round": 2, "followup_of": str(u.get("followup_of") or "gap")[:80]}
                                                      if followup else {})}})
     # F34: cắt theo hạng, không theo thứ tự agent viết; sort ổn định giữ thứ tự viết trong cùng hạng
     cand.sort(key=lambda k: -k["priority"])
@@ -202,7 +244,7 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
         if amap.exists() and amap.read_text(errors="replace").strip():
             shutil.copy(amap, dest)
     else:
-        dest = map_dir / f"{area['id']}.md"
+        dest = map_dir / (f"{area['id']}.{task['run']}.md" if task.get("run") else f"{area['id']}.md")  # F45
         shutil.copy(amap, dest)
     camp = task.get("campaign")
     with ledger.transaction():

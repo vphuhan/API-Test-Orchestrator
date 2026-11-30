@@ -7,6 +7,7 @@ Trạng thái: kiểm · Mốc: sau bàn giao 30/11 · Kiến trúc liên quan: 
 - Analyst hiện chỉ chạy một lần mỗi area, trước Tester, và tự dừng sớm. Trên 5 lượt Mealie gần nhất (`f35-l2`, `f35-l2-rep`, `f35-l2e-areas`, `f17-l2-rep`, `f36-mealie-short`), mỗi session Analyst dùng 0,19 đến 0,43 USD trên trần 1 đến 2 USD, 1,3 đến 2,4 phút trên 15 phút, sinh 21 đến 36 unit trên trần 40. Nới ngân sách không làm nó nghĩ thêm.
 - Thứ Analyst chưa có là kết quả thật của Tester: lỗi đã tìm thấy (gợi ý lỗi cùng kiểu ở operation anh em), unit đã `passed` (chỗ đã chắc), unit `inconclusive` vì thiếu dữ liệu (chỗ cần cách dựng khác). Người làm QA đặt giả thuyết vòng sau từ kết quả vòng trước.
 - Đây cũng là bước đầu của chạy nhiều vòng: area đã có area map hiện không bao giờ có giả thuyết mới.
+- Phạm vi (ghi rõ 30/11): F40 là vòng hai tự động **trong cùng một campaign**. Ý anh về nhiều lượt chạy trong một campaign, mỗi lượt theo yêu cầu của người dùng và nắm được những gì đã làm, là F45 (`docs/features/F45-continuation.md`).
 
 ## 2. Thiết kế
 ### 2.1. Khi nào chạy

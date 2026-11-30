@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 from .. import contracts
+from ..ledger.ids import last_task_seq
 
 ROLE = "reviewer"
 VERDICTS = ("accept", "reject", "return")
@@ -69,7 +70,7 @@ def make_review_tasks(ledger, campaign, budget, batch=10, actor="dispatcher", sa
     for f in pending(ledger, campaign):
         by_area.setdefault(_area_of(ledger, f), []).append(f["id"])
     extra = pending_passed(ledger, campaign, sample)
-    n = ledger.one("SELECT COUNT(*) AS n FROM tasks")["n"]
+    n = last_task_seq(ledger)
     new = []
     for area in sorted(set(by_area) | set(extra)):
         ids = by_area.get(area, [])
@@ -131,9 +132,19 @@ def build_review_task(ledger, task_id, mounts=()):
             "units": [f"{u['aspect']} {u['subject']}" for u in units if u],
             "test": {"name": test_name, "kind": trow and trow["kind"], "spec": json.loads(trow["spec"]) if trow and trow["spec"] else None},
             "rerun": v.get("rerun_record"), "checks": checks})
-    return {"task_id": task_id, "attempt": t["attempt"], "role": ROLE, "campaign": t["campaign"],
-            "budget": json.loads(t["budget"] or "{}"), "findings": items, "passed_sample": passed,
-            "outputs": ["review.json"]}
+    out = {"task_id": task_id, "attempt": t["attempt"], "role": ROLE, "campaign": t["campaign"],
+           "budget": json.loads(t["budget"] or "{}"), "findings": items, "passed_sample": passed,
+           "outputs": ["review.json"]}
+    from .. import runs as runmod  # F45: từ run thứ hai, finding đã có trên cùng operation
+    run = runmod.current(ledger, t["campaign"])
+    if run and run["id"] != "r01":
+        from ..report.summary import reviewer_history
+        ops = {u.split(" ", 1)[1] for it in items for u in it["units"] if " " in u}
+        hist = reviewer_history(ledger, t["campaign"], ops, run["seq"], exclude={it["id"] for it in items})
+        out["run"] = run["id"]
+        if hist:
+            out["history"] = hist
+    return out
 
 
 def _passed_item(ledger, u):
@@ -163,7 +174,7 @@ def ceiling(checks, expect_from):
         return "medium"
     if expect_from == "rfc":
         return "high"
-    if expect_from in ("tests", "common-sense") or q in ("found", "unchecked", None):
+    if expect_from in ("tests", "common-sense", "standard") or q in ("found", "unchecked", None):
         return "medium"
     return "low"
 

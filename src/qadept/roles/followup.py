@@ -10,6 +10,7 @@ from pathlib import Path
 
 from ..report.repro import failing_step, repro_steps
 from .analyst import _brief
+from ..ledger.ids import last_task_seq
 
 ROLE = "analyst_followup"
 MAX_UNITS = 20
@@ -45,7 +46,7 @@ def _tester_busy(ledger, campaign, area, max_attempts):
 def make_followup_tasks(ledger, campaign, budget, scope=None, max_attempts=3, actor="dispatcher"):
     """Tạo task follow-up cho area đủ điều kiện. `scope`: các area của campaign (None: mọi area đã có map)."""
     rows = ledger.query("SELECT id, map_path FROM areas WHERE map_path IS NOT NULL AND map_path != '' ORDER BY id")
-    n = ledger.one("SELECT COUNT(*) AS n FROM tasks")["n"]
+    n = last_task_seq(ledger)
     new = []
     for r in rows:
         a = r["id"]

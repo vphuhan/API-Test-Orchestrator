@@ -27,6 +27,10 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
         answers = human_answers(ledger, uid)
         if answers:
             item["human_answer"] = answers
+        from .clarify import answers_for  # F46
+        cl = answers_for(ledger, uid)
+        if cl:
+            item["clarification"] = cl
         notes = _previous_notes(ledger, uid)
         if notes:
             item["notes"] = notes
@@ -42,10 +46,24 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
            "budget": json.loads(t["budget"] or "{}"), "area": {"id": area, "map": area_map},
            "units": units, "knowledge": knowledge or [], "data_zone": data_zone or {},
            **({"brief": _brief(ledger, t["campaign"])} if _brief(ledger, t["campaign"]) else {}),
+           **_run_context(ledger, t["campaign"], {u["subject"] for u in units}),
            "outputs": ["task-result.json", "findings.jsonl", "tests/"]}
     if files:
         out["_files"] = files
     return out
+
+
+def _run_context(ledger, campaign, ops):
+    """F45: từ run thứ hai, task có `run`, `run_brief` và `history` theo operation của task."""
+    from .. import runs as runmod
+    from ..report.summary import tester_history
+    from .intake import run_brief
+    run = runmod.current(ledger, campaign)
+    if not run or run["id"] == "r01":
+        return {}
+    rb = run_brief(ledger, campaign)
+    hist = tester_history(ledger, campaign, ops, run["seq"])
+    return {"run": run["id"], **({"run_brief": rb} if rb else {}), **({"history": hist} if hist else {})}
 
 
 def _previous_notes(ledger, uid):

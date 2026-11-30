@@ -110,6 +110,8 @@ def _write(ledger, task, out_dir, result, finds, test_units, find_units, find_te
         payload = {"id": u["id"], "task": tid, "status": u["status"], "reason_code": u.get("reason_code"),
                    "note": u.get("note"), "tests": [test_name(tid, t) for t in u.get("tests") or []],
                    "findings": [finding_id(tid, att, f) for f in u.get("findings") or []]}
+        if u.get("question"):  # F46
+            payload["question"] = u["question"]
         _, ok = ledger.append("unit.concluded", actor, payload, attempt=att, campaign=task.get("campaign"))
         applied += ok
     return {"ok": True, "errors": [], "units": applied, "tests": len(test_units), "findings": len(find_units)}

@@ -26,7 +26,7 @@ def main():
     fa = fs.add_parser("add", help="ghi một phát hiện: kỳ vọng phải có nguồn ngoài code")
     fa.add_argument("--title", required=True)
     fa.add_argument("--code", help="vị trí trong code, dạng path:dòng")
-    fa.add_argument("--expect-from", required=True, help="docs | tests | rfc | spec | common-sense")
+    fa.add_argument("--expect-from", required=True, help="docs | tests | rfc | spec | standard (mã S trong /kit/standards/invariants.md) | common-sense")
     fa.add_argument("--quote", required=True, help="trích nguyên văn nguồn của kỳ vọng, hoặc lập luận ngắn nếu common-sense")
     fa.add_argument("--expected", required=True)
     fa.add_argument("--observed", required=True)
@@ -50,6 +50,8 @@ def main():
     us.add_argument("--finding", action="append", help="id phát hiện, ví dụ F001 (lặp lại được)")
     us.add_argument("--reason", help="mã lý do cho inconclusive và blocked")
     us.add_argument("--note")
+    us.add_argument("--ask", help="câu hỏi cho Analyst khi --reason ambiguous_expectation: thao tác, role, điều cần biết")
+    us.add_argument("--searched", action="append", help="file đã đọc mà không thấy luật (lặp lại được)")
     s = sub.add_parser("st-scan", help="chạy Schemathesis với cấu hình an toàn, in tóm tắt ngắn")
     s.add_argument("--ops", help="regex path cần quét (mặc định toàn spec)")
     s.add_argument("--exclude", help="regex path cần bỏ")
@@ -69,7 +71,10 @@ def main():
     s.add_argument("--url", help="base URL, mặc định API_URL")
     s.add_argument("--name", help="tên lượt quét (thư mục trong /work/out/st/)")
     s.add_argument("--max-examples", type=int, help="số ca tối đa mỗi operation (giảm nhiễu, quét nhanh hơn)")
-    s.add_argument("--no-real-ids", action="store_true", help="không điền id thật từ values.json vào tham số path")
+    s.add_argument("--no-real-ids", action="store_true", help="không điền id thật từ values.json (như --real-ids off)")
+    s.add_argument("--real-ids", choices=["example", "enum", "off"],
+                   help="id thật từ values.json cho tham số path và trường id trong body: example (mặc định), "
+                        "enum (fuzzing positive chỉ dùng id thật), off")
     s.add_argument("--peers", default="auto", help="peers cho kiểm BOLA đọc: auto (tài khoản cùng vai trò), none, hoặc 'a,b'")
 
     s.add_argument("--check", help="file Python chứa custom check")

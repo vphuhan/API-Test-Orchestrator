@@ -51,6 +51,7 @@ def main():
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--areas", default="organizer-tags")
     ap.add_argument("--new", help="mục tiêu của campaign mới; bỏ trống để chạy tiếp")
+    ap.add_argument("--request", help="F45: yêu cầu cho run mới của campaign đã có (intake ra run brief, tự duyệt)")
     ap.add_argument("--mode", default="claude", choices=["claude", "fake"])
     ap.add_argument("--auth", default="relay", choices=["relay", "subscription"],
                     help="subscription: token của gói cá nhân, lấy từ CLAUDE_CODE_OAUTH_TOKEN hoặc Keychain "
@@ -65,6 +66,8 @@ def main():
     ap.add_argument("--analyst-model", help="model của Analyst; mặc định dùng --model")
     ap.add_argument("--analyst-usd", type=float, default=2.0)
     ap.add_argument("--analyst-followup", action="store_true", help="F40: Analyst vòng hai sau khi Tester xong area")
+    ap.add_argument("--clarify", action="store_true", help="F46: Tester hỏi, Analyst trả lời câu hỏi về expectation mơ hồ")
+    ap.add_argument("--fake-ask", action="store_true", help="F46, mode fake: Tester giả hỏi cho unit K3")
     ap.add_argument("--aspects", default="K3,K5", help="aspect sinh skeleton unit (F12), ví dụ K2,K3,K4,K5,K6")
     ap.add_argument("--sizing", action="store_true", help="gộp hoặc tách area cho vừa 5 đến 15 operation (F12)")
     ap.add_argument("--task-usd", type=float, default=3.0)
@@ -72,12 +75,16 @@ def main():
     ap.add_argument("--hard-usd", type=float, default=5.0)
     ap.add_argument("--keep-up", action="store_true")
     ap.add_argument("--scanner", action="store_true", help="F17: Scanner quét các area trước Tester")
+    ap.add_argument("--standards", action="store_true", help="F43: bật standard invariant trong prompt và kit")
     ap.add_argument("--parallel", type=int, default=1, help="F21: số session chạy cùng lúc")
     ap.add_argument("--scan-minutes", type=float, default=2, help="F17: phút quét mỗi area")
+    ap.add_argument("--scan-stateful-minutes", type=float, default=2, help="F42: phút pha stateful mỗi area, 0 là tắt")
+    ap.add_argument("--scan-no-real-ids", action="store_true", help="F42: không điền id thật lấy từ GET")
     ap.add_argument("--traffic-review", action="store_true", help="F18: rà traffic cuối campaign (mặc định bật, giữ cho tương thích)")
     ap.add_argument("--no-traffic-review", action="store_true", help="F18: tắt rà traffic")
     a = ap.parse_args()
     c = env.load_case(a.case)
+    _lock = env.case_lock(c, a.run_id)  # F44: giữ tới khi tiến trình kết thúc
     started = not env.is_up(c)
     if started:
         env.cmd_up(c)
@@ -117,20 +124,24 @@ def main():
                         "api_url": f"http://{env.TARGET_HOST}:8000{c.get('base_path', '')}", "spec_name": c["spec"],
                         "input_dir": "input", "kit_dir": str(ROOT / "src" / "agent_kit"),
                         "repo_dir": str(c["dir"] / "source"), "mode": a.mode, "model": a.model, "effort": "high",
-                        "extra_env": {"QA_FAKE_DELAY": str(a.fake_delay)} if a.fake_delay else {}},
+                        "extra_env": {**({"QA_FAKE_DELAY": str(a.fake_delay)} if a.fake_delay else {}),
+                                      **({"QA_FAKE_ASK": "1"} if a.fake_ask else {})}},
             "auth": auth, "review": not a.no_review,
             "role_models": {k: v for k, v in (("reviewer", a.review_model), ("analyst", a.analyst_model)) if v},
-            "analyst": a.analyst, "analyst_followup": a.analyst_followup, "reopen_returned": a.rework,
+            "analyst": a.analyst, "analyst_followup": a.analyst_followup, "standards": a.standards,
+            "run_brief_auto_approve": bool(a.request), "reopen_returned": a.rework, "clarify": a.clarify,
             "environment": {"reset_cmd": f"{sys.executable} {HERE / 'reset_case.py'} --case {a.case}"},
             "budget": {"task": {"usd": a.task_usd, "minutes": a.task_minutes}, "hard_usd": a.hard_usd,
                        "task_units": 8, "poll_seconds": 2, "max_parallel": a.parallel, "review": {"usd": a.review_usd, "minutes": 10},
                        "analyst": {"usd": a.analyst_usd, "minutes": 15}},
-            "scanner": {"enabled": a.scanner, "minutes_per_area": a.scan_minutes},
+            "scanner": {"enabled": a.scanner, "minutes_per_area": a.scan_minutes,
+                        "stateful_minutes": a.scan_stateful_minutes, "real_ids": not a.scan_no_real_ids},
             "traffic_review": {"enabled": not a.no_traffic_review, "path": "traffic.jsonl"},
         }
         (run_dir / "qadept.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1))
         from qadept.cli import main as qmain
-        args = ["run", "--config", str(run_dir / "qadept.json")] + (["--new", a.new] if a.new else [])
+        args = (["run", "--config", str(run_dir / "qadept.json")] + (["--new", a.new] if a.new else [])
+                + (["--request", a.request] if a.request else []))
         return qmain(args)
     finally:
         env.proxy_admin_logfile(c, "")

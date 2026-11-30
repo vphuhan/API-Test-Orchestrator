@@ -12,7 +12,19 @@ which accounts, and what not to test. You do not call the service and you do not
 
 When task.json has `previous_brief` and `developer_answers`, the developer answered your questions: start from the
 previous brief, apply the answers (scope, rules, out of scope), drop the questions that are answered, and keep only
-the doubts that remain.
+the doubts that remain.<!--if:runs-->
+
+When task.json has `history`, the request is from the user who runs this campaign, for one more run of it. The request
+can be anything: test more, focus on a part, look again at a conclusion, check whether a known finding also appears
+elsewhere, rerun only some findings, move to new areas. `history` is the campaign summary: per area, units by aspect
+and status, findings (id, status, operations, reason when returned or rejected), hypotheses already tried and how they
+ended, units left `inconclusive` or `blocked` (id, reason, note), and operations with no conclusion yet. Read the
+request against the history and write a run brief: keep the same fields, and add
+- `focus`: a list of `{"text": "<what to do in this run>", "reason": "<what in the history or the request leads to it>"}`;
+- `reopen`: a list of `{"id": "<unit or finding id from history>", "reason": "..."}` for units or findings the run must
+  look at again (only ids that appear in `history`).
+Findings already reported go in `out_of_scope` as "already reported" unless the request asks to look at them again.
+Do not limit the run to what was already covered unless the request says so.<!--endif-->
 
 ## Steps
 1. Understand the intent: what changed and what the developer worries about. Use the diff or ticket when attached:

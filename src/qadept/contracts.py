@@ -55,6 +55,13 @@ def validate_task_result(result, task, out_dir, finding_ids):
             errs.append(f"{uid}: defect cần test và finding")
         if st in ("inconclusive", "blocked") and u.get("reason_code") not in REASON_CODES:
             errs.append(f"{uid}: {st} cần reason_code hợp lệ")
+        q = u.get("question")
+        if q is not None:  # F46: câu hỏi khi expectation mơ hồ
+            if u.get("reason_code") != "ambiguous_expectation":
+                errs.append(f"{uid}: question chỉ dùng với inconclusive ambiguous_expectation")
+            elif not isinstance(q, dict) or not str(q.get("ask") or "").strip() or \
+                    not isinstance(q.get("searched") or [], list):
+                errs.append(f"{uid}: question phải có `ask` (chuỗi) và `searched` (danh sách)")
         errs += [f"{uid}: không có file test {t}" for t in tests if test_file(out_dir, t)[0] is None]
         errs += [f"{uid}: không có finding {f}" for f in finds if f not in finding_ids]
     return errs

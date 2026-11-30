@@ -18,3 +18,10 @@ def unit_id(department, subject_kind, subject, aspect, expectation=None):
 
 def expectation_id(source_path, quote):
     return _h(source_path, normalize_quote(quote))
+
+
+def last_task_seq(ledger):
+    """Số lớn nhất trong mã task `tNNNN` đã có (0 nếu chưa có). Dùng thay COUNT(*): ledger cắt bởi component run
+    (F41) giữ task có mã không liền nhau, COUNT(*) + 1 sẽ trùng mã."""
+    nums = [int(m.group(1)) for r in ledger.query("SELECT id FROM tasks") for m in [re.fullmatch(r"t(\d+)", r["id"])] if m]
+    return max(nums, default=0)

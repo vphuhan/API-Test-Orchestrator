@@ -181,6 +181,26 @@ def campaign_report(led, campaign):
     if not qs:
         L += ["(không có)", ""]
 
+    from ..roles.clarify import summary as cl_summary  # F46: chỉ có mục khi campaign có clarification
+    cls = cl_summary(led, campaign)
+    if cls:
+        n = {s: sum(1 for c in cls if c["status"] == s) for s in ("answered", "lead", "escalated", "open")}
+        L += ["## 9. Hỏi đáp nội bộ", "",
+              f"Tester hỏi {len(cls)} câu ({sum(c['n_units'] for c in cls)} unit). Analyst trả lời có nguồn "
+              f"{n['answered']}, gợi ý hướng thử (lead) {n['lead']}, lên người {n['escalated']}, còn mở {n['open']}.",
+              "", "| Mã | Area | Aspect | Unit | Kết quả | Trả lời hoặc lý do |", "| --- | --- | --- | --- | --- | --- |"]
+        for c in cls:
+            a = c["answer"]
+            if c["status"] == "answered":
+                txt = f"{a.get('rule')} (`{a.get('source')}`)"
+            elif c["status"] == "lead":
+                txt = f"{a.get('rule')} (lead: `{(a.get('lead') or {}).get('source')}`)"
+            else:
+                txt = (a.get("reason") or "") + (f"; {c['decision']}" if c.get("decision") else "")
+            L.append(f"| {c['id']} | {c['area']} | {c['aspect']} | {c['n_units']} | {c['status']} | "
+                     f"{txt.replace('|', '/').replace(chr(10), ' ')[:200]} |")
+        L.append("")
+
     return "\n".join(L) + "\n"
 
 

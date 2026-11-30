@@ -68,18 +68,33 @@ Code dùng term tiếng Anh. Docs viết nội dung bằng tiếng Việt nhưng
 | Inbox | Nơi người gửi yêu cầu |
 | Human queue | Các mục mức C và D chờ người |
 | Decision | Một mục trong human queue: câu hỏi, mặc định đang áp, trạng thái (`open`, `resolved`), câu trả lời của người, các unit bị ảnh hưởng (F23) |
+| Clarification | Câu hỏi một role ghi vào ledger cho role khác (bản đầu: Tester hỏi Analyst về expectation mơ hồ), mã `CL001`; câu trả lời phải có nguồn trích được, câu không trả lời được thành decision cho người (F46) |
 | Quality funnel | Task gate, Verifier, gộp thô, Reviewer, người |
 | Task gate | `kit done` theo task |
 | Minimal chain | Chuỗi request ngắn nhất vẫn tái hiện lỗi |
 | Failure signature | Status (và bước) của lần FAIL; Verifier so với status finding đã nêu để biết test FAIL đúng lý do (F14) |
 | Near (quote check) | Câu trích không có nguyên văn nhưng có đoạn gần giống trong nguồn (tỷ lệ từ 0,85); không trả về, trần độ tin `medium` (F14) |
+| Standard invariant | Kỳ vọng chung cho mọi HTTP API, lấy từ nguồn chuẩn (RFC, OWASP, RESTler) có câu trích nguyên văn, mã S01 trở đi; nguồn của project luôn thắng (F43) |
 | Confidence cap | Độ tin cao nhất mà bằng chứng cho phép; độ tin cuối là mức thấp hơn giữa Reviewer và trần (F15) |
 | Rule unit | Work unit do Analyst sinh từ một expectation hoặc giả thuyết, gắn mã expectation (F13) |
 | Follow-up analysis | Analyst vòng hai trên một area sau khi Tester xong area đó: đọc finding và kết luận unit để đặt giả thuyết mới (F40) |
+| Run | Một lần gọi `qadept run` trong một campaign, có thể kèm yêu cầu riêng của người dùng; campaign gồm một hoặc nhiều run (F45) |
+| Run brief | Test brief cho một run: intake diễn giải yêu cầu của người dùng dựa trên campaign summary (F45) |
+| Campaign summary | Bản tóm tắt code sinh từ ledger của một campaign (mọi run): ma trận aspect × trạng thái unit theo area, finding, hypothesis đã thử và kết quả, unit dở, operation chưa đụng (F45) |
 | Soft cap, hard cap | Trần budget mềm và cứng |
 | Budget checkpoint | Mốc 25%, 50%, 75% budget |
 | Progress report, campaign report, diagnostic bundle | Báo cáo định kỳ, báo cáo cuối campaign, gói gửi về để gỡ lỗi |
 | Analysis report | Báo cáo của analyze mode: area map, rule unit, expectation theo area (F30) |
+
+## Đo
+| Term | Nghĩa |
+| --- | --- |
+| Bench | Bộ case, area và cách chấm cố định dùng để so cấu hình (F41) |
+| Bug key | Khóa nhận diện một lỗi thật: (operation của bước hỏng, aspect); gộp các finding cùng gốc giữa các lượt (F41) |
+| Bug pool | Tập bug key đã chứng minh là lỗi thật (FAIL trên bản gốc, PASS trên bản vá upstream), lớn dần qua các lượt (F41) |
+| Core bug, tail bug | Bug key được ít nhất 75% lượt tham chiếu tìm ra, và phần còn lại (F41) |
+| Component run | Lượt đo chỉ chạy lại một phần (Analyst, Tester, hoặc follow-up) trên bản chép ledger của lượt tham chiếu (F41) |
+| Detection funnel | Chuỗi khâu một lỗi phải qua để được báo đúng: nguồn, phạm vi, nhắm tới, luật, thực thi, chạm, kích hoạt, nhận ra, giữ được (G0 đến G8, F47) |
 
 ## Điểm vào (bản nháp, `docs/arch/12-entry-points.md`)
 | Term | Nghĩa |

@@ -7,7 +7,7 @@ Mỗi tính năng có một tài liệu ở `docs/features/` (quy ước ở `CL
 **Trạng thái:** chưa làm · thiết kế · build · kiểm · xong · chặn (ghi lý do).
 **Token:** 0 (chỉ code và Docker) · nhỏ (dưới 5 USD, hỏi anh) · lớn (hỏi anh, kèm chi phí ước).
 
-Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
+Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 
 ## Mốc
 
@@ -54,6 +54,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 | F15 | Reviewer theo lô: phân loại, độ tin, gộp tinh | nhỏ | xong (`docs/features/F15-reviewer.md`) |
 | F16 | Chuyển case `superset-multi-eval` sang repo này; smoke 12/12 | 0 | xong (`docs/features/F16-superset-case.md`) |
 | E1 | Thí nghiệm task size và chi phí area (`arch/11`) | lớn (khoảng 35 USD) | chưa làm |
+| F40 | Follow-up analysis: Analyst vòng hai sau khi Tester xong area | nhỏ | kiểm (L0, L1 đạt; hai lượt trên 3 area cũ: bug key khác nhau 11 so với 8,5, trong dao động, chi phí +63%; mặc định tắt, đo tiếp trên bench v2 F41; `docs/features/F40-analyst-followup.md`) |
 | F29 | Ranh giới area theo quan hệ resource; unit xuyên area (không chặn W1, cần trước khi sang hệ thống đích) | 0 rồi nhỏ | thiết kế (`docs/features/F29-cross-area.md`) |
 
 ### W2. Quét và rà
@@ -84,6 +85,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 | F36 | Skill theo aspect K3 đến K8 cho Tester, có nguồn (research ở `research_notes/aspects/`) | nhỏ | kiểm, không đạt (bản dài kém hơn, bản ngắn ngang); không merge, branch `feature/F36-aspect-skills`, `research/F36-short-skills` |
 | F39 | Dọn object department đã tạo trên target (`qadept cleanup`) | 0 | kiểm L0, dry-run (`docs/features/F39-cleanup.md`) |
 | F38 | UI web tối thiểu (`qadept serve`): campaign, finding, unit, human queue, test brief | 0 | kiểm (`docs/features/F38-ui.md`) |
+| F46 | Clarification: Tester ghi câu hỏi khi expectation mơ hồ, Analyst trả lời theo lô có nguồn trích, phần còn lại lên human queue (F23) | 0 rồi nhỏ | kiểm (code ở repo; L0 175/175, L1 `f46-l1b` VAmPI và `f46-l1-mealie` đạt; chưa L2; nền: `f41-cal-1` 39/192 unit `ambiguous_expectation`, 17 decision; `docs/features/F46-clarification.md`) |
 | F37 | `kit cross-account`, `kit mass-assign` cho K3, K4, K6 | 0 | kiểm (`docs/features/F37-authz-tools.md`) |
 
 **Nháp cho F22 (anh nêu 29/11, chưa thiết kế):** test plan theo yêu cầu người dùng, thay cho plan do code lập.
@@ -109,12 +111,25 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 | Mã | Việc | Token | Trạng thái |
 | --- | --- | --- | --- |
 | M1 đến M6 | Theo `arch/10` mục 5, chốt tiêu chí với anh trước | lớn | chưa làm |
+| F41 | Bench v2: bug pool, chấm theo bug key, 6 area chưa vắt kiệt chọn theo bản vá upstream, component run; hiệu chỉnh khoảng 20 USD | 0 rồi nhỏ | build (pool, chấm, xếp hạng area, cắt ledger xong; L1 replay `tester`, `followup` đạt; 6 area đã duyệt; hiệu chỉnh bước 1 xong (10,93 USD; trung bình 21,7 bug key, core 43%, nhiễu ±2,6 hơi trên ngưỡng 2); `docs/features/F41-bench-v2.md`) |
+| F42 | Scanner dùng id thật (id lấy từ GET cho tham số path và trường id trong body, `enum` cho fuzzing) và pha stateful riêng mỗi area | 0 | kiểm (L0 đạt; L1 sạch `f42-l1c`: 2xx của Scanner 1% lên 56%, 422 46% xuống 17%, lỗi cài sẵn Scanner kích hoạt 1 lên 2; chưa L2; `docs/features/F42-scanner-real-ids.md`) |
+| F43 | Standard invariant: danh mục kỳ vọng chung có nguồn chuẩn (RFC 9110, RFC 5789, OWASP API 2023, RESTler), dùng làm nguồn expectation | 0 rồi nhỏ | build (danh mục 16 rule, nối Analyst, Tester, Verifier, Reviewer; L0 đạt; chưa đo bench; `docs/features/F43-standard-invariants.md`) |
+| F44 | Cách ly lượt chạy: tên tool container theo workspace, khóa theo case trong harness | 0 | kiểm (L0 đạt, thử chạy chồng bị chặn; `docs/features/F44-run-isolation.md`) |
+| F45 | Nhiều run trong một campaign: `run --request` theo yêu cầu tùy ý của người dùng, run brief, campaign summary, Analyst, Tester, Reviewer nhận lịch sử theo phạm vi | nhỏ | kiểm (L0 165/165, L1 `f45-l1b` đạt; chưa L2; `docs/features/F45-continuation.md`) |
 
-## Việc tiếp theo
-0. Bàn giao 30/11 (F30, F31): người nhận chạy analyze mode trên hệ thống đích theo `docs/RUNBOOK.md`, anh chọn 2 đến 3 area, chạy full mode qua proxy trên môi trường test.
-1. Anh xem branch `explore/w1-quality-2811` (chưa commit) rồi quyết commit, merge.
-2. Chấm mù đã chạy 29/11 (F15 mục 5): 4/63 finding khớp lỗi cài sẵn, độ chính xác của accept chưa đo được vì area đã chạy ít lỗi cài sẵn. Chạy test trên Mealie v3.31.0: 18/47 accept đã được upstream sửa (cận dưới 38%). Tiếp: xem mẫu 29 accept FAIL trên cả hai bản.
-3. F13: basis, xếp hạng luật; tách "Verifier trả về oan" (chạy lại bằng Verifier mới) khỏi "Reviewer trả về" (Tester làm lại).
-4. E1, E2 đầy đủ (`arch/11`), sau khi có Analyst.
-5. F02: chạy lại L1 với dừng sớm.
-6. Xác thực model: relay đã hoạt động lại ngày 28/11 (Haiku, Sonnet, Opus 5.5 đều trả 200).
+## Việc tiếp theo (30/11 chiều)
+1. **Hiệu chỉnh bench F41:** xong (F41 mục 5). Core 43% (đạt), nhiễu ±2,6 bug key với 3 lượt (hơi trên ngưỡng 2): so cấu hình cần nhiều lượt hoặc so theo tail và theo area.
+2. **F45:** code trong repo, L0 165/165, L1 `f45-l1b` đạt. Tiếp: L2 (tốn token, mục 3).
+2b. **F46:** xong phần 0 token (30/11 tối): patch đã áp lên repo, L0 175/175, L1 Mealie `f46-l1-mealie` đạt. Còn L2 (mục 3).
+3. **Đo trên bench** (tốn token, hỏi anh từng mục): F45 run 2 trên `f41-cal-1` (khoảng 4 USD); F40 component `followup` (khoảng 3 USD); F43 component `tester` có `--standards` (khoảng 3 USD); F42 L2 có Scanner (khoảng 4 USD); F46 component `tester` có `--clarify` trên ledger hiệu chỉnh cắt ở stage `followup` (khoảng 3 USD; ngưỡng ở tiêu chí 6 của F46, anh đã chốt).
+4. **Khi anh bảo:** commit tách theo tính năng (F41 đến F45) sang `develop` hoặc branch riêng, không vào branch F40; quyết merge sau khi đo.
+5. Cập nhật `notes/HANDOFF.md` khi kết thúc phiên.
+
+## Việc để sau (anh duyệt 30/11)
+- F41: bản vá đối chứng cho Superset (một bản phát hành sau) để case giữ lại có lỗi thật.
+- F40: Analyst vòng một bỏ 4 đến 8 unit mỗi lượt vì unit không expectation trùng mã (operation, aspect); Reviewer chưa gộp finding vòng hai với vòng một cùng bug key.
+- F41: bug key theo (operation, aspect) có thể gộp hai lỗi khác nhau trên cùng operation, hoặc tách một gốc lỗi dùng chung handler.
+- F42: Scanner chỉ dùng id của tài khoản đầu; dùng id thuộc scope khác để Scanner thử K4.
+- F43: tìm nguồn trích được cho phân trang, lọc, sắp xếp (JSON:API, Google AIP-158), rồi thêm rule.
+- Tester yếu ở K7: lỗi K7 trong area đã test có được gọi tới nhưng chưa lượt nào kích hoạt (số đếm từ phiên chấm, không ghi tên lỗi).
+- F44: các script harness khác dùng SUT (`f31_l2.py`, `upstream_check.py`, `smoke.py`) chưa lấy khóa theo case.

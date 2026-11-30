@@ -88,6 +88,13 @@ def p_unit_status(c, e):
     return True
 
 
+def p_unit_requeued(c, e):
+    p = e["payload"]
+    if c.execute("UPDATE units SET status = 'ready', last_seq = ? WHERE id = ?", (e["seq"], p["id"])).rowcount == 0:
+        raise LedgerError(f"unit không tồn tại: {p['id']}")
+    return True
+
+
 def p_unit_concluded(c, e):
     p = e["payload"]
     if p["status"] not in UNIT_CONCLUSION:
@@ -97,6 +104,8 @@ def p_unit_concluded(c, e):
     if e["attempt"] != _task_attempt(c, p["task"]):
         return False  # kết quả của attempt cũ: giữ event, không đổi unit
     conclusion = {k: p.get(k) for k in ("status", "task", "tests", "findings", "reason_code", "note")}
+    if p.get("question"):  # F46: câu hỏi của Tester khi expectation mơ hồ
+        conclusion["question"] = p["question"]
     conclusion["attempt"] = e["attempt"]
     if c.execute("UPDATE units SET status = ?, conclusion = ?, last_seq = ? WHERE id = ?",
                  (p["status"], _j(conclusion), e["seq"], p["id"])).rowcount == 0:
@@ -247,12 +256,58 @@ def p_decision_resolved(c, e):
     return True
 
 
+CLARIFICATION_STATUS = {"answered", "lead"}
+
+
+def p_clarification_raised(c, e):
+    """F46: Tester hỏi về expectation mơ hồ; gom theo (area, resource, aspect)."""
+    p = e["payload"]
+    c.execute("INSERT INTO clarifications(id, campaign, area, aspect, resource, question, status, answer, decision, "
+              "raised_seq, last_seq) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+              (p["id"], p.get("campaign"), p["area"], p.get("aspect"), p.get("resource"),
+               p["question"], "open", None, None, e["seq"], e["seq"]))
+    for u in p["units"]:
+        c.execute("INSERT OR IGNORE INTO clarification_units(clarification, unit) VALUES (?, ?)", (p["id"], u))
+    return True
+
+
+def _clarification_open(c, cid):
+    row = c.execute("SELECT status FROM clarifications WHERE id = ?", (cid,)).fetchone()
+    if row is None:
+        raise LedgerError(f"clarification không tồn tại: {cid}")
+    if row["status"] != "open":
+        raise LedgerError(f"clarification {cid} đã {row['status']}")
+
+
+def p_clarification_answered(c, e):
+    p = e["payload"]
+    if p["status"] not in CLARIFICATION_STATUS:
+        raise LedgerError(f"clarification.answered không nhận trạng thái {p['status']!r}")
+    _clarification_open(c, p["id"])
+    answer = {k: p.get(k) for k in ("rule", "quote", "source", "kind", "expectation", "lead", "units", "task")}
+    c.execute("UPDATE clarifications SET status = ?, answer = ?, last_seq = ? WHERE id = ?",
+              (p["status"], _j(answer), e["seq"], p["id"]))
+    return True
+
+
+def p_clarification_escalated(c, e):
+    p = e["payload"]
+    _clarification_open(c, p["id"])
+    c.execute("UPDATE clarifications SET status = 'escalated', answer = ?, decision = ?, last_seq = ? WHERE id = ?",
+              (_j({k: p.get(k) for k in ("reason", "question", "searched", "task")}), p.get("decision"), e["seq"],
+               p["id"]))
+    return True
+
+
 # kind -> (trường bắt buộc trong payload, cần attempt?, hàm projection)
 KINDS = {
     "campaign.created": (("id", "goal"), False, p_campaign_created),
     "campaign.ended": (("id",), False, p_campaign_ended),
     "campaign.paused": (("id", "reason"), False, _campaign_status("paused")),
     "campaign.resumed": (("id",), False, _campaign_status("running")),
+    "campaign.reopened": (("id", "run"), False, _campaign_status("running")),  # F45: run mới trên campaign đã xong
+    "run.started": (("id", "campaign", "request"), False, lambda c, e: True),  # F45: chỉ ghi; ranh giới run theo seq
+    "unit.requeued": (("id", "reason"), False, p_unit_requeued),  # F45: run brief đưa unit đã kết luận về ready
     "area.created": (("id", "name", "operations"), False, p_area_created),
     "area.mapped": (("id", "map_path"), False, p_area_mapped),
     "unit.created": (("id", "area", "subject_kind", "subject", "aspect", "origin"), False, p_unit_created),
@@ -277,6 +332,9 @@ KINDS = {
     "scan.completed": (("campaign",), False, lambda c, e: True),  # F17: chỉ ghi
     "area.followed_up": (("id", "campaign", "task"), False, lambda c, e: True),  # F40: chỉ ghi
     "decision.raised": (("id", "question"), False, p_decision_raised),  # F23
+    "clarification.raised": (("id", "area", "question", "units"), False, p_clarification_raised),  # F46
+    "clarification.answered": (("id", "status"), False, p_clarification_answered),  # F46
+    "clarification.escalated": (("id", "reason"), False, p_clarification_escalated),  # F46
     "brief.drafted": (("id", "brief"), False, lambda c, e: True),  # F22 intake: chỉ ghi
     "finding.retested": (("id", "result"), False, lambda c, e: True),  # F25: chỉ ghi, người quyết đóng finding
     "brief.approved": (("id",), False, lambda c, e: True),
@@ -364,6 +422,7 @@ class Ledger:
         """Toàn bộ bảng trạng thái, sắp theo khóa: dùng để so trước và sau rebuild."""
         out = {}
         for table in STATE:
-            key = "name" if table == "tests" else "decision, unit" if table == "decision_units" else "id"
+            key = ("name" if table == "tests" else "decision, unit" if table == "decision_units"
+                   else "clarification, unit" if table == "clarification_units" else "id")
             out[table] = self.query(f"SELECT * FROM {table} ORDER BY {key}")
         return out
