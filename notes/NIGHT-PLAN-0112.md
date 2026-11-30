@@ -53,6 +53,11 @@ Mỗi tính năng đi đủ bốn bước của `CLAUDE.md` (thiết kế, build
 | 11 | F29 | Ranh giới area theo quan hệ resource, unit xuyên area | Đã có thiết kế |
 | 12 | M3, M4 | Đo tăng dần (bản lỗi sang bản vá và ngược lại) | Sau F25 |
 
+## 4b. Làm cuối, khi còn thời gian (anh bổ sung 00:55)
+Chỉ làm sau khi xong các việc ở mục 3, 4 và các lượt đo. Thứ tự:
+1. **UI hoàn chỉnh cho cả pipeline** (mở rộng F38, hiện chỉ có report): chatbot (intake F22, hỏi đáp về campaign), thiết lập môi trường (target, tài khoản, nguồn docs, preflight), chạy và theo dõi campaign (progress F24, human queue F23), xem finding và report. Tham khảo `API Test Orchestrator/prototype` và `qc-hub` (chỉ đọc). Dùng skill thiết kế UI có sẵn (`artifact-design` và các skill UI, UX khác nếu có) để rà bố cục và trải nghiệm. Mã tính năng F48 trở đi.
+2. **Lượt đánh giá cuối trên một repo hoàn toàn mới:** sau khi mọi thứ khác xong, đóng băng code (tag git), chọn một service mã nguồn mở chưa dùng bao giờ (không phải Mealie, Superset, VAmPI), dựng case theo `docs/RUNBOOK.md`, chạy một campaign đầy đủ từ analyze tới report. Không sửa code, prompt hay cấu hình sau khi bắt đầu; chỉ ghi lại kết quả và sự cố trong `notes/REPORT-0112.md`.
+
 ## 5. Làn C: grader session
 1. Chuyển 32 lỗi cài sẵn Mealie và 9 lỗi VAmPI thành bug card (`eval/private/<case>/catalog/`).
 2. Điền `defect_class`, `doc_basis`, `trigger_needs` cho 68 card của pool.
@@ -67,3 +72,4 @@ Grader session chỉ trả về số đếm và lớp chung, không gửi tên l
 
 ## 7. Nhật ký
 - 00:10: lập kế hoạch. F40 `followup` xong (khoảng 2,8 USD, `accepted` 45 lên 58, chưa chấm). F43 `--standards` đang chạy.
+- 00:55: `develop` nhận F40 đến F47 (L0 192/192); F24 xong (L0 196/196). F43 `--standards` xong; F46 `--clarify` đang chạy. Grader session `grader-f47` đã mở. Anh bổ sung mục 4b (UI, lượt đánh giá cuối trên repo mới).
