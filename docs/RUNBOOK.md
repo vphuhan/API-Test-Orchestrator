@@ -115,7 +115,7 @@ Preflight mức C bật proxy thật trong vài giây: gọi thử `target.healt
 Kết quả:
 - `ws/reports/c02.html`: campaign report để đọc (mở bằng trình duyệt, gửi được qua chat): bảng finding lọc theo trạng thái, bấm vào để xem bước tái hiện, nguồn của kỳ vọng, kết luận của Verifier và Reviewer. `c02.md` cùng nội dung dạng Markdown, finding đã xác minh viết như bug ticket (dán được vào Jira) kèm đoạn `bash` tái hiện: đặt `BASE` là URL proxy của qadept rồi chạy; gọi thẳng service thì thay header `X-QA-Account` bằng thông tin xác thực thật. Tạo lại bằng `qadept report --config ...`.
 - `ws/proxy/log/traffic.jsonl`: mọi request qua proxy (có `account`, `blocked`), làm bằng chứng.
-- `ws/proxy/log/registry.jsonl`: object department đã tạo. Chưa có dọn dẹp tự động: dùng danh sách này để xóa sau lượt chạy nếu cần.
+- `ws/proxy/log/registry.jsonl`: object department đã tạo. Dọn bằng `qadept cleanup` (mục 5b), hoặc đặt `"target": {"cleanup": true}` để tự dọn khi campaign kết thúc.
 
 ### 5.5. Khi có lỗi
 | Hiện tượng | Nguyên nhân thường gặp |
@@ -147,7 +147,6 @@ Kết quả:
 
 ## 7. Giới hạn đã biết
 - Chia area theo tag và path; trên spec lớn, resource liên quan có thể rơi vào hai area (F29). Lỗi xuyên area chưa có ai phụ trách.
-- Mỗi lúc một session (chạy tuần tự). Ba area full mode mất khoảng 40 phút.
+- Mặc định mỗi lúc một session; ba area full mode mất khoảng 55 phút, hoặc khoảng 25 phút với `budget.max_parallel: 2`.
 - Agent vẫn ra được Internet (cần cho API model); nó không có thông tin xác thực của target nên không gọi được API có bảo vệ ngoài proxy.
-- Chưa dọn dẹp object đã tạo sau campaign.
 - Kết quả một lượt dao động lớn; một lượt chỉ là tín hiệu.
