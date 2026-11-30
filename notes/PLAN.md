@@ -85,7 +85,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | F36 | Skill theo aspect K3 đến K8 cho Tester, có nguồn (research ở `research_notes/aspects/`) | nhỏ | kiểm, không đạt (bản dài kém hơn, bản ngắn ngang); không merge, branch `feature/F36-aspect-skills`, `research/F36-short-skills` |
 | F39 | Dọn object department đã tạo trên target (`qadept cleanup`) | 0 | kiểm L0, dry-run (`docs/features/F39-cleanup.md`) |
 | F38 | UI web tối thiểu (`qadept serve`): campaign, finding, unit, human queue, test brief | 0 | kiểm (`docs/features/F38-ui.md`) |
-| F46 | Clarification: Tester ghi câu hỏi khi expectation mơ hồ, Analyst trả lời theo lô có nguồn trích, phần còn lại lên human queue (F23) | 0 rồi nhỏ | kiểm (code ở repo; L0 175/175, L1 `f46-l1b` VAmPI và `f46-l1-mealie` đạt; chưa L2; nền: `f41-cal-1` 39/192 unit `ambiguous_expectation`, 17 decision; `docs/features/F46-clarification.md`) |
+| F46 | Clarification: Tester ghi câu hỏi khi expectation mơ hồ, Analyst trả lời theo lô có nguồn trích, phần còn lại lên human queue (F23) | 0 rồi nhỏ | kiểm, L2 không đạt (`f46-c-clarify`: 17/17 câu lên người vì docs không nêu luật quyền; giữ tắt; `docs/features/F46-clarification.md`) |
 | F37 | `kit cross-account`, `kit mass-assign` cho K3, K4, K6 | 0 | kiểm (`docs/features/F37-authz-tools.md`) |
 
 **Nháp cho F22 (anh nêu 29/11, chưa thiết kế):** test plan theo yêu cầu người dùng, thay cho plan do code lập.

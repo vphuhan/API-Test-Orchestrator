@@ -112,6 +112,12 @@ Build trên bản chép repo trong scratchpad, dựng trên bản chép F45 (cù
 
 - **30/11 tối, chép về repo và kiểm lại** (0 token, session F47 làm tiếp theo yêu cầu của anh): `patch -p1` từ `F46-on-F45.patch` lên repo (đã có F45), 20 file, không hunk lỗi; bản sao patch ở `eval/results/F46-on-F45.patch`. L0 trên repo `python3 -m pytest -q tests`: 175/175. L1 trên Mealie (khóa đã nhả): `qadept_run.py --case mealie-multi-eval --run-id f46-l1-mealie --new ... --mode fake --clarify --fake-ask --aspects K3,K5 --areas households-mealplans,organizer-tools`: 2 task `analyst_clarify`, 5 clarification cho 13 unit (CL001 `answered`, CL002 `lead`, CL003 `escalated` thành 1 decision `open`), mục 9 của report đúng, campaign `done`. Unit `blocked` là hành vi của Tester giả. **Code F46 đã ở repo; tiêu chí 5 đạt cả trên Mealie.**
 
+- **01/12, L2 component run `f46-c-clarify`** (relay; ledger chép từ `f41-cal-1` cắt ở `followup`, bật `clarify`, tắt F40; 0,57 USD cho 6 session `analyst_clarify`, tổng thêm khoảng 0,6 USD):
+  - 17 clarification (gần như toàn K3, câu hỏi về quyền của thành viên thường so với người quản lý household), **17/17 `escalated`, 0 `answered`, 0 `lead`**. Analyst đã tìm trong `input/service.md`, spec, docs và test tích hợp của repo (danh sách `searched` 5 đến 8 file mỗi câu) rồi trả `unanswered`.
+  - Decision tới người 17, bằng lượt nền `f41-cal-1` (17). Không unit nào quay lại Tester nên finding và bug key không đổi.
+  - Theo tiêu chí 6: tỷ lệ `answered` 0% (ngưỡng 30%) **không đạt**; giảm decision 0% (ngưỡng 30%) **không đạt**; bug key không giảm, chi phí thêm 0,6 USD (ngưỡng 3 USD) đạt; mẫu 10 câu cho anh đọc: không có câu `answered` nào.
+  - Đọc kết quả: tài liệu giao cho department trên các area này không nêu luật quyền theo vai trò; đây là khâu G0 (không có nguồn) của F47, không phải Tester hỏi sai. Câu hỏi được viết lại cho người rõ hơn decision cũ (có danh sách nơi đã tìm). Không chỉnh prompt theo Mealie. Giữ cờ `clarify` mặc định tắt; giá trị chính là gom câu hỏi cho người, cần đo trên case có docs nghiệp vụ (hệ thống đích có wiki).
+
 ## 6. Đánh giá theo phần
 - **Ghi câu hỏi (kit, hợp đồng):** chạy được trong container thật. Chưa biết Tester LLM có viết câu hỏi cụ thể như prompt dặn không; cần L2.
 - **Gom và giao:** đúng ở L0, L1. Gom theo resource có thể gộp câu hỏi khác nhau về cùng resource (như F23); Analyst trả lời được từng phần qua `units`.
