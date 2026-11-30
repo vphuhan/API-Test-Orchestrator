@@ -13,6 +13,7 @@ Mọi tính năng đi theo bốn bước. Không bước nào chỉ nằm trong 
 
 1. **Thiết kế trước.**
    - Tạo `docs/features/<mã>-<tên>.md` theo `docs/features/TEMPLATE.md`, điền phần mục tiêu, thiết kế, tiêu chí xong và cách kiểm.
+   - Tính năng đổi hành vi của agent thì điền mục "Đo tác động": khâu mục tiêu trong detection funnel, component run, chỉ số chính, chỉ số canh, ngưỡng nhận (F47).
    - Thiết kế lệch kiến trúc (`docs/arch/`) thì sửa kiến trúc trước, hoặc ghi rõ chỗ lệch và lý do.
 2. **Build.**
    - Code theo thiết kế. Khi phải đổi thiết kế, sửa tài liệu tính năng cùng lúc với code, không để dồn về sau.

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bug card (F47)",
+  "type": "object",
+  "required": ["id", "origin", "area", "operations", "aspect", "detect"],
+  "properties": {
+    "id": {"type": "string"},
+    "origin": {"enum": ["planted", "upstream"]},
+    "key": {"type": "string", "description": "Bug key của F41 nếu có"},
+    "tier": {"enum": ["core", "tail", null]},
+    "area": {"type": "string"},
+    "operations": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "aspect": {"pattern": "^K[1-8]$"},
+    "defect_class": {"type": ["string", "null"]},
+    "expected": {"type": ["string", "null"]},
+    "symptom": {"type": ["string", "null"]},
+    "doc_basis": {
+      "type": ["object", "null"],
+      "properties": {
+        "level": {"enum": ["explicit", "implicit", "standard", "none"]},
+        "source": {"type": "string"},
+        "quote": {"type": "string"}
+      }
+    },
+    "trigger_needs": {"type": "array", "items": {"type": "string"}},
+    "repro": {"type": ["object", "null"], "description": "{run, test} hoặc {spec}"},
+    "detect": {"type": "string", "description": "diff_replay, hoặc tên rule trong oracle của case"},
+    "evidence": {"type": "array", "description": "Finding đã khớp lỗi: {run, finding, test, status}"}
+  }
+}

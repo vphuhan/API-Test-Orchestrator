@@ -109,6 +109,7 @@ Cập nhật lần cuối: 29/11/2026 (branch `explore/w1-quality-2811`).
 | Mã | Việc | Token | Trạng thái |
 | --- | --- | --- | --- |
 | M1 đến M6 | Theo `arch/10` mục 5, chốt tiêu chí với anh trước | lớn | chưa làm |
+| F47 | Miss analysis: bug card, detection funnel G0 đến G8, miss cause theo aspect, loại lỗi, mức tài liệu; differential replay; đo tác động theo khâu cho từng tính năng | 0 (catalog lỗi upstream chưa ai tìm ra: nhỏ, hỏi anh) | build (branch `feature/F47-miss-analysis`; `docs/features/F47-miss-analysis.md`) |
 
 ## Việc tiếp theo
 0. Bàn giao 30/11 (F30, F31): người nhận chạy analyze mode trên hệ thống đích theo `docs/RUNBOOK.md`, anh chọn 2 đến 3 area, chạy full mode qua proxy trên môi trường test.

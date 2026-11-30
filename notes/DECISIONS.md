@@ -52,3 +52,9 @@
 - 30/11/2026 (Claude chọn khi anh vắng, anh duyệt sáng 30/11, cập nhật quyết định F36 ở trên): bản skill ngắn cũng không merge: hai lượt 15 và 10 lỗi thật, ngang không skill (12, 12). Dao động giữa các lượt cùng cấu hình khoảng 5 lỗi thật.
 - 30/11/2026 (anh duyệt): merge `develop` (F17 đến F39, kế hoạch đêm 30/11) vào `main`. Tính năng mới mặc định tắt hoặc không đổi hành vi cũ (Scanner, rà traffic, `max_parallel` 1). F36 không vào `main`.
 - 30/11/2026 (anh duyệt): rà traffic (F18) mặc định bật, vì không tốn token và bắt được 5xx Tester gặp mà không báo. Scanner (F17) giữ mặc định tắt.
+- 30/11/2026 (anh giao Claude tự quyết, F47 miss analysis, branch `feature/F47-miss-analysis` tách từ `develop`):
+  - Đánh giá thêm miss analysis: mỗi lỗi đã biết bị bỏ sót được gán khâu đầu tiên làm rơi (G0 nguồn đến G8 giữ được), gom theo aspect, defect class, mức tài liệu.
+  - Nhãn tất định, 0 token, theo quyết định hạn chế judge. Kích hoạt lỗi upstream xác định bằng differential replay: chạy lại mọi test của lượt trên bản lỗi và bản vá. Judge chỉ cho mức đúng sai của luật (G3) khi anh bảo.
+  - Hai lớp báo cáo: chi tiết từng lỗi ở `eval/private`, lớp chung chỉ số đếm, có kiểm tự động không lộ chuỗi riêng của case. Card lỗi cài sẵn do grader session riêng chuyển.
+  - Catalog lỗi upstream chưa ai tìm ra làm sau, hỏi anh chi phí trước.
+  - Tài liệu tính năng có mục "Đo tác động" (khâu mục tiêu, component run, chỉ số chính và chỉ số canh, ngưỡng nhận).
