@@ -96,9 +96,10 @@ function sessionsTab(c) {
 
 async function pageCampaign(id, tab) {
   const c = await get(`/api/campaign/${encodeURIComponent(id)}`);
-  const tabs = [["overview", "Tổng quan"], ["findings", "Finding"], ["units", "Unit"], ["sessions", "Session"]];
+  const tabs = [["overview", "Tổng quan"], ["progress", "Tiến độ và chi phí"], ["findings", "Finding"], ["units", "Unit"], ["sessions", "Session"]];
   tab = tab || "overview";
-  const body = {overview: overviewTab, findings: findingsTab, units: unitsTab, sessions: sessionsTab}[tab](c);
+  const body = tab === "progress" ? await window.progressTab(c) :
+    {overview: overviewTab, findings: findingsTab, units: unitsTab, sessions: sessionsTab}[tab](c);
   return `<div class="kind">CAMPAIGN</div><h1>${esc(c.goal)}</h1>
   <div class="props">${kv("Mã", `<code>${esc(c.id)}</code>`)}${kv("Trạng thái", tag(c.status))}${kv("Bắt đầu", ts(c.started))}
   ${kv("Kết thúc", ts(c.ended))}${kv("Chi phí", c.cost_usd.toFixed(2) + " USD")}${kv("Brief", c.brief ? `<code>${esc(c.brief.id)}</code>` : "-")}</div>
@@ -159,16 +160,17 @@ async function route() {
   const parts = (location.hash.replace(/^#\/?/, "") || "").split("/");
   let html, nav = "campaigns";
   try {
-    if (parts[0] === "c" && parts[1]) html = await pageCampaign(parts[1], parts[2]);
+    if (window.PAGES && window.PAGES[parts[0]]) { html = await window.PAGES[parts[0]](parts.slice(1)); nav = parts[0]; }
+    else if (parts[0] === "c" && parts[1]) html = await pageCampaign(parts[1], parts[2]);
     else if (parts[0] === "queue") { html = await pageQueue(); nav = "queue"; }
     else if (parts[0] === "briefs") { html = await pageBriefs(); nav = "briefs"; }
     else html = await pageCampaigns();
   } catch (e) { html = `<p class="muted">Lỗi tải dữ liệu: ${esc(e.message)}</p>`; }
   $("#main").innerHTML = html;
   document.querySelectorAll(".sidebar a").forEach(a => a.classList.toggle("on", a.dataset.nav === nav));
-  wire(); counts();
+  wire(); counts(); if (window.afterRoute) window.afterRoute(parts);
 }
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => route());
 // campaign đang chạy: tải lại mỗi 15 giây khi đang ở trang campaign, giữ dòng finding đang mở
 setInterval(async () => {
   const parts = (location.hash.replace(/^#\/?/, "") || "").split("/");
@@ -176,7 +178,7 @@ setInterval(async () => {
   const st = document.querySelector(".props .tag");
   if (!st || !/running|budget|paused/.test(st.textContent)) return;
   const open = [...document.querySelectorAll("tr.det:not([hidden])")].map(d => d.previousElementSibling.dataset.f);
-  await route();
+  await if (!window.PAGES_DEFER) route();
   open.forEach(id => { const r = document.querySelector(`tr.row[data-f="${CSS.escape(id)}"]`); if (r) r.nextElementSibling.hidden = false; });
 }, 15000);
-route();
+if (!window.PAGES_DEFER) route();
