@@ -1,40 +1,41 @@
 # Tech 05. CLI và cấu hình dự án
 
-## 1. File cấu hình `qadept.yaml` (một department)
+## 1. File cấu hình `qadept.yaml` hoặc `qadept.json` (một department)
+
+Cập nhật 01/12 (F26): một schema cho cả YAML và JSON, theo code từ W0 tới F48. `qadept init` tạo file mẫu có chú thích.
 
 ```yaml
-department: target-access            # tên, dùng làm tiền tố id
-service:
-  base_url: https://access.stg.example/api
-  spec_url: /v3/api-docs           # hoặc spec_file
-source:
-  repo: ./repos/service-a       # repo của department, chỉ đọc
-  docs: [./target-wiki]              # docs chung, có thể rỗng
-accounts:                          # bí mật lấy từ biến môi trường, không ghi thẳng
-  - {name: admin, role: admin, headers: {Authorization: "env:QA_ADMIN_AUTH"}}
-  - {name: staff, role: staff, headers: {Authorization: "env:QA_STAFF_AUTH"}}
-environment:
-  backend: docker                  # docker (dựng sẵn) hoặc external (chỉ gọi service có sẵn)
-  mode: no-reset                   # reset | no-reset
-  reset_cmd: null                  # lệnh reset khi mode: reset
-  multi_org: {enabled: true, test_orgs: ["org-test-2"]}
-  system_ops: ["POST /iam/v1/.*/import", "^POST .*/restore"]   # thêm vào gợi ý của kit (F01)
-  rate_limit_rps: auto             # auto: theo kit load-probe (F02)
-auth:
-  mode: relay                      # relay | subscription
-  env: {key: QA_MODEL_KEY, base_url: QA_MODEL_BASE_URL}       # hoặc {token: QA_OAUTH_TOKEN}
-models: {manager: claude-opus-5-5, analyst: claude-opus-5-5, tester: claude-opus-5-5, reviewer: claude-opus-5-5}
-budget:
-  campaign: {soft_usd: 200, hard_usd: 300}
-  task: {usd: 2, minutes: 20}
-  analyst_area: {usd: 5}
-  max_parallel_sessions: 3
-autonomy:                          # ghi đè mặc định của arch/04 mục 2 theo số dòng
-  "18": D
+department: service-a           # tên, dùng làm tiền tố id
+mode: full                         # analyze (chỉ Analyst, không gọi service) hoặc full
+workspace: ws
+spec: input/openapi.yaml
+areas: [<area>, <area>]            # chọn từ analysis report; bỏ trống là mọi area
+area_sizing: true                  # tách, gộp area 5 đến 15 operation (F12, F29)
+aspects: [K3, K4, K5, K6]
+analyst: true
+review: true
+sources:                           # chỉ đọc, mount vào /work/repo/<tên>, /work/docs/<tên>
+  repos: {service-a: ../repo}
+  docs: {wiki: ../docs/wiki}
+sandbox: {image: bench-agent:3, input_dir: input, kit_dir: <đường dẫn agent_kit>, spec_name: openapi.yaml,
+          model: claude-haiku-5-5, effort: high}
+role_models: {analyst: claude-sonnet-5-5, reviewer: claude-sonnet-5-5}
+auth: {mode: env, vars: [ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN]}   # chỉ tên biến, không giá trị
+target:                            # full mode trên môi trường thật qua proxy (F31)
+  upstream: https://<gateway>
+  accounts_file: ~/.qadept/<dept>/accounts.json   # ngoài repo; bí mật dạng {"env": "TÊN"}
+  env: [TÊN_BIẾN_MẬT_KHẨU]
+  guard: {write_scope: own, rate_per_sec: 3, max_concurrency: 2, session_rate_per_sec: 0}
+health: {url: http://127.0.0.1:<cổng>/, interval_seconds: 15, max_open_minutes: 30}   # F20
+budget: {task: {usd: 1, minutes: 20}, hard_usd: 15, soft_usd: 10, task_units: 8, max_parallel: 2,
+         analyst: {usd: 2, minutes: 15}, review: {usd: 1, minutes: 10}}
+autonomy: {question: C, budget: C, escalation: C, system_op: D}   # F23
+# cờ thử nghiệm, mặc định tắt: analyst_followup (F40), standards (F43), clarify (F46), cross_area (F29), manager (F22)
 ```
 
-- **Kiểm khi nạp:** `config.py` kiểm schema. Bí mật dạng `env:TÊN` được đọc lúc chạy và không bao giờ ghi vào ledger hay log.
-- **Eval:** sinh `qadept.yaml` cho mỗi case từ `case.yaml`. Đây là phần việc của eval, không phải của `qadept`.
+- **Kiểm khi nạp:** `load_config` kiểm khóa bắt buộc (`department`, `workspace`, `spec`, `sandbox` và các khóa con theo mode), đường dẫn tính theo thư mục của file, `sources` hợp lệ, `target` hợp lệ. `preflight` kiểm phần còn lại.
+- **Lệch so với bản thiết kế sớm:** bỏ `service`, `source`, `accounts` trong config và `models`; tài khoản nằm trong file riêng của proxy, model theo role ở `role_models`.
+- **Eval:** `eval/harness/qadept_run.py` sinh `qadept.json` cho mỗi lượt từ `case.yaml`.
 
 ## 2. Lệnh
 
@@ -45,12 +46,15 @@ autonomy:                          # ghi đè mặc định của arch/04 mục 
 | `qadept run --new "<mục tiêu>"` | Tạo campaign mới rồi chạy |
 | `qadept run` | Chạy tiếp campaign đang dở |
 | `qadept status` | Trạng thái campaign: coverage theo area và aspect, budget đã dùng, session đang chạy, human queue |
-| `qadept inbox add "<yêu cầu>"` | Gửi yêu cầu cho department (ghi vào `inbox/`, `qadept run` nạp) |
+| `qadept inbox "<yêu cầu>"` | Gửi yêu cầu cho department (event `inbox.added`); `qadept run --from-inbox` nạp |
 | `qadept queue` | Liệt kê human queue |
 | `qadept decide <id> <quyết định> [--note]` | Trả lời một mục trong human queue |
 | `qadept finding <id> confirm\|reject [--note]` | Người xác nhận hoặc loại finding |
 | `qadept report [--campaign]` | Dựng lại campaign report |
-| `qadept bundle` | Đóng diagnostic bundle để gửi về |
+| `qadept bundle` | Đóng diagnostic bundle đã lọc bí mật (F28) |
+| `qadept progress`, `qadept coverage` | Progress report, coverage và cost ledger (F24) |
+| `qadept snapshot`, `qadept diff [--apply]` | Baseline snapshot, phân tích thay đổi, stale (F25) |
+| `qadept serve` | UI cho cả pipeline (F48) |
 | `qadept pause`, `qadept stop` | Tạm dừng giao việc mới; dừng hẳn sau khi các session xong |
 | `qadept ledger rebuild` | Dựng lại bảng trạng thái từ event |
 
