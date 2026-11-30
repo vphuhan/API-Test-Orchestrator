@@ -79,44 +79,160 @@ def _real_ids():
         return {}
 
 
-def inject_real_ids(spec, ids):
-    """Ghi example cho tham số path bằng id có thật (từ values.json, theo collection chứa tham số), để pha
-    `examples` của Schemathesis gọi đúng object có thật thay vì id tự sinh (thường 404). Tham số path dùng chung
-    qua $ref được chép xuống từng operation để mỗi path có id riêng. Trả số tham số đã điền."""
+def _norm(name):
+    return re.sub(r"[^a-z0-9]", "", str(name).lower())
+
+
+def ref_base(name):
+    """Tên trường tham chiếu đã chuẩn hóa (`recipe_id`, `recipeId` -> `recipe`), None nếu không phải trường tham chiếu."""
+    n = _norm(name)
+    for suf in ("ids", "id"):
+        if n.endswith(suf) and len(n) > len(suf):
+            return n[: -len(suf)]
+    return None
+
+
+def _sing(x):
+    return x[:-1] if x.endswith("s") and len(x) > 3 else x
+
+
+def collection_by_name(base, ids):
+    """Collection có khóa (đoạn cuối, hoặc hai đoạn cuối ghép, bỏ `s` cuối) bằng đúng tên đã chuẩn hóa; path ngắn nhất."""
+    if not base:
+        return None
+    hits = []
+    for coll in ids:
+        if "{" in coll:
+            continue
+        segs = [_norm(x) for x in coll.strip("/").split("/") if x]
+        if not segs:
+            continue
+        keys = {_sing(segs[-1])} | ({_sing(segs[-2] + segs[-1]), segs[-2] + _sing(segs[-1])} if len(segs) > 1 else set())
+        if _sing(base) in keys or base in keys:
+            hits.append(coll)
+    return min(hits, key=lambda c: (len(c), c)) if hits else None
+
+
+def _typed(v, typ):
+    return int(v) if typ == "integer" and str(v).lstrip("-").isdigit() else v
+
+
+def _schema_type(R, sch):
+    sch = R.deref(sch or {}) or {}
+    if sch.get("type"):
+        return sch["type"] if isinstance(sch["type"], str) else next((t for t in sch["type"] if t != "null"), None)
+    for k in ("anyOf", "oneOf", "allOf"):
+        for sub in sch.get(k) or []:
+            t = _schema_type(R, sub)
+            if t and t != "null":
+                return t
+    return None
+
+
+def _fill(R, sch, cands, key, strict):
+    """Gán example (và enum khi strict) cho schema của một giá trị id, hoặc cho items khi là mảng."""
+    typ = _schema_type(R, sch)
+    if typ == "array":
+        items = sch.get("items")
+        if isinstance(items, dict) and "$ref" not in items:
+            _fill(R, items, cands, key, strict)
+            sch[key] = [_typed(cands[0], _schema_type(R, items))]
+            return True
+        return False
+    vals = [_typed(v, typ) for v in cands]
+    sch[key] = vals[0]
+    if strict:
+        sch["enum"] = vals
+    return True
+
+
+def _body_schemas(R, op):
+    rb = R.deref(op.get("requestBody") or {})
+    for ct, media in (rb.get("content") or {}).items():
+        if "json" in ct and isinstance(media, dict) and media.get("schema"):
+            yield R.deref(media["schema"])
+    for prm in op.get("parameters") or []:  # Swagger 2: body parameter
+        prm = R.deref(prm)
+        if prm.get("in") == "body" and prm.get("schema"):
+            yield R.deref(prm["schema"])
+
+
+def _inject_body(R, sch, ids, key, strict, depth=0, seen=None):
+    """Điền trường id trong schema body: đi qua anyOf/oneOf/allOf và items của mảng (cùng cấp), thuộc tính tới cấp 2."""
+    seen = seen if seen is not None else set()
+    sch = R.deref(sch)
+    if not isinstance(sch, dict) or depth > 2 or id(sch) in seen:
+        return 0
+    seen.add(id(sch))
+    n = 0
+    for sub in (sch.get("allOf") or []) + (sch.get("anyOf") or []) + (sch.get("oneOf") or []):
+        n += _inject_body(R, sub, ids, key, strict, depth, seen)
+    if isinstance(sch.get("items"), dict):
+        n += _inject_body(R, sch["items"], ids, key, strict, depth, seen)
+    for name, prop in list((sch.get("properties") or {}).items()):
+        if not isinstance(prop, dict):
+            continue
+        coll = collection_by_name(ref_base(name), ids)
+        if coll and "$ref" not in prop and _fill(R, prop, ids[coll], key, strict):
+            n += 1
+            continue
+        n += _inject_body(R, prop, ids, key, strict, depth + 1, seen)
+    return n
+
+
+def inject_real_ids(spec, ids, strict=False):
+    """Điền id có thật (từ values.json) cho tham số path và trường id trong body JSON (docs/features/F42).
+
+    Tham số path: tra theo collection chứa tham số (thay tham số trước bằng id đã chọn để khớp collection lồng),
+    không có thì tra theo tên tham số. Trường body: tên kết thúc bằng id/ids (khác `id`), tra collection theo tên.
+    Ghi `example`; `strict` gán thêm `enum` để pha fuzzing ở mode positive chỉ dùng id có thật. Tham số path dùng
+    chung qua $ref được chép xuống từng operation để mỗi path có id riêng. Trả (số tham số path, số trường body)."""
     from surface import Resolver
     R = Resolver(spec)
     key = "x-example" if str(spec.get("swagger", "")).startswith("2") else "example"
-    n = 0
+    n_path = n_body = 0
     for path, item in (spec.get("paths") or {}).items():
-        if not isinstance(item, dict) or "{" not in path:
+        if not isinstance(item, dict):
             continue
-        vals, prefix_end = {}, 0
+        vals = {}
         for m in PARAM_RE.finditer(path):
             coll = path[:m.start()].rstrip("/")
-            for name, v in vals.items():  # thay tham số trước bằng id đã chọn để khớp collection lồng
-                coll = coll.replace("{" + name + "}", str(v))
+            for name, v in vals.items():
+                coll = coll.replace("{" + name + "}", str(v[0]))
             cands = ids.get(coll) or ids.get(PARAM_RE.sub("{}", coll))
             if not cands:
-                break
-            vals[m.group(1)] = cands[0]
-        if not vals:
-            continue
+                byname = collection_by_name(ref_base(m.group(1)) or _norm(m.group(1)), ids)
+                cands = ids.get(byname) if byname else None
+            if cands:
+                vals[m.group(1)] = cands
         common = [copy.deepcopy(R.deref(x)) for x in item.get("parameters", []) or []]
         for meth, op in item.items():
             if meth.lower() not in METHODS or not isinstance(op, dict):
                 continue
-            own = [copy.deepcopy(R.deref(x)) for x in op.get("parameters", []) or []]
-            names = {(x.get("in"), x.get("name")) for x in own}
-            params = own + [x for x in common if (x.get("in"), x.get("name")) not in names]
-            for prm in params:
-                if prm.get("in") == "path" and prm.get("name") in vals:
-                    v = vals[prm["name"]]
-                    typ = (R.deref(prm.get("schema", {})) or {}).get("type") or prm.get("type")
-                    prm[key] = int(v) if typ == "integer" and str(v).isdigit() else v
-                    n += 1
-            op["parameters"] = params
-        item.pop("parameters", None)
-    return n
+            if vals:
+                own = [copy.deepcopy(R.deref(x)) for x in op.get("parameters", []) or []]
+                names = {(x.get("in"), x.get("name")) for x in own}
+                params = own + [x for x in common if (x.get("in"), x.get("name")) not in names]
+                for prm in params:
+                    if prm.get("in") == "path" and prm.get("name") in vals:
+                        cands = vals[prm["name"]]
+                        if "schema" in prm and isinstance(prm["schema"], dict):
+                            prm["schema"] = copy.deepcopy(R.deref(prm["schema"]))
+                            typ = _schema_type(R, prm["schema"])
+                            if strict:
+                                prm["schema"]["enum"] = [_typed(v, typ) for v in cands]
+                        else:
+                            typ = prm.get("type")
+                            if strict:
+                                prm["enum"] = [_typed(v, typ) for v in cands]
+                        prm[key] = _typed(cands[0], typ)
+                        n_path += 1
+                op["parameters"] = params
+            for sch in _body_schemas(R, op):
+                n_body += _inject_body(R, sch, ids, key, strict)
+        if vals:
+            item.pop("parameters", None)
+    return n_path, n_body
 
 
 TOML = """# sinh bởi kit st-scan
@@ -196,7 +312,8 @@ def run(args):
     methods = {m.strip().lower() for m in args.methods.split(",")} if args.methods else None
     fspec, kept, dropped = filter_spec(spec, args.ops, args.exclude, methods, args.allow_writes,
                                        getattr(args, "allow_system", False))
-    n_ids = 0 if getattr(args, "no_real_ids", False) else inject_real_ids(fspec, _real_ids())
+    real = "off" if getattr(args, "no_real_ids", False) else (getattr(args, "real_ids", None) or "example")
+    n_path, n_body = (0, 0) if real == "off" else inject_real_ids(fspec, _real_ids(), strict=real == "enum")
     name = args.name or time.strftime("scan-%H%M%S")
     d = OUT / "st" / name
     d.mkdir(parents=True, exist_ok=True)
@@ -205,7 +322,7 @@ def run(args):
     (d / "selection.txt").write_text("\n".join(f"KEEP {m} {p}" for m, p in kept) + "\n" +
                                      "\n".join(f"DROP {m} {p}  ({r})" for m, p, r in dropped) + "\n")
     print(f"st-scan {name}: giữ {len(kept)} operation, bỏ {len(dropped)} (chi tiết {d/'selection.txt'}); "
-          f"điền id thật cho {n_ids} tham số path")
+          f"id thật ({real}): {n_path} tham số path, {n_body} trường body")
     if not kept:
         raise SystemExit("không còn operation nào sau khi lọc")
     headers = {**account_headers(args.account), **parse_headers(args.header)}

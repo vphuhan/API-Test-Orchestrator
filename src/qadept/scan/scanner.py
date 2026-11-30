@@ -33,13 +33,20 @@ def run_scanner(led, tool, campaign, cfg, areas, department, api_url="", input_d
     for op, a in area_of_ops(led, areas).items():
         ops_by_area.setdefault(a, []).append(op)
     runs = []
+    real = sc.get("real_ids", True)
+    if real:  # F42: id thật từ GET (values.json) cho tham số path và trường id trong body
+        rc, out = tool.sh("kit surface", timeout=900)
+        runs.append({"area": None, "step": "surface", "rc": rc, "tail": out[-300:]})
+        log(f"scanner surface: rc {rc}; {out.strip().splitlines()[0][:160] if out.strip() else ''}")
     for area, ops in sorted(ops_by_area.items()):
-        cmd = (f"kit st-scan --ops '{_regex(ops)}' --name area-{area} --methods {sc.get('methods', 'GET,POST')} "
-               f"--minutes {sc.get('minutes_per_area', 2)} --mode {sc.get('mode', 'all')}"
-               + (f" --account {account}" if account else ""))
-        rc, out = tool.sh(cmd, timeout=int(float(sc.get("minutes_per_area", 2)) * 60) + 300)
-        runs.append({"area": area, "rc": rc, "tail": out[-300:]})
-        log(f"scanner {area}: rc {rc}; {out.strip().splitlines()[-1][:160] if out.strip() else ''}")
+        for step, phases, minutes in scan_steps(sc):
+            cmd = (f"kit st-scan --ops '{_regex(ops)}' --name area-{area}{'' if step == 'scan' else '-' + step} "
+                   f"--methods {sc.get('methods', 'GET,POST')} --minutes {minutes} --mode {sc.get('mode', 'all')}"
+                   + (f" --phases {phases}" if phases else "") + (" --real-ids enum" if real else " --real-ids off")
+                   + (f" --account {account}" if account else ""))
+            rc, out = tool.sh(cmd, timeout=int(float(minutes) * 60) + 300)
+            runs.append({"area": area, "step": step, "rc": rc, "tail": out[-300:]})
+            log(f"scanner {area} {step}: rc {rc}; {out.strip().splitlines()[-1][:160] if out.strip() else ''}")
     rc, out = tool.sh("kit st-triage --per-aspect 1000 --show 0")
     f = Path(tool.out_dir) / "triage.json"
     groups = json.loads(f.read_text())["groups"] if f.exists() else []
@@ -50,6 +57,15 @@ def run_scanner(led, tool, campaign, cfg, areas, department, api_url="", input_d
     log(f"scanner: {len(groups)} nhóm; {summary['findings']} finding thẳng, {summary['triage_units']} triage unit, "
         f"{summary['skipped']} bỏ (ngoài area, trùng, quá trần)")
     return summary
+
+
+def scan_steps(sc):
+    """Các lượt st-scan mỗi area: (tên, phases hoặc None là mặc định của kit, phút). F42: thêm lượt stateful riêng
+    vì --max-time tính chung mọi pha và fuzzing dùng gần hết thời gian."""
+    steps = [("scan", None, sc.get("minutes_per_area", 2))]
+    if float(sc.get("stateful_minutes", 2) or 0) > 0:
+        steps.append(("stateful", "stateful", sc.get("stateful_minutes", 2)))
+    return steps
 
 
 def _request(ex, api_url):

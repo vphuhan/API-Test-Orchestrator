@@ -2,6 +2,7 @@
 import json
 import re
 from urllib.parse import urlsplit
+from ..ledger.ids import last_task_seq
 
 ROLE = "scanner"
 TRIAGE_PRIORITY = 4  # F34: trên skeleton (0), dưới rule unit có nguồn (từ 5)
@@ -12,7 +13,7 @@ RFC_5XX = ("The 5xx (Server Error) class of status code indicates that the serve
 
 def scanner_task(led, campaign, unit_ids, actor="scanner"):
     """Task `scanner` chứa các unit Scanner tự kết luận; tạo và đánh dấu xong ngay (không giao cho session)."""
-    n = led.one("SELECT COUNT(*) AS n FROM tasks")["n"]
+    n = last_task_seq(led)
     tid = f"t{n + 1:04d}"
     led.append("task.created", actor, {"id": tid, "campaign": campaign, "role": ROLE, "units": list(unit_ids),
                                        "budget": {}}, campaign=campaign)
