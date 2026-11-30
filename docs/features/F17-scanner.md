@@ -67,6 +67,8 @@ Mặc định tắt cho tới khi đo xong; `qadept_run.py --scanner` để bậ
 
 - **30/11, L2 `f17-l2`** (relay, 2,10 USD, 25 session; 3 area như `f35-l2`, Scanner và rà traffic bật): Scanner 16 nhóm, 3 finding thẳng (cả 3 Verifier xác minh), 13 triage unit; **Tester kết luận 12/13 triage unit là `passed`** (tín hiệu Scanner, chủ yếu "đầu vào sai vẫn được nhận", không phải lỗi theo nguồn), 1 thành lỗi. Rà traffic cuối campaign: 8 nhóm 5xx, cả 8 đã có finding hoặc unit, 0 unit mới. Tổng 28 finding đã xác minh: 4 logic, 24 finding 5xx (12 nhóm). Kiểm trên Mealie v3.31.0: **13/28 đã được sửa** (Tester: logic 2/4, 5xx 10/21; Scanner 1/3). So với `f35-l2` (cùng cấu hình, không Scanner): lỗi logic 4 so với 8, lỗi thật chứng minh được 13 so với 12. Lỗi cài sẵn kích hoạt 2 (2 chính), như `f35-l2`.
 
+- **30/11, Scanner có lấy ngân sách Tester không** (0 token, so `f17-l2` với `f35-l2`, `f35-l2-rep`): không; mọi unit đều chạy, không chạm trần; chi phí Tester 0,54 so với 0,49 và 0,51 USD; rule unit của Analyst ra defect 20 so với 25 và 22 (trong dao động).
+
 ## 6. Đánh giá theo phần
 - **Finding thẳng:** chạy được, bằng chứng là lần chạy lại của Verifier; chưa so với bản vá upstream.
 - **Triage unit:** đã tạo đúng loại; chưa đo Tester thật xử lý chúng thế nào (session giả). Nhóm `input` (ST202, đầu vào sai được nhận) chiếm phần lớn, có thể nhiều báo nhầm vì spec Mealie lỏng: trần 6 mỗi area giữ chi phí.

@@ -61,7 +61,7 @@
 ## Việc tiếp theo (theo thứ tự)
 0. (30/11) Anh duyệt: không merge F36 (bản dài và bản ngắn); có đưa `develop` (F17 đến F39) vào `main` không. Xem `notes/NIGHT-3011.md` phần tóm tắt.
 0b. Bench phân biệt tốt hơn cho đo prompt và skill: trên Mealie, hai lượt cùng cấu hình chênh khoảng 5 lỗi thật; cần nhiều lượt hơn hoặc nhiều area hơn mỗi lượt. Bằng chứng lỗi thật dùng `upstream_check.py` (Mealie v3.31.0) và `qadept retest`.
-0c. Lượt Scanner (`f17-l2`) có ít lỗi logic hơn (4 so với 8, 9): xem triage unit có lấy ngân sách của Tester không trước khi bật Scanner mặc định.
+0c. Lượt Scanner (`f17-l2`) có ít lỗi logic hơn (4 so với 8, 9). Đã xem (0 token): Scanner không lấy ngân sách Tester (mọi unit đều chạy, không chạm trần, chi phí Tester 0,54 so với 0,49 và 0,51); unit Analyst ra defect 20 so với 25 và 22, trong mức dao động. Cần thêm lượt trước khi kết luận Scanner có làm giảm lỗi logic.
 1. Anh xem branch `explore/w1-quality-2811`, duyệt quyết định 28/11, quyết cách commit.
 2. Chấm mù 29/11 đã chạy (`eval/harness/blind_grade.py`, 0,35 USD, F15 mục 5): chỉ 4 trong 63 finding khớp lỗi cài sẵn (2 lỗi khác nhau, đều thuộc nhóm chính, không bị Reviewer loại); 44/47 finding accept nằm ngoài bộ cài sẵn vì 7 area đã chạy chỉ chạm 3 đến 4 lỗi. Đã chạy test trên Mealie v3.31.0 (`eval/harness/upstream_check.py`, image đã tải, stack đã hạ): 18/47 finding accept đã được upstream sửa (cận dưới 38%), 3/4 finding khớp lỗi cài sẵn PASS (kiểm chứng phương pháp). Việc tiếp: xem mẫu 29 finding accept FAIL trên cả hai bản.
 3. Human queue cho câu hỏi quyền theo resource (nhiều unit K3 `ambiguous_expectation`), gom một câu hỏi cho nhiều unit (W4).
