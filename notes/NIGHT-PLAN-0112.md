@@ -29,6 +29,7 @@ Thứ tự, mỗi mục chấm xong mới chạy mục kế trên cùng case:
 2. F46 component `--clarify` từ `f41-cal-1` cắt ở `followup`, tắt F40; chấm theo tiêu chí 6 của F46.
 3. F45 run 2 `--request "Kiểm thêm các area này."` trên bản chép `f41-cal-1`.
 4. F42 L2: lượt `full` 6 area bench có `--scanner`.
+4b. Lặp đủ 3 lượt mỗi bên: F40 `followup` thêm 2 lượt, F43 `tester --standards` thêm 2 lượt (lần đầu mỗi bên +2,3 bug key so với hiệu chỉnh), cộng 2 lượt `tester` không cờ làm đối chứng cùng stage.
 5. Chấm chung (0 token): `upstream_check.py` cho mọi lượt mới, `bench_pool.py`, `bench_score.py`, `diff_replay.py`, `miss_attrib.py`. Mỗi tính năng ghi đạt hay không theo tiêu chí; đạt thì merge vào `develop` và cân nhắc bật mặc định.
 6. **Vòng cải tiến** (lặp tới sáng): đọc phân bố miss cause (F47), chọn khâu rơi nhiều nhất (hiện là G7: kích hoạt mà không thành finding, và G8), đề xuất một thay đổi chung (không theo tên riêng của case), đo bằng component run hợp với khâu đó, so với tham chiếu, nhận khi vượt dao động. Mỗi vòng một mục trong `docs/features/` (F48 trở đi).
 7. Song song trên case khác: M5 (Superset, giữ lại, không tune) với cấu hình đã đóng băng; VAmPI kiểm nhanh mỗi thay đổi nhận.
@@ -72,4 +73,5 @@ Grader session chỉ trả về số đếm và lớp chung, không gửi tên l
 
 ## 7. Nhật ký
 - 00:10: lập kế hoạch. F40 `followup` xong (khoảng 2,8 USD, `accepted` 45 lên 58, chưa chấm). F43 `--standards` đang chạy.
-- 00:55: `develop` nhận F40 đến F47 (L0 192/192); F24 xong (L0 196/196). F43 `--standards` xong; F46 `--clarify` đang chạy. Grader session `grader-f47` đã mở. Anh bổ sung mục 4b (UI, lượt đánh giá cuối trên repo mới).
+- 00:15 (ghi nhầm 00:55 lúc đầu): `develop` nhận F40 đến F47 (L0 192/192); F24 xong (L0 196/196). F43 `--standards` xong; F46 `--clarify` đang chạy. Grader session `grader-f47` đã mở. Anh bổ sung mục 4b (UI, lượt đánh giá cuối trên repo mới).
+- 00:37: F24, F25 phần 2 (basis F13), F20, F22 phần 2, F23 phần 2, F26, F28 xong và vào `develop` (L0 217/217). Lượt đo: F40 24 bug key, F43 24, F46 22 (17/17 câu lên người, không đạt) so với hiệu chỉnh 21,7. F45 run 2 đang chạy.
