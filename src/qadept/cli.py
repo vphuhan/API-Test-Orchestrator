@@ -556,6 +556,14 @@ def cmd_diff(cfg, against=None, do_apply=False, version=None):
     return 0
 
 
+def cmd_bundle(cfg, out=None, no_traffic=False):
+    """F28: diagnostic bundle đã lọc bí mật, một file zip."""
+    from .report.bundle import build
+    p, m = build(cfg, out, include_traffic=not no_traffic)
+    print(f"{p}: {len(m['files'])} file" + (f"; bỏ qua: {'; '.join(m['skipped'][:5])}" if m["skipped"] else ""))
+    return 0
+
+
 def cmd_status(cfg):
     led = Ledger(Path(cfg["workspace"]) / "ledger.db")
     for c in led.query("SELECT id, status, goal FROM campaigns ORDER BY id"):
@@ -851,6 +859,10 @@ def main(argv=None):
     ini = sub.add_parser("init", help="F26: tạo qadept.yaml mẫu và thư mục")
     ini.add_argument("--dir", default=".")
     ini.add_argument("--name", required=True, help="tên department")
+    bd = sub.add_parser("bundle", help="F28: diagnostic bundle đã lọc bí mật để gửi về")
+    bd.add_argument("--config", required=True)
+    bd.add_argument("--out")
+    bd.add_argument("--no-traffic", action="store_true")
     s = sub.add_parser("status")
     s.add_argument("--config", required=True)
     rp = sub.add_parser("report")
@@ -936,6 +948,8 @@ def main(argv=None):
             return cmd_diff(cfg, a.against, a.apply, a.version)
         if a.cmd == "inbox":
             return cmd_inbox(cfg, a.text, a.by)
+        if a.cmd == "bundle":
+            return cmd_bundle(cfg, a.out, a.no_traffic)
         if a.cmd == "status":
             return cmd_status(cfg)
         if a.cmd == "retest":
