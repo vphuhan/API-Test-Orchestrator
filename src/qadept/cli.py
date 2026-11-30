@@ -370,6 +370,40 @@ def cmd_summary(cfg, campaign=None):
     return 0
 
 
+def cmd_progress(cfg, campaign=None, label=None):
+    """F24: progress report (độ phủ, finding mới từ lần báo trước, chi phí, sự cố, câu hỏi mới), 0 token."""
+    from .report.progress import write_progress
+    led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+    row = led.one("SELECT id FROM campaigns WHERE id = ?", (campaign,)) if campaign else led.one(
+        "SELECT id FROM campaigns ORDER BY started DESC")
+    if row is None:
+        print("chưa có campaign")
+        led.close()
+        return 1
+    p = write_progress(led, row["id"], cfg["workspace"], label=label)
+    led.close()
+    print(p.read_text())
+    print(p)
+    return 0
+
+
+def cmd_coverage(cfg, campaign=None, as_json=False):
+    """F24: coverage ledger và cost ledger, 0 token, không ghi event."""
+    from .report.coverage import coverage, default_traffic, format_coverage
+    from .report.cost import cost, format_cost
+    led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+    row = led.one("SELECT id FROM campaigns WHERE id = ?", (campaign,)) if campaign else led.one(
+        "SELECT id FROM campaigns ORDER BY started DESC")
+    cid = row["id"] if row else None
+    cv, cs = coverage(led, cid, default_traffic(cfg["workspace"])), cost(led, cid)
+    led.close()
+    if as_json:
+        print(json.dumps({"coverage": cv, "cost": cs}, ensure_ascii=False, indent=1))
+    else:
+        print(format_coverage(cv) + "\n\n" + format_cost(cs))
+    return 0
+
+
 def cmd_status(cfg):
     led = Ledger(Path(cfg["workspace"]) / "ledger.db")
     for c in led.query("SELECT id, status, goal FROM campaigns ORDER BY id"):
@@ -641,6 +675,14 @@ def main(argv=None):
     br.add_argument("action", nargs="?", choices=["show", "approve"])
     br.add_argument("id", nargs="?")
     br.add_argument("--by", default="human")
+    pg = sub.add_parser("progress", help="F24: progress report, 0 token")
+    pg.add_argument("--config", required=True)
+    pg.add_argument("--campaign")
+    pg.add_argument("--label")
+    cv = sub.add_parser("coverage", help="F24: coverage ledger và cost ledger, 0 token")
+    cv.add_argument("--config", required=True)
+    cv.add_argument("--campaign")
+    cv.add_argument("--json", action="store_true")
     s = sub.add_parser("status")
     s.add_argument("--config", required=True)
     rp = sub.add_parser("report")
@@ -702,6 +744,10 @@ def main(argv=None):
             return cmd_intake(cfg, a.request, a.diff, a.ticket, a.refine, run=a.run)
         if a.cmd == "brief":
             return cmd_brief(cfg, a.action, a.id, a.by)
+        if a.cmd == "progress":
+            return cmd_progress(cfg, a.campaign, a.label)
+        if a.cmd == "coverage":
+            return cmd_coverage(cfg, a.campaign, a.json)
         if a.cmd == "status":
             return cmd_status(cfg)
         if a.cmd == "retest":

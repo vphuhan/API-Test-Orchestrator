@@ -201,6 +201,13 @@ def campaign_report(led, campaign):
                      f"{txt.replace('|', '/').replace(chr(10), ' ')[:200]} |")
         L.append("")
 
+    # F24: độ phủ theo operation và cost ledger
+    from .coverage import coverage, default_traffic, format_coverage
+    from .cost import cost as cost_ledger, format_cost
+    ws = Path(led.path).parent
+    L += ["## 10. Độ phủ operation và chi phí", "", format_coverage(coverage(led, campaign, default_traffic(ws)), 20), "",
+          format_cost(cost_ledger(led, campaign)), ""]
+
     return "\n".join(L) + "\n"
 
 
