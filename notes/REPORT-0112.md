@@ -5,8 +5,8 @@ Kế hoạch: `notes/NIGHT-PLAN-0112.md`. Mọi tính năng mới vào `develop`
 ## 1. Tóm tắt
 - **Tính năng ban đầu còn thiếu đã làm:** F24, F25 phần 2 (basis của F13), F20, F22 phần 2, F23 phần 2, F26, F28, F27, F19, F29 phần 1; UI cả pipeline F48. Chỉ còn phần LLM của F29 và Manager LLM của F22 chưa làm.
 - **Đánh giá chẩn đoán (F47) chạy được trên dữ liệu thật**, có catalog 117 lỗi đã biết cho Mealie (32 cài sẵn, 60 trong bug pool, 25 lỗi upstream chưa lượt nào tìm ra do grader session dựng và kiểm).
-- **Đo cải tiến trên bench v2** (6 area Mealie, so với 3 lượt hiệu chỉnh, trung bình 21,7 bug key): `KẾT_QUẢ_ĐO`.
-- **Lượt đánh giá cuối trên repo mới (NetBox 4.2.1), code đóng băng tag `final-freeze`:** `KẾT_QUẢ_NETBOX`.
+- **Đo cải tiến trên bench v2** (6 area Mealie, so với 3 lượt hiệu chỉnh, trung bình 21,7 bug key): F45 (thêm run vào campaign) +8 bug key với chi phí bằng một lượt, đạt; F40 (Analyst vòng hai) +5,3 trên 2 lượt, khoảng tin 90% không chứa 0, đạt, đề xuất bật mặc định; F43 (standard invariant) +2,3 ở lượt đầu; F46 (hỏi đáp) không đạt, giữ tắt; M5 Superset độ chính xác 12/12; M2 VAmPI department hơn Scanner một mình. Kết quả của F43 lượt 2, lượt kết hợp F40 với F43 và F42 có Scanner ghi ở mục 3.
+- **Lượt đánh giá cuối trên repo mới (NetBox 4.2.1), code đóng băng tag `final-freeze`:** 3,39 USD, 57 phút; 3/3 finding báo cho người là đúng; Reviewer loại đúng 4 finding sai; 3 lỗi thật nữa mất ở Verifier vì reset của case làm rớt kết nối DB (case đã sửa, không chạy lại).
 
 ## 2. Tính năng
 
@@ -26,7 +26,26 @@ Kế hoạch: `notes/NIGHT-PLAN-0112.md`. Mọi tính năng mới vào `develop`
 | F48 | UI cả pipeline | L0, trình duyệt | `docs/features/F48-ui-pipeline.md` |
 
 ## 3. Lượt đo
-`BẢNG_ĐO`
+Bench v2: 6 area Mealie, đối chứng là 3 lượt hiệu chỉnh `f41-cal-1..3` (bug key 22, 20, 23; trung bình 21,7). Component run chép ledger `f41-cal-1` rồi chạy lại phần cần đo (F41 mục 2.3). Bug key đếm bằng `bench_score.py` sau `upstream_check.py` (lỗi thật: FAIL trên v3.0.0, PASS trên v3.31.0). USD là phần chi mới của lượt (bỏ phần chép từ lượt gốc).
+
+| Lượt | Đo gì | USD mới | Finding accepted | Bug key | So với đối chứng |
+| --- | --- | --- | --- | --- | --- |
+| `f40-c-followup` | F40 vòng hai | 3,15 | 58 | 24 | +2,3 |
+| `f40-c-followup-2` | F40 lặp | 3,73 | 72 | 30 | F40 trung bình 27,0: +5,3, khoảng tin 90% [1,7; 9,0] |
+| `f43-c-standards` | F43 standard invariant | 1,48 | 36 | 24 | +2,3 |
+| `f43-c-standards-2` | F43 lặp | 1,71 | 37 | `F43_2` | `F43_TB` |
+| `combo-f40-f43-1` | F40 cộng F43 | 3,56 | 58 | `COMBO` | `COMBO_D` |
+| `f46-c-clarify` | F46 hỏi đáp | 1,64 | 45 | 22 | +0,3 (Tester không chạy lại); 17/17 câu lên người, không đạt |
+| `f45-l2-run2` | F45 run 2 | 3,89 | 69 | 30 tích lũy | hợp 2 lượt độc lập 26 đến 27, đạt |
+| `f42-l2-scanner` | F42 Scanner id thật, lượt full | 3,78 | 50 | `F42` | `F42_D` |
+
+Ngoài bench:
+
+| Lượt | Đo gì | USD | Kết quả |
+| --- | --- | --- | --- |
+| `m5-superset` | M5 di động (Superset, case giữ lại) | 1,45 | độ chính xác 12/12, 4 gốc lỗi thật; ngang lượt cũ (2/10 lỗi đã biết kích hoạt) |
+| `m2-vampi-scanner` | M2 so với công cụ (Scanner một mình) | 0 | Scanner kích hoạt 3/9 lỗi công bố, báo đúng 0; department kích hoạt 5 đến 6, báo đúng 2 đến 3 |
+| `final-netbox` | Lượt cuối, repo mới | 3,39 | mục 5 |
 
 ## 4. Đánh giá chẩn đoán: department bỏ sót lỗi ở đâu
 Catalog Mealie: 117 lỗi đã biết sau khi bỏ trùng (32 cài sẵn, 60 trong bug pool, 25 lỗi upstream chưa lượt nào tìm ra, mỗi lỗi có repro FAIL trên v3.0.0, PASS trên v3.31.0). Trên 6 area bench có 65 lỗi. Gán khâu bằng `miss_attrib.py` với differential replay (nhiễu dưới 2% ở 18/20 lượt), kiểm tay 15 nhãn: khâu đúng 15/15, nhãn phụ 13/15 (đã sửa).
@@ -75,7 +94,11 @@ Catalog Mealie: 117 lỗi đã biết sau khi bỏ trùng (32 cài sẵn, 60 tro
 - Lượt M5 Superset chạy với tag `m5-freeze` (develop lúc 00:45).
 
 ## 7. Việc còn lại
-`CÒN_LẠI`
+- **Chờ anh duyệt:** bật F40 mặc định (+65% chi phí); tiêu chí M1 đến M6; merge `develop` vào `main`.
+- **Chưa đo:** L2 của F29 phần 2 (`cross_area`) và Manager (F22); E1 (task size), E2, E3b; M1 (so với agent tuần tự), M3, M4 (tăng dần, cần F25 phần 2 cộng một cặp bản), M6 (nhiều campaign).
+- **Chưa làm:** phần LLM rà cách chia area (F29 mục 2.0); trợ lý chat tự do về campaign (F48); gộp bug key theo chữ ký replay (đề xuất cho F41).
+- **Môi trường:** stack của repo cũ chiếm khoảng 3,5 GB trong Docker VM 7,7 GB, làm SUT Mealie bị kill một lần; nên dừng chúng trước lượt đo dài.
+- **Dọn:** `.claude/worktrees/dev/eval/results/diff-replay-v3.31.0` là bản chép (đã chép sang checkout chính), có thể xóa; `src/qadept/dispatch/dispatcher.py.orig` ở checkout chính từ 30/11, chưa xóa.
 
 ## 8. Chi phí
-`CHI_PHÍ`
+Relay đêm nay khoảng 31,5 USD: lượt đo trên Mealie 22,9 (8 lượt), M5 Superset 1,45, NetBox 3,39, grader chấm mù 3,77. M2 VAmPI và mọi bước chấm khác (upstream check, replay, miss analysis) 0 token. Grader session chạy bằng tài khoản Claude của ứng dụng, không qua relay.
