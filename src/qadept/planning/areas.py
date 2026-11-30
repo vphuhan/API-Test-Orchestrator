@@ -87,9 +87,61 @@ def _split(area):
              "parts": [area["id"]]} for i, p in enumerate(parts, 1)]
 
 
-def size(built):
+def _tok(x):
+    x = re.sub(r"[^a-z0-9]", "", x.lower())
+    return x[:-3] + "y" if x.endswith("ies") else x[:-1] if x.endswith("s") and not x.endswith("ss") else x
+
+
+def edges(ops, built):
+    """F29: cạnh nối giữa các area theo tag. A nối B khi operation của A có trường tham chiếu (`...Id`, không phải trường
+    phạm vi) hoặc đoạn path trỏ tới resource chính của B (đoạn path cuối không phải tham số của các collection của B).
+    Trả {(a, b): số lần} với a < b. Không dùng tên riêng của case."""
+    from .units import ref_fields
+    area_of = {o: aid for aid, a in built.items() for o in a["operations"]}
+    res = {}
+    for aid, a in built.items():
+        toks = set()
+        for o in a["operations"]:
+            segs = [x for x in o.split(" ", 1)[1].strip("/").split("/") if x]
+            for i, sg in enumerate(segs):
+                if not sg.startswith("{") and (i + 1 == len(segs) or segs[i + 1].startswith("{")):
+                    toks.add(_tok(sg))
+        res[aid] = toks - {"api", "v1", "v2", "v3", ""}
+    owner = {}
+    for aid, toks in res.items():
+        for t in toks:
+            owner.setdefault(t, set()).add(aid)
+    out = {}
+    for o in ops:
+        a = area_of.get(o.subject)
+        if not a:
+            continue
+        refs = {_tok(re.sub(r"(?i)_?ids?$", "", f.split(".")[-1])) for f in ref_fields(list(o.body_fields) + list(o.response_fields))}
+        segs = {_tok(x) for x in o.path.strip("/").split("/") if x and not x.startswith("{")}
+        for t in refs | segs:
+            for b in owner.get(t, ()):
+                if b != a:
+                    k = tuple(sorted((a, b)))
+                    out[k] = out.get(k, 0) + 1
+    return out
+
+
+def cut_edges(edge_map, final):
+    """Số cạnh (đếm theo lần) giữa hai area theo tag bị đặt ở hai area khác nhau sau khi gộp, tách."""
+    where = {}
+    for fid, a in final.items():
+        for pp in a.get("parts", [fid]):
+            where.setdefault(pp, set()).add(fid)
+    return sum(n for (a, b), n in edge_map.items() if not (where.get(a, {a}) & where.get(b, {b})))
+
+
+def size(built, ops=None):
     """Area theo tag thành area 5 đến 15 operation (F12 mục 2.1). Trả {area_id: {"id", "name", "operations", "parts"}}.
-    `parts` là id các area theo tag nằm trong area này."""
+    `parts` là id các area theo tag nằm trong area này. `ops` (F29): có thì area nhỏ lẻ loi ưu tiên gộp vào area có
+    cạnh nối với nó (trường tham chiếu, path), rồi mới tới area cùng họ."""
+    em = edges(ops, built) if ops else {}
+    def link(a, host):
+        return sum(em.get(tuple(sorted((a, pp))), 0) for pp in host["parts"])
     paths = [o.split(" ", 1)[1] for a in built.values() for o in a["operations"]]
     prefix = _common_prefix(paths)
     out, small = {}, {}
@@ -109,7 +161,13 @@ def size(built):
             # lẻ loi trong họ: nhập vào area nhỏ nhất cùng họ nếu vẫn không quá MAX_OPS, ngược lại để nguyên
             host = sorted((x for x in out.values() if all(fam_of.get(pp) == fam for pp in x["parts"])
                            and len(x["operations"]) + len(a["operations"]) <= MAX_OPS),
-                          key=lambda x: (len(x["operations"]), x["id"]))
+                          key=lambda x: (-link(a["id"], x), len(x["operations"]), x["id"]))
+            if em:  # F29: area có cạnh nối nhiều nhất, khác họ cũng được, nếu nối mạnh hơn host cùng họ
+                linked = sorted((x for x in out.values() if len(x["operations"]) + len(a["operations"]) <= MAX_OPS
+                                 and link(a["id"], x) > 0),
+                                key=lambda x: (-link(a["id"], x), len(x["operations"]), x["id"]))
+                if linked and (not host or link(a["id"], linked[0]) > link(a["id"], host[0])):
+                    host = linked
             if host:
                 h = host[0]
                 out[h["id"]] = {**h, "name": f"{h['name']}, {a['name']}",

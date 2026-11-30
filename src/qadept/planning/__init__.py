@@ -16,7 +16,7 @@ def plan_skeleton(ledger, department, spec, area_ids=None, aspects=("K3", "K5"),
     ops = _spec.operations(spec)
     built = _areas.build(ops)
     if sizing:
-        built = _areas.size(built)
+        built = _areas.size(built, ops)
         if area_ids is not None:  # id theo tag cũ thành area chứa nó
             alias = {}
             for aid, a in built.items():
