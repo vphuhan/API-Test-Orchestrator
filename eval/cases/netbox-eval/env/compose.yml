@@ -25,4 +25,5 @@ services:
       SKIP_SUPERUSER: "true"
       ALLOWED_HOSTS: "*"
       LOGIN_REQUIRED: "true"
+      DB_CONN_MAX_AGE: "0"   # sau lượt cuối 01/12: không giữ kết nối DB qua reset (lỗi connection is closed)
     networks: [svc]
