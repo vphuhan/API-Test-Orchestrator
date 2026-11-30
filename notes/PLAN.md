@@ -66,7 +66,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 ### W3. Song song và môi trường
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
-| F19 | Proxy trong `qadept`: gắn session theo IP, rate limit, chặn system operation, object registry | 0 | chưa làm |
+| F19 | Proxy trong `qadept`: gắn session theo IP, rate limit, chặn system operation, object registry | 0 | kiểm (phần còn thiếu sau F31: gắn session qua DNS ngược, giới hạn theo session; `docs/features/F19-proxy-sessions.md`) |
 | F20 | Data zone, dọn dẹp, health, circuit breaker | 0 | kiểm (circuit breaker nối Dispatcher, L0 và L1 VAmPI; data zone dựa vào F31, F39; `docs/features/F20-env-health.md`) |
 | F21 | N session song song | nhỏ | kiểm (L0, lượt thật N=2: 25 phút so với 56; `docs/features/F21-parallel.md`) |
 | F31 | Proxy cho target thật: tài khoản ngoài tầm agent, làm mới token, write scope `own`, chặn system operation, giới hạn tốc độ (một phần F19, làm sớm cho bàn giao) | 0 | kiểm (L0, L1 đạt; L2 Mealie qua proxy đạt, 9 finding verified; chưa chạy trên hệ thống đích; `docs/features/F31-target-proxy.md`) |

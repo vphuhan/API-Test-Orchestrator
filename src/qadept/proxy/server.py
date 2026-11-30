@@ -240,6 +240,54 @@ class RateLimiter:
         self.sem.release()
 
 
+SESSION_RX = re.compile(r"(?:^|-)(s\d{3,})(?:[.-]|$)")
+
+
+class SessionResolver:
+    """F19: IP của container session thành mã session, qua DNS ngược của mạng docker (tên container
+    `<tiền tố>-<session>`). Cache ngắn vì IP được dùng lại khi container cũ đã xóa."""
+
+    def __init__(self, ttl=30.0, lookup=None, clock=time.monotonic):
+        import socket
+        self.lookup = lookup or (lambda ip: socket.gethostbyaddr(ip)[0])
+        self.ttl, self.clock, self.cache, self.lock = ttl, clock, {}, threading.Lock()
+
+    def __call__(self, ip):
+        if not ip:
+            return None
+        now = self.clock()
+        with self.lock:
+            hit = self.cache.get(ip)
+            if hit and now - hit[1] < self.ttl:
+                return hit[0]
+        try:
+            m = SESSION_RX.search(self.lookup(ip) or "")
+            sid = m.group(1) if m else None
+        except Exception:  # noqa: BLE001  không phân giải được: không gắn session
+            sid = None
+        with self.lock:
+            self.cache[ip] = (sid, now)
+        return sid
+
+
+class SessionLimiter:
+    """F19: giới hạn tốc độ riêng mỗi session (cộng với giới hạn tổng của RateLimiter)."""
+
+    def __init__(self, per_sec=0.0, clock=time.monotonic, sleep=time.sleep):
+        self.interval = 1.0 / per_sec if per_sec else 0.0
+        self.next, self.lock, self.clock, self.sleep = {}, threading.Lock(), clock, sleep
+
+    def acquire(self, sid):
+        if not self.interval or not sid:
+            return
+        with self.lock:
+            now = self.clock()
+            at = max(now, self.next.get(sid, 0.0))
+            self.next[sid] = at + self.interval
+        if at > now:
+            self.sleep(at - now)
+
+
 def _encode(raw):
     if raw is None:
         return None, False
@@ -253,10 +301,12 @@ def _encode(raw):
 class Proxy:
     """Trạng thái chung của proxy; `forward` tách khỏi HTTP server để kiểm ở L0."""
 
-    def __init__(self, upstream, accounts, guard, limiter, log_dir=None, send=None):
+    def __init__(self, upstream, accounts, guard, limiter, log_dir=None, send=None, resolver=None, session_limiter=None):
         self.up = urllib.parse.urlsplit(upstream.rstrip("/"))
         self.accounts, self.guard, self.limiter = accounts, guard, limiter
         self.send = send or self._send
+        self.resolver = resolver or (lambda ip: None)
+        self.session_limiter = session_limiter or SessionLimiter(0)
         self.lock, self.seq = threading.Lock(), 0
         self.traffic = self.reg = None
         if log_dir:
@@ -288,12 +338,14 @@ class Proxy:
             if self.reg:
                 for i in new_ids:
                     self.reg.write(json.dumps({"id": i, "method": entry["method"], "path": entry["target"],
-                                               "account": entry.get("account"), "ts": entry["ts"]}) + "\n")
+                                               "account": entry.get("account"), "session": entry.get("session"),
+                                               "ts": entry["ts"]}) + "\n")
                 self.reg.flush()
 
-    def forward(self, method, path, in_headers, body):
-        """Trả (status, [(header, value)], body)."""
+    def forward(self, method, path, in_headers, body, client=None):
+        """Trả (status, [(header, value)], body). `client`: IP nguồn, để gắn mã session (F19)."""
         t0 = time.time()
+        session = self.resolver(client)
         account = None
         hdrs = {}
         for k, v in in_headers.items():
@@ -302,7 +354,7 @@ class Proxy:
             elif k.lower() not in HOP:
                 hdrs[k] = v
         entry = {"ts": round(t0, 3), "method": method, "target": path, "account": account,
-                 "req_headers": dict(hdrs)}
+                 "session": session, "req_headers": dict(hdrs)}
         entry["req_body"], entry["req_body_truncated"] = _encode(body)
         reason = self.guard.check(method, path)
         new_ids = []
@@ -311,6 +363,7 @@ class Proxy:
             status, rh = 403, [("Content-Type", "application/json")]
             entry.update(blocked=True, block_reason=reason)
         else:
+            self.session_limiter.acquire(session)
             self.limiter.acquire()
             try:
                 status, rh, data = self._call(method, path, hdrs, body, account)
@@ -370,7 +423,8 @@ def make_handler(proxy):
                 status, rh, data = 200, [("Content-Type", "application/json")], json.dumps(
                     proxy.auth_check(urllib.parse.unquote(self.path[len("/__qa__/auth/"):]))).encode()
             else:
-                status, rh, data = proxy.forward(self.command, self.path, dict(self.headers.items()), body)
+                status, rh, data = proxy.forward(self.command, self.path, dict(self.headers.items()), body,
+                                                 client=self.client_address[0])
             try:
                 self.send_response(status)
                 for k, v in rh:
@@ -431,7 +485,9 @@ def build(cfg, env=None):
     guard = Guard(g, spec_paths(cfg.get("spec")), load_registry(cfg.get("log_dir")),
                   system_patterns(cfg.get("system_ops")))
     limiter = RateLimiter(float(g.get("rate_per_sec", 5)), int(g.get("max_concurrency", 4)))
-    return Proxy(cfg["upstream"], accounts, guard, limiter, log_dir=cfg.get("log_dir"))
+    return Proxy(cfg["upstream"], accounts, guard, limiter, log_dir=cfg.get("log_dir"),
+                 resolver=SessionResolver() if g.get("tag_sessions", True) else None,
+                 session_limiter=SessionLimiter(float(g.get("session_rate_per_sec", 0))))
 
 
 def main():
