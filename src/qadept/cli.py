@@ -45,9 +45,15 @@ class ConfigError(ValueError):
 def load_config(path):
     path = Path(path).resolve()
     try:
-        cfg = json.loads(path.read_text())
-    except (OSError, ValueError) as e:
+        if path.suffix in (".yaml", ".yml"):  # F26: qadept.yaml cùng schema với qadept.json
+            import yaml
+            cfg = yaml.safe_load(path.read_text()) or {}
+        else:
+            cfg = json.loads(path.read_text())
+    except Exception as e:  # noqa: BLE001  OSError, JSON hoặc YAML sai
         raise ConfigError(f"không đọc được {path}: {e}")
+    if not isinstance(cfg, dict):
+        raise ConfigError(f"{path.name} phải là một mapping")
     mode = cfg.setdefault("mode", "full")
     if mode not in MODES:
         raise ConfigError(f"mode phải là một trong {MODES}, không phải {mode!r}")
@@ -94,6 +100,63 @@ def load_config(path):
         if ws not in ("own", "any"):
             raise ConfigError("target.guard.write_scope phải là own hoặc any")
     return cfg
+
+
+INIT_TEMPLATE = """# qadept.yaml (F26): cấu hình một department. Cùng schema với qadept.json; xem docs/RUNBOOK.md.
+department: {name}
+mode: analyze                 # analyze (chỉ Analyst, không gọi service) hoặc full
+workspace: ws
+spec: input/openapi.json      # chép spec của service vào đây
+aspects: [K3, K4, K5, K6]
+analyst: true
+review: true
+sources:
+  repos: {{{name}: ../repo}}  # repo của service, chỉ đọc
+  docs: {{}}                  # docs chung, ví dụ {{wiki: ../wiki}}
+sandbox:
+  image: bench-agent:3
+  input_dir: input
+  kit_dir: {kit_dir}
+  spec_name: openapi.json
+  model: claude-haiku-5-5
+  effort: high
+role_models: {{analyst: claude-sonnet-5-5, reviewer: claude-sonnet-5-5}}
+auth:
+  mode: env
+  vars: [ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN]
+budget:
+  task: {{usd: 1.0, minutes: 20}}
+  hard_usd: 15
+  soft_usd: 10                # F22: chạm thì báo người, chỉ làm tiếp unit rủi ro cao
+  task_units: 8
+  max_parallel: 2
+  analyst: {{usd: 2.0, minutes: 15}}
+autonomy: {{question: C, budget: C}}   # F23: A tự quyết, B có báo, C đề xuất, D chặn chờ người
+# Full mode trên môi trường thật (F31): bỏ ghi chú và điền
+# target:
+#   upstream: https://<gateway của môi trường test>
+#   accounts_file: ~/.qadept/{name}/accounts.json
+#   env: [TEN_BIEN_MAT_KHAU]
+#   guard: {{write_scope: own, rate_per_sec: 3, max_concurrency: 2}}
+# health: {{url: http://127.0.0.1:<cổng proxy>/, interval_seconds: 15}}   # F20
+"""
+
+
+def cmd_init(directory, name):
+    """F26: tạo qadept.yaml mẫu, thư mục input và workspace. Không ghi đè file đã có."""
+    d = Path(directory).resolve()
+    d.mkdir(parents=True, exist_ok=True)
+    cfg = d / "qadept.yaml"
+    if cfg.exists():
+        print(f"đã có {cfg}, không ghi đè")
+        return 1
+    kit = Path(__file__).resolve().parent.parent / "agent_kit"
+    cfg.write_text(INIT_TEMPLATE.format(name=name, kit_dir=os.path.relpath(kit, d)))
+    for sub in ("input", "ws"):
+        (d / sub).mkdir(exist_ok=True)
+    print(f"đã tạo {cfg}, {d / 'input'}, {d / 'ws'}")
+    print("tiếp: chép spec vào input/, sửa sources, rồi `qadept preflight --config qadept.yaml`")
+    return 0
 
 
 def source_mounts(cfg):
@@ -785,6 +848,9 @@ def main(argv=None):
     ib.add_argument("--config", required=True)
     ib.add_argument("text", nargs="?")
     ib.add_argument("--by", default="human")
+    ini = sub.add_parser("init", help="F26: tạo qadept.yaml mẫu và thư mục")
+    ini.add_argument("--dir", default=".")
+    ini.add_argument("--name", required=True, help="tên department")
     s = sub.add_parser("status")
     s.add_argument("--config", required=True)
     rp = sub.add_parser("report")
@@ -821,6 +887,8 @@ def main(argv=None):
             print(f"{a.dest}: html {n['html']}, văn bản {n['text']}, html đã có bản .md {n['html_has_md']}, "
                   f"bỏ qua {n['skipped']}")
             return 0
+        if a.cmd == "init":
+            return cmd_init(a.dir, a.name)
         cfg = load_config(a.config)
         if a.cmd == "preflight":
             from .preflight import check
