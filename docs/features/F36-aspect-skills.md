@@ -69,6 +69,8 @@ Có skill so với không skill (prompt F35, không có dòng đọc skill), cù
 
   Lượt có skill có ít lỗi thật chứng minh được hơn (6 so với 12). Lượt lặp không skill `f35-l2-rep` (cũng chạy song song 2): 25 accepted, 12 đã sửa (logic 6), nên chênh lệch không do chạy song song mà do skill. **Tiêu chí 3: có số, kết quả không tốt hơn.**
 
+- **30/11, bản skill ngắn** (branch `research/F36-short-skills`: mỗi skill chỉ giữ tiêu đề, nguồn, Oracle, False positives; 131 dòng cho cả sáu; Mealie 3 area như trên, song song 2): `f36-mealie-short` 2,19 USD, 28 accepted (14 logic), **15 đã được upstream sửa (logic 9)**, lỗi cài sẵn kích hoạt 1 (1 chính). So với không skill 12 và 12 (logic 5, 6), skill dài 6 (logic 2). Đang chạy lượt lặp.
+
 ## 6. Đánh giá theo phần
 - **Nội dung skill:** có nguồn, chung, không tên riêng của case.
 - **Tác dụng:** trên VAmPI hòa (2/9 lỗi công bố mỗi bên, khác lỗi); trên Mealie kém hơn (lỗi thật 6 so với 12). Giả thuyết: skill dài làm Tester Haiku tốn lượt đọc và trải rộng ca kiểm (nhiều ca chung) thay cho bám luật cụ thể của unit; cần đo lặp và thử bản skill ngắn (chỉ oracle và báo nhầm) trước khi kết luận.
