@@ -16,7 +16,7 @@ Mọi thứ trên `develop` (đã push); `main` không đổi. Chi phí LLM đê
 
 Vướng: Docker hết dải mạng (chỉ hai lượt eval cùng lúc; 8 mạng không dùng thuộc repo cũ hoặc dự án khác, em không xóa); phiên dừng 03:08 đến 05:20 vì hạn mức.
 
-Cần anh: duyệt quyết định không merge F36; có dọn 8 mạng Docker không dùng không; có đưa `develop` vào `main` không (đề xuất: có, cấu hình hiện tại ổn định và Scanner, UI, queue, intake mặc định không đổi hành vi cũ).
+Anh đã duyệt (sáng 30/11): không merge F36; dọn 8 mạng Docker không dùng (đã dọn); đưa `develop` vào `main` (đã merge).
 
 ## Đối chiếu với `notes/NIGHT-PLAN-3011.md` (08:30)
 | Mục trong kế hoạch | Trạng thái | Bằng chứng |
