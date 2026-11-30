@@ -209,7 +209,7 @@ Khi lượt chưa có differential replay, lỗi đã chạm mà chưa thành fi
 
   - Số bắt được khớp `bench_score.py` của F41 (cùng nguồn evidence).
   - Không lỗi nào rơi ở G5: Tester gọi tới mọi operation có lỗi. Phần lớn lỗi bỏ sót đã được chạm (G6-7); cần differential replay để biết là không kích hoạt hay kích hoạt mà không nhận ra.
-  - Trước F35, Analyst không nhắm tới 10 trên 24 lỗi (G2); sau F35 còn 4. Bằng chứng F35 tác động ở khâu G2, không lộ ra khi chỉ đếm tổng.
+  - Trước F35, 10 trên 24 lỗi mang nhãn G2; sau F35 còn 4. **Kết luận này sai khi có replay** (xem mục replay 13 lượt bên dưới): phần lớn số G2 đó là lỗi đã báo dưới aspect khác.
   - G2 của F35 (4 lỗi): đều có unit cùng operation khác aspect (2 lỗi K1, K2 thuộc phần của Scanner theo quyết định F35). Aspect của bug key lấy theo unit đã bắt lỗi ở lượt khác, nên một phần G2 có thể chỉ là lệch nhãn aspect.
   - Lớp chung: `eval/results/<lượt>/mealie-multi-eval/miss-summary.{json,md}`, qua kiểm lộ chuỗi. Tiêu chí 3 đạt cho nhãn tự động (0% `unknown`); tiêu chí 6 đạt một phần (G6-7 chưa tách).
 - **30/11, differential replay `f35-l2`** (0 token, 63 test lọc theo operation của card, 2 lần mỗi bản, khoảng 25 phút):
@@ -231,6 +231,22 @@ Khi lượt chưa có differential replay, lỗi đã chạm mà chưa thành fi
   - Đếm theo bug key, ba lượt chênh 20 đến 23; tính cả lỗi báo dưới key khác, chênh 32 đến 33. Phần lớn dao động giữa các lượt cùng cấu hình là lệch nhãn aspect, không phải lỗi bị bỏ sót.
   - 30/35 lỗi được cả ba lượt báo (tính alias); một lỗi cả ba lượt đều rơi ở G7 cùng nhãn (miss ổn định): test có check không đạt trên bản lỗi mà không thành finding.
   - Giới hạn: pool dựng từ chính ba lượt này (tự tham chiếu), nên tỷ lệ bắt được cao là đương nhiên; không dùng số này để nói về recall. Số có ý nghĩa là độ ổn định và phân bố khâu của phần còn lại.
+
+- **30/11, differential replay 9 lượt còn lại của pool** (0 token, khoảng 4 giờ): nhiễu 0% đến 1,6% ở 7 lượt; `w1-l2e` 3,4% và `f35-l2e-areas` 4,4% (cùng 4 area mealplans, webhooks, categories, foods) vượt ngưỡng 2%, bước nhiễu bị loại khỏi so sánh. Tiêu chí 5 đạt ở 11/13 lượt. So nhóm (trung bình mỗi lượt; 3 area cũ có 24 lỗi đã biết):
+
+| Nhóm | Lượt | Bắt được | `found_alias` | Cộng | G2 | G6 | G7 | G8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Trước F35 | 1 | 7,0 | 11,0 | 18,0 | 2,0 | 0 | 2,0 | 2,0 |
+| F35 | 2 | 8,5 | 10,0 | 18,5 | 1,5 | 0 | 2,5 | 1,5 |
+| Scanner (F17) | 2 | 7,0 | 12,5 | 19,5 | 1,0 | 0,5 | 2,5 | 0,5 |
+| Skill ngắn (F36) | 2 | 8,5 | 11,0 | 19,5 | 2,0 | 0 | 2,0 | 0,5 |
+| Skill dài (F36) | 1 | 6,0 | 9,0 | 15,0 | 3,0 | 0 | 4,0 | 2,0 |
+| Hiệu chỉnh F41 (6 area, 35 lỗi) | 3 | 21,7 | 10,7 | 32,3 | 0 | 0 | 1,0 | 1,7 |
+
+  - Gộp lỗi báo dưới key khác, các cấu hình trên 3 area cũ gần như ngang nhau (18 đến 19,5), trừ skill dài (15: thêm G2 và G7). Khớp quyết định không merge F36.
+  - Bản chưa replay cho thấy F35 giảm G2 từ 10 xuống 4. Có replay thì G2 chỉ 2 xuống 1,5: phần lớn chênh lệch là lệch aspect, không phải Analyst bỏ nhắm. Đây là ví dụ cho thấy phải có replay trước khi kết luận về khâu.
+  - Không lỗi nào rơi ở G4, G5; G6 gần như không có. Lỗi bỏ sót còn lại nằm ở G7 (Tester đã kích hoạt mà không thành finding) và G8 (Verifier, Reviewer loại). Hướng cải thiện tiếp theo nằm ở assertion của test và quality funnel, không ở việc chọn unit hay chạm operation.
+  - Tất cả vẫn trên pool tự tham chiếu (lỗi đã có lượt bắt); recall thật cần phần E.
 
 - **30/11, kiểm tay 15 nhãn** (0 token, session phát triển, vì card lấy từ bug pool công khai, không phải đáp án lỗi cài sẵn; mẫu ngẫu nhiên `random.seed(47)` trên 4 lượt đã có replay): đối chiếu mỗi nhãn với evidence, unit, bước khác biệt của replay.
   - Khâu: 15/15 đúng (9 `found` có finding `accepted`; 4 `found_alias` có finding đã báo ở đúng operation, cùng test; 2 `G7`).
