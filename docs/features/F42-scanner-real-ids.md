@@ -85,6 +85,8 @@ Lần build đầu bỏ sót body có dạng mảng ở cấp ngoài cùng và t
 
   Theo operation: `GET .../{item_id}` lên 41 đến 95% 2xx (cookbooks còn 1.234 lần 404 vì id thuộc household khác); `POST /api/comments` 312/376 2xx (trước 0/1.066); `POST .../lists/{id}/recipe` 26/134 2xx (trước 4/1.122). `POST /api/households/cookbooks` vẫn 75% 422 (body không có trường id; 422 do giá trị khác). 5xx giảm từ 22% xuống 3% vì phần lớn 5xx cũ là cùng một lỗi lặp lại với id tự sinh. **Tiêu chí 3 đạt** (422 từ 46% xuống 17%). **Tiêu chí 4 đạt** (Scanner một mình kích hoạt 2 lỗi cài sẵn so với 1; cả lượt với session giả bằng `f17-l2` có Tester thật). Kết quả `eval/results/f42-l1c/`, bản chỉ Scanner `eval/results/f42-l1c-scanonly/`.
 
+- **01/12, L2 `f42-l2-scanner`** (relay, lượt full 6 area bench, Scanner bật, 3,78 USD; dùng code ở `final-freeze`): 50 finding accepted, **21 bug key** so với 21,7 của 3 lượt hiệu chỉnh không Scanner (-0,7). Scanner không thêm lỗi thật trên bench K3 đến K6. Giữ Scanner tắt mặc định.
+
 ## 6. Đánh giá theo phần
 - **Id thật cho tham số path:** chắc. Tỷ lệ 2xx của GET chi tiết tăng rõ ở cả hai lượt; đây là phần không phụ thuộc dữ liệu bị đổi giữa lượt.
 - **Id thật trong body:** điền đúng trên spec thật (kiểm offline) và có hiệu quả trên service (`f42-l1c`: `POST /api/comments` từ 0 lên 83% 2xx). Body không có trường tham chiếu thì không đổi (`POST /api/households/cookbooks`).

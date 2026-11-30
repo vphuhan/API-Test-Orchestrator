@@ -61,6 +61,8 @@ Trạng thái: build (L0 đạt, chưa đo trên bench) · Mốc: W2 · Kiến t
 
 - **01/12, component run `tester` có `--standards`** (relay; ledger chép từ `f41-cal-1` cắt ở `tester`, Analyst giữ nguyên, Tester, Verifier, Reviewer chạy lại; 3,9 USD cả lượt gốc phần Analyst). `bench_score.py` trên 6 area: **24 bug key** (nguồn Analyst 18, skeleton 6), so với trung bình 3 lượt hiệu chỉnh 21,7 (+2,3; khoảng 20 đến 23). Theo area: `recipe-bulk-actions` +5,3, `households-shopping-list-items` -1,7, `households-recipe-actions` -1,3. Finding `accepted` 36 (ít hơn 45 của lượt gốc) nhưng nhiều bug key hơn. Một lượt, chưa kết luận; xếp thêm 2 lượt lặp.
 
+- **01/12, lượt lặp `f43-c-standards-2`** (1,71 USD mới): 22 bug key. Hai lượt 24 và 22, trung bình 23,0 so với 21,7: **+1,3, khoảng tin 90% [-0,3; 3,0]**, chưa kết luận được; giữ cờ tắt. Lượt kết hợp với F40 (`combo-f40-f43-1`): 25, thấp hơn F40 một mình (27,0). Miss analysis: lỗi mức tài liệu `standard` vẫn rơi chủ yếu ở G6 (chưa kích hoạt).
+
 ## 6. Đánh giá theo phần
 - **Danh mục:** có nguồn và câu trích cho cả 16 rule. Chưa có rule nào cho phân trang, lọc và sắp xếp, vì chưa có nguồn trích được.
 - **Mức của rule:** S09 đến S12 (OWASP) chỉ có mức SHOULD, vì nguồn dùng "should". Ai được làm gì vẫn phải lấy từ project; invariant chỉ nói phải có check.

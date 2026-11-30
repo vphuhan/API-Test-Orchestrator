@@ -5,7 +5,7 @@ Kế hoạch: `notes/NIGHT-PLAN-0112.md`. Mọi tính năng mới vào `develop`
 ## 1. Tóm tắt
 - **Tính năng ban đầu còn thiếu đã làm:** F24, F25 phần 2 (basis của F13), F20, F22 phần 2, F23 phần 2, F26, F28, F27, F19, F29 phần 1; UI cả pipeline F48. Chỉ còn phần LLM của F29 và Manager LLM của F22 chưa làm.
 - **Đánh giá chẩn đoán (F47) chạy được trên dữ liệu thật**, có catalog 117 lỗi đã biết cho Mealie (32 cài sẵn, 60 trong bug pool, 25 lỗi upstream chưa lượt nào tìm ra do grader session dựng và kiểm).
-- **Đo cải tiến trên bench v2** (6 area Mealie, so với 3 lượt hiệu chỉnh, trung bình 21,7 bug key): F45 (thêm run vào campaign) +8 bug key với chi phí bằng một lượt, đạt; F40 (Analyst vòng hai) +5,3 trên 2 lượt, khoảng tin 90% không chứa 0, đạt, đề xuất bật mặc định; F43 (standard invariant) +2,3 ở lượt đầu; F46 (hỏi đáp) không đạt, giữ tắt; M5 Superset độ chính xác 12/12; M2 VAmPI department hơn Scanner một mình. Kết quả của F43 lượt 2, lượt kết hợp F40 với F43 và F42 có Scanner ghi ở mục 3.
+- **Đo cải tiến trên bench v2** (6 area Mealie, so với 3 lượt hiệu chỉnh, trung bình 21,7 bug key): F45 (thêm run vào campaign) +8 bug key với chi phí bằng một lượt, đạt; F40 (Analyst vòng hai) +5,3 trên 2 lượt, khoảng tin 90% không chứa 0, đạt, đề xuất bật mặc định; F43 (standard invariant) +1,3 trên 2 lượt, khoảng tin chứa 0, chưa kết luận; F40 cộng F43 không cộng dồn (25 so với 27 của F40 một mình); F42 (Scanner id thật) không thêm lỗi thật (21); F46 (hỏi đáp) không đạt, giữ tắt; M5 Superset độ chính xác 12/12; M2 VAmPI department hơn Scanner một mình..
 - **Lượt đánh giá cuối trên repo mới (NetBox 4.2.1), code đóng băng tag `final-freeze`:** 3,39 USD, 57 phút; 3/3 finding báo cho người là đúng; Reviewer loại đúng 4 finding sai; 3 lỗi thật nữa mất ở Verifier vì reset của case làm rớt kết nối DB (case đã sửa, không chạy lại).
 
 ## 2. Tính năng
@@ -33,11 +33,11 @@ Bench v2: 6 area Mealie, đối chứng là 3 lượt hiệu chỉnh `f41-cal-1.
 | `f40-c-followup` | F40 vòng hai | 3,15 | 58 | 24 | +2,3 |
 | `f40-c-followup-2` | F40 lặp | 3,73 | 72 | 30 | F40 trung bình 27,0: +5,3, khoảng tin 90% [1,7; 9,0] |
 | `f43-c-standards` | F43 standard invariant | 1,48 | 36 | 24 | +2,3 |
-| `f43-c-standards-2` | F43 lặp | 1,71 | 37 | `F43_2` | `F43_TB` |
-| `combo-f40-f43-1` | F40 cộng F43 | 3,56 | 58 | `COMBO` | `COMBO_D` |
+| `f43-c-standards-2` | F43 lặp | 1,71 | 37 | 22 | F43 trung bình 23,0: +1,3, khoảng tin 90% [-0,3; 3,0], chưa kết luận |
+| `combo-f40-f43-1` | F40 cộng F43 | 3,56 | 58 | 25 | +3,3; thấp hơn F40 một mình (27,0): không cộng dồn |
 | `f46-c-clarify` | F46 hỏi đáp | 1,64 | 45 | 22 | +0,3 (Tester không chạy lại); 17/17 câu lên người, không đạt |
 | `f45-l2-run2` | F45 run 2 | 3,89 | 69 | 30 tích lũy | hợp 2 lượt độc lập 26 đến 27, đạt |
-| `f42-l2-scanner` | F42 Scanner id thật, lượt full | 3,78 | 50 | `F42` | `F42_D` |
+| `f42-l2-scanner` | F42 Scanner id thật, lượt full | 3,78 | 50 | 21 | -0,7: Scanner không thêm lỗi thật trên bench (K3 đến K6) |
 
 Ngoài bench:
 
@@ -65,7 +65,7 @@ Catalog Mealie: 117 lỗi đã biết sau khi bỏ trùng (32 cài sẵn, 60 tro
 
 **Đọc kết quả:**
 - Department mạnh ở phân quyền và phạm vi dữ liệu (K3, K4). Đây là phần tool quét bỏ sót, đúng hướng đã chốt 30/11.
-- Yếu ở kiểm dữ liệu (giá trị cụ thể) vì cấu hình bench chỉ K3 đến K6 (K1, K2 để Scanner, mà Scanner tắt trong các lượt hiệu chỉnh): đo bằng F42 L2 có Scanner.
+- Yếu ở kiểm dữ liệu (giá trị cụ thể) vì cấu hình bench chỉ K3 đến K6 (K1, K2 để Scanner). Bật Scanner (F42 L2) không thêm bug key (21 so với 21,7): lỗi giá trị cụ thể trong catalog cần hiểu nghiệp vụ, không phải fuzzing; hướng tiếp là thêm K2 có luật (Analyst) chứ không phải thêm quét.
 - Yếu ở quan hệ giữa object và chuỗi nhiều bước: đã build bước Analyst xuyên area (F29 phần 2), chưa đo L2.
 - Phần lớn dao động giữa các lượt cùng cấu hình là lệch nhãn aspect của bug key (`found_alias`), không phải lỗi bị bỏ sót: tính cả lỗi báo dưới key khác, ba lượt hiệu chỉnh ổn định 32 đến 33 trên 35 lỗi của pool cũ. Đề xuất cho F41: gộp key theo chữ ký replay.
 - G7 ở lượt F43 cao hơn (8) vì 4 lỗi K3 được kích hoạt nhưng Tester kết luận `inconclusive` do tài liệu không nêu luật quyền theo vai trò; đúng hành vi (chuyển lên human queue), không phải lỗi của Tester. Muốn bắt nhóm này cần người trả lời hoặc case có tài liệu nghiệp vụ.
