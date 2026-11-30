@@ -1,0 +1,3451 @@
+{
+ "spec": "eval/results/f35-l2/mealie-multi-eval/input/openapi.json",
+ "old": "/private/tmp/claude-501/-Users-vophuhan--claude-spares-spare-Det4Q5/3d3f68b3-35a5-4843-be87-964eefd6b1a0/scratchpad/mealie-src/v3.0.0",
+ "new": "/private/tmp/claude-501/-Users-vophuhan--claude-spares-spare-Det4Q5/3d3f68b3-35a5-4843-be87-964eefd6b1a0/scratchpad/mealie-src/v3.31.0",
+ "authz_regex": "owner|permission|perm_|authori[sz]|forbidden|unauthori[sz]ed|status\\.HTTP_40[134]|current_user|user_id|group_id|household_id|tenant|scope|is_admin|admin|private|public|can_[a-z]+|access|policy|role",
+ "areas": [
+  {
+   "area": "recipe-bulk-actions",
+   "operations": 8,
+   "lines": 553.2,
+   "authz": 57.5,
+   "own_authz": 88,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/recipe/recipe_service.py",
+     "lines": 601,
+     "authz": 56,
+     "shared_by": 2
+    },
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/explore/controller_public_recipes.py",
+     "lines": 42,
+     "authz": 22,
+     "shared_by": 10
+    },
+    {
+     "file": "core/dependencies/dependencies.py",
+     "lines": 95,
+     "authz": 16,
+     "shared_by": 2
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/recipe/bulk_actions.py",
+     "lines": 48,
+     "authz": 11,
+     "shared_by": 1
+    },
+    {
+     "file": "services/recipe/recipe_bulk_service.py",
+     "lines": 80,
+     "authz": 5,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "routes/media/media_recipe.py",
+     "lines": 37,
+     "authz": 4,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "core/exceptions.py",
+     "lines": 34,
+     "authz": 0,
+     "shared_by": 6
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/recipe/recipe_suggestion.py",
+     "lines": 15,
+     "authz": 0,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/recipe/recipe_timeline_events.py",
+     "lines": 13,
+     "authz": 0,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/recipe/recipe_bulk_actions.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "users-authentication",
+   "operations": 5,
+   "lines": 567.1,
+   "authz": 83.7,
+   "own_authz": 83,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "routes/auth/auth.py",
+     "lines": 303,
+     "authz": 55,
+     "shared_by": 1
+    },
+    {
+     "file": "core/security/providers/openid_provider.py",
+     "lines": 173,
+     "authz": 18,
+     "shared_by": 1
+    },
+    {
+     "file": "core/security/security.py",
+     "lines": 28,
+     "authz": 6,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/user/auth.py",
+     "lines": 11,
+     "authz": 4,
+     "shared_by": 9
+    },
+    {
+     "file": "core/security/providers/reverse_proxy_provider.py",
+     "lines": 41,
+     "authz": 4,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/user/__init__.py",
+     "lines": 44,
+     "authz": 2,
+     "shared_by": 9
+    },
+    {
+     "file": "db/db_setup.py",
+     "lines": 31,
+     "authz": 0,
+     "shared_by": 3
+    },
+    {
+     "file": "core/exceptions.py",
+     "lines": 34,
+     "authz": 0,
+     "shared_by": 6
+    }
+   ]
+  },
+  {
+   "area": "households-recipe-actions",
+   "operations": 6,
+   "lines": 401.9,
+   "authz": 35.2,
+   "own_authz": 61,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/recipe/recipe_service.py",
+     "lines": 601,
+     "authz": 56,
+     "shared_by": 2
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "routes/households/controller_group_recipe_actions.py",
+     "lines": 56,
+     "authz": 5,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/__init__.py",
+     "lines": 40,
+     "authz": 0,
+     "shared_by": 4
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "core/exceptions.py",
+     "lines": 34,
+     "authz": 0,
+     "shared_by": 6
+    },
+    {
+     "file": "schema/household/group_recipe_action.py",
+     "lines": 18,
+     "authz": 0,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "households-mealplans",
+   "operations": 7,
+   "lines": 340.0,
+   "authz": 23.1,
+   "own_authz": 19,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/households/controller_mealplan.py",
+     "lines": 181,
+     "authz": 15,
+     "shared_by": 1
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "repos/repository_meals.py",
+     "lines": 19,
+     "authz": 4,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "core/exceptions.py",
+     "lines": 34,
+     "authz": 0,
+     "shared_by": 6
+    },
+    {
+     "file": "services/event_bus_service/event_types.py",
+     "lines": 33,
+     "authz": 0,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/meal_plan/__init__.py",
+     "lines": 26,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/meal_plan/new_meal.py",
+     "lines": 42,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/meal_plan/plan_rules.py",
+     "lines": 22,
+     "authz": 0,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "households-shopping-lists",
+   "operations": 9,
+   "lines": 153.4,
+   "authz": 10.7,
+   "own_authz": 17,
+   "eligible": false,
+   "excluded": true,
+   "files": [
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "services/household_services/shopping_lists.py",
+     "lines": 203,
+     "authz": 13,
+     "shared_by": 2
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "routes/households/controller_shopping_lists.py",
+     "lines": 7,
+     "authz": 4,
+     "shared_by": 2
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "services/event_bus_service/event_types.py",
+     "lines": 33,
+     "authz": 0,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/household/group_shopping_list.py",
+     "lines": 66,
+     "authz": 0,
+     "shared_by": 2
+    }
+   ]
+  },
+  {
+   "area": "households-shopping-list-items",
+   "operations": 8,
+   "lines": 153.4,
+   "authz": 10.7,
+   "own_authz": 17,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "services/household_services/shopping_lists.py",
+     "lines": 203,
+     "authz": 13,
+     "shared_by": 2
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "routes/households/controller_shopping_lists.py",
+     "lines": 7,
+     "authz": 4,
+     "shared_by": 2
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "services/event_bus_service/event_types.py",
+     "lines": 33,
+     "authz": 0,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/household/group_shopping_list.py",
+     "lines": 66,
+     "authz": 0,
+     "shared_by": 2
+    }
+   ]
+  },
+  {
+   "area": "admin-debug",
+   "operations": 1,
+   "lines": 85.5,
+   "authz": 8.0,
+   "own_authz": 16,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "core/dependencies/dependencies.py",
+     "lines": 95,
+     "authz": 16,
+     "shared_by": 2
+    },
+    {
+     "file": "routes/admin/admin_debug.py",
+     "lines": 35,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "services/openai/__init__.py",
+     "lines": 3,
+     "authz": 0,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "households-cookbooks",
+   "operations": 6,
+   "lines": 553.3,
+   "authz": 12.0,
+   "own_authz": 15,
+   "eligible": false,
+   "excluded": true,
+   "files": [
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/explore/controller_public_cookbooks.py",
+     "lines": 36,
+     "authz": 11,
+     "shared_by": 2
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "routes/households/controller_cookbooks.py",
+     "lines": 49,
+     "authz": 4,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "core/exceptions.py",
+     "lines": 34,
+     "authz": 0,
+     "shared_by": 6
+    },
+    {
+     "file": "schema/cookbook/__init__.py",
+     "lines": 12,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "services/event_bus_service/event_types.py",
+     "lines": 33,
+     "authz": 0,
+     "shared_by": 9
+    },
+    {
+     "file": "services/recipe/recipe_pdf_service.py",
+     "lines": 450,
+     "authz": 0,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "users-registration",
+   "operations": 1,
+   "lines": 77.1,
+   "authz": 14.3,
+   "own_authz": 12,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/user_services/registration_service.py",
+     "lines": 27,
+     "authz": 9,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/user/auth.py",
+     "lines": 11,
+     "authz": 4,
+     "shared_by": 9
+    },
+    {
+     "file": "services/user_services/password_reset_service.py",
+     "lines": 48,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "routes/media/media_user.py",
+     "lines": 8,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "routes/users/registration.py",
+     "lines": 13,
+     "authz": 3,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "routes/admin/admin_management_users.py",
+     "lines": 3,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user_passwords.py",
+     "lines": 4,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/__init__.py",
+     "lines": 44,
+     "authz": 2,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/__init__.py",
+     "lines": 40,
+     "authz": 0,
+     "shared_by": 4
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "services/event_bus_service/event_types.py",
+     "lines": 33,
+     "authz": 0,
+     "shared_by": 9
+    },
+    {
+     "file": "services/event_bus_service/event_bus_service.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 2
+    },
+    {
+     "file": "schema/user/registration.py",
+     "lines": 2,
+     "authz": 0,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "explore-cookbooks",
+   "operations": 2,
+   "lines": 28.5,
+   "authz": 6.9,
+   "own_authz": 11,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/explore/controller_public_cookbooks.py",
+     "lines": 36,
+     "authz": 11,
+     "shared_by": 2
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "households-event-notifications",
+   "operations": 6,
+   "lines": 149.4,
+   "authz": 12.2,
+   "own_authz": 10,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "services/event_bus_service/event_bus_listeners.py",
+     "lines": 64,
+     "authz": 6,
+     "shared_by": 1
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "routes/households/controller_group_notifications.py",
+     "lines": 44,
+     "authz": 4,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/__init__.py",
+     "lines": 40,
+     "authz": 0,
+     "shared_by": 4
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "services/event_bus_service/event_types.py",
+     "lines": 33,
+     "authz": 0,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/household/group_events.py",
+     "lines": 12,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "services/event_bus_service/event_bus_service.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 2
+    }
+   ]
+  },
+  {
+   "area": "organizer-tools",
+   "operations": 6,
+   "lines": 150.1,
+   "authz": 12.6,
+   "own_authz": 9,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/organizers/controller_tools.py",
+     "lines": 49,
+     "authz": 7,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/recipe/recipe_organizers.py",
+     "lines": 93,
+     "authz": 5,
+     "shared_by": 3
+    },
+    {
+     "file": "schema/recipe/recipe_tool.py",
+     "lines": 41,
+     "authz": 2,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "organizer-categories",
+   "operations": 7,
+   "lines": 174.2,
+   "authz": 10.6,
+   "own_authz": 9,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/organizers/controller_categories.py",
+     "lines": 70,
+     "authz": 5,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/recipe/recipe_organizers.py",
+     "lines": 93,
+     "authz": 5,
+     "shared_by": 3
+    },
+    {
+     "file": "schema/recipe/recipe_category.py",
+     "lines": 43,
+     "authz": 4,
+     "shared_by": 2
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "services/event_bus_service/event_types.py",
+     "lines": 33,
+     "authz": 0,
+     "shared_by": 9
+    }
+   ]
+  },
+  {
+   "area": "groups-multi-purpose-labels",
+   "operations": 5,
+   "lines": 86.7,
+   "authz": 9.4,
+   "own_authz": 9,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "routes/groups/controller_labels.py",
+     "lines": 67,
+     "authz": 9,
+     "shared_by": 1
+    },
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/labels/__init__.py",
+     "lines": 2,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/labels/multi_purpose_label.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "services/event_bus_service/event_types.py",
+     "lines": 33,
+     "authz": 0,
+     "shared_by": 9
+    }
+   ]
+  },
+  {
+   "area": "organizer-tags",
+   "operations": 7,
+   "lines": 148.2,
+   "authz": 8.6,
+   "own_authz": 7,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/recipe/recipe_organizers.py",
+     "lines": 93,
+     "authz": 5,
+     "shared_by": 3
+    },
+    {
+     "file": "schema/recipe/recipe_category.py",
+     "lines": 43,
+     "authz": 4,
+     "shared_by": 2
+    },
+    {
+     "file": "routes/organizers/controller_tags.py",
+     "lines": 44,
+     "authz": 3,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "services/event_bus_service/event_types.py",
+     "lines": 33,
+     "authz": 0,
+     "shared_by": 9
+    }
+   ]
+  },
+  {
+   "area": "households-invitations",
+   "operations": 3,
+   "lines": 69.8,
+   "authz": 8.2,
+   "own_authz": 6,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/households/controller_invitations.py",
+     "lines": 43,
+     "authz": 6,
+     "shared_by": 1
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/household/invite_token.py",
+     "lines": 9,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "services/email/email_service.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "recipes-foods",
+   "operations": 6,
+   "lines": 92.8,
+   "authz": 5.0,
+   "own_authz": 5,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "routes/unit_and_foods/foods.py",
+     "lines": 37,
+     "authz": 5,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "routes/explore/controller_public_foods.py",
+     "lines": 12,
+     "authz": 0,
+     "shared_by": 3
+    },
+    {
+     "file": "schema/recipe/recipe_ingredient.py",
+     "lines": 257,
+     "authz": 0,
+     "shared_by": 5
+    }
+   ]
+  },
+  {
+   "area": "recipe-comments",
+   "operations": 6,
+   "lines": 96.5,
+   "authz": 9.5,
+   "own_authz": 4,
+   "eligible": false,
+   "excluded": true,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/explore/controller_public_recipes.py",
+     "lines": 42,
+     "authz": 22,
+     "shared_by": 10
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/comments/__init__.py",
+     "lines": 15,
+     "authz": 4,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "routes/media/media_recipe.py",
+     "lines": 37,
+     "authz": 4,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/recipe_comments.py",
+     "lines": 18,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/recipe/recipe_suggestion.py",
+     "lines": 15,
+     "authz": 0,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/recipe/recipe_timeline_events.py",
+     "lines": 13,
+     "authz": 0,
+     "shared_by": 10
+    }
+   ]
+  },
+  {
+   "area": "recipe-ingredient-parser",
+   "operations": 2,
+   "lines": 74.3,
+   "authz": 4.0,
+   "own_authz": 4,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "routes/parser/ingredient_parser.py",
+     "lines": 4,
+     "authz": 4,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/recipe/recipe_ingredient.py",
+     "lines": 257,
+     "authz": 0,
+     "shared_by": 5
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    }
+   ]
+  },
+  {
+   "area": "households-webhooks",
+   "operations": 7,
+   "lines": 61.8,
+   "authz": 5.2,
+   "own_authz": 3,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "routes/households/controller_webhooks.py",
+     "lines": 31,
+     "authz": 3,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/household/webhook.py",
+     "lines": 11,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "services/scheduler/tasks/post_webhooks.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "recipes-units",
+   "operations": 6,
+   "lines": 82.8,
+   "authz": 3.0,
+   "own_authz": 3,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "routes/unit_and_foods/units.py",
+     "lines": 31,
+     "authz": 3,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/recipe_ingredient.py",
+     "lines": 257,
+     "authz": 0,
+     "shared_by": 5
+    }
+   ]
+  },
+  {
+   "area": "admin-backups",
+   "operations": 6,
+   "lines": 68.3,
+   "authz": 2.0,
+   "own_authz": 2,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "routes/admin/admin_backups.py",
+     "lines": 17,
+     "authz": 2,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/admin/backup.py",
+     "lines": 15,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "services/backups_v2/backup_v2.py",
+     "lines": 36,
+     "authz": 0,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "app-about",
+   "operations": 3,
+   "lines": 48.9,
+   "authz": 1.4,
+   "own_authz": 2,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/app/app_about.py",
+     "lines": 19,
+     "authz": 2,
+     "shared_by": 2
+    },
+    {
+     "file": "routes/admin/admin_about.py",
+     "lines": 11,
+     "authz": 0,
+     "shared_by": 2
+    },
+    {
+     "file": "core/release_checker.py",
+     "lines": 26,
+     "authz": 0,
+     "shared_by": 2
+    },
+    {
+     "file": "schema/admin/about.py",
+     "lines": 12,
+     "authz": 0,
+     "shared_by": 2
+    },
+    {
+     "file": "db/db_setup.py",
+     "lines": 31,
+     "authz": 0,
+     "shared_by": 3
+    }
+   ]
+  },
+  {
+   "area": "admin-about",
+   "operations": 3,
+   "lines": 48.9,
+   "authz": 1.4,
+   "own_authz": 2,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/app/app_about.py",
+     "lines": 19,
+     "authz": 2,
+     "shared_by": 2
+    },
+    {
+     "file": "routes/admin/admin_about.py",
+     "lines": 11,
+     "authz": 0,
+     "shared_by": 2
+    },
+    {
+     "file": "core/release_checker.py",
+     "lines": 26,
+     "authz": 0,
+     "shared_by": 2
+    },
+    {
+     "file": "schema/admin/about.py",
+     "lines": 12,
+     "authz": 0,
+     "shared_by": 2
+    },
+    {
+     "file": "db/db_setup.py",
+     "lines": 31,
+     "authz": 0,
+     "shared_by": 3
+    }
+   ]
+  },
+  {
+   "area": "groups-seeders",
+   "operations": 3,
+   "lines": 75.4,
+   "authz": 1.4,
+   "own_authz": 1,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "routes/groups/controller_seeder.py",
+     "lines": 8,
+     "authz": 1,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "routes/explore/controller_public_foods.py",
+     "lines": 12,
+     "authz": 0,
+     "shared_by": 3
+    },
+    {
+     "file": "schema/recipe/recipe_ingredient.py",
+     "lines": 257,
+     "authz": 0,
+     "shared_by": 5
+    },
+    {
+     "file": "services/seeder/seeder_service.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "utils",
+   "operations": 1,
+   "lines": 6.0,
+   "authz": 1.0,
+   "own_authz": 1,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "routes/utility_routes.py",
+     "lines": 6,
+     "authz": 1,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "recipe-images-and-assets",
+   "operations": 8,
+   "lines": 80.5,
+   "authz": 7.8,
+   "own_authz": 0,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/explore/controller_public_recipes.py",
+     "lines": 42,
+     "authz": 22,
+     "shared_by": 10
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "schema/user/auth.py",
+     "lines": 11,
+     "authz": 4,
+     "shared_by": 9
+    },
+    {
+     "file": "services/user_services/password_reset_service.py",
+     "lines": 48,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "routes/media/media_recipe.py",
+     "lines": 37,
+     "authz": 4,
+     "shared_by": 10
+    },
+    {
+     "file": "routes/media/media_user.py",
+     "lines": 8,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "routes/admin/admin_management_users.py",
+     "lines": 3,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user_passwords.py",
+     "lines": 4,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/__init__.py",
+     "lines": 44,
+     "authz": 2,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/recipe/recipe_suggestion.py",
+     "lines": 15,
+     "authz": 0,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/recipe/recipe_timeline_events.py",
+     "lines": 13,
+     "authz": 0,
+     "shared_by": 10
+    }
+   ]
+  },
+  {
+   "area": "households-self-service",
+   "operations": 7,
+   "lines": 73.5,
+   "authz": 7.1,
+   "own_authz": 0,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/explore/controller_public_recipes.py",
+     "lines": 42,
+     "authz": 22,
+     "shared_by": 10
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "routes/media/media_recipe.py",
+     "lines": 37,
+     "authz": 4,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/recipe/recipe_suggestion.py",
+     "lines": 15,
+     "authz": 0,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/recipe/recipe_timeline_events.py",
+     "lines": 13,
+     "authz": 0,
+     "shared_by": 10
+    }
+   ]
+  },
+  {
+   "area": "explore-recipes",
+   "operations": 3,
+   "lines": 69.1,
+   "authz": 6.0,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/explore/controller_public_recipes.py",
+     "lines": 42,
+     "authz": 22,
+     "shared_by": 10
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "routes/media/media_recipe.py",
+     "lines": 37,
+     "authz": 4,
+     "shared_by": 10
+    },
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/recipe/recipe_suggestion.py",
+     "lines": 15,
+     "authz": 0,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/recipe/recipe_timeline_events.py",
+     "lines": 13,
+     "authz": 0,
+     "shared_by": 10
+    }
+   ]
+  },
+  {
+   "area": "recipe-exports",
+   "operations": 4,
+   "lines": 63.2,
+   "authz": 5.5,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/explore/controller_public_recipes.py",
+     "lines": 42,
+     "authz": 22,
+     "shared_by": 10
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "routes/media/media_recipe.py",
+     "lines": 37,
+     "authz": 4,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/recipe/recipe_suggestion.py",
+     "lines": 15,
+     "authz": 0,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/recipe/recipe_timeline_events.py",
+     "lines": 13,
+     "authz": 0,
+     "shared_by": 10
+    }
+   ]
+  },
+  {
+   "area": "recipe-crud",
+   "operations": 17,
+   "lines": 63.2,
+   "authz": 5.5,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/explore/controller_public_recipes.py",
+     "lines": 42,
+     "authz": 22,
+     "shared_by": 10
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "routes/media/media_recipe.py",
+     "lines": 37,
+     "authz": 4,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/recipe/recipe_suggestion.py",
+     "lines": 15,
+     "authz": 0,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/recipe/recipe_timeline_events.py",
+     "lines": 13,
+     "authz": 0,
+     "shared_by": 10
+    }
+   ]
+  },
+  {
+   "area": "recipe-shared",
+   "operations": 1,
+   "lines": 63.2,
+   "authz": 5.5,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/explore/controller_public_recipes.py",
+     "lines": 42,
+     "authz": 22,
+     "shared_by": 10
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "routes/media/media_recipe.py",
+     "lines": 37,
+     "authz": 4,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/recipe/recipe_suggestion.py",
+     "lines": 15,
+     "authz": 0,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/recipe/recipe_timeline_events.py",
+     "lines": 13,
+     "authz": 0,
+     "shared_by": 10
+    }
+   ]
+  },
+  {
+   "area": "recipe-timeline",
+   "operations": 6,
+   "lines": 63.2,
+   "authz": 5.5,
+   "own_authz": 0,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/explore/controller_public_recipes.py",
+     "lines": 42,
+     "authz": 22,
+     "shared_by": 10
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "routes/media/media_recipe.py",
+     "lines": 37,
+     "authz": 4,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/recipe/recipe_suggestion.py",
+     "lines": 15,
+     "authz": 0,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/recipe/recipe_timeline_events.py",
+     "lines": 13,
+     "authz": 0,
+     "shared_by": 10
+    }
+   ]
+  },
+  {
+   "area": "shared-recipes",
+   "operations": 4,
+   "lines": 63.2,
+   "authz": 5.5,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/recipe/recipe.py",
+     "lines": 405,
+     "authz": 27,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/explore/controller_public_recipes.py",
+     "lines": 42,
+     "authz": 22,
+     "shared_by": 10
+    },
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "schema/cookbook/cookbook.py",
+     "lines": 38,
+     "authz": 4,
+     "shared_by": 12
+    },
+    {
+     "file": "routes/media/media_recipe.py",
+     "lines": 37,
+     "authz": 4,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "schema/recipe/__init__.py",
+     "lines": 246,
+     "authz": 0,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/recipe/recipe_suggestion.py",
+     "lines": 15,
+     "authz": 0,
+     "shared_by": 10
+    },
+    {
+     "file": "schema/recipe/recipe_timeline_events.py",
+     "lines": 13,
+     "authz": 0,
+     "shared_by": 10
+    }
+   ]
+  },
+  {
+   "area": "groups-households",
+   "operations": 2,
+   "lines": 17.3,
+   "authz": 2.7,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "explore-households",
+   "operations": 2,
+   "lines": 17.3,
+   "authz": 2.7,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "users-crud",
+   "operations": 6,
+   "lines": 17.4,
+   "authz": 2.3,
+   "own_authz": 0,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/user/auth.py",
+     "lines": 11,
+     "authz": 4,
+     "shared_by": 9
+    },
+    {
+     "file": "services/user_services/password_reset_service.py",
+     "lines": 48,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "routes/media/media_user.py",
+     "lines": 8,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "routes/admin/admin_management_users.py",
+     "lines": 3,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user_passwords.py",
+     "lines": 4,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/__init__.py",
+     "lines": 44,
+     "authz": 2,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "users-passwords",
+   "operations": 2,
+   "lines": 17.4,
+   "authz": 2.3,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/user/auth.py",
+     "lines": 11,
+     "authz": 4,
+     "shared_by": 9
+    },
+    {
+     "file": "services/user_services/password_reset_service.py",
+     "lines": 48,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "routes/media/media_user.py",
+     "lines": 8,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "routes/admin/admin_management_users.py",
+     "lines": 3,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user_passwords.py",
+     "lines": 4,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/__init__.py",
+     "lines": 44,
+     "authz": 2,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "users-images",
+   "operations": 1,
+   "lines": 17.4,
+   "authz": 2.3,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/user/auth.py",
+     "lines": 11,
+     "authz": 4,
+     "shared_by": 9
+    },
+    {
+     "file": "services/user_services/password_reset_service.py",
+     "lines": 48,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "routes/media/media_user.py",
+     "lines": 8,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "routes/admin/admin_management_users.py",
+     "lines": 3,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user_passwords.py",
+     "lines": 4,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/__init__.py",
+     "lines": 44,
+     "authz": 2,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "users-tokens",
+   "operations": 2,
+   "lines": 17.4,
+   "authz": 2.3,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/user/auth.py",
+     "lines": 11,
+     "authz": 4,
+     "shared_by": 9
+    },
+    {
+     "file": "services/user_services/password_reset_service.py",
+     "lines": 48,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "routes/media/media_user.py",
+     "lines": 8,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "routes/admin/admin_management_users.py",
+     "lines": 3,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user_passwords.py",
+     "lines": 4,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/__init__.py",
+     "lines": 44,
+     "authz": 2,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "users-ratings",
+   "operations": 5,
+   "lines": 17.4,
+   "authz": 2.3,
+   "own_authz": 0,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/user/auth.py",
+     "lines": 11,
+     "authz": 4,
+     "shared_by": 9
+    },
+    {
+     "file": "services/user_services/password_reset_service.py",
+     "lines": 48,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "routes/media/media_user.py",
+     "lines": 8,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "routes/admin/admin_management_users.py",
+     "lines": 3,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user_passwords.py",
+     "lines": 4,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/__init__.py",
+     "lines": 44,
+     "authz": 2,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "admin-manage-users",
+   "operations": 7,
+   "lines": 17.4,
+   "authz": 2.3,
+   "own_authz": 0,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/user/auth.py",
+     "lines": 11,
+     "authz": 4,
+     "shared_by": 9
+    },
+    {
+     "file": "services/user_services/password_reset_service.py",
+     "lines": 48,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "routes/media/media_user.py",
+     "lines": 8,
+     "authz": 4,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "routes/admin/admin_management_users.py",
+     "lines": 3,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/user_passwords.py",
+     "lines": 4,
+     "authz": 2,
+     "shared_by": 8
+    },
+    {
+     "file": "schema/user/__init__.py",
+     "lines": 44,
+     "authz": 2,
+     "shared_by": 9
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "households-mealplan-rules",
+   "operations": 5,
+   "lines": 11.8,
+   "authz": 2.2,
+   "own_authz": 0,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "admin-manage-households",
+   "operations": 5,
+   "lines": 11.8,
+   "authz": 2.2,
+   "own_authz": 0,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "repos/public_visibility.py",
+     "lines": 31,
+     "authz": 15,
+     "shared_by": 23
+    },
+    {
+     "file": "routes/admin/admin_management_households.py",
+     "lines": 18,
+     "authz": 6,
+     "shared_by": 13
+    },
+    {
+     "file": "db/models/users/users.py",
+     "lines": 69,
+     "authz": 6,
+     "shared_by": 15
+    },
+    {
+     "file": "routes/explore/controller_public_households.py",
+     "lines": 10,
+     "authz": 5,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/household/household.py",
+     "lines": 28,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "services/household_services/household_service.py",
+     "lines": 14,
+     "authz": 2,
+     "shared_by": 13
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "explore-foods",
+   "operations": 2,
+   "lines": 61.4,
+   "authz": 0.4,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "routes/explore/controller_public_foods.py",
+     "lines": 12,
+     "authz": 0,
+     "shared_by": 3
+    },
+    {
+     "file": "schema/recipe/recipe_ingredient.py",
+     "lines": 257,
+     "authz": 0,
+     "shared_by": 5
+    }
+   ]
+  },
+  {
+   "area": "groups-reports",
+   "operations": 3,
+   "lines": 20.7,
+   "authz": 0.4,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    },
+    {
+     "file": "core/exceptions.py",
+     "lines": 34,
+     "authz": 0,
+     "shared_by": 6
+    },
+    {
+     "file": "schema/reports/reports.py",
+     "lines": 9,
+     "authz": 0,
+     "shared_by": 1
+    }
+   ]
+  },
+  {
+   "area": "groups-self-service",
+   "operations": 6,
+   "lines": 6.0,
+   "authz": 0.4,
+   "own_authz": 0,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "groups-migrations",
+   "operations": 1,
+   "lines": 6.0,
+   "authz": 0.4,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "admin-manage-groups",
+   "operations": 5,
+   "lines": 6.0,
+   "authz": 0.4,
+   "own_authz": 0,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "explore-categories",
+   "operations": 2,
+   "lines": 6.0,
+   "authz": 0.4,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "explore-tags",
+   "operations": 2,
+   "lines": 6.0,
+   "authz": 0.4,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "explore-tools",
+   "operations": 2,
+   "lines": 6.0,
+   "authz": 0.4,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": [
+    {
+     "file": "services/group_services/group_service.py",
+     "lines": 12,
+     "authz": 3,
+     "shared_by": 14
+    },
+    {
+     "file": "routes/admin/admin_management_groups.py",
+     "lines": 18,
+     "authz": 2,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/user/user.py",
+     "lines": 66,
+     "authz": 2,
+     "shared_by": 22
+    },
+    {
+     "file": "schema/response/responses.py",
+     "lines": 10,
+     "authz": 0,
+     "shared_by": 38
+    },
+    {
+     "file": "schema/group/group.py",
+     "lines": 6,
+     "authz": 0,
+     "shared_by": 14
+    },
+    {
+     "file": "schema/response/pagination.py",
+     "lines": 8,
+     "authz": 0,
+     "shared_by": 45
+    }
+   ]
+  },
+  {
+   "area": "admin-maintenance",
+   "operations": 5,
+   "lines": 58.0,
+   "authz": 0.0,
+   "own_authz": 0,
+   "eligible": true,
+   "excluded": false,
+   "files": [
+    {
+     "file": "schema/admin/__init__.py",
+     "lines": 43,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/admin/maintenance.py",
+     "lines": 5,
+     "authz": 0,
+     "shared_by": 1
+    },
+    {
+     "file": "schema/response/__init__.py",
+     "lines": 40,
+     "authz": 0,
+     "shared_by": 4
+    }
+   ]
+  },
+  {
+   "area": "admin-email",
+   "operations": 2,
+   "lines": 0.0,
+   "authz": 0.0,
+   "own_authz": 0,
+   "eligible": false,
+   "excluded": false,
+   "files": []
+  }
+ ]
+}

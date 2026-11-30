@@ -1,0 +1,2379 @@
+{
+ "case": "mealie-multi-eval",
+ "upstream": "v3.31.0",
+ "core_share": 0.75,
+ "runs": [
+  "f17-l2",
+  "f17-l2-rep",
+  "f35-l2",
+  "f35-l2-rep",
+  "f35-l2e-areas",
+  "f36-mealie-short",
+  "f36-mealie-short-rep",
+  "f36-mealie-skill",
+  "f41-cal-1",
+  "f41-cal-2",
+  "f41-cal-3",
+  "w1-l2c-rework",
+  "w1-l2e"
+ ],
+ "coverage": {
+  "households-cookbooks": [
+   "f17-l2",
+   "f17-l2-rep",
+   "f35-l2",
+   "f35-l2-rep",
+   "f36-mealie-short",
+   "f36-mealie-short-rep",
+   "f36-mealie-skill",
+   "w1-l2c-rework"
+  ],
+  "households-event-notifications": [
+   "f41-cal-1",
+   "f41-cal-2",
+   "f41-cal-3"
+  ],
+  "households-mealplans": [
+   "f35-l2e-areas",
+   "f41-cal-1",
+   "f41-cal-2",
+   "f41-cal-3",
+   "w1-l2e"
+  ],
+  "households-recipe-actions": [
+   "f41-cal-1",
+   "f41-cal-2",
+   "f41-cal-3"
+  ],
+  "households-shopping-list-items": [
+   "f41-cal-1",
+   "f41-cal-2",
+   "f41-cal-3"
+  ],
+  "households-shopping-lists": [
+   "f17-l2",
+   "f17-l2-rep",
+   "f35-l2",
+   "f35-l2-rep",
+   "f36-mealie-short",
+   "f36-mealie-short-rep",
+   "f36-mealie-skill",
+   "w1-l2c-rework"
+  ],
+  "households-webhooks": [
+   "f35-l2e-areas",
+   "w1-l2e"
+  ],
+  "organizer-categories": [
+   "f35-l2e-areas",
+   "w1-l2e"
+  ],
+  "organizer-tools": [
+   "f41-cal-1",
+   "f41-cal-2",
+   "f41-cal-3"
+  ],
+  "recipe-bulk-actions": [
+   "f41-cal-1",
+   "f41-cal-2",
+   "f41-cal-3"
+  ],
+  "recipe-comments": [
+   "f17-l2",
+   "f17-l2-rep",
+   "f35-l2",
+   "f35-l2-rep",
+   "f36-mealie-short",
+   "f36-mealie-short-rep",
+   "f36-mealie-skill",
+   "w1-l2c-rework"
+  ],
+  "recipes-foods": [
+   "f35-l2e-areas",
+   "w1-l2e"
+  ]
+ },
+ "merges": {},
+ "bugs": [
+  {
+   "key": "PUT /api/households/cookbooks | K4",
+   "area": "households-cookbooks",
+   "aspect": "K4",
+   "operation": "PUT /api/households/cookbooks",
+   "evidence": [
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0008.a1.F003",
+     "test": "t0008/t0008-k4-put-bulk-reassign",
+     "status": "review_returned"
+    },
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0018.a1.F001",
+     "test": "t0018/t0018-k4-bulk-put-household-reassign",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2",
+     "finding": "t0009.a1.F001",
+     "test": "t0009/t0009-k4-put-bulk-rehome",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0001.a1.F001",
+     "test": "t0001/t0001-k4-cookbook-put-list-move-household",
+     "status": "review_returned"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0010.a1.t0010-F1",
+     "test": "t0010/t0010-k4-put-list-move-household",
+     "status": "review_returned"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0013.a1.F001",
+     "test": "t0013/t0013-bulk-put-body-household-move",
+     "status": "review_returned"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0014.a1.F001",
+     "test": "t0014/t0014-tester-s2-bulkput-household",
+     "status": "review_returned"
+    },
+    {
+     "run": "f17-l2-rep",
+     "finding": "t0002.a1.F002",
+     "test": "t0002/t0002-k4-bulk-put-moves-to-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2-rep",
+     "finding": "t0014.a1.F001",
+     "test": "t0014/t0014-cb-bulk-put-foreign-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-skill",
+     "finding": "t0001.a1.F001",
+     "test": "t0001/t0001-k4-cookbook-cross-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0001.a1.F001",
+     "test": "t0001/t0001-tester-k4-rehome-bulk-put",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0001.a1.F001",
+     "test": "t0001/t0001-tester-k4-bulk-put-owner-move",
+     "status": "rejected"
+    },
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0011.a1.F001",
+     "test": "t0011/t0011-k4-bulk-put-household",
+     "status": "rejected"
+    }
+   ],
+   "found_by": [
+    "f17-l2-rep",
+    "f35-l2",
+    "f36-mealie-short",
+    "f36-mealie-skill",
+    "w1-l2c-rework"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/cookbooks | K5",
+   "area": "households-cookbooks",
+   "aspect": "K5",
+   "operation": "PUT /api/households/cookbooks",
+   "evidence": [
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0010.a1.F001",
+     "test": "t0010/t0010-cb-bulk-move-household",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f36-mealie-short"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/cookbooks | K6",
+   "area": "households-cookbooks",
+   "aspect": "K6",
+   "operation": "PUT /api/households/cookbooks",
+   "evidence": [
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0011.a1.F002",
+     "test": "t0011/t0011-s9-bulk-put-rehome-to-other-household",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f36-mealie-short"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/households/events/notifications/{item_id}/test | K4",
+   "area": "households-event-notifications",
+   "aspect": "K4",
+   "operation": "POST /api/households/events/notifications/{item_id}/test",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0017.a1.F001",
+     "test": "t0017/t0017-k4-test",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0001.a1.F004",
+     "test": "t0001/t0001-k4-cross-household-notifier",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0018.a1.F001",
+     "test": "t0018/t0018-foreign-test-notifier",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0001.a1.F001",
+     "test": "t0001/t0001-k4-test-foreign-id",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0017.a1.F001",
+     "test": "t0017/t0017-test-foreign",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0017.a1.F002",
+     "test": "t0017/t0017-test-unknown-id",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/households/events/notifications/{item_id}/test | K5",
+   "area": "households-event-notifications",
+   "aspect": "K5",
+   "operation": "POST /api/households/events/notifications/{item_id}/test",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0001.a1.F003",
+     "test": "t0001/t0001-k5-lifecycle-no-options",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-1",
+     "finding": "t0017.a1.F002",
+     "test": "t0017/t0017-k5-test-missing",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0001.a1.F002",
+     "test": "t0001/t0001-k5-test-after-delete",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0017.a1.F002",
+     "test": "t0017/t0017-deleted-notifier-refusals",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0019.a1.F001",
+     "test": "t0019/t0019-k5-test-after-delete",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0001.a1.F002",
+     "test": "t0001/t0001-k5-lifecycle",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0020.a1.F001",
+     "test": "t0020/t0020-test-endpoint-deleted-notifier-404",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "PUT /api/households/events/notifications/{item_id} | K6",
+   "area": "households-event-notifications",
+   "aspect": "K6",
+   "operation": "PUT /api/households/events/notifications/{item_id}",
+   "evidence": [
+    {
+     "run": "f41-cal-2",
+     "finding": "t0001.a1.F005",
+     "test": "t0001/t0001-k6-move-notifier-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0001.a1.F003",
+     "test": "t0001/t0001-k6-put-household-move",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/mealplans/{item_id} | K4",
+   "area": "households-mealplans",
+   "aspect": "K4",
+   "operation": "PUT /api/households/mealplans/{item_id}",
+   "evidence": [
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0001.a1.F001",
+     "test": "t0001/t0001-k4-put-body-moves-entry-to-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-1",
+     "finding": "t0002.a1.F001",
+     "test": "t0002/t0002-k4-mass-assign-user-id",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0002.a1.F001",
+     "test": "t0002/t0002-k4b-mealplan-put-reassign",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0022.a1.F001",
+     "test": "t0022/t0022-k4-put-userid-reassign",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2e-areas",
+    "f41-cal-1",
+    "f41-cal-3"
+   ],
+   "covering_runs": 5,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/mealplans/{item_id} | K6",
+   "area": "households-mealplans",
+   "aspect": "K6",
+   "operation": "PUT /api/households/mealplans/{item_id}",
+   "evidence": [
+    {
+     "run": "w1-l2e",
+     "finding": "t0010.a1.F-t0010-put",
+     "test": "t0010/t0010-put-invalid-recipe-and-lifecycle",
+     "status": "rejected"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0021.a1.F001",
+     "test": "t0021/t0021-k6-put-foreign-userid",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0021.a1.F001",
+     "test": "t0021/t0021-k6-put-userid-reassign",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 5,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/mealplans/{item_id} | K5",
+   "area": "households-mealplans",
+   "aspect": "K5",
+   "operation": "PUT /api/households/mealplans/{item_id}",
+   "evidence": [
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0016.a1.F001",
+     "test": "t0016/t0016-tester-h1-put-moves-entry-household",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2e-areas"
+   ],
+   "covering_runs": 5,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/households/mealplans | K6",
+   "area": "households-mealplans",
+   "aspect": "K6",
+   "operation": "POST /api/households/mealplans",
+   "evidence": [
+    {
+     "run": "w1-l2e",
+     "finding": "t0010.a1.F-t0010-post",
+     "test": "t0010/t0010-post-nonexistent-recipe",
+     "status": "rejected"
+    }
+   ],
+   "found_by": [],
+   "covering_runs": 5,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/recipe-actions/{item_id} | K5",
+   "area": "households-recipe-actions",
+   "aspect": "K5",
+   "operation": "PUT /api/households/recipe-actions/{item_id}",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0022.a1.F001",
+     "test": "t0022/t0022-put-moves-action-scope",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0023.a1.F001",
+     "test": "t0023/t0023-k4-put-moves-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0026.a1.F001",
+     "test": "t0026/t0026-ra-put-owner",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "PUT /api/households/recipe-actions/{item_id} | K4",
+   "area": "households-recipe-actions",
+   "aspect": "K4",
+   "operation": "PUT /api/households/recipe-actions/{item_id}",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0024.a1.F001",
+     "test": "t0024/t0024-put-move-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0003.a1.F001",
+     "test": "t0003/t0003-k4-put-cannot-move-household",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/recipe-actions/{item_id} | K6",
+   "area": "households-recipe-actions",
+   "aspect": "K6",
+   "operation": "PUT /api/households/recipe-actions/{item_id}",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0003.a1.F001",
+     "test": "t0003/t0003-k6-household-reassign",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0003.a1.F001",
+     "test": "t0003/t0003-k6-put-foreign-household-ref",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/recipe-actions/{item_id} | K3",
+   "area": "households-recipe-actions",
+   "aspect": "K3",
+   "operation": "PUT /api/households/recipe-actions/{item_id}",
+   "evidence": [
+    {
+     "run": "f41-cal-2",
+     "finding": "t0009.a1.F001",
+     "test": "t0009/t0009-k3-recipe-action-put-basic-member",
+     "status": "returned"
+    }
+   ],
+   "found_by": [],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "DELETE /api/households/shopping/items | K4",
+   "area": "households-shopping-list-items",
+   "aspect": "K4",
+   "operation": "DELETE /api/households/shopping/items",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0004.a1.F003",
+     "test": "t0004/t0004-k4-delete-bulk-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-1",
+     "finding": "t0029.a1.F003",
+     "test": "t0029/t0029-k4-delete-bulk",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0026.a1.F004",
+     "test": "t0026/t0026-k4-delete-bulk",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0028.a1.F004",
+     "test": "t0028/t0028-k4-delete-bulk-foreign-item",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "DELETE /api/households/shopping/items/{item_id} | K4",
+   "area": "households-shopping-list-items",
+   "aspect": "K4",
+   "operation": "DELETE /api/households/shopping/items/{item_id}",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0004.a1.F002",
+     "test": "t0004/t0004-k4-delete-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-1",
+     "finding": "t0029.a1.F002",
+     "test": "t0029/t0029-k4-delete-single",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0026.a1.F003",
+     "test": "t0026/t0026-k4-delete-one",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0004.a1.F001",
+     "test": "t0004/t0004-k4-foreign-household-delete-item",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0028.a1.F003",
+     "test": "t0028/t0028-k4-delete-one-foreign-item",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/households/shopping/items | K4",
+   "area": "households-shopping-list-items",
+   "aspect": "K4",
+   "operation": "POST /api/households/shopping/items",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0004.a1.F004",
+     "test": "t0004/t0004-k6-post-item-into-other-household-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-1",
+     "finding": "t0029.a1.F001",
+     "test": "t0029/t0029-k4-post-single",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0004.a1.F003",
+     "test": "t0004/t4-k4-post-into-foreign-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0026.a1.F005",
+     "test": "t0026/t0026-k4-post-one",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0028.a1.F001",
+     "test": "t0028/t0028-k4-create-in-foreign-list-effect",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/households/shopping/items | K6",
+   "area": "households-shopping-list-items",
+   "aspect": "K6",
+   "operation": "POST /api/households/shopping/items",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0004.a1.F005",
+     "test": "t0004/t0004-k6-post-item-missing-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-1",
+     "finding": "t0031.a1.F002",
+     "test": "t0031/t0031-k6-post-item-into-foreign-list-refused",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0028.a1.F001",
+     "test": "t0028/t0028-s6-foreign-household-list-ref",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0004.a1.F002",
+     "test": "t0004/t0004-k6-create-item-in-foreign-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0031.a1.F001",
+     "test": "t0031/t0031-ae0a-foreign-list-state",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/households/shopping/items/create-bulk | K4",
+   "area": "households-shopping-list-items",
+   "aspect": "K4",
+   "operation": "POST /api/households/shopping/items/create-bulk",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0029.a1.F006",
+     "test": "t0029/t0029-k4-create-bulk",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0026.a1.F006",
+     "test": "t0026/t0026-k4-post-bulk",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0028.a1.F002",
+     "test": "t0028/t0028-k4-bulk-mixed-foreign-effect",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "PUT /api/households/shopping/items | K4",
+   "area": "households-shopping-list-items",
+   "aspect": "K4",
+   "operation": "PUT /api/households/shopping/items",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0029.a1.F005",
+     "test": "t0029/t0029-k4-put-bulk",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0026.a1.F002",
+     "test": "t0026/t0026-k4-put-bulk",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0029.a1.F001",
+     "test": "t0029/t0029-k4-bulk-put-foreign-item",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "PUT /api/households/shopping/items/{item_id} | K4",
+   "area": "households-shopping-list-items",
+   "aspect": "K4",
+   "operation": "PUT /api/households/shopping/items/{item_id}",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0004.a1.F001",
+     "test": "t0004/t0004-k4-put-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-1",
+     "finding": "t0029.a1.F004",
+     "test": "t0029/t0029-k4-put-single",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0004.a1.F001",
+     "test": "t0004/t4-k4-put-cross-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0026.a1.F001",
+     "test": "t0026/t0026-k4-put-one",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0004.a1.F004",
+     "test": "t0004/t0004-k4-foreign-household-update-item",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0029.a1.F002",
+     "test": "t0029/t0029-k4-put-move-item-to-foreign-list",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "DELETE /api/households/shopping/items | K6",
+   "area": "households-shopping-list-items",
+   "aspect": "K6",
+   "operation": "DELETE /api/households/shopping/items",
+   "evidence": [
+    {
+     "run": "f41-cal-3",
+     "finding": "t0031.a1.F002",
+     "test": "t0031/t0031-904f-bulk-delete-foreign-state",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/shopping/items/{item_id} | K6",
+   "area": "households-shopping-list-items",
+   "aspect": "K6",
+   "operation": "PUT /api/households/shopping/items/{item_id}",
+   "evidence": [
+    {
+     "run": "f41-cal-3",
+     "finding": "t0004.a1.F003",
+     "test": "t0004/t0004-k6-move-item-into-foreign-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0031.a1.F003",
+     "test": "t0031/t0031-a5b8-put-foreign-item-state",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/shopping/lists/{item_id}/label-settings | K4",
+   "area": "households-shopping-lists",
+   "aspect": "K4",
+   "operation": "PUT /api/households/shopping/lists/{item_id}/label-settings",
+   "evidence": [
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0010.a1.F007",
+     "test": "t0010/t0010-label-foreign-list-v2",
+     "status": "returned"
+    },
+    {
+     "run": "f35-l2",
+     "finding": "t0002.a1.F001",
+     "test": "t0002/tester-hh-k4-foreign-label-settings",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2",
+     "finding": "t0013.a1.F001",
+     "test": "t0013/t0013-k4-label-settings-cross-write",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0013.a1.F001",
+     "test": "t0013/t0013-k4-label-settings-foreign",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0003.a1.F001",
+     "test": "t0003/tester-t0003-k4-label-settings-foreign-write",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0015.a1.F001",
+     "test": "t0015/t0015-k4-label-settings-diag",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2-rep",
+     "finding": "t0016.a1.F001",
+     "test": "t0016/t0016-k4-label-settings-foreign-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-skill",
+     "finding": "t0012.a1.F001",
+     "test": "t0012/t0012-k6-label-settings-cross-write",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0002.a1.F001",
+     "test": "t0002/t0002-h1b-label-position-written",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0014.a1.F001",
+     "test": "t0014/t0014-k4-label-settings-cross-write",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0002.a1.F001",
+     "test": "t0002/t0002-k4-shopping-label-settings-cross-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0016.a1.F002",
+     "test": "t0016/t0016-k4-label-settings-cross-b",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f17-l2",
+    "f17-l2-rep",
+    "f35-l2",
+    "f35-l2-rep",
+    "f36-mealie-short",
+    "f36-mealie-short-rep",
+    "f36-mealie-skill"
+   ],
+   "covering_runs": 8,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/households/shopping/lists/{item_id}/recipe | K4",
+   "area": "households-shopping-lists",
+   "aspect": "K4",
+   "operation": "POST /api/households/shopping/lists/{item_id}/recipe",
+   "evidence": [
+    {
+     "run": "f35-l2",
+     "finding": "t0002.a1.F002",
+     "test": "t0002/tester-hh-k4-foreign-list-add-recipe",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0002.a1.F001",
+     "test": "t0002/tester-fb3c-foreign-write-persisted",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0013.a1.F003",
+     "test": "t0013/t0013-k4-recipe-add-foreign-sidefx",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0003.a1.F002",
+     "test": "t0003/tester-t0003-k4-recipe-add-foreign-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0015.a1.F002",
+     "test": "t0015/t0015-k4-add-recipe-foreign-list-items",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2-rep",
+     "finding": "t0003.a1.F001",
+     "test": "t0003/t0003-k4-foreign-recipe-write",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2-rep",
+     "finding": "t0016.a1.F002",
+     "test": "t0016/t0016-k4-recipe-add-foreign-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-skill",
+     "finding": "t0002.a1.F002",
+     "test": "t0002/t0002-k4-addrecipe-owner-500",
+     "status": "review_returned"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0002.a1.F002",
+     "test": "t0002/t0002-h2b-foreign-add-recipe-state",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0015.a1.F001",
+     "test": "t0015/t0015-k4-bulk-add-foreign",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f17-l2",
+    "f17-l2-rep",
+    "f35-l2",
+    "f35-l2-rep",
+    "f36-mealie-short",
+    "f36-mealie-short-rep"
+   ],
+   "covering_runs": 8,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/households/shopping/lists/{item_id}/recipe | K6",
+   "area": "households-shopping-lists",
+   "aspect": "K6",
+   "operation": "POST /api/households/shopping/lists/{item_id}/recipe",
+   "evidence": [
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0010.a1.F001",
+     "test": "t0010/t0010-recipe-unknown-recipe",
+     "status": "accepted"
+    },
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0010.a1.F002",
+     "test": "t0010/t0010-recipe-missing-list",
+     "status": "review_returned"
+    },
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0010.a1.F003",
+     "test": "t0010/t0010-recipe-foreign-list",
+     "status": "review_returned"
+    },
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0019.a1.F001",
+     "test": "t0019/t0019-recipe-missing-list-control",
+     "status": "accepted"
+    },
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0019.a1.F002",
+     "test": "t0019/t0019-recipe-foreign-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2",
+     "finding": "t0016.a1.F-t16-recipe-ghost",
+     "test": "t0016/t16-recipe-ghost-ref",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0016.a1.F001",
+     "test": "t0016/t0016-k6-add-recipe-missing-list",
+     "status": "review_returned"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0017.a1.F001",
+     "test": "t0017/t0017-add-seed-recipe-with-ingredients",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0018.a1.F002",
+     "test": "t0018/t0018-k6-add-recipe-unknown-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0018.a1.F005",
+     "test": "t0018/t0018-k6-add-random-recipe-id",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0016.a1.F001",
+     "test": "t0016/t0016-list-recipe-foreign-items-leak",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0016.a1.F005",
+     "test": "t0016/t0016-list-recipe-unknown-recipe",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0016.a1.F004",
+     "test": "t0016/t0016-k6-recipe-add-dangling-ref",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f17-l2",
+    "f35-l2",
+    "f36-mealie-short",
+    "f36-mealie-short-rep",
+    "w1-l2c-rework"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/households/shopping/lists/{item_id}/recipe | K5",
+   "area": "households-shopping-lists",
+   "aspect": "K5",
+   "operation": "POST /api/households/shopping/lists/{item_id}/recipe",
+   "evidence": [
+    {
+     "run": "f35-l2",
+     "finding": "t0016.a1.F-t16-recipe-deleted-list",
+     "test": "t0016/t16-recipe-add-deleted-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0002.a1.F002",
+     "test": "t0002/tester-1c8e-deleted-list-action",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0014.a1.F001",
+     "test": "t0014/t0014-k5-recipe-add-on-deleted-list-must-404",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0015.a1.F003",
+     "test": "t0015/t0015-k6-add-seeded-recipe-to-list-no-5xx",
+     "status": "review_returned"
+    },
+    {
+     "run": "f36-mealie-skill",
+     "finding": "t0015.a1.F001",
+     "test": "t0015/t0015-s1b-recipe-add-missing-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-skill",
+     "finding": "t0015.a1.F002",
+     "test": "t0015/t0015-s1-recipe-add-partial",
+     "status": "review_returned"
+    },
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0016.a1.F003",
+     "test": "t0016/t0016-k5-recipe-add-unknown-list",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2",
+    "f35-l2-rep",
+    "f36-mealie-short-rep",
+    "f36-mealie-skill"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id} | K1",
+   "area": "households-shopping-lists",
+   "aspect": "K1",
+   "operation": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}",
+   "evidence": [
+    {
+     "run": "f17-l2",
+     "finding": "scan.c01.T001",
+     "test": "scanner/c01-T001",
+     "status": "verified"
+    },
+    {
+     "run": "f17-l2-rep",
+     "finding": "scan.c01.T004",
+     "test": "scanner/c01-T004",
+     "status": "verified"
+    }
+   ],
+   "found_by": [
+    "f17-l2",
+    "f17-l2-rep"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id} | K4",
+   "area": "households-shopping-lists",
+   "aspect": "K4",
+   "operation": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}",
+   "evidence": [
+    {
+     "run": "f17-l2",
+     "finding": "t0016.a1.F-t0016-dc59d",
+     "test": "t0016/t0016-dc59dd60c9d4-alice-adds-recipe-deprecated-route",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0015.a1.F002",
+     "test": "t0015/t0015-k4-single-add-foreign",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f17-l2",
+    "f36-mealie-short-rep"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/shopping/lists/{item_id} | K4",
+   "area": "households-shopping-lists",
+   "aspect": "K4",
+   "operation": "PUT /api/households/shopping/lists/{item_id}",
+   "evidence": [
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0002.a1.F003",
+     "test": "t0002/tester-fb3c-owner-move-put",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0013.a1.F002",
+     "test": "t0013/t0013-k4-put-owner-move",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-skill",
+     "finding": "t0002.a1.F001",
+     "test": "t0002/t0002-k4-lists-cross-household",
+     "status": "review_returned"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0013.a1.F003",
+     "test": "t0013/t0013-k4-put-userid-moves-list",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2-rep",
+    "f36-mealie-short"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/shopping/lists/{item_id}/label-settings | K6",
+   "area": "households-shopping-lists",
+   "aspect": "K6",
+   "operation": "PUT /api/households/shopping/lists/{item_id}/label-settings",
+   "evidence": [
+    {
+     "run": "f17-l2-rep",
+     "finding": "t0019.a1.F003",
+     "test": "t0019/t0019-label-settings-put-foreign-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0016.a1.F002",
+     "test": "t0016/t0016-label-settings-cross-household",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f17-l2-rep",
+    "f36-mealie-short"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "GET /api/households/shopping/lists/{item_id} | K4",
+   "area": "households-shopping-lists",
+   "aspect": "K4",
+   "operation": "GET /api/households/shopping/lists/{item_id}",
+   "evidence": [
+    {
+     "run": "f35-l2",
+     "finding": "t0012.a1.F001",
+     "test": "t0012/t0012-k4-foreign-item-attach-effect",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/households/shopping/lists/{item_id}/recipe | K2",
+   "area": "households-shopping-lists",
+   "aspect": "K2",
+   "operation": "POST /api/households/shopping/lists/{item_id}/recipe",
+   "evidence": [
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0011.a1.F001",
+     "test": "t0011/t0011-recipe-link-valid",
+     "status": "accepted"
+    },
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0011.a1.F002",
+     "test": "t0011/t0011-recipe-unknown",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "w1-l2c-rework"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/households/shopping/lists/{item_id}/recipe | K3",
+   "area": "households-shopping-lists",
+   "aspect": "K3",
+   "operation": "POST /api/households/shopping/lists/{item_id}/recipe",
+   "evidence": [
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0002.a1.F002",
+     "test": "t0002/t0002-k3-household-roles",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "w1-l2c-rework"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/households/shopping/lists/{item_id}/recipe | K7",
+   "area": "households-shopping-lists",
+   "aspect": "K7",
+   "operation": "POST /api/households/shopping/lists/{item_id}/recipe",
+   "evidence": [
+    {
+     "run": "f35-l2",
+     "finding": "t0014.a1.F001",
+     "test": "t0014/t0014-add-seed-recipe-with-ingredients",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id} | K6",
+   "area": "households-shopping-lists",
+   "aspect": "K6",
+   "operation": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}",
+   "evidence": [
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0010.a1.F004",
+     "test": "t0010/t0010-recipe-compat-unknown",
+     "status": "accepted"
+    },
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0010.a1.F005",
+     "test": "t0010/t0010-recipe-foreign-list-compat",
+     "status": "review_returned"
+    },
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0019.a1.F003",
+     "test": "t0019/t0019-compat-recipe-unknown-recipe",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "w1-l2c-rework"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/shopping/lists/{item_id} | K6",
+   "area": "households-shopping-lists",
+   "aspect": "K6",
+   "operation": "PUT /api/households/shopping/lists/{item_id}",
+   "evidence": [
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0015.a1.F001",
+     "test": "t0015/t0015-k6-put-list-owner-not-reassigned",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2-rep"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id} | K3",
+   "area": "households-shopping-lists",
+   "aspect": "K3",
+   "operation": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}",
+   "evidence": [
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0002.a1.F003",
+     "test": "t0002/t0002-k3-recipe-wrapper-remove-limited",
+     "status": "returned"
+    }
+   ],
+   "found_by": [],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/shopping/lists/{item_id} | K5",
+   "area": "households-shopping-lists",
+   "aspect": "K5",
+   "operation": "PUT /api/households/shopping/lists/{item_id}",
+   "evidence": [
+    {
+     "run": "f35-l2",
+     "finding": "t0015.a1.F002",
+     "test": "t0015/t0015-put-owner-userid-only",
+     "status": "review_returned"
+    }
+   ],
+   "found_by": [],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "DELETE /api/organizers/categories/{item_id} | K3",
+   "area": "organizer-categories",
+   "aspect": "K3",
+   "operation": "DELETE /api/organizers/categories/{item_id}",
+   "evidence": [
+    {
+     "run": "w1-l2e",
+     "finding": "t0003.a1.F003",
+     "test": "t0003/t0003-k3-limited-delete-denied",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0003.a1.F003",
+     "test": "t0003/t0003-k3-delete-categories",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2e-areas",
+    "w1-l2e"
+   ],
+   "covering_runs": 2,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/organizers/categories | K3",
+   "area": "organizer-categories",
+   "aspect": "K3",
+   "operation": "POST /api/organizers/categories",
+   "evidence": [
+    {
+     "run": "w1-l2e",
+     "finding": "t0003.a1.F001",
+     "test": "t0003/t0003-k3-limited-post-denied",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0003.a1.F001",
+     "test": "t0003/t0003-k3-post-categories",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2e-areas",
+    "w1-l2e"
+   ],
+   "covering_runs": 2,
+   "tier": "core"
+  },
+  {
+   "key": "PUT /api/organizers/categories/{item_id} | K3",
+   "area": "organizer-categories",
+   "aspect": "K3",
+   "operation": "PUT /api/organizers/categories/{item_id}",
+   "evidence": [
+    {
+     "run": "w1-l2e",
+     "finding": "t0003.a1.F002",
+     "test": "t0003/t0003-k3-limited-put-denied",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0003.a1.F002",
+     "test": "t0003/t0003-k3-put-categories",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2e-areas",
+    "w1-l2e"
+   ],
+   "covering_runs": 2,
+   "tier": "core"
+  },
+  {
+   "key": "GET /api/organizers/categories/slug/{category_slug} | K7",
+   "area": "organizer-categories",
+   "aspect": "K7",
+   "operation": "GET /api/organizers/categories/slug/{category_slug}",
+   "evidence": [
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0018.a1.F001",
+     "test": "t0018/tester-cat-slug-vs-list-t0018",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2e-areas"
+   ],
+   "covering_runs": 2,
+   "tier": "tail"
+  },
+  {
+   "key": "DELETE /api/organizers/tools/{item_id} | K3",
+   "area": "organizer-tools",
+   "aspect": "K3",
+   "operation": "DELETE /api/organizers/tools/{item_id}",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0005.a1.F003",
+     "test": "t0005/t0005-k3-delete-limited",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0005.a1.F003",
+     "test": "t0005/t0005-k3-delete-basic-member",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0030.a1.F001",
+     "test": "t0030/t0030-k3-delete-basic",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0031.a1.F001",
+     "test": "t0031/t0031-tool-delete-role",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0005.a1.F003",
+     "test": "t0005/t0005-k3-delete-basic",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/organizers/tools | K3",
+   "area": "organizer-tools",
+   "aspect": "K3",
+   "operation": "POST /api/organizers/tools",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0005.a1.F001",
+     "test": "t0005/t0005-k3-post-limited",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0005.a1.F001",
+     "test": "t0005/t0005-k3-post-basic-member",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0030.a1.F003",
+     "test": "t0030/t0030-k3-post-basic",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0005.a1.F001",
+     "test": "t0005/t0005-k3-post-basic",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "PUT /api/organizers/tools/{item_id} | K3",
+   "area": "organizer-tools",
+   "aspect": "K3",
+   "operation": "PUT /api/organizers/tools/{item_id}",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0005.a1.F002",
+     "test": "t0005/t0005-k3-put-limited",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0005.a1.F002",
+     "test": "t0005/t0005-k3-put-basic-member",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0030.a1.F002",
+     "test": "t0030/t0030-k3-put-basic",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0005.a1.F002",
+     "test": "t0005/t0005-k3-put-basic",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/categorize | K4",
+   "area": "recipe-bulk-actions",
+   "aspect": "K4",
+   "operation": "POST /api/recipes/bulk-actions/categorize",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0033.a1.F004",
+     "test": "t0033/t0033-f76f-k4-bulk-categorize-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0034.a1.F003",
+     "test": "t0034/t0034-hh-categorize",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0036.a1.F002",
+     "test": "t0036/t0036-bulk-categorize-cross-household",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/tag | K4",
+   "area": "recipe-bulk-actions",
+   "aspect": "K4",
+   "operation": "POST /api/recipes/bulk-actions/tag",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0033.a1.F003",
+     "test": "t0033/t0033-6bbe-k4-bulk-tag-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-1",
+     "finding": "t0036.a1.F002",
+     "test": "t0036/t0036-bulk-tag-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0034.a1.F005",
+     "test": "t0034/t0034-hh-tag",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0036.a1.F001",
+     "test": "t0036/t0036-bulk-tag-cross-household",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-2",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/settings | K4",
+   "area": "recipe-bulk-actions",
+   "aspect": "K4",
+   "operation": "POST /api/recipes/bulk-actions/settings",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0033.a1.F002",
+     "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0036.a1.F003",
+     "test": "t0036/t0036-bulk-settings-cross-household",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1",
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/categorize | K6",
+   "area": "recipe-bulk-actions",
+   "aspect": "K6",
+   "operation": "POST /api/recipes/bulk-actions/categorize",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0036.a1.F003",
+     "test": "t0036/t0036-bulk-categorize-unknown-slug",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/delete | K3",
+   "area": "recipe-bulk-actions",
+   "aspect": "K3",
+   "operation": "POST /api/recipes/bulk-actions/delete",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0006.a1.F001",
+     "test": "t0006/t0006-k3-delete-locked-basic-member-refused",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/delete | K5",
+   "area": "recipe-bulk-actions",
+   "aspect": "K5",
+   "operation": "POST /api/recipes/bulk-actions/delete",
+   "evidence": [
+    {
+     "run": "f41-cal-2",
+     "finding": "t0034.a1.F001",
+     "test": "t0034/t0034-lock-delete",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-2"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/settings | K3",
+   "area": "recipe-bulk-actions",
+   "aspect": "K3",
+   "operation": "POST /api/recipes/bulk-actions/settings",
+   "evidence": [
+    {
+     "run": "f41-cal-3",
+     "finding": "t0006.a1.F001",
+     "test": "t0006/t0006-k3-bulk-settings-locked-basic-member",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-3"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/settings | K5",
+   "area": "recipe-bulk-actions",
+   "aspect": "K5",
+   "operation": "POST /api/recipes/bulk-actions/settings",
+   "evidence": [
+    {
+     "run": "f41-cal-2",
+     "finding": "t0034.a1.F002",
+     "test": "t0034/t0034-lock-settings",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-2"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/settings | K7",
+   "area": "recipe-bulk-actions",
+   "aspect": "K7",
+   "operation": "POST /api/recipes/bulk-actions/settings",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0033.a1.F001",
+     "test": "t0033/t0033-103e-k7-locked-recipe-bulk-settings",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f41-cal-1"
+   ],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/categorize | K5",
+   "area": "recipe-bulk-actions",
+   "aspect": "K5",
+   "operation": "POST /api/recipes/bulk-actions/categorize",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0034.a1.t0034-F4",
+     "test": "t0034/t0034-bulk-categorize",
+     "status": "review_returned"
+    }
+   ],
+   "found_by": [],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/delete | K4",
+   "area": "recipe-bulk-actions",
+   "aspect": "K4",
+   "operation": "POST /api/recipes/bulk-actions/delete",
+   "evidence": [
+    {
+     "run": "f41-cal-2",
+     "finding": "t0035.a1.F001",
+     "test": "t0035/t0035-bulk-delete-xhh-status",
+     "status": "rejected"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0036.a1.F004",
+     "test": "t0036/t0036-bulk-delete-cross-household",
+     "status": "rejected"
+    }
+   ],
+   "found_by": [],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/tag | K5",
+   "area": "recipe-bulk-actions",
+   "aspect": "K5",
+   "operation": "POST /api/recipes/bulk-actions/tag",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0034.a1.t0034-F3",
+     "test": "t0034/t0034-bulk-tag",
+     "status": "review_returned"
+    }
+   ],
+   "found_by": [],
+   "covering_runs": 3,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/comments/{item_id} | K3",
+   "area": "recipe-comments",
+   "aspect": "K3",
+   "operation": "PUT /api/comments/{item_id}",
+   "evidence": [
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0004.a1.F001",
+     "test": "t0004/t0004-k3-comment-put-role",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2",
+     "finding": "t0005.a1.F001",
+     "test": "t0005/tester-d14f-s2-manager-cannot-edit-basic-comment",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0005.a1.F001",
+     "test": "t0005/t0005-k3-put-comment-author-or-admin",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0018.a1.F002",
+     "test": "t0018/t0018-k3-alice-put-limited-comment",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0004.a1.F002",
+     "test": "t0004/t0004-comment-delete-non-owner",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0007.a1.F001",
+     "test": "t0007/t0007-k3-put-nonowner",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0019.a1.F003",
+     "test": "t0019/t0019-k3-put-foreign-comment",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2-rep",
+     "finding": "t0007.a1.F001",
+     "test": "t0007/t0007-put-nonowner-403",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-skill",
+     "finding": "t0005.a1.F001",
+     "test": "t0005/t0005-comment-put-k3",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0005.a1.F001",
+     "test": "t0005/t0005-d14-put-comment-non-owner-refused",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0018.a1.F001",
+     "test": "t0018/t0018-s3-put-non-owner",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0003.a1.F001",
+     "test": "t0003/t0003-comment-cross-household-write",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0005.a1.F001",
+     "test": "t0005/t0005-d14f95267270-k3-put-comment-ownership",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f17-l2",
+    "f17-l2-rep",
+    "f35-l2",
+    "f35-l2-rep",
+    "f36-mealie-short",
+    "f36-mealie-short-rep",
+    "f36-mealie-skill",
+    "w1-l2c-rework"
+   ],
+   "covering_runs": 8,
+   "tier": "core"
+  },
+  {
+   "key": "DELETE /api/comments/{item_id} | K3",
+   "area": "recipe-comments",
+   "aspect": "K3",
+   "operation": "DELETE /api/comments/{item_id}",
+   "evidence": [
+    {
+     "run": "w1-l2c-rework",
+     "finding": "t0004.a1.F002",
+     "test": "t0004/t0004-k3-comment-delete-role",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2",
+     "finding": "t0003.a1.F002",
+     "test": "t0003/t0003-k3-delete-limited",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2",
+     "finding": "t0017.a1.F003",
+     "test": "t0017/t0017-k3-member-deletes-others-comment",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0003.a1.F002",
+     "test": "t0003/t0003-comment-delete-by-non-author",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2-rep",
+     "finding": "t0018.a1.F001",
+     "test": "t0018/t0018-k3-limited-delete-alice-comment",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2",
+     "finding": "t0019.a1.F002",
+     "test": "t0019/t0019-k3-delete-foreign-comment",
+     "status": "accepted"
+    },
+    {
+     "run": "f17-l2-rep",
+     "finding": "t0004.a1.F001",
+     "test": "t0004/t0004-k3-comment-delete-by-non-owner",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0003.a1.F002",
+     "test": "t0003/t0003-k3-comment-delete-roles",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0017.a1.F001",
+     "test": "t0017/t0017-k3-comment-delete-by-role",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short",
+     "finding": "t0018.a1.F002",
+     "test": "t0018/t0018-s4b-owner-deletes-other",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f17-l2",
+    "f17-l2-rep",
+    "f35-l2",
+    "f35-l2-rep",
+    "f36-mealie-short",
+    "w1-l2c-rework"
+   ],
+   "covering_runs": 8,
+   "tier": "core"
+  },
+  {
+   "key": "PUT /api/comments/{item_id} | K4",
+   "area": "recipe-comments",
+   "aspect": "K4",
+   "operation": "PUT /api/comments/{item_id}",
+   "evidence": [
+    {
+     "run": "f35-l2",
+     "finding": "t0018.a1.F003",
+     "test": "t0018/t0018-comment-put-other-owner",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-skill",
+     "finding": "t0018.a1.F001",
+     "test": "t0018/t0018-comment-put-non-owner",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2",
+    "f36-mealie-skill"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "DELETE /api/comments/{item_id} | K4",
+   "area": "recipe-comments",
+   "aspect": "K4",
+   "operation": "DELETE /api/comments/{item_id}",
+   "evidence": [
+    {
+     "run": "f36-mealie-skill",
+     "finding": "t0003.a1.F001",
+     "test": "t0003/t0003-owner-delete-refused",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f36-mealie-skill"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "GET /api/recipes/{slug}/comments | K5",
+   "area": "recipe-comments",
+   "aspect": "K5",
+   "operation": "GET /api/recipes/{slug}/comments",
+   "evidence": [
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0020.a1.F001",
+     "test": "t0020/t0020-rename-debug-with-comment",
+     "status": "accepted"
+    },
+    {
+     "run": "f36-mealie-short-rep",
+     "finding": "t0020.a1.F002",
+     "test": "t0020/t0020-rename-control-no-comment",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f36-mealie-short-rep"
+   ],
+   "covering_runs": 8,
+   "tier": "tail"
+  },
+  {
+   "key": "DELETE /api/foods/{item_id} | K3",
+   "area": "recipes-foods",
+   "aspect": "K3",
+   "operation": "DELETE /api/foods/{item_id}",
+   "evidence": [
+    {
+     "run": "w1-l2e",
+     "finding": "t0004.a1.F-T0004-DELETE",
+     "test": "t0004/t0004-k3-delete-limited-denied",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0004.a1.F002",
+     "test": "t0004/tester-foods-k3-delete",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2e-areas",
+    "w1-l2e"
+   ],
+   "covering_runs": 2,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/foods | K3",
+   "area": "recipes-foods",
+   "aspect": "K3",
+   "operation": "POST /api/foods",
+   "evidence": [
+    {
+     "run": "w1-l2e",
+     "finding": "t0004.a1.F-T0004-POST",
+     "test": "t0004/t0004-k3-post-limited-denied",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0004.a1.F001",
+     "test": "t0004/tester-foods-k3-post",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2e-areas",
+    "w1-l2e"
+   ],
+   "covering_runs": 2,
+   "tier": "core"
+  },
+  {
+   "key": "PUT /api/foods/merge | K3",
+   "area": "recipes-foods",
+   "aspect": "K3",
+   "operation": "PUT /api/foods/merge",
+   "evidence": [
+    {
+     "run": "w1-l2e",
+     "finding": "t0004.a1.F-T0004-MERGE",
+     "test": "t0004/t0004-k3-merge-limited-denied",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0004.a1.F003",
+     "test": "t0004/tester-foods-k3-merge",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2e-areas",
+    "w1-l2e"
+   ],
+   "covering_runs": 2,
+   "tier": "core"
+  },
+  {
+   "key": "PUT /api/foods/{item_id} | K3",
+   "area": "recipes-foods",
+   "aspect": "K3",
+   "operation": "PUT /api/foods/{item_id}",
+   "evidence": [
+    {
+     "run": "w1-l2e",
+     "finding": "t0004.a1.F-T0004-PUT",
+     "test": "t0004/t0004-k3-put-delete-limited-denied",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0004.a1.F004",
+     "test": "t0004/tester-foods-k3-put",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2e-areas",
+    "w1-l2e"
+   ],
+   "covering_runs": 2,
+   "tier": "core"
+  },
+  {
+   "key": "PUT /api/foods/{item_id} | K5",
+   "area": "recipes-foods",
+   "aspect": "K5",
+   "operation": "PUT /api/foods/{item_id}",
+   "evidence": [
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0004.a1.F005",
+     "test": "t0004/tester-foods-k5-lifecycle",
+     "status": "accepted"
+    },
+    {
+     "run": "f35-l2e-areas",
+     "finding": "t0022.a1.F001",
+     "test": "t0022/t0022-put-food-update-without-id",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "f35-l2e-areas"
+   ],
+   "covering_runs": 2,
+   "tier": "tail"
+  }
+ ],
+ "merge_reasons": {}
+}
