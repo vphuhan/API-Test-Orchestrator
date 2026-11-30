@@ -103,7 +103,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
 | F26 | `qadept.yaml`, preflight đầy đủ, `qadept init` (`tech/05`) | 0 | kiểm (YAML cùng schema JSON, `qadept init`, preflight workspace, autonomy, health; `docs/features/F26-config-init.md`) |
-| F27 | Xác thực bằng subscription, phép thử mức lộ bí mật | nhỏ | chưa làm |
+| F27 | Xác thực bằng subscription, phép thử mức lộ bí mật | nhỏ | kiểm (`secret_exposure.py`: token model nhìn thấy trong container, bí mật tài khoản target không, output lọc sạch; subscription cùng cơ chế; `docs/features/F27-secret-exposure.md`) |
 | F28 | Diagnostic bundle, hướng dẫn cho bên nhận | 0 | kiểm (`qadept bundle`, lọc bí mật, chạy trên `f41-cal-1`; `docs/features/F28-bundle.md`; RUNBOOK từ F30) |
 | F30 | Analyze mode, nhiều nguồn, `preflight`, `prepare-docs`, analysis report, RUNBOOK (bản rút gọn của W6 cho bàn giao 30/11) | nhỏ | kiểm (`docs/features/F30-analyze-handover.md`) |
 
