@@ -346,6 +346,8 @@ KINDS = {
     "circuit.closed": (("reason",), False, lambda c, e: True),  # F20: chỉ ghi
     "budget.checkpoint": (("campaign", "pct"), False, lambda c, e: True),  # F22: chỉ ghi
     "budget.soft_cap": (("campaign", "usd"), False, lambda c, e: True),  # F22: chỉ ghi
+    "inbox.added": (("id", "text"), False, lambda c, e: True),  # F23: chỉ ghi
+    "inbox.taken": (("id",), False, lambda c, e: True),  # F23: chỉ ghi
 }
 
 

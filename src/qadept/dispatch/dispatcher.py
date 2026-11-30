@@ -56,6 +56,7 @@ class DispatchConfig:
     soft_usd: float = None           # F22: soft cap; chạm thì báo người (mức C), chỉ làm tiếp unit rủi ro cao
     checkpoints: tuple = (0.25, 0.5, 0.75)  # F22: mốc theo hard_usd; mỗi mốc ghi event và gọi checkpoint_hook
     checkpoint_hook: object = None   # F22: hàm(led, campaign, pct) dựng progress report (F24)
+    autonomy: dict = None            # F23: {loại decision: A|B|C|D}; None thì theo mặc định
 
 
 def _iso(t):
@@ -203,6 +204,8 @@ class Dispatcher:
                               "WHEN 'analyst_clarify' THEN 0 "
                               "WHEN 'tester' THEN 1 ELSE 2 END, id",
                               (self.cfg.campaign, self.cfg.max_attempts))
+        if self.cfg.soft_usd and self._soft_hit() and self._budget_gate():  # F23 mức D: chờ người, không Tester
+            rows = [t for t in rows if t["role"] != "tester"]
         if self.cfg.soft_usd and self._soft_hit():  # F22: sau soft cap chỉ Tester có unit rủi ro cao
             keep = []
             for t in rows:
@@ -262,6 +265,13 @@ class Dispatcher:
                 "question": f"Campaign đã dùng {spent:.2f} USD, chạm soft cap {self.cfg.soft_usd:.2f} USD (hard cap "
                             f"{self.cfg.hard_usd:.2f}). Làm tiếp toàn bộ, chỉ unit rủi ro cao, hay dừng?",
                 "default": "Chỉ làm tiếp unit rủi ro cao tới hard cap.", "units": []})
+
+    def _budget_gate(self):
+        """F23: decision budget ở mức D và chưa được người trả lời."""
+        from ..human import autonomy
+        if autonomy.level_of(self.cfg.autonomy, "budget") != "D":
+            return False
+        return self.led.one("SELECT 1 AS x FROM decisions WHERE kind = 'budget' AND status = 'open'") is not None
 
     def _soft_hit(self, since=0):
         return self.led.one("SELECT 1 AS x FROM events WHERE kind = 'budget.soft_cap' AND campaign = ? AND seq > ?",
@@ -373,6 +383,9 @@ class Dispatcher:
         self._check_leases()
         self._exhausted()
         self._budget_marks()  # F22
+        if self.cfg.autonomy is not None:  # F23: đóng decision mức A, B theo mặc định
+            from ..human import autonomy
+            autonomy.apply(self.led, self.cfg.autonomy, self.cfg.campaign)
         if self.cfg.health is not None:  # F20
             self.cfg.health.tick()
             if self.cfg.health.too_long() and not self.running:

@@ -80,7 +80,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | Mã | Tính năng | Token | Trạng thái |
 | --- | --- | --- | --- |
 | F22 | Manager: kế hoạch campaign, budget checkpoint, escalation | nhỏ | intake kiểm (`docs/features/F22-intake.md`); budget checkpoint 25/50/75% và soft cap mức C kiểm L0 (`docs/features/F22-budget-checkpoint.md`); Manager LLM chưa làm |
-| F23 | Inbox, human queue, autonomy level theo cấu hình, lệnh `queue` và `decide` | 0 | kiểm bản gọn: human queue, `queue`, `decide` (`docs/features/F23-human-queue.md`); inbox và autonomy theo cấu hình chưa làm |
+| F23 | Inbox, human queue, autonomy level theo cấu hình, lệnh `queue` và `decide` | 0 | kiểm: human queue (`docs/features/F23-human-queue.md`); inbox, `run --from-inbox`, autonomy A đến D theo cấu hình (`docs/features/F23-inbox-autonomy.md`, L0) |
 | F24 | Progress report, coverage ledger, cost ledger | 0 | kiểm (L0, chạy trên ledger `f41-cal-1`; `qadept progress`, `qadept coverage`, mục 10 của report; checkpoint tự động ở F22; `docs/features/F24-progress-coverage-cost.md`) |
 | F36 | Skill theo aspect K3 đến K8 cho Tester, có nguồn (research ở `research_notes/aspects/`) | nhỏ | kiểm, không đạt (bản dài kém hơn, bản ngắn ngang); không merge, branch `feature/F36-aspect-skills`, `research/F36-short-skills` |
 | F39 | Dọn object department đã tạo trên target (`qadept cleanup`) | 0 | kiểm L0, dry-run (`docs/features/F39-cleanup.md`) |

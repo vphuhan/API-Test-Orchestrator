@@ -311,6 +311,7 @@ def cmd_run(cfg, goal, brief=None):
                                       health=breaker,
                                       soft_usd=b.get("soft_usd"),
                                       checkpoint_hook=_checkpoint_report,
+                                      autonomy=_autonomy_levels(cfg),
                                       clarify_batch_min=int(cfg.get("clarify_batch_min", 6)),
                                       max_parallel=int(b.get("max_parallel", 1)),
                                       review_budget=b.get("review", {"usd": 1.0, "minutes": 10}),
@@ -380,6 +381,24 @@ def cmd_summary(cfg, campaign=None):
     (d / f"{row['id']}-summary.md").write_text(text + "\n")
     (d / f"{row['id']}-summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1))
     print(text)
+    return 0
+
+
+def _autonomy_levels(cfg):
+    from .human import autonomy
+    return autonomy.levels(cfg)
+
+
+def cmd_inbox(cfg, text=None, by="human"):
+    """F23: thêm yêu cầu vào inbox, hoặc liệt kê."""
+    from .human import inbox
+    led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+    if text:
+        print(inbox.add(led, text, by))
+    else:
+        for i in inbox.items(led):
+            print(f"{i['id']} [{i['status']}{' ' + i['run'] if i['run'] else ''}] {i['text']}")
+    led.close()
     return 0
 
 
@@ -730,6 +749,7 @@ def main(argv=None):
     r.add_argument("--new", metavar="MỤC_TIÊU")
     r.add_argument("--brief", help="chạy theo test brief đã duyệt (F22); không có --new: run brief (F45)")
     r.add_argument("--request", help="F45: yêu cầu cho run mới của campaign gần nhất (intake ra run brief)")
+    r.add_argument("--from-inbox", action="store_true", help="F23: lấy yêu cầu cũ nhất trong inbox làm --request")
     it = sub.add_parser("intake", help="yêu cầu của dev thành test brief (F22, một session LLM)")
     it.add_argument("--config", required=True)
     it.add_argument("request")
@@ -761,6 +781,10 @@ def main(argv=None):
     df.add_argument("--against", help="mã snapshot, mặc định gần nhất")
     df.add_argument("--apply", action="store_true")
     df.add_argument("--version")
+    ib = sub.add_parser("inbox", help="F23: gửi yêu cầu cho department, hoặc xem inbox")
+    ib.add_argument("--config", required=True)
+    ib.add_argument("text", nargs="?")
+    ib.add_argument("--by", default="human")
     s = sub.add_parser("status")
     s.add_argument("--config", required=True)
     rp = sub.add_parser("report")
@@ -802,6 +826,18 @@ def main(argv=None):
             from .preflight import check
             return 0 if check(cfg)[0] else 1
         if a.cmd == "run":
+            if getattr(a, "from_inbox", False):  # F23: lấy yêu cầu cũ nhất trong inbox làm request
+                from .human import inbox
+                led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+                item = inbox.next_pending(led)
+                if item:
+                    inbox.take(led, item["id"])
+                led.close()
+                if not item:
+                    print("inbox trống")
+                    return 0
+                print(f"inbox {item['id']}: {item['text']}")
+                a.request = item["text"]
             if a.request:  # F45: intake ra run brief; tự duyệt theo cấu hình thì chạy luôn
                 if a.new or a.brief:
                     raise RuntimeError("--request không dùng cùng --new hoặc --brief")
@@ -830,6 +866,8 @@ def main(argv=None):
             return cmd_snapshot(cfg, a.version)
         if a.cmd == "diff":
             return cmd_diff(cfg, a.against, a.apply, a.version)
+        if a.cmd == "inbox":
+            return cmd_inbox(cfg, a.text, a.by)
         if a.cmd == "status":
             return cmd_status(cfg)
         if a.cmd == "retest":

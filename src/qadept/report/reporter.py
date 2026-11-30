@@ -180,6 +180,11 @@ def campaign_report(led, campaign):
         L += [f"### {q['id']} ({q['aspect']}, `{q['resource']}`, {len(q['units'])} unit)", "", q["question"], ""]
     if not qs:
         L += ["(không có)", ""]
+    from ..human.autonomy import self_decided  # F23: mức B
+    sd = self_decided(led)
+    if sd:
+        L += ["### Department tự quyết (mức B)", ""] + [f"- {d['id']} ({d['kind']}): {d['question'][:200]} → {d['resolution']}"
+                                                        for d in sd] + [""]
 
     from ..roles.clarify import summary as cl_summary  # F46: chỉ có mục khi campaign có clarification
     cls = cl_summary(led, campaign)
