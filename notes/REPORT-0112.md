@@ -52,7 +52,20 @@ Catalog Mealie: 117 lỗi đã biết sau khi bỏ trùng (32 cài sẵn, 60 tro
 - G7 ở lượt F43 cao hơn (8) vì 4 lỗi K3 được kích hoạt nhưng Tester kết luận `inconclusive` do tài liệu không nêu luật quyền theo vai trò; đúng hành vi (chuyển lên human queue), không phải lỗi của Tester. Muốn bắt nhóm này cần người trả lời hoặc case có tài liệu nghiệp vụ.
 
 ## 5. Lượt đánh giá cuối: NetBox
-`NETBOX`
+**Thiết lập:** NetBox 4.2.1, image chính thức có sẵn trên máy, chưa dùng trong dự án này. Case mới `eval/cases/netbox-eval` (dựng 02:25 đến 02:38): Postgres, Redis, fixture hai tenant (North, South) với quyền theo object, bốn tài khoản (admin, alice biên tập North, bob biên tập South, viewer chỉ đọc), reset bằng DB template. Spec 1.124 operation, 12 tag, `area_sizing` tách thành 121 area; chọn 6 area quanh quyền theo tenant (site, rack, device, prefix, VLAN, tenant). Code đóng băng ở tag `final-freeze`; cấu hình mặc định lúc đóng băng (F40, F43, F46, Scanner tắt; rà traffic bật).
+
+**Kết quả** (`eval/results/final-netbox/`): 3,39 USD, 57 phút, 53 session. 260 unit (239 passed, 11 defect, 10 inconclusive), 7 câu hỏi lên người. 12 finding; grader session đối chiếu với docs và source của NetBox:
+
+| Trạng thái trong department | Số | Grader xếp loại |
+| --- | --- | --- |
+| accepted (báo cho người) | 3 | 3 đúng: 2 lỗi thật (500 thay vì 400), 1 lệch tài liệu rõ |
+| returned (Verifier) | 4 | 3 lỗi thật hoặc lệch rõ, 1 thiết kế |
+| rejected (Reviewer) | 4 | 4 thiết kế có chủ ý (Reviewer loại đúng) |
+| review_returned | 1 | không rõ, nhiều khả năng thiết kế |
+
+- **Độ chính xác của finding báo cho người: 3/3.** Reviewer loại đúng cả 4 finding sai (ràng buộc quyền của NetBox áp lên chính object, không lên object liên kết).
+- **Mất 3 lỗi thật ở Verifier vì case, không vì pipeline:** sau mỗi lần reset, request đầu tới NetBox lỗi `OperationalError: the connection is closed` (NetBox giữ kết nối DB cũ khi DB được tạo lại), nên lần chạy lại thứ nhất `BLOCKED`, lần thứ hai `FAIL` đúng. Reset của case cần khởi động lại app hoặc đặt `DB_CONN_MAX_AGE=0`. Theo yêu cầu, không sửa và chạy lại sau lượt cuối. Nếu tính cả 3 lỗi này, department tìm được 6 lỗi thật hoặc lệch tài liệu trên 6 area của một phần mềm trưởng thành, 3,39 USD.
+- **Đọc thêm:** lỗi tìm được thuộc K2, K6, K7 (ràng buộc dữ liệu, 500 ở ràng buộc DB, luật tên duy nhất trong group); 10 unit `inconclusive` và 7 câu hỏi lên người chủ yếu là luật quyền mà docs không nêu, giống Mealie.
 
 ## 6. Quyết định Claude chọn, chờ anh duyệt
 - Dùng tiêu chí đề xuất ở `docs/arch/10-observability-eval.md` mục 5 cho M1 đến M6.
