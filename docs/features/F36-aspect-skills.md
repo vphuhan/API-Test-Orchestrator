@@ -69,10 +69,12 @@ Có skill so với không skill (prompt F35, không có dòng đọc skill), cù
 
   Lượt có skill có ít lỗi thật chứng minh được hơn (6 so với 12). Lượt lặp không skill `f35-l2-rep` (cũng chạy song song 2): 25 accepted, 12 đã sửa (logic 6), nên chênh lệch không do chạy song song mà do skill. **Tiêu chí 3: có số, kết quả không tốt hơn.**
 
+- **30/11, bản skill ngắn** (branch `research/F36-short-skills`: mỗi skill chỉ giữ tiêu đề, nguồn, Oracle, False positives; 131 dòng cho cả sáu; Mealie 3 area như trên, song song 2): `f36-mealie-short` 2,19 USD, 28 accepted (14 logic), **15 đã được upstream sửa (logic 9)**, lỗi cài sẵn kích hoạt 1 (1 chính). So với không skill 12 và 12 (logic 5, 6), skill dài 6 (logic 2). Lượt lặp `f36-mealie-short-rep` (2,08 USD): 20 accepted (6 logic), **10 đã sửa (logic 3)**. Hai lượt bản ngắn 15 và 10 (trung bình 12,5), ngang không skill: dao động giữa hai lượt cùng cấu hình (5 lỗi thật) lớn hơn chênh lệch giữa hai cấu hình.
+
 ## 6. Đánh giá theo phần
 - **Nội dung skill:** có nguồn, chung, không tên riêng của case.
 - **Tác dụng:** trên VAmPI hòa (2/9 lỗi công bố mỗi bên, khác lỗi); trên Mealie kém hơn (lỗi thật 6 so với 12). Giả thuyết: skill dài làm Tester Haiku tốn lượt đọc và trải rộng ca kiểm (nhiều ca chung) thay cho bám luật cụ thể của unit; cần đo lặp và thử bản skill ngắn (chỉ oracle và báo nhầm) trước khi kết luận.
-- **Quyết định (30/11, Claude chọn khi anh vắng):** không merge; giữ branch để đo tiếp.
+- **Quyết định (30/11, Claude chọn khi anh vắng):** không merge bản dài (kém hơn rõ: 6 so với 12 và 12) và bản ngắn (ngang không skill, chưa đáng thêm). Giữ hai branch và research để đo thêm khi có bench phân biệt tốt hơn (VAmPI không phân biệt được; Mealie dao động khoảng 5 lỗi thật mỗi lượt).
 
 
 ## 7. Còn mở
