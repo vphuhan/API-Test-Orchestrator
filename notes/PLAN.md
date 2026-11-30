@@ -111,7 +111,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 ### W7. Đo
 | Mã | Việc | Token | Trạng thái |
 | --- | --- | --- | --- |
-| M1 đến M6 | Theo `arch/10` mục 5, chốt tiêu chí với anh trước | lớn | chưa làm |
+| M1 đến M6 | Theo `arch/10` mục 5 (tiêu chí đề xuất dùng tạm, chờ anh duyệt) | lớn | M5 Superset đo 01/12: độ chính xác 12/12, 4 gốc lỗi thật, ngang lượt cũ (phần so với Schemathesis chưa đo); M2 VAmPI Scanner một mình đang đo; M1, M3, M4, M6 chưa làm |
 | F41 | Bench v2: bug pool, chấm theo bug key, 6 area chưa vắt kiệt chọn theo bản vá upstream, component run; hiệu chỉnh khoảng 20 USD | 0 rồi nhỏ | build (pool, chấm, xếp hạng area, cắt ledger xong; L1 replay `tester`, `followup` đạt; 6 area đã duyệt; hiệu chỉnh bước 1 xong (10,93 USD; trung bình 21,7 bug key, core 43%, nhiễu ±2,6 hơi trên ngưỡng 2); `docs/features/F41-bench-v2.md`) |
 | F42 | Scanner dùng id thật (id lấy từ GET cho tham số path và trường id trong body, `enum` cho fuzzing) và pha stateful riêng mỗi area | 0 | kiểm (L0 đạt; L1 sạch `f42-l1c`: 2xx của Scanner 1% lên 56%, 422 46% xuống 17%, lỗi cài sẵn Scanner kích hoạt 1 lên 2; chưa L2; `docs/features/F42-scanner-real-ids.md`) |
 | F43 | Standard invariant: danh mục kỳ vọng chung có nguồn chuẩn (RFC 9110, RFC 5789, OWASP API 2023, RESTler), dùng làm nguồn expectation | 0 rồi nhỏ | build (danh mục 16 rule, nối Analyst, Tester, Verifier, Reviewer; L0 đạt; chưa đo bench; `docs/features/F43-standard-invariants.md`) |
