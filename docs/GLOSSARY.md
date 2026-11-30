@@ -78,6 +78,9 @@ Code dùng term tiếng Anh. Docs viết nội dung bằng tiếng Việt nhưng
 | Confidence cap | Độ tin cao nhất mà bằng chứng cho phép; độ tin cuối là mức thấp hơn giữa Reviewer và trần (F15) |
 | Rule unit | Work unit do Analyst sinh từ một expectation hoặc giả thuyết, gắn mã expectation (F13) |
 | Follow-up analysis | Analyst vòng hai trên một area sau khi Tester xong area đó: đọc finding và kết luận unit để đặt giả thuyết mới (F40) |
+| Cross-area pass | Lượt Analyst cấp campaign (role `analyst_cross`), chạy khi mọi area đã có area map: đọc area map và cạnh nối giữa area, sinh unit cho hành vi trải qua nhiều area (F29) |
+| Progress report | Báo cáo định kỳ: độ phủ, finding mới từ lần báo trước, chi phí, sự cố môi trường, câu hỏi mới; dựng ở budget checkpoint hoặc `qadept progress` (F24) |
+| Coverage ledger, cost ledger | Bảng độ phủ (area × aspect theo trạng thái unit, operation có 2xx, có kết luận) và bảng chi phí (theo role, area, mỗi unit, mỗi finding) (F24) |
 | Run | Một lần gọi `qadept run` trong một campaign, có thể kèm yêu cầu riêng của người dùng; campaign gồm một hoặc nhiều run (F45) |
 | Run brief | Test brief cho một run: intake diễn giải yêu cầu của người dùng dựa trên campaign summary (F45) |
 | Campaign summary | Bản tóm tắt code sinh từ ledger của một campaign (mọi run): ma trận aspect × trạng thái unit theo area, finding, hypothesis đã thử và kết quả, unit dở, operation chưa đụng (F45) |
