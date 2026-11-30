@@ -3,9 +3,9 @@
 Kế hoạch: `notes/NIGHT-PLAN-0112.md`. Mọi tính năng mới vào `develop` sau khi qua L0 và có số đo; `main` chưa đổi.
 
 ## 1. Tóm tắt
-- **Tính năng ban đầu còn thiếu đã làm:** F24, F25 phần 2 (basis của F13), F20, F22 phần 2, F23 phần 2, F26, F28, F27, F19, F29 phần 1; UI cả pipeline F48. Chỉ còn phần LLM của F29 và Manager LLM của F22 chưa làm.
+- **Tính năng ban đầu còn thiếu đã làm:** F24, F25 phần 2 (basis của F13), F20, F22 phần 2, F23 phần 2, F26, F28, F27, F19, F29 phần 1 và 2 (Analyst xuyên area), Manager ở checkpoint của F22; UI cả pipeline F48. F29 phần 2 và Manager mới qua L0, L1, chưa L2 (viết sau khi đóng băng, mặc định tắt). Chưa làm: phần LLM rà cách chia area của F29.
 - **Đánh giá chẩn đoán (F47) chạy được trên dữ liệu thật**, có catalog 117 lỗi đã biết cho Mealie (32 cài sẵn, 60 trong bug pool, 25 lỗi upstream chưa lượt nào tìm ra do grader session dựng và kiểm).
-- **Đo cải tiến trên bench v2** (6 area Mealie, so với 3 lượt hiệu chỉnh, trung bình 21,7 bug key): F45 (thêm run vào campaign) +8 bug key với chi phí bằng một lượt, đạt; F40 (Analyst vòng hai) +5,3 trên 2 lượt, khoảng tin 90% không chứa 0, đạt, đề xuất bật mặc định; F43 (standard invariant) +1,3 trên 2 lượt, khoảng tin chứa 0, chưa kết luận; F40 cộng F43 không cộng dồn (25 so với 27 của F40 một mình); F42 (Scanner id thật) không thêm lỗi thật (21); F46 (hỏi đáp) không đạt, giữ tắt; M5 Superset độ chính xác 12/12; M2 VAmPI department hơn Scanner một mình..
+- **Đo cải tiến trên bench v2** (6 area Mealie, so với 3 lượt hiệu chỉnh, trung bình 21,7 bug key): F45 (thêm run vào campaign) +8 bug key với chi phí bằng một lượt, đạt; F40 (Analyst vòng hai) +5,3 trên 2 lượt, khoảng tin 90% không chứa 0, đạt, đề xuất bật mặc định; F43 (standard invariant) +1,3 trên 2 lượt, khoảng tin chứa 0, chưa kết luận; F40 cộng F43 không cộng dồn (25 so với 27 của F40 một mình); F42 (Scanner id thật) không thêm lỗi thật (21); F46 (hỏi đáp) không đạt, giữ tắt; M5 Superset độ chính xác 12/12; M2 VAmPI department hơn Scanner một mình.
 - **Lượt đánh giá cuối trên repo mới (NetBox 4.2.1), code đóng băng tag `final-freeze`:** 3,39 USD, 57 phút; 3/3 finding báo cho người là đúng; Reviewer loại đúng 4 finding sai; 3 lỗi thật nữa mất ở Verifier vì reset của case làm rớt kết nối DB (case đã sửa, không chạy lại).
 
 ## 2. Tính năng
@@ -22,6 +22,8 @@ Kế hoạch: `notes/NIGHT-PLAN-0112.md`. Mọi tính năng mới vào `develop`
 | F27 | Phép thử mức lộ bí mật | Docker thật | `docs/features/F27-secret-exposure.md` |
 | F19 | Proxy gắn session theo IP, giới hạn theo session | L0, Docker thật | `docs/features/F19-proxy-sessions.md` |
 | F29 phần 1 | Gộp area theo đồ thị quan hệ | L0, 5 spec thật | `docs/features/F29-cross-area.md` |
+| F29 phần 2 | Analyst xuyên area (`analyst_cross`) | L0, L1 VAmPI | `docs/features/F29-cross-area.md` |
+| F22 Manager | Manager ở mốc 50%, 75%: xếp ưu tiên area | L0 | `docs/features/F22-budget-checkpoint.md` |
 | F47 | Miss analysis, differential replay, catalog | L0, 20 lượt thật, kiểm tay 15 nhãn | `docs/features/F47-miss-analysis.md` |
 | F48 | UI cả pipeline | L0, trình duyệt | `docs/features/F48-ui-pipeline.md` |
 
