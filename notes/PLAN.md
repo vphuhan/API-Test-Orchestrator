@@ -122,7 +122,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 2. **F45:** code trong repo, L0 165/165, L1 `f45-l1b` đạt. Tiếp: L2 (tốn token, mục 3).
 2b. **F46:** xong phần 0 token (30/11 tối): patch đã áp lên repo, L0 175/175, L1 Mealie `f46-l1-mealie` đạt. Còn L2 (mục 3).
 3. **Đo trên bench** (tốn token, hỏi anh từng mục): F45 run 2 trên `f41-cal-1` (khoảng 4 USD); F40 component `followup` (khoảng 3 USD); F43 component `tester` có `--standards` (khoảng 3 USD); F42 L2 có Scanner (khoảng 4 USD); F46 component `tester` có `--clarify` trên ledger hiệu chỉnh cắt ở stage `followup` (khoảng 3 USD; ngưỡng ở tiêu chí 6 của F46, anh đã chốt).
-4. **Khi anh bảo:** commit tách theo tính năng (F41 đến F45) sang `develop` hoặc branch riêng, không vào branch F40; quyết merge sau khi đo.
+4. **Commit:** xong 30/11 tối trên branch `feature/F41-F46-bench` (tách từ đầu branch F40, 5 commit, chưa push; file dùng chung gom ở commit F45, F46) và `feature/F47-miss-analysis` (từ `develop`). Merge vào `develop` sau khi anh duyệt kết quả đo.
 5. Cập nhật `notes/HANDOFF.md` khi kết thúc phiên.
 
 ## Việc để sau (anh duyệt 30/11)
