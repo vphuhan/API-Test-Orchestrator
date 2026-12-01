@@ -138,3 +138,9 @@
 - **F49** (`docs/features/F49-k2-scanner-together.md`, anh duyệt chạy): K1 để Scanner, K2 Scanner quét trước rồi Analyst và Tester kiểm theo luật, Scanner bật. Chỉ đổi cấu hình. Lượt `vikunja-2-k2scan` (tag `vikunja-freeze`, như `vikunja-1` thêm `--aspects K2,K3,K4,K5,K6 --scanner`) xong 16:12, 5,43 USD. Chờ phiên "last run" (local_a70869db…) chấm cả hai lượt theo F49 mục 3.
 - Chấm mù: session này lỡ mở `eval/private/vikunja-eval/catalog/` (README, card UP-01), không đọc thêm; ghi ở F49 mục 5.
 - Chưa commit: F49, dòng F49 trong `notes/PLAN.md`, mục này.
+
+
+## 02/12, F52 trên `research/relation-units`
+
+- F52 ở worktree `.claude/worktrees/relation`. L0 245/245, L1 giả trên stack B giao đủ 16/16 unit vào 4 task Tester, đúng skill, 0 token. Case và kết quả L1 nằm ở worktree `stack-b`. Xem lệnh và số đếm từng area trong `docs/features/F52-relation-units.md`.
+- Tính năng mặc định tắt. Khi đo, dùng `--relation-units --relation-max-per-area 4` trong cấu hình so sánh có K4 và K6. Việc tiếp theo là component run Tester cùng đầu vào Analyst, chấm G2 và đo holdout Vikunja theo ngưỡng đã ghi.

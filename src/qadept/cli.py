@@ -23,6 +23,7 @@ from .env.docker_tool import ToolContainer
 from .ledger import Ledger
 from .planning import plan_skeleton
 from .planning import spec as specmod
+from .planning.relations import DEFAULT_MAX_PER_AREA
 from .report import write_report
 from .report.analysis import write_analysis_report
 from .report.html import write_html_report
@@ -42,6 +43,16 @@ class ConfigError(ValueError):
     pass
 
 
+def relation_limit(cfg):
+    relation = cfg.get("relation_units", {})
+    if not isinstance(relation, dict) or not isinstance(relation.get("enabled", False), bool):
+        raise ConfigError("relation_units phải là mapping và enabled phải là true hoặc false")
+    limit = relation.get("max_per_area", DEFAULT_MAX_PER_AREA)
+    if type(limit) is not int or limit <= 0:
+        raise ConfigError("relation_units.max_per_area phải là số nguyên dương")
+    return limit if relation.get("enabled") else 0
+
+
 def load_config(path):
     path = Path(path).resolve()
     try:
@@ -54,6 +65,7 @@ def load_config(path):
         raise ConfigError(f"không đọc được {path}: {e}")
     if not isinstance(cfg, dict):
         raise ConfigError(f"{path.name} phải là một mapping")
+    relation_limit(cfg)
     mode = cfg.setdefault("mode", "full")
     if mode not in MODES:
         raise ConfigError(f"mode phải là một trong {MODES}, không phải {mode!r}")
@@ -308,7 +320,8 @@ def cmd_run(cfg, goal, brief=None):
                     cfg["areas"] = rb["brief"]["scope"]["areas"]
         cfg["_multi_run"] = runmod.multi(led, cid)
         plan = plan_skeleton(led, cfg["department"], specmod.load(cfg["spec"]), cfg.get("areas"),
-                             tuple(cfg.get("aspects", ("K3", "K5"))), sizing=cfg.get("area_sizing", False))
+                             tuple(cfg.get("aspects", ("K3", "K5"))), sizing=cfg.get("area_sizing", False),
+                             relation_limit=relation_limit(cfg))
         print(f"campaign {cid}: {plan['new_units']} unit mới, area {plan['areas']}", flush=True)
         if cfg.get("target") and cfg["mode"] == "full":
             from .proxy.launch import TargetProxy, write_agent_accounts
@@ -557,7 +570,7 @@ def cmd_diff(cfg, against=None, do_apply=False, version=None):
         if d["ops"]["added"]:
             from .planning import plan_skeleton
             r = plan_skeleton(led, cfg["department"], spec, area_ids=None, aspects=tuple(cfg.get("aspects") or ("K3", "K5")),
-                              sizing=cfg.get("area_sizing", False))
+                              sizing=cfg.get("area_sizing", False), relation_limit=relation_limit(cfg))
             print(f"skeleton cho operation mới: {r['new_units']} unit")
         sid2, _ = inc.save(led, inc.take(led, spec, roots, ws, version), ws, c and c["id"])
         print(f"đã ghi: stale {n['stale']} (về ready cho run sau), dropped {n['dropped']}; snapshot mới {sid2}")

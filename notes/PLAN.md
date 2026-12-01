@@ -90,6 +90,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | F37 | `kit cross-account`, `kit mass-assign` cho K3, K4, K6 | 0 | kiểm (`docs/features/F37-authz-tools.md`) |
 | F49 | K2 giao lại cho agent theo luật, Scanner chạy cùng campaign (chỉ cấu hình) | nhỏ | kiểm: `vikunja-2-k2scan` (5,43 USD) bắt 7/15 lỗi catalog so với 5/15 của `vikunja-1`, gốc lỗi catalog 5 so với 2, lỗi thật 9 so với 2 (Scanner 4 ngoài catalog); precision chấm mù 98% (lượt 1 100%), 28 gốc lỗi khác nhau so với 21; đạt cả bốn ngưỡng; K2 cho agent chưa thêm, chờ sửa K2 và lặp trên Mealie (`docs/features/F49-k2-scanner-together.md`) |
 | F50 | Scanner chạy nền song song với các session; Verifier chờ Scanner | 0 | kiểm (L0; L1 fake; chỉ số canh đo ở lượt thật đầu tiên; `docs/features/F50-scanner-background.md`) |
+| F52 | Unit theo quan hệ giữa object từ spec, kèm skill theo defect class | 0 rồi nhỏ | kiểm (L0 245/245, L1 giả case B giao đủ 16/16 unit, chờ đo G2 và holdout, `docs/features/F52-relation-units.md`) |
 
 **Nháp cho F22 (anh nêu 29/11, chưa thiết kế):** test plan theo yêu cầu người dùng, thay cho plan do code lập.
 - Hiện tại: code sinh unit theo khuôn, Dispatcher lấy việc theo role rồi id; `priority` từ risk của Analyst chỉ có tác dụng trong area; budget chỉ có trần mỗi task và trần campaign.

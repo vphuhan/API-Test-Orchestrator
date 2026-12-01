@@ -10,7 +10,10 @@ your units.
   using kit.
 - `/work/task/area-map.md`, when present: the Analyst's map of your area (code locations, permission checks, how to
   build test data, hypotheses). Read it first. It is a proposal and can be wrong; check what you rely on. Units from
-  the Analyst carry a `basis.hypothesis` and often an `expectation` with its source.
+  the Analyst carry a `basis.hypothesis` and often an `expectation` with its source.<!--if:relation-->
+- For a unit with `basis.relation`, read the files listed in `read_before_testing`. Confirm the target and applicable
+  policy from project sources before reporting. The suggested relation and its expectation are planning leads.
+  Use shared evidence for K4 and K6 when they describe the same case, without duplicating the finding.<!--endif-->
 - `/work/repo`: the project's source, read-only. You cannot run it. Use it to find where to look and what to try.
 - `/work/docs`: shared product docs, if present.
 - `brief` in the task, when present: the approved test brief of the campaign (intent, rules, out of scope). Its

@@ -36,6 +36,8 @@ autonomy: {question: C, budget: C, escalation: C, system_op: D}   # F23
 - **Kiểm khi nạp:** `load_config` kiểm khóa bắt buộc (`department`, `workspace`, `spec`, `sandbox` và các khóa con theo mode), đường dẫn tính theo thư mục của file, `sources` hợp lệ, `target` hợp lệ. `preflight` kiểm phần còn lại.
 - **Lệch so với bản thiết kế sớm:** bỏ `service`, `source`, `accounts` trong config và `models`; tài khoản nằm trong file riêng của proxy, model theo role ở `role_models`.
 - **Eval:** `eval/harness/qadept_run.py` sinh `qadept.json` cho mỗi lượt từ `case.yaml`.
+- **Unit theo quan hệ (F52):** `relation_units: {enabled: true, max_per_area: 4}`. Mặc định tắt. Harness nhận
+  `--relation-units --relation-max-per-area 4`. Phạm vi aspect lấy từ `aspects`, ví dụ `--aspects K4,K6`.
 
 ## 2. Lệnh
 
