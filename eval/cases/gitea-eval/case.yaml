@@ -1,0 +1,32 @@
+id: gitea-eval
+project: gitea
+issue: upstream
+source: "Gitea (go-gitea/gitea), image chính thức gitea/gitea:1.24.0 (bản lỗi) và gitea/gitea:1.25.5 (bản vá để chấm), tải 02/12/2026; chưa dùng ở cả hai repo"
+version: "bản chạy agent m2-gitea-planted:1.24.0 (gitea/gitea:1.24.0 dựng lại từ source/, có lỗi cài sẵn, oracle kín của grader); lỗi upstream là các bản sửa giữa 1.24.0 và gitea/gitea:1.25.5 (bản vá để chấm); từ 02/12/2026"
+split: final  # case mới 02/12; không tune theo case này
+spec: openapi.json
+# Spec gốc (Swagger 2.0, /swagger.v1.json của bản lỗi) có basePath /api/v1; agent_input/openapi.json là bản đã gắn tiền tố /api/v1 vào path.
+spec_path: /__use_local_spec__
+agent_input: agent_input
+env:
+  compose: env/compose.yml
+  build: env/build.sh   # dựng m2-gitea-planted:1.24.0 từ source/ nếu máy chưa có
+  upstream: http://sut:3000
+  init: env/init.sh
+  reset: env/reset.sh
+  health:
+    path: /api/v1/version
+    expect: 200
+    timeout_s: 240
+proxy_port: 19053
+# Token truy cập cá nhân (scope all, không hết hạn), giá trị cố định ghi vào DB template lúc init.
+accounts:
+  - {name: admin, role: "site administrator", headers: {Authorization: "token 092fd161c38d76cd40745c1a44c02a392d033390"}}
+  - {name: alice, role: "owner of org acme (team Owners); owner of private repo alice/notes", headers: {Authorization: "token 13fe946b322d6a8225848b612256980ebbe85a70"}}
+  - {name: bob, role: "member of acme team readers (read on acme/api, acme/web); read collaborator on alice/notes", headers: {Authorization: "token e9527f1fd665b4ef39858ae2ae2800c9236c5efb"}}
+  - {name: carol, role: "member of acme team developers (write on acme/api, acme/web); owner of private org labs", headers: {Authorization: "token d5c232ba462391b28ca9f8f66398aaf22c817575"}}
+  - {name: dave, role: "no org membership; owner of public repo dave/playground", headers: {Authorization: "token e7fd3b53ee0c3f43f8cbe8bbc9534766bb17f33f"}}
+upstream_check:
+  compose: env/compose.yml
+  image_var: GITEA_IMAGE
+  freeze_script: env/freeze.sh

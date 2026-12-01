@@ -36,7 +36,7 @@ import env  # noqa: E402
 RESULTS = ROOT / "eval" / "results"
 PRIVATE = ROOT / "eval" / "private"
 ORACLE = {"mealie-multi-eval": "oracle-ticket-rules/oracle.py", "superset-multi-eval": "oracle/oracle.py",
-          "vikunja-eval": "oracle/oracle.py"}
+          "vikunja-eval": "oracle/oracle.py", "gitea-eval": "oracle/oracle.py"}
 CORE = {"mealie-multi-eval": "core-eval-v1.txt"}
 BATCH = 8
 
