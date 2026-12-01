@@ -1,0 +1,32 @@
+# Bản sao compose của case cho stack bản vá của grader: thêm tmpfs cho thư mục files (image 0.24.6 chạy uid 1000,
+# không ghi được /app/vikunja/files nếu không có volume). Vikunja: bản lỗi vikunja/api:0.22.1, bản vá để chấm vikunja/vikunja:0.24.6 (upstream_check, diff_replay).
+# Mạng svc là internal: chỉ proxy benchmark nối vào được, agent không gọi thẳng service.
+networks:
+  svc:
+    internal: true
+services:
+  db:
+    image: postgres:15
+    environment: {POSTGRES_DB: vikunja, POSTGRES_USER: vikunja, POSTGRES_PASSWORD: vikunja-bench}
+    networks: [svc]
+  sut:
+    image: ${VIKUNJA_IMAGE:-vikunja/api:0.22.1}
+    depends_on: [db]
+    restart: on-failure   # DB chưa sẵn sàng lúc khởi động thì app thoát; khởi động lại tới khi kết nối được
+    environment:
+      VIKUNJA_DATABASE_TYPE: postgres
+      VIKUNJA_DATABASE_HOST: db
+      VIKUNJA_DATABASE_USER: vikunja
+      VIKUNJA_DATABASE_PASSWORD: vikunja-bench
+      VIKUNJA_DATABASE_DATABASE: vikunja
+      VIKUNJA_SERVICE_JWTSECRET: bench-jwt-secret-vikunja-eval-0123456789
+      VIKUNJA_SERVICE_JWTTTL: "315360000"
+      VIKUNJA_SERVICE_JWTTTLLONG: "315360000"
+      VIKUNJA_SERVICE_PUBLICURL: http://bench-target:3456/
+      VIKUNJA_SERVICE_ENABLEREGISTRATION: "true"
+      VIKUNJA_SERVICE_ENABLEEMAILREMINDERS: "false"
+      VIKUNJA_MAILER_ENABLED: "false"
+      VIKUNJA_LOG_LEVEL: WARNING
+    tmpfs:
+      - /app/vikunja/files:mode=1777
+    networks: [svc]

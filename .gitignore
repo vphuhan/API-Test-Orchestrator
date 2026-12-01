@@ -17,3 +17,6 @@ targets/*/*/ws/
 # môi trường Python do scripts/setup.sh tạo
 .venv/
 *.egg-info/
+
+# bản source mới hơn của case (chỉ grader dùng để dựng catalog lỗi theo bản vá)
+eval/cases/*/source-upstream
