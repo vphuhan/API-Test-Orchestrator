@@ -120,6 +120,9 @@ Hạn mức bị chặn từ khoảng 06:32 tới 12:28 nên kế hoạch dừng
 | Lỗi catalog K3 đến K7 bắt được (6 card, 6 gốc) | 1 | 3 |
 | Lỗi thật theo upstream check, finding (gốc): Tester / Scanner | 2 (2) / không chạy | 5 (3) / 4 (2) |
 | Gốc lỗi thật khác nhau, gộp hai nguồn | 2 | 4 (1 trong đó PASS do đổi API) |
+| Precision chấm mù: Tester accepted (lỗi thật / lệch tài liệu / sai) | 31 / 6 / 0 trên 37 | 39 / 2 / 1 trên 42 |
+| Precision chấm mù: Scanner verified | không chạy | 11 / 0 / 0 trên 11 |
+| Gốc lỗi khác nhau theo chấm mù (mọi nguồn) | 21 | 28 |
 
 Cách chấm (0 token): `upstream_check.py` và `diff_replay.py` với nhãn `vk-0.24.6`, `miss_attrib.py` với catalog của grader. Lỗi catalog "bắt được" là `found_alias` (test của một finding đã báo kích hoạt lỗi theo replay); card Vikunja chưa có `evidence` nên `found` luôn 0.
 
@@ -133,10 +136,11 @@ Cách chấm (0 token): `upstream_check.py` và `diff_replay.py` với nhãn `vk
   - Danh sách assignee của task luôn 500 trên Postgres (`expected 25 destination arguments`) (1 finding): vẫn lỗi ở 0.24.6.
   - 1 finding chưa rõ (tham số query rác trên danh sách label).
   - Catalog của grader không có card cho các gốc này (catalog dựng từ changelog), nên số catalog đánh giá thấp Scanner. Mọi lỗi catalog bắt được ở cả hai lượt đều từ finding của Tester.
-- **Theo ngưỡng của F49:** tổng lỗi catalog tăng (5 card, 2 gốc lên 7 card, 5 gốc), K3 đến K6 không giảm, chi phí trong trần 15 USD: đạt. Precision chưa đo (xem dưới). Một lượt mỗi bên nên chỉ là tín hiệu; cần lặp trên bench Mealie trước khi đổi mặc định.
+- **Precision cao, và lỗi thật nhiều hơn hẳn số upstream đã sửa.** Chấm mù xếp 89/90 finding là lỗi thật hoặc lệch tài liệu; finding sai duy nhất là test gửi request không có body nên nhận 400 vì validator. Phần lớn finding `still_fails` của upstream check là lỗi thật mà 0.24.6 chưa sửa (ví dụ ghi dở khi handler không mở transaction, kiểm quyền đọc label có điều kiện OR vô hiệu, đếm phân trang dùng LIKE trong khi truy vấn dùng ILIKE, bulk update không lưu `done_at`). Vì vậy recall theo catalog (lỗi upstream đã sửa) chỉ đo một phần nhỏ: hai lượt tìm 21 và 28 gốc lỗi khác nhau, 14 gốc chung, 7 chỉ `vikunja-1`, 14 chỉ `vikunja-2`.
+- **Theo ngưỡng của F49:** tổng lỗi catalog tăng (5 card, 2 gốc lên 7 card, 5 gốc), K3 đến K6 không giảm, precision không giảm (lỗi thật hoặc lệch tài liệu 37/37 thành 41/42; chỉ tính lỗi thật 84% thành 93%), chi phí trong trần 15 USD: đạt cả bốn. Một lượt mỗi bên nên chỉ là tín hiệu; cần lặp trên bench Mealie trước khi đổi mặc định.
 
 **Giới hạn của lần chấm:**
-- Precision của finding accepted chưa đo. Upstream check chỉ tách được lỗi đã sửa; phần `still_fails` (31/37 và 25/42) gồm cả lỗi thật chưa sửa lẫn finding sai, cần chấm mù (tốn token, chờ anh duyệt).
+- Chấm mù (anh duyệt 01/12 tối): một agent Sonnet nhận 90 finding (37 + 42 accepted, 11 Scanner verified) đã ẩn danh và xáo trộn, không có lượt, trạng thái, phán quyết hay số đo; chỉ đọc source 0.22.1, source 0.24.6 và tài liệu được cấp cho department; chấm một lần mỗi finding (khoảng 196 nghìn token, tài khoản của ứng dụng, không qua relay). Session phát triển kiểm tay 5 nhãn `real_bug` ngẫu nhiên trên source: 4 đúng, 1 (không xóa được mô tả project) có thể là thiết kế, như chính agent đã ghi. Chưa có lần chấm thứ hai để đo độ ổn định; gốc lỗi do agent gộp, Scanner 4 gốc theo agent so với 5 theo phân tích ở trên.
 - Nhiễu replay lần đầu 9,6% và 10,5% (tiêu chí F47 2%). Nguồn: body bị kit cắt ở 600 ký tự lệch điểm cắt (68%), hash ngẫu nhiên của link share, danh sách không có thứ tự cố định. Đã sửa `diff_replay.py` (chung, ghi ở F47 mục 5) và tính lại từ log: 0,4% và 0,6%; nhãn F47 ở bảng trên không đổi.
 - `unstable` trong upstream check (4 và 12 finding accepted) chưa xét lại; upstream check so kết quả check của test, không so body, nên không chịu nhiễu trên.
 - Gốc của lỗi thật do Tester tìm (đọc finding, 0 token): `id` do client gửi khi tạo object gây 500 (label, team; gốc K2 lớn của catalog), assignee của task đã xóa hoặc không tồn tại trả 500 thay vì 404 (trùng gốc với Scanner), saved filter cho người không đọc được filter vẫn xem task qua filter (K4). `vikunja-1` có hai gốc đầu.
