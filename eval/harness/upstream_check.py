@@ -70,7 +70,14 @@ def variant(c, image, suffix, port):
 
 
 def freeze_template(v):
-    """Chép DB đã nâng schema làm template, để reset nóng không trả về schema cũ."""
+    """Chép DB đã nâng schema làm template, để reset nóng không trả về schema cũ. Case khai
+    `upstream_check.freeze_script` thì chạy script đó (DB không phải của Mealie)."""
+    script = (v.get("upstream_check") or {}).get("freeze_script")
+    if script:
+        v["env"] = {**v["env"], "freeze": script}
+        env.run_hook(v, "freeze")
+        env.wait_healthy(v)
+        return
     env.compose(v, "stop", "sut", capture=True)
     env.compose(v, "exec", "-T", "db", "psql", "-U", "mealie", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-qc",
                 "DROP DATABASE IF EXISTS mealie_fixture WITH (FORCE);", "-c",
