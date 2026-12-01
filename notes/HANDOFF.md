@@ -132,3 +132,9 @@
 - **Grader session** `grader-f47` (local_9cf67a9b…): dựng catalog Mealie 117 lỗi (32 cài sẵn, 60 pool, 25 upstream chưa ai tìm), card VAmPI 9, oracle VAmPI, chấm M5, M2, NetBox. Chi tiết ở `eval/private/`; session phát triển chỉ đọc lớp chung và số đếm.
 - **Môi trường:** Docker VM 7,7 GB; stack của repo cũ (AWX, Mealie `bench-*`) vẫn chạy và chiếm khoảng 3,5 GB, làm SUT Mealie bị kill vì hết bộ nhớ một lần (03:06). Không đụng stack của repo cũ; anh cân nhắc dừng chúng trước lượt đo dài.
 - **Còn lại cho anh:** duyệt bật F40 mặc định; duyệt tiêu chí M1 đến M6; merge `develop` vào `main`; L2 của F29 phần 2 và Manager; E1, E2, E3b, M1, M3, M4, M6 chưa đo.
+
+## 01/12 chiều (session báo cáo đêm, F49)
+- Phát hiện: quyết định 30/11 giao K1, K2 cho Scanner nhưng Scanner mặc định tắt, nên cấu hình mặc định (kể cả lượt cuối `vikunja-1`) không ai kiểm K1, K2 có chủ đích. Kết luận "Scanner không thêm lỗi thật" của F42 L2 dùng bench K3 đến K6 nên không chấm phần việc của Scanner (6 finding 500 của Scanner vẫn FAIL trên Mealie v3.31.0).
+- **F49** (`docs/features/F49-k2-scanner-together.md`, anh duyệt chạy): K1 để Scanner, K2 Scanner quét trước rồi Analyst và Tester kiểm theo luật, Scanner bật. Chỉ đổi cấu hình. Lượt `vikunja-2-k2scan` (tag `vikunja-freeze`, như `vikunja-1` thêm `--aspects K2,K3,K4,K5,K6 --scanner`) xong 16:12, 5,43 USD. Chờ phiên "last run" (local_a70869db…) chấm cả hai lượt theo F49 mục 3.
+- Chấm mù: session này lỡ mở `eval/private/vikunja-eval/catalog/` (README, card UP-01), không đọc thêm; ghi ở F49 mục 5.
+- Chưa commit: F49, dòng F49 trong `notes/PLAN.md`, mục này.

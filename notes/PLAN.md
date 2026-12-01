@@ -88,6 +88,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | F48 | UI cho cả pipeline: trợ lý (intake), chạy campaign, inbox, thiết lập môi trường và preflight, tiến độ và chi phí, theme tối | 0 | kiểm (trình duyệt và L0; `docs/features/F48-ui-pipeline.md`) |
 | F46 | Clarification: Tester ghi câu hỏi khi expectation mơ hồ, Analyst trả lời theo lô có nguồn trích, phần còn lại lên human queue (F23) | 0 rồi nhỏ | kiểm, L2 không đạt (`f46-c-clarify`: 17/17 câu lên người vì docs không nêu luật quyền; giữ tắt; `docs/features/F46-clarification.md`) |
 | F37 | `kit cross-account`, `kit mass-assign` cho K3, K4, K6 | 0 | kiểm (`docs/features/F37-authz-tools.md`) |
+| F49 | K2 giao lại cho agent theo luật, Scanner chạy cùng campaign (chỉ cấu hình) | nhỏ | kiểm: `vikunja-2-k2scan` (5,43 USD) bắt 7/15 lỗi catalog so với 5/15 của `vikunja-1`, gốc lỗi catalog 5 so với 2, lỗi thật 9 so với 2 (Scanner 4 ngoài catalog); precision chấm mù 98% (lượt 1 100%), 28 gốc lỗi khác nhau so với 21; đạt cả bốn ngưỡng; K2 cho agent chưa thêm, chờ sửa K2 và lặp trên Mealie (`docs/features/F49-k2-scanner-together.md`) |
 
 **Nháp cho F22 (anh nêu 29/11, chưa thiết kế):** test plan theo yêu cầu người dùng, thay cho plan do code lập.
 - Hiện tại: code sinh unit theo khuôn, Dispatcher lấy việc theo role rồi id; `priority` từ risk của Analyst chỉ có tác dụng trong area; budget chỉ có trần mỗi task và trần campaign.
