@@ -106,4 +106,29 @@ Catalog Mealie: 117 lỗi đã biết sau khi bỏ trùng (32 cài sẵn, 60 tro
 Relay đêm nay khoảng 31,5 USD: lượt đo trên Mealie 22,9 (8 lượt), M5 Superset 1,45, NetBox 3,39, grader chấm mù 3,77. M2 VAmPI và mọi bước chấm khác (upstream check, replay, miss analysis) 0 token. Grader session chạy bằng tài khoản Claude của ứng dụng, không qua relay.
 
 ## 9. Sau 07:00
-Hạn mức bị chặn từ khoảng 06:32 tới 12:28 nên kế hoạch dừng ở mốc 06:31. Sau khi mở lại: kiểm trợ lý của UI qua intake thật (test brief B001 đúng dạng). Không chạy thêm lượt đo nào.
+Hạn mức bị chặn từ khoảng 06:32 tới 12:28 nên kế hoạch dừng ở mốc 06:31. Sau khi mở lại: kiểm trợ lý của UI qua intake thật (test brief B001 đúng dạng). Buổi chiều chạy bộ lỗi mới Vikunja (mục 10).
+
+## 10. Bộ lỗi mới theo bản vá: Vikunja (01/12 chiều)
+**Thiết lập:** Vikunja chưa dùng trong dự án. Lượt chạy trên bản 0.22.1; lỗi thật là lỗi FAIL trên 0.22.1 và PASS trên 0.24.6 (image chính thức). Case `eval/cases/vikunja-eval`: Postgres, fixture qua API (bốn tài khoản, team, project chia sẻ đọc và ghi, link share), reset bằng DB template, `upstream_check.freeze_script` cho bản mới. Grader session dựng catalog 21 lỗi upstream từ changelog và source giữa hai bản (`eval/private/vikunja-eval/catalog/`; 12 card chung một gốc). Code đóng băng ở tag `vikunja-freeze`. Hai lượt trên cùng 7 area, chỉ khác cấu hình aspect và Scanner (F49):
+
+| | `vikunja-1` | `vikunja-2-k2scan` |
+| --- | --- | --- |
+| Cấu hình | K3 đến K6, Scanner tắt (mặc định) | K2 đến K6, Scanner bật |
+| Chi phí, thời gian | 4,89 USD, 1 giờ 20 phút | 5,43 USD, 1 giờ 53 phút |
+| Finding accepted (Reviewer) / Scanner verified | 37 / 0 | 42 / 11 |
+| Lỗi catalog K1, K2 bắt được (9 card, 2 gốc) | 4 card, 1 gốc | 4 card, 2 gốc |
+| Lỗi catalog K3 đến K7 bắt được (6 card, 6 gốc) | 1 | 3 |
+| Lỗi thật theo upstream check: Tester / Scanner | 2 / không chạy | 5 / 4 |
+
+Cách chấm (0 token): `upstream_check.py` và `diff_replay.py` với nhãn `vk-0.24.6`, `miss_attrib.py` với catalog của grader. Lỗi catalog "bắt được" là `found_alias` (test của một finding đã báo kích hoạt lỗi theo replay); card Vikunja chưa có `evidence` nên `found` luôn 0.
+
+**Đọc kết quả:**
+- **Cấu hình mặc định bỏ K1, K2.** `vikunja-1` chỉ bắt được gốc K2 lớn nhất (12 card chung gốc) nhờ unit K2 lẻ và 5xx Tester tình cờ gặp. Thêm K2 và Scanner (F49) bắt thêm gốc K1 và tăng lỗi thật từ 2 lên 9.
+- **K3 đến K7 tăng 1 lên 3, không giảm như lo ngại** dù unit K3 đến K7 ít hơn 11%. Ba lỗi `vikunja-1` rơi ở G7 (test đã kích hoạt nhưng Tester coi là hành vi đúng) thì `vikunja-2` không còn; G6 (chưa tới điều kiện kích hoạt, cần nhiều bước hoặc tài khoản thứ hai) là 2 và 3.
+- **Scanner tìm lỗi thật ngoài catalog:** 4/11 finding Scanner là 500 đã được sửa ở 0.24.6 nhưng catalog không có card cho các operation đó; 7 finding còn lại vẫn 500 trên 0.24.6 (chưa phân loại lỗi chưa sửa hay do môi trường). Catalog của grader chưa đủ, nên số catalog đánh giá thấp Scanner. Mọi lỗi catalog bắt được ở cả hai lượt đều từ finding của Tester.
+- **Theo ngưỡng của F49:** tổng lỗi catalog tăng (5 card, 2 gốc lên 7 card, 5 gốc), K3 đến K6 không giảm, chi phí trong trần 15 USD: đạt. Precision chưa đo (xem dưới). Một lượt mỗi bên nên chỉ là tín hiệu; cần lặp trên bench Mealie trước khi đổi mặc định.
+
+**Giới hạn của lần chấm:**
+- Precision của finding accepted chưa đo. Upstream check chỉ tách được lỗi đã sửa; phần `still_fails` (31/37 và 25/42) gồm cả lỗi thật chưa sửa lẫn finding sai, cần chấm mù (tốn token, chờ anh duyệt).
+- Nhiễu replay cao: 9,6% và 10,5% bước khác biệt giữa hai lần chạy cùng bản (tiêu chí F47 là 2%); `unstable` trong upstream check 4 và 12. Chưa tìm nguồn nhiễu; cần trước khi dùng replay để kết luận G6, G7 trên Vikunja.
+- Bốn finding Scanner đã sửa chưa gộp theo gốc.
