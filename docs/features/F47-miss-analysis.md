@@ -253,6 +253,13 @@ Khi lượt chưa có differential replay, lỗi đã chạm mà chưa thành fi
   - Nhãn phụ: 13/15. Hai ca `G7` của cùng một lỗi (POST tạo object, aspect K6) mang `noticed_not_reported` sai: khác biệt được lấy ở bước GET đọc lại sau một PUT có lỗi khác. Sửa: ưu tiên khác biệt ở đúng operation; bước GET cùng họ resource chỉ tính khi không có bước ghi của operation khác xen giữa (thêm test). Sau sửa: `blocked_by_doubt` và `no_assertion`, khớp bằng chứng.
   - **Tiêu chí 4 đạt** (87% trước sửa, ngưỡng 80%). Card lỗi cài sẵn vẫn cần grader session.
 
+- **01/12, nhiễu replay trên Vikunja** (0 token): lần đầu 9,6% (`vikunja-1`) và 10,5% (`vikunja-2-k2scan`) bước, không đạt tiêu chí 5. Phân loại 167 bước không ổn định của `vikunja-2-k2scan` khi so hai lần chạy cùng bản:
+  - 114 (68%) do body bị kit cắt ở 600 ký tự thô: độ dài giá trị đổi giữa các lần (vị trí, thời gian) nên điểm cắt lệch, phần đuôi sau chuẩn hóa khác nhau.
+  - Khoảng 40 do chuỗi ngẫu nhiên 40 ký tự chữ và số (hash của link share) không khớp mẫu token cũ (chỉ hex hoặc JWT).
+  - Khoảng 60 do danh sách không có thứ tự cố định (thành viên team trả theo thứ tự khác nhau).
+  - Sửa `diff_replay.py` (chung, không theo case): che chuỗi chữ và số ngẫu nhiên từ 32 ký tự; body bị cắt chỉ so phần trường đủ, bản ngắn là đầu của bản dài; danh sách xếp theo `id` (hoặc nội dung) trước khi so. Đánh đổi: lỗi về thứ tự sắp xếp của danh sách không còn được nhận là khác biệt.
+  - Tính lại từ log (`--from-logs`): Vikunja 0,4% và 0,6%, tests có khác biệt 36 thành 35 và 50 giữ nguyên; nhãn F47 của cả hai lượt không đổi. Mealie (`f40-c-followup`, `f43-c-standards`, `f46-c-clarify`): 2,2% thành 1,2%, 1,9% thành 0,7%, 1,8% thành 0,7%; nhãn F47 của hai lượt có attribution không đổi. L0 229/229. **Tiêu chí 5 đạt trên Vikunja.**
+
 ## 6. Đánh giá theo phần
 - **Gán khâu tự động (G1 đến G5, G8):** chạy được trên 10 lượt thật, khớp số của F41. Giới hạn: aspect của card lấy từ unit đã bắt lỗi.
 - **G6, G7 bằng differential replay:** chạy thật trên `f35-l2`, nhiễu 0,27%, nhận đúng 13/13 test của finding. Nhãn phụ G7 tất định đã ra trên dữ liệu thật; chưa kiểm tay (tiêu chí 4).

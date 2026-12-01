@@ -28,6 +28,7 @@ import miss_lib as ml  # noqa: E402
 UUID = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
 TIME = re.compile(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?")
 LONGNUM = re.compile(r"(?<![\w.])\d{5,}(?![\w.])")
+RAND = re.compile(r"\b(?=[A-Za-z0-9]*\d)(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{32,}\b")   # chuỗi ngẫu nhiên (hash, key)
 TOKEN = re.compile(r"\b[A-Za-z0-9_-]{24,}\.[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]{6,}\b|\b[0-9a-f]{32,}\b")
 def normalize(body, vars_=None):
     """Che giá trị đổi giữa các lần chạy: biến của kit (`{{uniq}}`, id đã lưu), token, uuid, thời gian, số dài."""
@@ -35,7 +36,7 @@ def normalize(body, vars_=None):
     for k, v in sorted((vars_ or {}).items(), key=lambda kv: -len(str(kv[1]))):
         if isinstance(v, (str, int)) and not isinstance(v, bool) and len(str(v)) >= 4:
             s = s.replace(str(v), f"<{k}>")
-    for rx, rep in ((TOKEN, "<tok>"), (UUID, "<id>"), (TIME, "<time>"), (LONGNUM, "<n>")):
+    for rx, rep in ((TOKEN, "<tok>"), (UUID, "<id>"), (TIME, "<time>"), (RAND, "<tok>"), (LONGNUM, "<n>")):
         s = rx.sub(rep, s)
     return s
 
@@ -45,6 +46,23 @@ def _json(text):
         return json.loads(text)
     except (TypeError, ValueError):
         return None          # body bị cắt ở 600 ký tự hoặc không phải JSON
+
+
+def canon(v):
+    """Danh sách không có thứ tự cố định (API không sắp xếp): xếp phần tử theo `id` nếu có, không thì theo nội dung."""
+    if isinstance(v, dict):
+        return {k: canon(x) for k, x in v.items()}
+    if isinstance(v, list):
+        items = [canon(x) for x in v]
+        return sorted(items, key=lambda x: (str(x.get("id")) if isinstance(x, dict) and "id" in x else "",
+                                             json.dumps(x, sort_keys=True, ensure_ascii=False)))
+    return v
+
+
+def trimmed(text):
+    """Body JSON bị kit cắt ở 600 ký tự: giữ phần trước trường cuối cùng còn đủ, vì điểm cắt lệch theo độ dài giá trị."""
+    i = text.rfind(',"')
+    return text[:i] if i > 0 else text
 
 
 def shared_diff(a, b):
@@ -58,7 +76,8 @@ def shared_diff(a, b):
 
 def _sig(status, body, checks, vars_):
     text = normalize(body, vars_)
-    return {"status": status, "body": text, "json": _json(text), "checks": checks}
+    j = _json(text)
+    return {"status": status, "body": text, "json": None if j is None else canon(j), "checks": checks}
 
 
 def step_sigs(rec):
@@ -83,13 +102,28 @@ def step_sigs(rec):
 
 
 def _key(sig):
-    return None if sig is None else (sig["status"], sig["body"], tuple(sig["checks"]))
+    if sig is None:
+        return None
+    body = json.dumps(sig["json"], sort_keys=True, ensure_ascii=False) if sig["json"] is not None else trimmed(sig["body"])
+    return (sig["status"], body, tuple(sig["checks"]))
+
+
+def _same(x, y):
+    """Hai lần chạy cùng bản cho cùng kết quả ở một bước. Body bị cắt: phần đủ của bản ngắn là đầu của bản dài."""
+    if isinstance(x, str) or isinstance(y, str) or x is None or y is None:
+        return x == y
+    kx, ky = _key(x), _key(y)
+    if kx[0] != ky[0] or kx[2] != ky[2]:
+        return False
+    if x["json"] is None and y["json"] is None:
+        a, b = sorted((kx[1], ky[1]), key=len)
+        return b.startswith(a)
+    return kx[1] == ky[1]
 
 
 def _stable(runs, i):
     vals = [r[i] if i < len(r) else "missing" for r in runs]
-    keys = [v if isinstance(v, str) else _key(v) for v in vals]
-    return vals[0] if all(k == keys[0] for k in keys) else "unstable"
+    return vals[0] if all(_same(v, vals[0]) for v in vals) else "unstable"
 
 
 def compare(ctrl_runs, up_runs, ops):
@@ -218,7 +252,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     env.log(f"{len(items)} test của {a.run}")
     # Log proxy và tool phải nằm dưới env.RESULTS (proxy chỉ ghi trong thư mục được mount); JSON kết quả ghi vào base.
-    tool_dir = env.RESULTS / f"diff-replay-{a.label}" / a.run
+    tool_dir = (base / "eval" / "results" if a.from_logs else env.RESULTS) / f"diff-replay-{a.label}" / a.run
     tool_dir.mkdir(parents=True, exist_ok=True)
     # Tên stack và cổng riêng, không đụng upstream_check.py (19031, 19032) hay stack của lượt.
     if a.from_logs:

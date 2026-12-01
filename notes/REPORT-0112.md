@@ -118,17 +118,24 @@ Hạn mức bị chặn từ khoảng 06:32 tới 12:28 nên kế hoạch dừng
 | Finding accepted (Reviewer) / Scanner verified | 37 / 0 | 42 / 11 |
 | Lỗi catalog K1, K2 bắt được (9 card, 2 gốc) | 4 card, 1 gốc | 4 card, 2 gốc |
 | Lỗi catalog K3 đến K7 bắt được (6 card, 6 gốc) | 1 | 3 |
-| Lỗi thật theo upstream check: Tester / Scanner | 2 / không chạy | 5 / 4 |
+| Lỗi thật theo upstream check (finding): Tester / Scanner | 2 / không chạy | 5 / 4 (2 gốc) |
 
 Cách chấm (0 token): `upstream_check.py` và `diff_replay.py` với nhãn `vk-0.24.6`, `miss_attrib.py` với catalog của grader. Lỗi catalog "bắt được" là `found_alias` (test của một finding đã báo kích hoạt lỗi theo replay); card Vikunja chưa có `evidence` nên `found` luôn 0.
 
 **Đọc kết quả:**
 - **Cấu hình mặc định bỏ K1, K2.** `vikunja-1` chỉ bắt được gốc K2 lớn nhất (12 card chung gốc) nhờ unit K2 lẻ và 5xx Tester tình cờ gặp. Thêm K2 và Scanner (F49) bắt thêm gốc K1 và tăng lỗi thật từ 2 lên 9.
 - **K3 đến K7 tăng 1 lên 3, không giảm như lo ngại** dù unit K3 đến K7 ít hơn 11%. Ba lỗi `vikunja-1` rơi ở G7 (test đã kích hoạt nhưng Tester coi là hành vi đúng) thì `vikunja-2` không còn; G6 (chưa tới điều kiện kích hoạt, cần nhiều bước hoặc tài khoản thứ hai) là 2 và 3.
-- **Scanner tìm lỗi thật ngoài catalog:** 4/11 finding Scanner là 500 đã được sửa ở 0.24.6 nhưng catalog không có card cho các operation đó; 7 finding còn lại vẫn 500 trên 0.24.6 (chưa phân loại lỗi chưa sửa hay do môi trường). Catalog của grader chưa đủ, nên số catalog đánh giá thấp Scanner. Mọi lỗi catalog bắt được ở cả hai lượt đều từ finding của Tester.
+- **Scanner: 11 finding, 5 gốc, 10 là lỗi thật** (gộp bằng cách gọi lại trên 0.22.1, đọc log SUT và route của 0.24.6, 0 token):
+  - Task không tồn tại trả 500 thay vì 404 (2 finding): đã sửa ở 0.24.6. Hai finding `accepted` của Tester về assignee của task đã xóa có vẻ cùng gốc này.
+  - `filter_by` lấy tên cột từ request đưa thẳng vào SQL, cột sai hoặc rỗng thành lỗi Postgres 500 (2 finding): 0.24 viết lại bộ lọc (`filter` thay `filter_by`, route bucket chuyển sang view), nên PASS trên 0.24.6 là do đổi API, không phải bản vá riêng.
+  - Chuỗi tìm kiếm `s` có byte NUL thành lỗi mã hóa của Postgres, 500 (5 finding, 5 operation): vẫn lỗi ở 0.24.6.
+  - Danh sách assignee của task luôn 500 trên Postgres (`expected 25 destination arguments`) (1 finding): vẫn lỗi ở 0.24.6.
+  - 1 finding chưa rõ (tham số query rác trên danh sách label).
+  - Catalog của grader không có card cho các gốc này (catalog dựng từ changelog), nên số catalog đánh giá thấp Scanner. Mọi lỗi catalog bắt được ở cả hai lượt đều từ finding của Tester.
 - **Theo ngưỡng của F49:** tổng lỗi catalog tăng (5 card, 2 gốc lên 7 card, 5 gốc), K3 đến K6 không giảm, chi phí trong trần 15 USD: đạt. Precision chưa đo (xem dưới). Một lượt mỗi bên nên chỉ là tín hiệu; cần lặp trên bench Mealie trước khi đổi mặc định.
 
 **Giới hạn của lần chấm:**
 - Precision của finding accepted chưa đo. Upstream check chỉ tách được lỗi đã sửa; phần `still_fails` (31/37 và 25/42) gồm cả lỗi thật chưa sửa lẫn finding sai, cần chấm mù (tốn token, chờ anh duyệt).
-- Nhiễu replay cao: 9,6% và 10,5% bước khác biệt giữa hai lần chạy cùng bản (tiêu chí F47 là 2%); `unstable` trong upstream check 4 và 12. Chưa tìm nguồn nhiễu; cần trước khi dùng replay để kết luận G6, G7 trên Vikunja.
-- Bốn finding Scanner đã sửa chưa gộp theo gốc.
+- Nhiễu replay lần đầu 9,6% và 10,5% (tiêu chí F47 2%). Nguồn: body bị kit cắt ở 600 ký tự lệch điểm cắt (68%), hash ngẫu nhiên của link share, danh sách không có thứ tự cố định. Đã sửa `diff_replay.py` (chung, ghi ở F47 mục 5) và tính lại từ log: 0,4% và 0,6%; nhãn F47 ở bảng trên không đổi.
+- `unstable` trong upstream check (4 và 12 finding accepted) chưa xét lại; upstream check so kết quả check của test, không so body, nên không chịu nhiễu trên.
+- Lỗi thật của Tester (5 finding) chưa gộp theo gốc.
