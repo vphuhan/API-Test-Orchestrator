@@ -30,6 +30,8 @@ Mọi tính năng đi theo bốn bước. Không bước nào chỉ nằm trong 
 | File | Nội dung |
 | --- | --- |
 | `docs/GLOSSARY.md` | Term tiếng Anh dùng chung cho code và docs |
+| `docs/METRICS.md` | Định nghĩa mọi độ đo khi chấm lượt và so cấu hình, kèm script tính và nguồn gốc |
+| `docs/SCORECARD-TEMPLATE.md` | Mẫu scorecard mỗi lượt chạy, có định nghĩa kèm theo |
 | `notes/PLAN.md` | Kế hoạch chung và tiến độ: mốc, tính năng, trạng thái, tiêu chí xong. Đọc trước khi chọn việc |
 | `docs/arch/` | Kiến trúc department API testing ảo (`ARCHITECTURE.md` là bản tổng hợp) |
 | `docs/tech/` | Kiến trúc kỹ thuật: tiến trình, cấu trúc code, ledger, hợp đồng, session, CLI, kiểm thử, chiến lược build |
@@ -43,6 +45,7 @@ Mọi tính năng đi theo bốn bước. Không bước nào chỉ nằm trong 
 - **Không tự chạy** Codex, judge hay `codex exec` khi anh chưa bảo.
 - **Xác thực model** mặc định qua relay của `eval/harness/claude_local.py`. Chỉ dùng subscription của anh khi anh cho phép cho từng lượt (`qadept_run.py --auth subscription`; token lấy từ Keychain `claude-subscription-token`, không đưa vào hội thoại).
 - **Log chi tiết agent** khi chạy benchmark. Kết quả nằm ở `eval/results/<run-id>/`.
+- **Scorecard mỗi lượt:** chạy và chấm xong thì điền `eval/results/<run-id>/<case>/scorecard.md` theo `docs/SCORECARD-TEMPLATE.md` (phần 0 token điền bằng `eval/harness/scorecard.py`), ô chưa đo để `…`.
 - **Session chấm mù** không đọc kết quả lượt hay số đo.
 - **Không overfit Mealie:** kit, prompt và vai trò không mang tên trường, path hay giá trị riêng của case. Superset là case giữ lại, không tune theo nó.
 - **Repo cũ** `API Test Orchestrator` chỉ đọc.

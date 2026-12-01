@@ -76,8 +76,11 @@ def test_pool_and_score(tmp_path, monkeypatch):
 
     s1 = bl.score_run("r1", "case", pool, "x")
     assert (s1["bugs"], s1["core"], s1["tail"], s1["suspect"]) == (2, 1, 1, 1)
+    # Độ đo chính: mỗi reported finding fixed_upstream là một bug, không gộp theo key (F1, F2 cùng key vẫn là 2).
+    assert s1["upstream_fixed"] == 3 and s1["upstream_fixed_per_area"] == {"items": 3}
     s2 = bl.score_run("r2", "case", pool, "x")
     assert (s2["bugs"], s2["missed_by_review"]) == (2, 1)
+    assert s2["upstream_fixed"] == 2                                         # finding không ở trạng thái báo không tính
     assert s2["per_source"] == {"analyst": 1, "analyst_r2": 1}
 
     # Gộp tay hai key: pool và điểm theo key đích.
@@ -85,6 +88,7 @@ def test_pool_and_score(tmp_path, monkeypatch):
                           {"merges": {"PUT /api/items/{id}/settings | K4": "PUT /api/items/{id} | K3"}})
     assert "PUT /api/items/{id}/settings | K4" not in {b["key"] for b in pool2["bugs"]}
     assert bl.score_run("r1", "case", pool2, "x")["bugs"] == 1
+    assert bl.score_run("r1", "case", pool2, "x")["upstream_fixed"] == 3     # merges không đổi độ đo chính
 
 
 def test_bootstrap_diff():

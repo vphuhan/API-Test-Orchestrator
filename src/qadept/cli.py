@@ -330,10 +330,16 @@ def cmd_run(cfg, goal, brief=None):
                                 repo_dir=sb.repo_dir)
         b = cfg.get("budget") or {}
         areas = tuple(plan["areas"]) if cfg.get("areas") else None
+        background = None
         if not analyze and (cfg.get("scanner") or {}).get("enabled"):  # F17
-            from .scan import run_scanner
-            run_scanner(led, tool, cid, cfg["scanner"], areas, cfg["department"], api_url=sb.api_url or "",
-                        input_dir=sb.input_dir, log=lambda m: print(m, flush=True))
+            from .scan import BackgroundScan, run_scanner
+            if cfg["scanner"].get("background", True):  # F50: quét song song với các session
+                background = BackgroundScan(led, tool, cid, cfg["scanner"], areas, cfg["department"],
+                                            api_url=sb.api_url or "", input_dir=sb.input_dir,
+                                            log=lambda m: print(m, flush=True)).start()
+            else:
+                run_scanner(led, tool, cid, cfg["scanner"], areas, cfg["department"], api_url=sb.api_url or "",
+                            input_dir=sb.input_dir, log=lambda m: print(m, flush=True))
         end_hook = None
         tr = cfg.get("traffic_review") or {}
         if not analyze and tr.get("enabled", True):  # F18, mặc định bật (0 token)
@@ -374,6 +380,7 @@ def cmd_run(cfg, goal, brief=None):
                                       manager=bool(cfg.get("manager")),
                                       clarify=bool(cfg.get("clarify")),
                                       health=breaker,
+                                      background=background,
                                       soft_usd=b.get("soft_usd"),
                                       checkpoint_hook=_checkpoint_report,
                                       autonomy=_autonomy_levels(cfg),

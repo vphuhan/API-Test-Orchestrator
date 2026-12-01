@@ -105,6 +105,13 @@ Code dùng term tiếng Anh. Docs viết nội dung bằng tiếng Việt nhưng
 | Defect class | Loại lỗi mịn hơn aspect, theo danh mục chung (OWASP API 2023, RESTler), ví dụ `object_ownership` (F47) |
 | Differential replay | Chạy lại test của một lượt trên bản lỗi và bản vá, so từng bước để biết test nào kích hoạt lỗi (F47) |
 | Grader session | Session chấm, đọc được `eval/private`; tách khỏi session phát triển agent để chống overfit (F47) |
+| Reported finding | Finding ở trạng thái `accepted` hoặc `verified`, tức finding báo cho người; report gọi là "finding accepted" (`docs/METRICS.md`) |
+| Planted bug | Lỗi cài sẵn vào case, có đáp án và oracle trên traffic; khác lỗi upstream là lỗi có thật, được sửa ở bản sau (`docs/METRICS.md`) |
+| `fixed_upstream` | Test của finding FAIL trên bản gốc, PASS trên bản upstream: bằng chứng lỗi thật; các nhãn khác là `still_fails`, `drift`, `no_repro`, `unstable` (`docs/METRICS.md`) |
+| Test kích hoạt | Test có bước gọi operation của một bug card và cho kết quả khác nhau giữa bản lỗi và bản vá; không nhất thiết FAIL (khâu G6, `docs/METRICS.md`) |
+| Recall | Số bug card bắt được (đạt G8) trên tổng bug card trong phạm vi lượt (`docs/METRICS.md`) |
+| Precision | Số lỗi thật trên số reported finding, do grader session xếp loại (`docs/METRICS.md`) |
+| `found_alias` | Lỗi đã báo dưới bug key khác; đo mức bug key tách một gốc lỗi thành nhiều key (F47) |
 
 ## Điểm vào (bản nháp, `docs/arch/12-entry-points.md`)
 | Term | Nghĩa |

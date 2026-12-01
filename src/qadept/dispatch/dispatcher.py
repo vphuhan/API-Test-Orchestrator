@@ -59,6 +59,7 @@ class DispatchConfig:
     autonomy: dict = None            # F23: {loại decision: A|B|C|D}; None thì theo mặc định
     cross_area: bool = False         # F29: task Analyst xuyên area khi mọi area đã có area map
     manager: bool = False            # F22: Manager LLM ở mốc 50%, 75%: thứ tự ưu tiên area cho phần còn lại
+    background: object = None        # F50: việc nền (Scanner): `tick(led)` nạp kết quả, `busy`, `pending`
 
 
 def _iso(t):
@@ -363,6 +364,8 @@ class Dispatcher:
     def _maybe_end(self):
         if self.running:
             return False
+        if self.cfg.background is not None and self.cfg.background.pending:  # F50: chờ Scanner nền nạp xong
+            return False
         if getattr(self, "_over_budget", False):
             self._append("campaign.ended", {"id": self.cfg.campaign, "status": "budget",
                                             "spent_usd": round(self.spent_usd(), 4)})
@@ -406,8 +409,13 @@ class Dispatcher:
             self.cfg.health.tick()
             if self.cfg.health.too_long() and not self.running:
                 self._pause = f"service hỏng quá {int(self.cfg.health.max_open // 60)} phút (circuit breaker)"
+        bg = self.cfg.background
+        if bg is not None:  # F50: nạp kết quả việc nền ở thread chính
+            bg.tick(self.led)
         healthy = self.cfg.health is None or not self.cfg.health.open
-        if healthy and self.verifier and not self.running and self.verifier.drafts():
+        # F50: Verifier reset môi trường; không chạy khi Scanner nền còn gọi service
+        if healthy and self.verifier and not self.running and not (bg is not None and bg.busy) \
+                and self.verifier.drafts():
             self.verifier.verify_drafts()
         self._over_budget = False
         if self.cfg.reopen_returned and not self.running:

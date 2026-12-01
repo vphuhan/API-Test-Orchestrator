@@ -23,40 +23,112 @@ def _regex(ops):
 
 def run_scanner(led, tool, campaign, cfg, areas, department, api_url="", input_dir=None, log=print):
     """Quét các area (một lần mỗi campaign), rồi nạp `triage.json`. Trả tóm tắt hoặc None khi đã quét."""
+    plan = prepare_scan(led, campaign, cfg, areas, input_dir)
+    if plan is None:
+        return None
+    return finish_scan(led, campaign, plan, execute_scan(tool, plan, log), department, areas, api_url, log)
+
+
+def prepare_scan(led, campaign, cfg, areas, input_dir=None):
+    """Phần đọc ledger, chạy ở thread chính (F50). None khi campaign đã quét."""
     if led.one("SELECT 1 AS x FROM events WHERE kind = 'scan.completed' AND json_extract(payload, '$.campaign') = ?",
                (campaign,)):
         return None
     sc = cfg or {}
     accs = load_accounts(input_dir) if input_dir else []
-    account = sc.get("account") or (accs[0]["name"] if accs else None)
     ops_by_area = {}
     for op, a in area_of_ops(led, areas).items():
         ops_by_area.setdefault(a, []).append(op)
+    return {"sc": sc, "account": sc.get("account") or (accs[0]["name"] if accs else None),
+            "ops_by_area": ops_by_area}
+
+
+def execute_scan(tool, plan, log=print):
+    """Phần gọi service, chỉ dùng tool container, không đụng ledger: chạy được ở thread nền (F50).
+    Trả {"runs", "groups"} hoặc thêm "error" khi hỏng."""
+    sc, account = plan["sc"], plan["account"]
     runs = []
-    real = sc.get("real_ids", True)
-    if real:  # F42: id thật từ GET (values.json) cho tham số path và trường id trong body
-        rc, out = tool.sh("kit surface", timeout=900)
-        runs.append({"area": None, "step": "surface", "rc": rc, "tail": out[-300:]})
-        log(f"scanner surface: rc {rc}; {out.strip().splitlines()[0][:160] if out.strip() else ''}")
-    for area, ops in sorted(ops_by_area.items()):
-        for step, phases, minutes in scan_steps(sc):
-            cmd = (f"kit st-scan --ops '{_regex(ops)}' --name area-{area}{'' if step == 'scan' else '-' + step} "
-                   f"--methods {sc.get('methods', 'GET,POST')} --minutes {minutes} --mode {sc.get('mode', 'all')}"
-                   + (f" --phases {phases}" if phases else "") + (" --real-ids enum" if real else " --real-ids off")
-                   + (f" --account {account}" if account else ""))
-            rc, out = tool.sh(cmd, timeout=int(float(minutes) * 60) + 300)
-            runs.append({"area": area, "step": step, "rc": rc, "tail": out[-300:]})
-            log(f"scanner {area} {step}: rc {rc}; {out.strip().splitlines()[-1][:160] if out.strip() else ''}")
-    rc, out = tool.sh("kit st-triage --per-aspect 1000 --show 0")
-    f = Path(tool.out_dir) / "triage.json"
-    groups = json.loads(f.read_text())["groups"] if f.exists() else []
-    summary = ingest_triage(led, campaign, groups, department, areas, account=account, api_url=api_url,
-                            max_triage=int(sc.get("max_triage_per_area", 6)))
-    led.append("scan.completed", ACTOR, {"campaign": campaign, "runs": runs, "groups": len(groups), **summary},
-               campaign=campaign)
+    try:
+        real = sc.get("real_ids", True)
+        if real:  # F42: id thật từ GET (values.json) cho tham số path và trường id trong body
+            rc, out = tool.sh("kit surface", timeout=900)
+            runs.append({"area": None, "step": "surface", "rc": rc, "tail": out[-300:]})
+            log(f"scanner surface: rc {rc}; {out.strip().splitlines()[0][:160] if out.strip() else ''}")
+        for area, ops in sorted(plan["ops_by_area"].items()):
+            for step, phases, minutes in scan_steps(sc):
+                cmd = (f"kit st-scan --ops '{_regex(ops)}' --name area-{area}{'' if step == 'scan' else '-' + step} "
+                       f"--methods {sc.get('methods', 'GET,POST')} --minutes {minutes} --mode {sc.get('mode', 'all')}"
+                       + (f" --phases {phases}" if phases else "") + (" --real-ids enum" if real else " --real-ids off")
+                       + (f" --account {account}" if account else ""))
+                rc, out = tool.sh(cmd, timeout=int(float(minutes) * 60) + 300)
+                runs.append({"area": area, "step": step, "rc": rc, "tail": out[-300:]})
+                log(f"scanner {area} {step}: rc {rc}; {out.strip().splitlines()[-1][:160] if out.strip() else ''}")
+        tool.sh("kit st-triage --per-aspect 1000 --show 0")
+        f = Path(tool.out_dir) / "triage.json"
+        groups = json.loads(f.read_text())["groups"] if f.exists() else []
+        return {"runs": runs, "groups": groups}
+    except Exception as e:  # noqa: BLE001  Scanner hỏng không dừng campaign
+        log(f"scanner: lỗi {e}")
+        return {"runs": runs, "groups": [], "error": str(e)[:500]}
+
+
+def finish_scan(led, campaign, plan, res, department, areas=None, api_url="", log=print):
+    """Nạp kết quả vào ledger, chạy ở thread chính."""
+    groups = res["groups"]
+    summary = ingest_triage(led, campaign, groups, department, areas, account=plan["account"], api_url=api_url,
+                            max_triage=int(plan["sc"].get("max_triage_per_area", 6)))
+    extra = {"error": res["error"]} if res.get("error") else {}
+    led.append("scan.completed", ACTOR, {"campaign": campaign, "runs": res["runs"], "groups": len(groups),
+                                         **summary, **extra}, campaign=campaign)
     log(f"scanner: {len(groups)} nhóm; {summary['findings']} finding thẳng, {summary['triage_units']} triage unit, "
         f"{summary['skipped']} bỏ (ngoài area, trùng, quá trần)")
     return summary
+
+
+class BackgroundScan:
+    """F50: Scanner chạy ở thread nền trong lúc Dispatcher giao task. Thread nền chỉ gọi service; Dispatcher gọi
+    `tick()` mỗi vòng để nạp kết quả ở thread chính.
+
+    `busy`: thread còn chạy (Verifier phải chờ vì reset môi trường làm hỏng lượt quét).
+    `pending`: chưa nạp xong (campaign chưa được kết thúc)."""
+
+    def __init__(self, led, tool, campaign, cfg, areas, department, api_url="", input_dir=None, log=print):
+        import threading
+        self.led, self.campaign, self.department, self.areas = led, campaign, department, areas
+        self.api_url, self.log = api_url, log
+        self.plan = prepare_scan(led, campaign, cfg, areas, input_dir)
+        self.result, self.summary = None, None
+        self._thread = None
+        if self.plan is not None:
+            self._thread = threading.Thread(target=self._work, args=(tool,), name="qadept-scanner", daemon=True)
+
+    def _work(self, tool):
+        self.result = execute_scan(tool, self.plan, self.log)
+
+    def start(self):
+        if self._thread is not None:
+            self._thread.start()
+            self.log("scanner: chạy nền (F50)")
+        return self
+
+    @property
+    def busy(self):
+        return self._thread is not None and self._thread.is_alive()
+
+    @property
+    def pending(self):
+        return self.plan is not None and self.summary is None
+
+    def tick(self, led=None):
+        """Nạp kết quả khi thread đã xong. Trả True khi còn chờ."""
+        if not self.pending:
+            return False
+        if self.busy or (self._thread is not None and not self._thread.ident):
+            return True
+        res = self.result or {"runs": [], "groups": [], "error": "thread nền không trả kết quả"}
+        self.summary = finish_scan(led or self.led, self.campaign, self.plan, res, self.department, self.areas,
+                                   self.api_url, self.log)
+        return False
 
 
 def scan_steps(sc):

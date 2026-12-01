@@ -74,6 +74,7 @@ Thêm vào glossary: Bench, Bug pool, Bug key, Core bug và tail bug, Component 
 - `eval/bench/mealie-multi-eval/`: `pool.json`, `areas-rank.json`, `bench.yaml` (nháp, chờ anh duyệt).
 - `tests/test_f41_bench.py`: 5 test L0.
 - Không sửa `src/` (lượt `f40-l2` của phiên khác đang chạy cùng checkout).
+- 01/12, độ đo chính upstream fixed bug (quyết định 01/12, `docs/METRICS.md`): `bench_lib.score_run` thêm `upstream_fixed` (số reported finding `fixed_upstream`, không gộp theo bug key, `merges` không ảnh hưởng) và `upstream_fixed_per_area`; `bench_score.py` in cột `upfix`, trung bình, khoảng tin 90% của hiệu. Bug key giữ làm chỉ số chẩn đoán.
 
 ## 5. Kiểm thử
 - 30/11, phân tích 0 token (script tạm, chưa vào repo): 8 lượt Mealie 3 area, gộp theo (subject của unit, aspect). 30 bug key; số lượt tìm thấy mỗi key: 16 key 1 lượt, 5 key 2 lượt, 1 key 3 lượt, 1 key 4 lượt, 1 key 5 lượt, 2 key 6 lượt, 2 key 7 lượt, 2 key 8 lượt. Đây là bằng chứng ở mục 1, chưa phải kiểm theo tiêu chí.
@@ -101,6 +102,22 @@ Thêm vào glossary: Bench, Bug pool, Bug key, Core bug và tail bug, Component 
   `upstream_check.py` (0 token) trên 147 finding; `bench_pool.py`: pool 68 bug key (core 26, tail 42); riêng 6 area bench: 35 bug key, core 15 (`recipe-bulk-actions` 12/2, `households-shopping-list-items` 9/7, `households-recipe-actions` 4/1, `households-mealplans` 4/0, `households-event-notifications` 3/2, `organizer-tools` 3/3; số đầu là bug key, số sau là core). Theo cặp (operation, aspect) của finding accepted (trước upstream): 54 cặp, 26 cả ba lượt, tích lũy 37, 47, 54.
   - **Tiêu chí 5, tỷ lệ core dưới 50%:** 15/35 = 43%, **đạt** (bench chưa vắt kiệt).
   - **Tiêu chí 5, nửa độ rộng khoảng tin 90% của trung bình 3 lượt không quá 2 bug key:** trung bình 21,67 (20, 22, 23), độ lệch chuẩn 1,53, nửa độ rộng theo t với 2 bậc tự do 2,58, **không đạt** (vượt 0,58). Mọi lượt đều có đủ 15/15 core bug; chênh lệch nằm ở tail (5 đến 8). Theo mục 3 tiêu chí 5: ghi lại, không tune agent. Hệ quả cho so cấu hình: chênh lệch nhỏ hơn khoảng 3 bug key giữa hai bên mỗi bên một lượt không đọc được; cần 3 lượt mỗi bên, hoặc so theo tail và theo cặp area (`paired_area_diff`).
+- **01/12, độ đo upstream fixed bug** (0 token). L0: `tests/test_f41_bench.py` thêm kiểm `upstream_fixed` (hai finding cùng key tính hai, finding không ở trạng thái báo không tính, `merges` không đổi); `pytest tests` 229/229 đạt. Tính lại mọi lượt đã có upstream_check: `eval/results/metrics-0112/bench6.json` (6 area bench, so với 3 lượt hiệu chỉnh), `eval/results/metrics-0112/upstream-fixed-all.txt` (mọi lượt, cả VAmPI và Vikunja).
+
+  | Cấu hình | Upstream fixed bug (trung bình) | Hiệu, khoảng tin 90% | Bug key (cũ) | Finding mỗi bug key |
+  | --- | --- | --- | --- | --- |
+  | Đối chứng: cấu hình hiện tại (3 lượt) | 29,7 | | 21,7 | 1,37 |
+  | Analyst vòng hai sau Tester (2 lượt) | 42,0 | +12,3 [10,7; 14,0] | 27,0 (+5,3) | 1,56 |
+  | Kỳ vọng chung từ tài liệu chuẩn (2 lượt) | 25,5 | -4,2 [-7,3; -1,0] | 23,0 (+1,3) | 1,11 |
+  | Analyst vòng hai cộng kỳ vọng chung | 34,0 | +4,3 | 25,0 (+3,3) | 1,36 |
+  | Tester hỏi, Analyst trả lời | 29,0 | -0,7 | 22,0 (+0,3) | 1,32 |
+  | Scanner dùng id thật | 31,0 | +1,3 | 21,0 (-0,7) | 1,48 |
+  | Chạy tiếp lượt thứ hai trong cùng campaign (tích lũy 2 lượt) | 49,0 | +19,3 | 30,0 (+8,3) | 1,63 |
+
+  - Thứ hạng giữ ở Analyst vòng hai và chạy tiếp lượt thứ hai, đổi ở kỳ vọng chung (bug key tăng nhẹ, upstream fixed bug giảm) và Scanner dùng id thật (ngược lại).
+  - Độ đo mới nhạy với số finding trùng gốc mà Reviewer không gộp: tỷ lệ finding mỗi bug key từ 1,11 đến 1,63 giữa các nhóm. Một phần hiệu của Analyst vòng hai và chạy tiếp lượt thứ hai đến từ báo nhiều finding hơn cho cùng lỗi.
+  - Chạy tiếp lượt thứ hai là ledger tích lũy hai lượt, không so trực tiếp được với lượt đơn.
+  - Khoảng tin dưới 3 lượt mỗi bên chỉ là tín hiệu.
 
 ## 6. Đánh giá theo phần
 - **Bug key, pool, chấm:** chạy được trên dữ liệu thật, có test. Quy tắc lấy bước gây lỗi là heuristic (GET sau bước ghi quy về bước ghi); chưa kiểm tay từng key.

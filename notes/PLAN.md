@@ -89,6 +89,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | F46 | Clarification: Tester ghi câu hỏi khi expectation mơ hồ, Analyst trả lời theo lô có nguồn trích, phần còn lại lên human queue (F23) | 0 rồi nhỏ | kiểm, L2 không đạt (`f46-c-clarify`: 17/17 câu lên người vì docs không nêu luật quyền; giữ tắt; `docs/features/F46-clarification.md`) |
 | F37 | `kit cross-account`, `kit mass-assign` cho K3, K4, K6 | 0 | kiểm (`docs/features/F37-authz-tools.md`) |
 | F49 | K2 giao lại cho agent theo luật, Scanner chạy cùng campaign (chỉ cấu hình) | nhỏ | kiểm: `vikunja-2-k2scan` (5,43 USD) bắt 7/15 lỗi catalog so với 5/15 của `vikunja-1`, gốc lỗi catalog 5 so với 2, lỗi thật 9 so với 2 (Scanner 4 ngoài catalog); precision chấm mù 98% (lượt 1 100%), 28 gốc lỗi khác nhau so với 21; đạt cả bốn ngưỡng; K2 cho agent chưa thêm, chờ sửa K2 và lặp trên Mealie (`docs/features/F49-k2-scanner-together.md`) |
+| F50 | Scanner chạy nền song song với các session; Verifier chờ Scanner | 0 | kiểm (L0; L1 fake; chỉ số canh đo ở lượt thật đầu tiên; `docs/features/F50-scanner-background.md`) |
 
 **Nháp cho F22 (anh nêu 29/11, chưa thiết kế):** test plan theo yêu cầu người dùng, thay cho plan do code lập.
 - Hiện tại: code sinh unit theo khuôn, Dispatcher lấy việc theo role rồi id; `priority` từ risk của Analyst chỉ có tác dụng trong area; budget chỉ có trần mỗi task và trần campaign.
@@ -135,3 +136,5 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 - F43: tìm nguồn trích được cho phân trang, lọc, sắp xếp (JSON:API, Google AIP-158), rồi thêm rule.
 - Tester yếu ở K7: lỗi K7 trong area đã test có được gọi tới nhưng chưa lượt nào kích hoạt (số đếm từ phiên chấm, không ghi tên lỗi).
 - F44: các script harness khác dùng SUT (`f31_l2.py`, `upstream_check.py`, `smoke.py`) chưa lấy khóa theo case.
+- F36: thử lại skill theo kiểu Strix (`usestrix/strix`, `strix/skills/vulnerabilities/`): skill nhỏ theo defect class của F47 (ví dụ `object_ownership`), chỉ nạp khi unit thuộc đúng defect class, thay cho một skill dài cho cả aspect. Ghi chép chi tiết, ánh xạ defect class sang skill Strix và thiết kế đề xuất: `research_notes/strix/README.md`; 11 skill gốc chép ở `research_notes/strix/skills/`. Đo khi có bench phân biệt tốt hơn (Mealie dao động khoảng 5 lỗi thật giữa hai lượt cùng cấu hình).
+- Từ Strix, cân nhắc thêm: kết quả `not_applicable` có lý do và kết luận từ đọc code phải nêu control ở đâu (`skills/analysis/counterevidence.md`); coverage tách phần agent tự khai và phần máy ghi; draft finding trích mã traffic của proxy; ca đối chứng không kích hoạt lỗi cạnh ca nghi lỗi (skill `hurl`); Tester gửi lại request đã bắt và sửa một trường (`repeat_request`).

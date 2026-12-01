@@ -84,6 +84,7 @@ def main():
     ap.add_argument("--scan-minutes", type=float, default=2, help="F17: phút quét mỗi area")
     ap.add_argument("--scan-stateful-minutes", type=float, default=2, help="F42: phút pha stateful mỗi area, 0 là tắt")
     ap.add_argument("--scan-no-real-ids", action="store_true", help="F42: không điền id thật lấy từ GET")
+    ap.add_argument("--scan-foreground", action="store_true", help="F50: quét xong mới giao task (hành vi cũ)")
     ap.add_argument("--traffic-review", action="store_true", help="F18: rà traffic cuối campaign (mặc định bật, giữ cho tương thích)")
     ap.add_argument("--no-traffic-review", action="store_true", help="F18: tắt rà traffic")
     a = ap.parse_args()
@@ -139,7 +140,8 @@ def main():
                        "task_units": 8, "poll_seconds": 2, "max_parallel": a.parallel, "review": {"usd": a.review_usd, "minutes": 10},
                        "analyst": {"usd": a.analyst_usd, "minutes": 15}},
             "scanner": {"enabled": a.scanner, "minutes_per_area": a.scan_minutes,
-                        "stateful_minutes": a.scan_stateful_minutes, "real_ids": not a.scan_no_real_ids},
+                        "stateful_minutes": a.scan_stateful_minutes, "real_ids": not a.scan_no_real_ids,
+                        "background": not a.scan_foreground},
             "traffic_review": {"enabled": not a.no_traffic_review, "path": "traffic.jsonl"},
         }
         (run_dir / "qadept.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1))

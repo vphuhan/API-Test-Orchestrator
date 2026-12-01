@@ -182,6 +182,8 @@ def score_run(run, case, pool, upstream_label="v3.31.0", areas=None):
     tiers = {b["key"]: b["tier"] for b in pool.get("bugs", [])}
     keys, suspect, missed = {}, set(), set()
     no_check = 0
+    upstream_fixed = 0   # độ đo chính (docs/METRICS.md): mỗi reported finding `fixed_upstream` là một bug, không gộp
+    upstream_fixed_area = defaultdict(int)
     for r in recs:
         if not r["key"]:
             continue
@@ -191,6 +193,8 @@ def score_run(run, case, pool, upstream_label="v3.31.0", areas=None):
                 no_check += 1
             elif r["class"] == "fixed_upstream":
                 keys.setdefault(k, r)
+                upstream_fixed += 1
+                upstream_fixed_area[r["area"]] += 1
             elif r["class"] == "still_fails":
                 suspect.add(k)
         elif r["class"] == "fixed_upstream":
@@ -206,6 +210,8 @@ def score_run(run, case, pool, upstream_label="v3.31.0", areas=None):
                      and b["area"] in run_areas)
     return {
         "run": run,
+        "upstream_fixed": upstream_fixed,
+        "upstream_fixed_per_area": dict(sorted(upstream_fixed_area.items(), key=lambda x: str(x[0]))),
         "bugs": len(keys),
         "core": sum(1 for k in keys if tiers.get(k) == "core"),
         "core_total": core_total,
