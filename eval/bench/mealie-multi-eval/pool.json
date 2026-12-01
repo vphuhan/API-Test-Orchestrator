@@ -3,6 +3,7 @@
  "upstream": "v3.31.0",
  "core_share": 0.75,
  "runs": [
+  "combo-f40-f43-1",
   "f17-l2",
   "f17-l2-rep",
   "f35-l2",
@@ -16,7 +17,9 @@
   "f41-cal-1",
   "f41-cal-2",
   "f41-cal-3",
+  "f42-l2-scanner",
   "f43-c-standards",
+  "f43-c-standards-2",
   "f45-l2-run2",
   "f46-c-clarify",
   "w1-l2c-rework",
@@ -34,44 +37,56 @@
    "w1-l2c-rework"
   ],
   "households-event-notifications": [
+   "combo-f40-f43-1",
    "f40-c-followup",
    "f40-c-followup-2",
    "f41-cal-1",
    "f41-cal-2",
    "f41-cal-3",
+   "f42-l2-scanner",
    "f43-c-standards",
+   "f43-c-standards-2",
    "f45-l2-run2",
    "f46-c-clarify"
   ],
   "households-mealplans": [
+   "combo-f40-f43-1",
    "f35-l2e-areas",
    "f40-c-followup",
    "f40-c-followup-2",
    "f41-cal-1",
    "f41-cal-2",
    "f41-cal-3",
+   "f42-l2-scanner",
    "f43-c-standards",
+   "f43-c-standards-2",
    "f45-l2-run2",
    "f46-c-clarify",
    "w1-l2e"
   ],
   "households-recipe-actions": [
+   "combo-f40-f43-1",
    "f40-c-followup",
    "f40-c-followup-2",
    "f41-cal-1",
    "f41-cal-2",
    "f41-cal-3",
+   "f42-l2-scanner",
    "f43-c-standards",
+   "f43-c-standards-2",
    "f45-l2-run2",
    "f46-c-clarify"
   ],
   "households-shopping-list-items": [
+   "combo-f40-f43-1",
    "f40-c-followup",
    "f40-c-followup-2",
    "f41-cal-1",
    "f41-cal-2",
    "f41-cal-3",
+   "f42-l2-scanner",
    "f43-c-standards",
+   "f43-c-standards-2",
    "f45-l2-run2",
    "f46-c-clarify"
   ],
@@ -94,22 +109,28 @@
    "w1-l2e"
   ],
   "organizer-tools": [
+   "combo-f40-f43-1",
    "f40-c-followup",
    "f40-c-followup-2",
    "f41-cal-1",
    "f41-cal-2",
    "f41-cal-3",
+   "f42-l2-scanner",
    "f43-c-standards",
+   "f43-c-standards-2",
    "f45-l2-run2",
    "f46-c-clarify"
   ],
   "recipe-bulk-actions": [
+   "combo-f40-f43-1",
    "f40-c-followup",
    "f40-c-followup-2",
    "f41-cal-1",
    "f41-cal-2",
    "f41-cal-3",
+   "f42-l2-scanner",
    "f43-c-standards",
+   "f43-c-standards-2",
    "f45-l2-run2",
    "f46-c-clarify"
   ],
@@ -340,19 +361,58 @@
      "finding": "t0017.a1.F001",
      "test": "t0017/t0017-k4-test",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0017.a1.F001",
+     "test": "t0017/t0017-k4-test-foreign-notifier",
+     "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0027.a1.F002",
+     "test": "t0027/t0027-notif-cross-household",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0017.a1.F001",
+     "test": "t0017/t0017-k4-test",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0027.a1.F002",
+     "test": "t0027/t0027-k4-foreign-test-notifier",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0002.a1.F-t0002-b",
+     "test": "t0002/t0002-k4-cross-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0020.a1.F001",
+     "test": "t0020/t0020-notif-test-foreign",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -462,19 +522,40 @@
      "finding": "t0017.a1.F002",
      "test": "t0017/t0017-k5-test-missing",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0017.a1.F002",
+     "test": "t0017/t0017-k5-test-deleted-notifier",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0017.a1.F002",
+     "test": "t0017/t0017-k5-test-deleted",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0002.a1.F-t0002-c",
+     "test": "t0002/t0002-k5-lifecycle",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -500,14 +581,39 @@
      "finding": "t0043.a1.F001",
      "test": "t0043/t0043-k6-foreign-household-move-hides-notifier",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0027.a1.F003",
+     "test": "t0027/t0027-notif-household-ref",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0027.a1.F003",
+     "test": "t0027/t0027-k6-put-household-ref",
+     "status": "review_returned"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0047.a1.F002",
+     "test": "t0047/t0047-move-household",
+     "status": "review_returned"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0008.a1.F002",
+     "test": "t0008/t0008-k6-put-household-id-mass-assign",
+     "status": "review_returned"
     }
    ],
    "found_by": [
     "f40-c-followup-2",
     "f41-cal-2",
-    "f41-cal-3"
+    "f41-cal-3",
+    "f43-c-standards-2"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -521,12 +627,19 @@
      "finding": "t0055.a1.F001",
      "test": "t0055/t0055-k4-notif-cross-group-move",
      "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0020.a1.F003",
+     "test": "t0020/t0020-notif-put-mass-household",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "f42-l2-scanner",
     "f45-l2-run2"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -594,9 +707,28 @@
      "finding": "t0002.a1.F001",
      "test": "t0002/t0002-k4-mass-assign-user-id",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0034.a1.F001",
+     "test": "t0034/t0034-k4-mealplan-put-mass-assign-scope",
+     "status": "returned"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0045.a1.F001",
+     "test": "t0045/t0045-put-neighbors-group",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0045.a1.F002",
+     "test": "t0045/t0045-today-scope",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f35-l2e-areas",
     "f40-c-followup",
     "f40-c-followup-2",
@@ -606,8 +738,8 @@
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 10,
-   "tier": "core"
+   "covering_runs": 13,
+   "tier": "tail"
   },
   {
    "key": "PUT /api/households/mealplans/{item_id} | K5",
@@ -626,13 +758,59 @@
      "finding": "t0031.a1.F001",
      "test": "t0031/t0031-mealplan-put-userid-moves-owner",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0031.a1.F001",
+     "test": "t0031/t0031-put-user-id-moves-entry",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0031.a1.t0031-put-user-move",
+     "test": "t0031/t0031-mealplan-put-mass-assign-user",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f35-l2e-areas",
-    "f43-c-standards"
+    "f43-c-standards",
+    "f43-c-standards-2"
    ],
-   "covering_runs": 10,
+   "covering_runs": 13,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/mealplans/{item_id} | K3",
+   "area": "households-mealplans",
+   "aspect": "K3",
+   "operation": "PUT /api/households/mealplans/{item_id}",
+   "evidence": [
+    {
+     "run": "f40-c-followup",
+     "finding": "t0045.a1.F001",
+     "test": "t0045/t0045-put-move-household",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0037.a1.F001",
+     "test": "t0037/tester-mp-put-user-id-mass-assign",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0046.a1.F001",
+     "test": "t0046/t0046-put-userid-limited",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "combo-f40-f43-1",
+    "f40-c-followup"
+   ],
+   "covering_runs": 13,
    "tier": "tail"
   },
   {
@@ -664,26 +842,7 @@
     "f41-cal-2",
     "f41-cal-3"
    ],
-   "covering_runs": 10,
-   "tier": "tail"
-  },
-  {
-   "key": "PUT /api/households/mealplans/{item_id} | K3",
-   "area": "households-mealplans",
-   "aspect": "K3",
-   "operation": "PUT /api/households/mealplans/{item_id}",
-   "evidence": [
-    {
-     "run": "f40-c-followup",
-     "finding": "t0045.a1.F001",
-     "test": "t0045/t0045-put-move-household",
-     "status": "accepted"
-    }
-   ],
-   "found_by": [
-    "f40-c-followup"
-   ],
-   "covering_runs": 10,
+   "covering_runs": 13,
    "tier": "tail"
   },
   {
@@ -700,7 +859,7 @@
     }
    ],
    "found_by": [],
-   "covering_runs": 10,
+   "covering_runs": 13,
    "tier": "tail"
   },
   {
@@ -717,7 +876,105 @@
     }
    ],
    "found_by": [],
-   "covering_runs": 10,
+   "covering_runs": 13,
+   "tier": "tail"
+  },
+  {
+   "key": "PUT /api/households/recipe-actions/{item_id} | K4",
+   "area": "households-recipe-actions",
+   "aspect": "K4",
+   "operation": "PUT /api/households/recipe-actions/{item_id}",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0024.a1.F001",
+     "test": "t0024/t0024-put-move-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-2",
+     "finding": "t0003.a1.F001",
+     "test": "t0003/t0003-k4-put-cannot-move-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f40-c-followup",
+     "finding": "t0024.a1.F001",
+     "test": "t0024/t0024-put-move-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f40-c-followup",
+     "finding": "t0046.a1.F001",
+     "test": "t0046/t0046-hh-move-readback",
+     "status": "accepted"
+    },
+    {
+     "run": "f40-c-followup",
+     "finding": "t0046.a1.F002",
+     "test": "t0046/t0046-grp-move-readback",
+     "status": "accepted"
+    },
+    {
+     "run": "f46-c-clarify",
+     "finding": "t0024.a1.F001",
+     "test": "t0024/t0024-put-move-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f45-l2-run2",
+     "finding": "t0024.a1.F001",
+     "test": "t0024/t0024-put-move-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f40-c-followup-2",
+     "finding": "t0024.a1.F001",
+     "test": "t0024/t0024-put-move-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f40-c-followup-2",
+     "finding": "t0047.a1.F002",
+     "test": "t0047/t0047-k4-cross-group-move",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0026.a1.F001",
+     "test": "t0026/t0026-put-reassign-household",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0032.a1.F001",
+     "test": "t0032/t0032-put-move-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0028.a1.F001",
+     "test": "t0028/t0028-put-householdid-bob",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0030.a1.F001",
+     "test": "t0030/t0030-ra-put-move",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "combo-f40-f43-1",
+    "f40-c-followup",
+    "f40-c-followup-2",
+    "f41-cal-1",
+    "f41-cal-2",
+    "f42-l2-scanner",
+    "f45-l2-run2",
+    "f46-c-clarify"
+   ],
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -785,80 +1042,8 @@
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
-   "tier": "core"
-  },
-  {
-   "key": "PUT /api/households/recipe-actions/{item_id} | K4",
-   "area": "households-recipe-actions",
-   "aspect": "K4",
-   "operation": "PUT /api/households/recipe-actions/{item_id}",
-   "evidence": [
-    {
-     "run": "f41-cal-1",
-     "finding": "t0024.a1.F001",
-     "test": "t0024/t0024-put-move-household",
-     "status": "accepted"
-    },
-    {
-     "run": "f41-cal-2",
-     "finding": "t0003.a1.F001",
-     "test": "t0003/t0003-k4-put-cannot-move-household",
-     "status": "accepted"
-    },
-    {
-     "run": "f40-c-followup",
-     "finding": "t0024.a1.F001",
-     "test": "t0024/t0024-put-move-household",
-     "status": "accepted"
-    },
-    {
-     "run": "f40-c-followup",
-     "finding": "t0046.a1.F001",
-     "test": "t0046/t0046-hh-move-readback",
-     "status": "accepted"
-    },
-    {
-     "run": "f40-c-followup",
-     "finding": "t0046.a1.F002",
-     "test": "t0046/t0046-grp-move-readback",
-     "status": "accepted"
-    },
-    {
-     "run": "f46-c-clarify",
-     "finding": "t0024.a1.F001",
-     "test": "t0024/t0024-put-move-household",
-     "status": "accepted"
-    },
-    {
-     "run": "f45-l2-run2",
-     "finding": "t0024.a1.F001",
-     "test": "t0024/t0024-put-move-household",
-     "status": "accepted"
-    },
-    {
-     "run": "f40-c-followup-2",
-     "finding": "t0024.a1.F001",
-     "test": "t0024/t0024-put-move-household",
-     "status": "accepted"
-    },
-    {
-     "run": "f40-c-followup-2",
-     "finding": "t0047.a1.F002",
-     "test": "t0047/t0047-k4-cross-group-move",
-     "status": "accepted"
-    }
-   ],
-   "found_by": [
-    "f40-c-followup",
-    "f40-c-followup-2",
-    "f41-cal-1",
-    "f41-cal-2",
-    "f45-l2-run2",
-    "f46-c-clarify"
-   ],
-   "covering_runs": 8,
-   "tier": "core"
+   "covering_runs": 11,
+   "tier": "tail"
   },
   {
    "key": "PUT /api/households/recipe-actions/{item_id} | K6",
@@ -907,6 +1092,18 @@
      "finding": "t0048.a1.F001",
      "test": "t0048/t0048-put-keeps-household",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0035.a1.F001",
+     "test": "t0035/t0035-k6-put-reassign-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0031.a1.F001",
+     "test": "t0031/t0031-recipe-action-put-move-to-other-household",
+     "status": "accepted"
     }
    ],
    "found_by": [
@@ -914,11 +1111,13 @@
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-3",
+    "f42-l2-scanner",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
-   "tier": "core"
+   "covering_runs": 11,
+   "tier": "tail"
   },
   {
    "key": "PUT /api/households/recipe-actions/{item_id} | K3",
@@ -934,7 +1133,7 @@
     }
    ],
    "found_by": [],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -1026,19 +1225,40 @@
      "finding": "t0029.a1.F003",
      "test": "t0029/t0029-k4-delete-bulk",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0018.a1.F002",
+     "test": "t0018/t0018-k4-delete-bulk-effect",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0018.a1.F002",
+     "test": "t0018/t0018-k4-delete-bulk-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0032.a1.F002",
+     "test": "t0032/t0032-k4-delete-bulk-items-cross-household-effect",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -1136,19 +1356,46 @@
      "finding": "t0029.a1.F002",
      "test": "t0029/t0029-k4-delete-single",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0018.a1.F001",
+     "test": "t0018/t0018-k4-delete-one-effect",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0018.a1.F001",
+     "test": "t0018/t0018-k4-delete-one-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0005.a1.F001",
+     "test": "t0005/t0005-k4-probe-alice-item-after-bob-delete",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0032.a1.F001",
+     "test": "t0032/t0032-k4-delete-one-foreign-item-effect",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -1252,19 +1499,46 @@
      "finding": "t0029.a1.F001",
      "test": "t0029/t0029-k4-post-single",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0018.a1.F005",
+     "test": "t0018/t0018-k4-create-foreign-effect",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0018.a1.F005",
+     "test": "t0018/t0018-k4-post-effect-other-household-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0005.a1.F003",
+     "test": "t0005/t0005-k4-probe-create-in-alice-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0032.a1.F005",
+     "test": "t0032/t0032-k4-create-one-item-into-foreign-list",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -1320,19 +1594,40 @@
      "finding": "t0029.a1.F006",
      "test": "t0029/t0029-k4-create-bulk",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0018.a1.F006",
+     "test": "t0018/t0018-k4-create-bulk-foreign-effect",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0018.a1.F006",
+     "test": "t0018/t0018-k4-create-bulk-effect-other-household-list",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0032.a1.F006",
+     "test": "t0032/t0032-k4-create-bulk-into-foreign-list",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -1394,19 +1689,40 @@
      "finding": "t0029.a1.F005",
      "test": "t0029/t0029-k4-put-bulk",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0018.a1.F004",
+     "test": "t0018/t0018-k4-put-bulk-effect",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0018.a1.F004",
+     "test": "t0018/t0018-k4-put-bulk-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0032.a1.F004",
+     "test": "t0032/t0032-k4-put-bulk-items-cross-household-effect",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -1522,19 +1838,58 @@
      "finding": "t0049.a1.F001",
      "test": "t0049/t0049-k4-single-put-foreign",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0018.a1.F003",
+     "test": "t0018/t0018-k4-put-one-effect",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0018.a1.F003",
+     "test": "t0018/t0018-k4-put-one-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0022.a1.F001",
+     "test": "t0022/t0022-k4-shopping-item-write-readback",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0036.a1.t0036-F1",
+     "test": "t0036/t0036-k4-put-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0005.a1.F002",
+     "test": "t0005/t0005-k4-probe-alice-item-after-bob-put",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0032.a1.F003",
+     "test": "t0032/t0032-k4-put-one-item-cross-household-effect",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -1626,18 +1981,51 @@
      "finding": "t0031.a1.F002",
      "test": "t0031/t0031-k6-post-item-into-foreign-list-refused",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0028.a1.F002",
+     "test": "t0028/t0028-cross-post",
+     "status": "returned"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0036.a1.F002",
+     "test": "t0036/t0036-k6-foreign-list-item-applied",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0036.a1.t0036-F3",
+     "test": "t0036/t0036-k6-foreign-list-ref",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0055.a1.F003",
+     "test": "t0055/t0055-5ad8-dangling-list-create",
+     "status": "returned"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0036.a1.F001",
+     "test": "t0036/t0036-post-item-foreign-list-readback",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -1670,7 +2058,7 @@
     "f40-c-followup-2",
     "f41-cal-3"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -1702,13 +2090,26 @@
      "finding": "t0065.a1.F001",
      "test": "t0065/t0065-k6-put-nonexistent-list",
      "status": "verified"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0055.a1.F004",
+     "test": "t0055/t0055-b7f9-dangling-list-update",
+     "status": "returned"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0036.a1.F002",
+     "test": "t0036/t0036-put-item-move-foreign-list",
+     "status": "accepted"
     }
    ],
    "found_by": [
     "f41-cal-3",
+    "f42-l2-scanner",
     "f45-l2-run2"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -1727,7 +2128,7 @@
    "found_by": [
     "f40-c-followup-2"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -1746,7 +2147,7 @@
    "found_by": [
     "f40-c-followup-2"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -1765,7 +2166,7 @@
    "found_by": [
     "f40-c-followup-2"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -2546,19 +2947,52 @@
      "finding": "t0005.a1.F003",
      "test": "t0005/t0005-k3-delete-limited",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0039.a1.F003",
+     "test": "t0039/t0039-k3-tools-delete-by-limited",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0039.a1.F003",
+     "test": "t0039/t0039-k3-limited-delete",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0006.a1.F001",
+     "test": "t0006/t0006-k3-delete-basic-member",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0006.a1.F002",
+     "test": "t0006/t0006-k3-create-basic-member",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0037.a1.F003",
+     "test": "t0037/t0037-k3-delete-limited",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -2632,19 +3066,46 @@
      "finding": "t0005.a1.F001",
      "test": "t0005/t0005-k3-post-limited",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0039.a1.F001",
+     "test": "t0039/t0039-k3-tools-write-by-role",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0039.a1.F001",
+     "test": "t0039/t0039-k3-limited-post",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0012.a1.F001",
+     "test": "t0012/t0012-k3-post-limited-refused",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0037.a1.F001",
+     "test": "t0037/t0037-k3-post-limited",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -2724,20 +3185,72 @@
      "finding": "t0053.a1.F001",
      "test": "t0053/t0053-k3-put-limited",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0039.a1.F002",
+     "test": "t0039/t0039-k3-tools-put-by-limited",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0039.a1.F002",
+     "test": "t0039/t0039-k3-limited-put",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0054.a1.F001",
+     "test": "t0054/t54-basic-member-put",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0012.a1.F002",
+     "test": "t0012/t0012-k3-put-limited-refused",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0037.a1.F002",
+     "test": "t0037/t0037-k3-put-limited",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
+  },
+  {
+   "key": "POST /api/organizers/tools | K6",
+   "area": "organizer-tools",
+   "aspect": "K6",
+   "operation": "POST /api/organizers/tools",
+   "evidence": [
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0053.a1.F003",
+     "test": "t0053/join-total",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "combo-f40-f43-1"
+   ],
+   "covering_runs": 11,
+   "tier": "tail"
   },
   {
    "key": "POST /api/recipes/bulk-actions/tag | K4",
@@ -2846,19 +3359,152 @@
      "finding": "t0054.a1.F004",
      "test": "t0054/t0054-k4-tag-existing-foreign-groupid",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0020.a1.F005",
+     "test": "t0020/t0020-k4-bulk-tag-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0020.a1.F002",
+     "test": "t0020/t0020-k4-tag",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0033.a1.F004",
+     "test": "t0033/t0033-cross-household-bulk-tag",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0058.a1.F001",
+     "test": "t0058/t0058-tag-fabricated-duplicate",
+     "status": "rejected"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0043.a1.F001",
+     "test": "t0043/t0043-k4-bulk-tag-cross-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0044.a1.F001",
+     "test": "t0044/t0044-k4-bulk-tag-other-household",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
+   "tier": "core"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/settings | K4",
+   "area": "recipe-bulk-actions",
+   "aspect": "K4",
+   "operation": "POST /api/recipes/bulk-actions/settings",
+   "evidence": [
+    {
+     "run": "f41-cal-1",
+     "finding": "t0033.a1.F002",
+     "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f41-cal-3",
+     "finding": "t0036.a1.F003",
+     "test": "t0036/t0036-bulk-settings-cross-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f40-c-followup",
+     "finding": "t0033.a1.F002",
+     "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
+     "status": "review_returned"
+    },
+    {
+     "run": "f40-c-followup",
+     "finding": "t0053.a1.F001",
+     "test": "t0053/t0053-bulk-settings-other-household-refused",
+     "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards",
+     "finding": "t0020.a1.F001",
+     "test": "t0020/t0020-k4-bulk-settings-foreign-recipe-v2",
+     "status": "accepted"
+    },
+    {
+     "run": "f46-c-clarify",
+     "finding": "t0033.a1.F002",
+     "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f45-l2-run2",
+     "finding": "t0033.a1.F002",
+     "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f45-l2-run2",
+     "finding": "t0074.a1.F003",
+     "test": "t0074/t0074-k4-bulk-settings-other-household",
+     "status": "verified"
+    },
+    {
+     "run": "f40-c-followup-2",
+     "finding": "t0033.a1.F002",
+     "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0020.a1.F004",
+     "test": "t0020/t0020-k4-bulk-settings-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0020.a1.F001",
+     "test": "t0020/t0020-k4-settings",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0043.a1.F003",
+     "test": "t0043/t0043-k4-bulk-settings-cross-household",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "combo-f40-f43-1",
+    "f40-c-followup",
+    "f40-c-followup-2",
+    "f41-cal-1",
+    "f41-cal-3",
+    "f42-l2-scanner",
+    "f43-c-standards",
+    "f43-c-standards-2",
+    "f45-l2-run2",
+    "f46-c-clarify"
+   ],
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -2926,91 +3572,38 @@
      "finding": "t0033.a1.F004",
      "test": "t0033/t0033-f76f-k4-bulk-categorize-other-household",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0020.a1.F006",
+     "test": "t0020/t0020-k4-bulk-categorize-other-household",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0020.a1.F003",
+     "test": "t0020/t0020-k4-categorize",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0058.a1.F002",
+     "test": "t0058/t0058-categorize-correct-object",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup-2",
     "f41-cal-1",
     "f41-cal-2",
     "f41-cal-3",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
-   "tier": "core"
-  },
-  {
-   "key": "POST /api/recipes/bulk-actions/settings | K4",
-   "area": "recipe-bulk-actions",
-   "aspect": "K4",
-   "operation": "POST /api/recipes/bulk-actions/settings",
-   "evidence": [
-    {
-     "run": "f41-cal-1",
-     "finding": "t0033.a1.F002",
-     "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
-     "status": "accepted"
-    },
-    {
-     "run": "f41-cal-3",
-     "finding": "t0036.a1.F003",
-     "test": "t0036/t0036-bulk-settings-cross-household",
-     "status": "accepted"
-    },
-    {
-     "run": "f40-c-followup",
-     "finding": "t0033.a1.F002",
-     "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
-     "status": "review_returned"
-    },
-    {
-     "run": "f40-c-followup",
-     "finding": "t0053.a1.F001",
-     "test": "t0053/t0053-bulk-settings-other-household-refused",
-     "status": "accepted"
-    },
-    {
-     "run": "f43-c-standards",
-     "finding": "t0020.a1.F001",
-     "test": "t0020/t0020-k4-bulk-settings-foreign-recipe-v2",
-     "status": "accepted"
-    },
-    {
-     "run": "f46-c-clarify",
-     "finding": "t0033.a1.F002",
-     "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
-     "status": "accepted"
-    },
-    {
-     "run": "f45-l2-run2",
-     "finding": "t0033.a1.F002",
-     "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
-     "status": "accepted"
-    },
-    {
-     "run": "f45-l2-run2",
-     "finding": "t0074.a1.F003",
-     "test": "t0074/t0074-k4-bulk-settings-other-household",
-     "status": "verified"
-    },
-    {
-     "run": "f40-c-followup-2",
-     "finding": "t0033.a1.F002",
-     "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
-     "status": "accepted"
-    }
-   ],
-   "found_by": [
-    "f40-c-followup",
-    "f40-c-followup-2",
-    "f41-cal-1",
-    "f41-cal-3",
-    "f43-c-standards",
-    "f45-l2-run2",
-    "f46-c-clarify"
-   ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -3060,17 +3653,38 @@
      "finding": "t0006.a1.F001",
      "test": "t0006/t0006-k3-delete-locked-basic-member-refused",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0042.a1.F001",
+     "test": "t0042/t0042-k3-delete-v2",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0042.a1.F004",
+     "test": "t0042/k3-state-delete",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0041.a1.F001",
+     "test": "t0041/t0041-tester-bulk-delete-locked",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f40-c-followup",
     "f40-c-followup-2",
     "f41-cal-1",
+    "f42-l2-scanner",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "core"
   },
   {
@@ -3124,8 +3738,8 @@
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
-   "tier": "core"
+   "covering_runs": 11,
+   "tier": "tail"
   },
   {
    "key": "POST /api/recipes/bulk-actions/categorize | K6",
@@ -3162,6 +3776,12 @@
      "finding": "t0036.a1.F003",
      "test": "t0036/t0036-bulk-categorize-unknown-slug",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0033.a1.F002",
+     "test": "t0033/t0033-bulk-categorize-mixed",
+     "status": "review_returned"
     }
    ],
    "found_by": [
@@ -3171,7 +3791,54 @@
     "f45-l2-run2",
     "f46-c-clarify"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/settings | K3",
+   "area": "recipe-bulk-actions",
+   "aspect": "K3",
+   "operation": "POST /api/recipes/bulk-actions/settings",
+   "evidence": [
+    {
+     "run": "f41-cal-3",
+     "finding": "t0006.a1.F001",
+     "test": "t0006/t0006-k3-bulk-settings-locked-basic-member",
+     "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards",
+     "finding": "t0042.a1.F004",
+     "test": "t0042/t0042-k3-settings-locked-non-owner",
+     "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0042.a1.F002",
+     "test": "t0042/t0042-k3-settings-v2",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0042.a1.F003",
+     "test": "t0042/k3-state-settings",
+     "status": "accepted"
+    },
+    {
+     "run": "f42-l2-scanner",
+     "finding": "t0042.a1.F002",
+     "test": "t0042/t0042-k3-locked-bulk-settings",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "combo-f40-f43-1",
+    "f41-cal-3",
+    "f42-l2-scanner",
+    "f43-c-standards",
+    "f43-c-standards-2"
+   ],
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -3251,15 +3918,74 @@
      "finding": "t0055.a1.F003",
      "test": "t0055/t0055-bulk-tag-side-effects",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0024.a1.F003",
+     "test": "t0024/t0024-bulk-tag-locked-by-same-household-member",
+     "status": "review_returned"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0024.a1.F005",
+     "test": "t0024/t0024-bulk-tag-owner-effect",
+     "status": "review_returned"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0024.a1.F007",
+     "test": "t0024/t0024-bulk-tag-locked-by-other-household",
+     "status": "accepted"
     }
    ],
    "found_by": [
     "f40-c-followup",
     "f40-c-followup-2",
     "f43-c-standards",
+    "f43-c-standards-2",
     "f45-l2-run2"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/settings | K5",
+   "area": "recipe-bulk-actions",
+   "aspect": "K5",
+   "operation": "POST /api/recipes/bulk-actions/settings",
+   "evidence": [
+    {
+     "run": "f41-cal-2",
+     "finding": "t0034.a1.F002",
+     "test": "t0034/t0034-lock-settings",
+     "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards",
+     "finding": "t0024.a1.t0024-F4",
+     "test": "t0024/t0024-bulk-lock-settings-effect",
+     "status": "accepted"
+    },
+    {
+     "run": "f40-c-followup-2",
+     "finding": "t0054.a1.F003",
+     "test": "t0054/t0054-k5-settings-locked-bypass",
+     "status": "accepted"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0033.a1.F001",
+     "test": "t0033/t0033-lock-bulk-settings",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "combo-f40-f43-1",
+    "f40-c-followup-2",
+    "f41-cal-2",
+    "f43-c-standards"
+   ],
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -3327,6 +4053,12 @@
      "finding": "t0054.a1.F002",
      "test": "t0054/t0054-k5-categorize-limited-rename",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0024.a1.F004",
+     "test": "t0024/t0024-bulk-categorize-locked-by-same-household-member",
+     "status": "review_returned"
     }
    ],
    "found_by": [
@@ -3334,40 +4066,7 @@
     "f43-c-standards",
     "f45-l2-run2"
    ],
-   "covering_runs": 8,
-   "tier": "tail"
-  },
-  {
-   "key": "POST /api/recipes/bulk-actions/settings | K5",
-   "area": "recipe-bulk-actions",
-   "aspect": "K5",
-   "operation": "POST /api/recipes/bulk-actions/settings",
-   "evidence": [
-    {
-     "run": "f41-cal-2",
-     "finding": "t0034.a1.F002",
-     "test": "t0034/t0034-lock-settings",
-     "status": "accepted"
-    },
-    {
-     "run": "f43-c-standards",
-     "finding": "t0024.a1.t0024-F4",
-     "test": "t0024/t0024-bulk-lock-settings-effect",
-     "status": "accepted"
-    },
-    {
-     "run": "f40-c-followup-2",
-     "finding": "t0054.a1.F003",
-     "test": "t0054/t0054-k5-settings-locked-bypass",
-     "status": "accepted"
-    }
-   ],
-   "found_by": [
-    "f40-c-followup-2",
-    "f41-cal-2",
-    "f43-c-standards"
-   ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -3387,39 +4086,20 @@
      "finding": "t0024.a1.t0024-F3",
      "test": "t0024/t0024-bulk-lock-delete-effect",
      "status": "accepted"
+    },
+    {
+     "run": "f43-c-standards-2",
+     "finding": "t0024.a1.F001",
+     "test": "t0024/t0024-bulk-delete-effect-same-household",
+     "status": "accepted"
     }
    ],
    "found_by": [
     "f41-cal-2",
-    "f43-c-standards"
+    "f43-c-standards",
+    "f43-c-standards-2"
    ],
-   "covering_runs": 8,
-   "tier": "tail"
-  },
-  {
-   "key": "POST /api/recipes/bulk-actions/settings | K3",
-   "area": "recipe-bulk-actions",
-   "aspect": "K3",
-   "operation": "POST /api/recipes/bulk-actions/settings",
-   "evidence": [
-    {
-     "run": "f41-cal-3",
-     "finding": "t0006.a1.F001",
-     "test": "t0006/t0006-k3-bulk-settings-locked-basic-member",
-     "status": "accepted"
-    },
-    {
-     "run": "f43-c-standards",
-     "finding": "t0042.a1.F004",
-     "test": "t0042/t0042-k3-settings-locked-non-owner",
-     "status": "accepted"
-    }
-   ],
-   "found_by": [
-    "f41-cal-3",
-    "f43-c-standards"
-   ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -3433,12 +4113,45 @@
      "finding": "t0070.a1.F001",
      "test": "t0070/t0070-limited-bulk-categorize-locked",
      "status": "verified"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0042.a1.F002",
+     "test": "t0042/k3-state-categorize",
+     "status": "accepted"
     }
    ],
    "found_by": [
+    "combo-f40-f43-1",
     "f45-l2-run2"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
+   "tier": "tail"
+  },
+  {
+   "key": "POST /api/recipes/bulk-actions/tag | K3",
+   "area": "recipe-bulk-actions",
+   "aspect": "K3",
+   "operation": "POST /api/recipes/bulk-actions/tag",
+   "evidence": [
+    {
+     "run": "f45-l2-run2",
+     "finding": "t0071.a1.F001",
+     "test": "t0071/t0071-k3-tag-locked-limited-refused",
+     "status": "verified"
+    },
+    {
+     "run": "combo-f40-f43-1",
+     "finding": "t0042.a1.F001",
+     "test": "t0042/k3-state-tag",
+     "status": "accepted"
+    }
+   ],
+   "found_by": [
+    "combo-f40-f43-1",
+    "f45-l2-run2"
+   ],
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -3469,7 +4182,7 @@
    "found_by": [
     "f45-l2-run2"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
@@ -3488,26 +4201,26 @@
    "found_by": [
     "f45-l2-run2"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
-   "key": "POST /api/recipes/bulk-actions/tag | K3",
+   "key": "POST /api/recipes/bulk-actions/tag | K6",
    "area": "recipe-bulk-actions",
-   "aspect": "K3",
+   "aspect": "K6",
    "operation": "POST /api/recipes/bulk-actions/tag",
    "evidence": [
     {
-     "run": "f45-l2-run2",
-     "finding": "t0071.a1.F001",
-     "test": "t0071/t0071-k3-tag-locked-limited-refused",
-     "status": "verified"
+     "run": "f42-l2-scanner",
+     "finding": "t0044.a1.F002",
+     "test": "t0044/t0044-k4-control-same-household-tag",
+     "status": "accepted"
     }
    ],
    "found_by": [
-    "f45-l2-run2"
+    "f42-l2-scanner"
    ],
-   "covering_runs": 8,
+   "covering_runs": 11,
    "tier": "tail"
   },
   {
