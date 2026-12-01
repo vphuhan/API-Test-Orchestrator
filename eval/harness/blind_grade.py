@@ -31,6 +31,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 import claude_local  # noqa: E402
+import env  # noqa: E402
 
 RESULTS = ROOT / "eval" / "results"
 PRIVATE = ROOT / "eval" / "private"
@@ -149,9 +150,12 @@ def main():
                     help="chỉ phần cơ học (lỗi cài sẵn kích hoạt trên traffic), 0 token, không gọi judge")
     a = ap.parse_args()
     run_dir = RESULTS / a.run / a.case
-    priv = PRIVATE / a.case
-    oracle = load_module(priv / ORACLE[a.case])
-    core_f = priv / CORE[a.case] if a.case in CORE else None  # case không có danh sách lỗi chính: coi như rỗng
+    grading = env.grade_case(a.case)
+    private = PRIVATE if grading == a.case else env.main_checkout(ROOT) / "eval" / "private"
+    inputs = private / grading
+    oracle = load_module(inputs / ORACLE[grading])
+    core_f = inputs / CORE[grading] if grading in CORE else None  # case không có danh sách lỗi chính: coi như rỗng
+    pd = private / a.case / "blind" / a.run
     core = {line.strip().removesuffix(".diff") for line in core_f.read_text().splitlines()
             if line.strip() and not line.startswith("#")} if core_f and core_f.exists() else set()
     bugs = oracle.BUGS
@@ -163,7 +167,6 @@ def main():
     triggered = {b["id"] for b in bugs if b["classify"](traffic)["triggered"]}
 
     if a.mechanical_only:  # NIGHT-PLAN 30/11: tách khỏi judge; chỉ in số đếm, tên lỗi nằm ở eval/private
-        pd = priv / "blind" / a.run
         pd.mkdir(parents=True, exist_ok=True)
         (pd / "triggered.json").write_text(json.dumps(sorted(triggered), ensure_ascii=False, indent=1))
         out = {"run": a.run, "case": a.case, "graded_at": dt.datetime.now().isoformat(timespec="seconds"),
@@ -224,7 +227,6 @@ def main():
         "accepted_distinct": len(found_acc), "accepted_distinct_core": len(found_acc & core),
         "found_not_triggered": len(found_all - triggered),
         "per_finding": per}
-    pd = priv / "blind" / a.run
     pd.mkdir(parents=True, exist_ok=True)
     (pd / "grades.json").write_text(json.dumps({"summary": summary, "detail": detail, "triggered": sorted(triggered),
                                                 "votes": votes}, ensure_ascii=False, indent=1))

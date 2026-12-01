@@ -17,18 +17,19 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import bench_lib  # noqa: E402
+from env import grade_case  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", required=True)
     ap.add_argument("--group", action="append", required=True, help="nhãn=lượt1,lượt2,...")
-    ap.add_argument("--pool", help="mặc định eval/bench/<case>/pool.json")
+    ap.add_argument("--pool", help="mặc định eval/bench/<grade_as hoặc case>/pool.json")
     ap.add_argument("--upstream", default="v3.31.0")
     ap.add_argument("--areas", help="chỉ chấm các area này, phân tách bằng dấu phẩy")
     ap.add_argument("--json")
     a = ap.parse_args()
-    pool_path = Path(a.pool) if a.pool else bench_lib.ROOT / "eval" / "bench" / a.case / "pool.json"
+    pool_path = Path(a.pool) if a.pool else bench_lib.ROOT / "eval" / "bench" / grade_case(a.case) / "pool.json"
     pool = json.loads(pool_path.read_text())
     areas = set(a.areas.split(",")) if a.areas else None
     groups = []

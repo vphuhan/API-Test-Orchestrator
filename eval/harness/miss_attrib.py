@@ -11,14 +11,13 @@
     python3 eval/harness/miss_attrib.py compare --case mealie-multi-eval --group f35=f35-l2,f35-l2-rep \
         --group skill=f36-mealie-short,f36-mealie-short-rep
 
-Card lấy từ `eval/private/<case>/catalog/*.json` (mỗi file một danh sách card). Kết quả differential replay
+Card lấy từ `eval/private/<grade_as hoặc case>/catalog/*.json` (mỗi file một danh sách card). Kết quả differential replay
 (`diff_replay.py`) dùng khi có ở `eval/results/diff-replay-<nhãn>/<lượt>.json`; không có thì lỗi đã chạm mà chưa báo
 mang nhãn `G6-7` (chưa tách kích hoạt với nhận ra). Màn hình chỉ in lớp chung.
 """
 import argparse
 import json
 import os
-import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -27,6 +26,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
+import env  # noqa: E402
 import miss_lib as ml  # noqa: E402
 
 
@@ -35,18 +35,21 @@ def data_root():
     chính (results không vào git); ngoài ra là repo hiện tại."""
     if os.environ.get("MISS_DATA_ROOT"):
         return Path(os.environ["MISS_DATA_ROOT"])
-    try:
-        common = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--git-common-dir"], capture_output=True,
-                                text=True, check=True).stdout.strip()
-        main = (ROOT / common).resolve().parent
-        return main if main != ROOT.resolve() and (main / "eval" / "results").exists() else ROOT
-    except (OSError, subprocess.CalledProcessError):
-        return ROOT
+    main = env.main_checkout(ROOT)
+    return main if (main / "eval" / "results").exists() else ROOT
+
+
+def results_root(base, case, run):
+    """Lượt của case dùng chung dữ liệu có thể chạy trong worktree phụ."""
+    local = ROOT / "eval" / "results"
+    if not os.environ.get("MISS_DATA_ROOT") and env.grade_case(case) != case and (local / run / case).is_dir():
+        return local
+    return base / "eval" / "results"
 
 
 def load_cards(base, case):
     cards = []
-    for f in sorted((base / "eval" / "private" / case / "catalog").glob("*-cards.json")):
+    for f in sorted((base / "eval" / "private" / env.grade_case(case) / "catalog").glob("*-cards.json")):
         try:
             data = json.loads(f.read_text())
         except ValueError:
@@ -61,10 +64,11 @@ def load_cards(base, case):
 
 
 def run_one(base, case, run, cards, replay_label, triggered):
-    rdir = base / "eval" / "results" / run / case
+    results = results_root(base, case, run)
+    rdir = results / run / case
     run_data = ml.load_run(rdir / "ws")
     traffic = ml.load_traffic(rdir / "traffic.jsonl")
-    rp = base / "eval" / "results" / f"diff-replay-{replay_label}" / f"{run}.json"
+    rp = env.evidence_dir(results, f"diff-replay-{replay_label}", case) / f"{run}.json"
     replay = json.loads(rp.read_text()) if rp.exists() else None
     if triggered is None:   # lỗi cài sẵn: tập id đã kích hoạt theo oracle, grader session ghi theo lượt
         tf = base / "eval" / "private" / case / "miss" / run / "triggered.json"
@@ -87,16 +91,17 @@ def write_layers(base, case, run, rows, cards, replayed):
     leak = ml.check_leak(text, cards)
     if leak:
         raise SystemExit(f"lớp chung lộ {len(leak)} chuỗi riêng của case; không ghi")
-    pub = base / "eval" / "results" / run / case
+    pub = results_root(base, case, run) / run / case
     (pub / "miss-summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1))
     (pub / "miss-summary.md").write_text(md)
     return s, md
 
 
 def cmd_cards_from_pool(a, base):
-    pool = json.loads(Path(a.pool or base / "eval" / "bench" / a.case / "pool.json").read_text())
+    grading = env.grade_case(a.case)
+    pool = json.loads(Path(a.pool or base / "eval" / "bench" / grading / "pool.json").read_text())
     cards = ml.cards_from_pool(pool)
-    out = Path(a.out or base / "eval" / "private" / a.case / "catalog" / "pool-cards.json")
+    out = Path(a.out or base / "eval" / "private" / grading / "catalog" / "pool-cards.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():   # gộp: giữ trường grader đã điền, cập nhật evidence, tier, repro; thêm card mới
         old = {c["id"]: c for c in json.loads(out.read_text())}

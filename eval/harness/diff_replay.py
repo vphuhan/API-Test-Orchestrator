@@ -10,7 +10,7 @@ từng check. Bước khác nhau giữa hai bản mà ổn định trong mỗi b
 loại và đếm làm nhiễu. `miss_attrib.py` dùng kết quả để biết test nào kích hoạt lỗi nào (G6) và vì sao chưa thành
 finding (G7). Mặc định chỉ chạy test có bước gọi operation của một bug card (`--all` để chạy hết).
 
-Kết quả ở `eval/results/diff-replay-<nhãn>/<lượt>.json`.
+Kết quả ở `eval/results/diff-replay-<nhãn>/<lượt>.json`, thêm thư mục ID thực thi nếu case có `grade_as` khác ID.
 """
 import argparse
 import json
@@ -237,7 +237,7 @@ def main():
     ap.add_argument("--control-image", default="ghcr.io/mealie-recipes/mealie:v3.0.0")
     ap.add_argument("--times", type=int, default=2)
     ap.add_argument("--all", action="store_true", help="chạy mọi test, không lọc theo operation của bug card")
-    ap.add_argument("--port-offset", type=int, default=0)
+    ap.add_argument("--port-offset", type=int, help="cộng vào cổng 19041, 19042 (mặc định theo case, hoặc 0)")
     ap.add_argument("--from-logs", action="store_true", help="so lại từ log kit của lần chạy trước, không chạy Docker")
     a = ap.parse_args()
     sys.path.insert(0, str(ROOT / "src"))
@@ -245,21 +245,24 @@ def main():
     import miss_attrib
     base = miss_attrib.data_root()
     cards = miss_attrib.load_cards(base, a.case)
-    ws = base / "eval" / "results" / a.run / a.case / "ws"
+    results = miss_attrib.results_root(base, a.case, a.run)
+    ws = results / a.run / a.case / "ws"
     items = load_items(ws, cards, a.all)
     c = env.load_case(a.case)
-    out_dir = base / "eval" / "results" / f"diff-replay-{a.label}"
+    offset = a.port_offset if a.port_offset is not None else c.get("grading_port_offset", 0)
+    name = f"diff-replay-{a.label}"
+    out_dir = env.evidence_dir(results, name, a.case)
     out_dir.mkdir(parents=True, exist_ok=True)
     env.log(f"{len(items)} test của {a.run}")
-    # Log proxy và tool phải nằm dưới env.RESULTS (proxy chỉ ghi trong thư mục được mount); JSON kết quả ghi vào base.
-    tool_dir = (base / "eval" / "results" if a.from_logs else env.RESULTS) / f"diff-replay-{a.label}" / a.run
+    # Proxy chỉ ghi log dưới env.RESULTS. JSON kết quả nằm cùng cây results với dữ liệu lượt.
+    tool_dir = env.evidence_dir(results if a.from_logs else env.RESULTS, name, a.case) / a.run
     tool_dir.mkdir(parents=True, exist_ok=True)
     # Tên stack và cổng riêng, không đụng upstream_check.py (19031, 19032) hay stack của lượt.
     if a.from_logs:
         up, ctrl = from_logs(tool_dir / "tool-dr-upstream", items), from_logs(tool_dir / "tool-dr-control", items)
     else:
-        up = run_phase(c, a.image, "dr-upstream", 19042 + a.port_offset, items, a.times, tool_dir, upgrade=True)
-        ctrl = run_phase(c, a.control_image, "dr-control", 19041 + a.port_offset, items, a.times, tool_dir,
+        up = run_phase(c, a.image, "dr-upstream", 19042 + offset, items, a.times, tool_dir, upgrade=True)
+        ctrl = run_phase(c, a.control_image, "dr-control", 19041 + offset, items, a.times, tool_dir,
                          upgrade=False)
     tests, n_steps, n_noisy = {}, 0, 0
     for it in items:

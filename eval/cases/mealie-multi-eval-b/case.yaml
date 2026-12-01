@@ -1,0 +1,5 @@
+id: mealie-multi-eval-b
+extends: mealie-multi-eval
+grade_as: mealie-multi-eval
+proxy_port: 19127
+grading_port_offset: 100

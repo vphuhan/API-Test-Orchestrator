@@ -12,7 +12,8 @@ Mỗi finding có test trong ledger được chạy (reset trước mỗi lần)
 Xếp loại: `fixed_upstream` (control FAIL, upstream PASS cả hai lần: hành vi đã được sửa ở bản sau, bằng chứng lỗi thật),
 `still_fails` (FAIL cả hai bản: lỗi chưa sửa, finding sai, hoặc API đổi), `drift` (upstream PASS nhưng có bước trả 404/405
 mà control trả 2xx: route hoặc API đổi, không kết luận), `no_repro` (control không FAIL), `unstable`, `error`.
-Kết quả ở `eval/results/upstream-<nhãn>/<lượt>.json`. Không đọc đáp án; cờ khớp lỗi cài sẵn lấy từ `blind-summary.json`.
+Kết quả ở `eval/results/upstream-<nhãn>/<lượt>.json`, thêm thư mục ID thực thi nếu case có `grade_as` khác ID.
+Cờ khớp lỗi cài sẵn lấy từ `blind-summary.json` của lượt.
 """
 import argparse
 import json
@@ -137,18 +138,19 @@ def main():
     ap.add_argument("--label", required=True)
     ap.add_argument("--run", action="append", required=True)
     ap.add_argument("--control-image", default="ghcr.io/mealie-recipes/mealie:v3.0.0")
-    ap.add_argument("--port-offset", type=int, default=0, help="cộng vào cổng 19031, 19032 khi chạy song song")
+    ap.add_argument("--port-offset", type=int, help="cộng vào cổng 19031, 19032 (mặc định theo case, hoặc 0)")
     a = ap.parse_args()
     c = env.load_case(a.case)
-    out_dir = env.RESULTS / f"upstream-{a.label}"
+    offset = a.port_offset if a.port_offset is not None else c.get("grading_port_offset", 0)
+    out_dir = env.evidence_dir(env.RESULTS, f"upstream-{a.label}", a.case)
     out_dir.mkdir(parents=True, exist_ok=True)
     items = []
     for run in a.run:
         for f in load_findings(env.RESULTS / run / a.case):
             items.append({**f, "run": run, "key": f"{run}.{f['id']}"})
     env.log(f"{len(items)} finding có test")
-    up = run_phase(c, a.image, "upstream", 19032 + a.port_offset, items, 2, out_dir, upgrade=True)  # trước: bản mới hỏng thì dừng sớm
-    ctrl = run_phase(c, a.control_image, "control", 19031 + a.port_offset, items, 1, out_dir, upgrade=False)
+    up = run_phase(c, a.image, "upstream", 19032 + offset, items, 2, out_dir, upgrade=True)  # trước: bản mới hỏng thì dừng sớm
+    ctrl = run_phase(c, a.control_image, "control", 19031 + offset, items, 1, out_dir, upgrade=False)
     table = {}
     for run in a.run:
         blind = env.RESULTS / run / a.case / "blind-summary.json"

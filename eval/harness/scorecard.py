@@ -27,6 +27,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "src"))
 
 import bench_lib  # noqa: E402
+from env import evidence_dir, grade_case  # noqa: E402
 
 TEMPLATE = ROOT / "docs" / "SCORECARD-TEMPLATE.md"
 NA = "…"
@@ -44,13 +45,15 @@ def _load(p):
         return None
 
 
-def _labelled(run, prefix):
-    """Nhãn và đường dẫn của `eval/results/<prefix>-<nhãn>/<lượt>.json` (lấy file mới nhất)."""
-    hits = sorted(bench_lib.RESULTS.glob(f"{prefix}-*/{run}.json"), key=lambda f: f.stat().st_mtime)
+def _labelled(run, case, prefix):
+    """Nhãn và đường dẫn của kết quả mới nhất cho case."""
+    results = bench_lib.RESULTS
+    pattern = evidence_dir(results, f"{prefix}-*", case).relative_to(results) / f"{run}.json"
+    hits = sorted(results.glob(str(pattern)), key=lambda f: f.stat().st_mtime)
     if not hits:
         return None, None
     f = hits[-1]
-    return f.parent.name[len(prefix) + 1:], f
+    return f.relative_to(results).parts[0][len(prefix) + 1:], f
 
 
 def _n(x, d=2):
@@ -130,11 +133,11 @@ def coverage_stats(run_dir, areas):
 
 
 def upstream_stats(run, case):
-    label, f = _labelled(run, "upstream")
+    label, f = _labelled(run, case, "upstream")
     if not f:
         return None
     recs, _ = bench_lib.load_run(run, case, label)
-    pool = _load(ROOT / "eval" / "bench" / case / "pool.json") or {}
+    pool = _load(ROOT / "eval" / "bench" / grade_case(case) / "pool.json") or {}
     merges = pool.get("merges", {})
     rep = [r for r in recs if r["status"] in bench_lib.REPORTED]
     fixed = [r for r in rep if r["class"] == "fixed_upstream"]
@@ -149,10 +152,11 @@ def upstream_stats(run, case):
 
 
 def has_planted(case):
-    """Case có oracle lỗi cài sẵn không (theo `blind_grade.ORACLE`, chỉ xét tên case)."""
+    """Tra khai báo oracle theo ID dữ liệu chấm."""
+    grading = grade_case(case)
     try:
         import blind_grade
-        return case in blind_grade.ORACLE
+        return grading in blind_grade.ORACLE
     except Exception:  # noqa: BLE001
         return None
 
@@ -168,9 +172,9 @@ def planted_stats(run_dir):
     return None
 
 
-def miss_stats(run, run_dir):
+def miss_stats(run, case, run_dir):
     m = _load(run_dir / "miss-summary.json")
-    _, f = _labelled(run, "diff-replay")
+    _, f = _labelled(run, case, "diff-replay")
     noise = (_load(f) or {}).get("noise") if f else None
     return m, noise
 
@@ -264,7 +268,7 @@ def build(case, run, config_desc=None, diff_desc=None, commit=None, baseline=Non
     cv, ust = coverage_stats(run_dir, areas)
     up = upstream_stats(run, case)
     pl = planted_stats(run_dir)
-    miss, noise = miss_stats(run, run_dir)
+    miss, noise = miss_stats(run, case, run_dir)
     concluded = sum(ust.get(s, 0) for s in ("passed", "defect", "inconclusive", "blocked"))
     v = {
         "Run id": f"`{run}`",

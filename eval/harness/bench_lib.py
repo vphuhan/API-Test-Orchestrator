@@ -15,6 +15,8 @@ import sqlite3
 from collections import defaultdict
 from pathlib import Path
 
+import env
+
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "eval" / "results"
 REPORTED = ("accepted", "verified")   # trạng thái department báo cho người
@@ -87,7 +89,7 @@ def load_run(run, case, upstream_label="v3.31.0"):
     all_ops = [op for ops in areas.values() for op in ops]
     units = {r["id"]: dict(r) for r in c.execute("SELECT id, area, subject, aspect, origin, basis FROM units")}
     tests = {r["name"]: json.loads(r["spec"]) for r in c.execute("SELECT name, spec FROM tests WHERE spec IS NOT NULL")}
-    up_path = RESULTS / f"upstream-{upstream_label}" / f"{run}.json"
+    up_path = env.evidence_dir(RESULTS, f"upstream-{upstream_label}", case) / f"{run}.json"
     upstream = {x["id"]: x for x in json.loads(up_path.read_text())} if up_path.exists() else {}
     out = []
     for f in c.execute("SELECT id, units, tests, status FROM findings ORDER BY id"):
