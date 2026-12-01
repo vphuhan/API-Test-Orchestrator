@@ -2,18 +2,20 @@
 from collections import Counter
 
 from . import areas as _areas
+from . import boundaries as _boundaries
 from . import relations as _relations
 from . import spec as _spec
 from . import units as _units
 
 
 def plan_skeleton(ledger, department, spec, area_ids=None, aspects=("K3", "K5"), actor="planning", sizing=False,
-                  relation_limit=0):
+                  relation_limit=0, boundary_limit=0):
     """Ghi area và skeleton unit còn thiếu vào ledger, chuyển unit mới sang `ready`.
 
     `area_ids`: chỉ lập cho các area này (None: mọi area). Chạy lại không sinh event thừa.
     `sizing`: gộp hoặc tách area cho vừa 5 đến 15 operation (F12); `area_ids` khi đó nhận cả id area theo tag.
     `relation_limit`: trần số unit quan hệ mỗi area (F52); 0 là tắt.
+    `boundary_limit`: trần số unit giá trị biên mỗi area (F53); 0 là tắt.
     Trả {"areas": [...], "new_units": n, "counts": {(area, aspect): n}}.
     """
     ops = _spec.operations(spec)
@@ -53,6 +55,11 @@ def plan_skeleton(ledger, department, spec, area_ids=None, aspects=("K3", "K5"),
                     relation_counts[a["id"]] += 1
                     if relation_counts[a["id"]] >= relation_limit:
                         break
+        if boundary_limit:  # F53
+            have_b = sum(1 for r in existing if r["origin"] == _boundaries.ORIGIN and r["area"] == a["id"])
+            for unit in _boundaries.units(department, a["id"], aops, spec, aspects, boundary_limit - have_b):
+                if unit["id"] not in have_units:
+                    units.append(unit)
         for u in units:
             counts[(a["id"], u["aspect"])] += 1
             if u["id"] in have_units:

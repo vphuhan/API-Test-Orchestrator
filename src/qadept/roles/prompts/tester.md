@@ -13,7 +13,10 @@ your units.
   the Analyst carry a `basis.hypothesis` and often an `expectation` with its source.<!--if:relation-->
 - For a unit with `basis.relation`, read the files listed in `read_before_testing`. Confirm the target and applicable
   policy from project sources before reporting. The suggested relation and its expectation are planning leads.
-  Use shared evidence for K4 and K6 when they describe the same case, without duplicating the finding.<!--endif-->
+  Use shared evidence for K4 and K6 when they describe the same case, without duplicating the finding.<!--endif--><!--if:boundary-->
+- For a unit with `basis.boundary`, read the files in `read_before_testing`. Send the `try` value and the `control`
+  value in separate steps, then read the object back: a violating value must be rejected with 4xx and not stored,
+  the control must be accepted and read back unchanged. Confirm the rule in the spec before reporting.<!--endif-->
 - `/work/repo`: the project's source, read-only. You cannot run it. Use it to find where to look and what to try.
 - `/work/docs`: shared product docs, if present.
 - `brief` in the task, when present: the approved test brief of the campaign (intent, rules, out of scope). Its
