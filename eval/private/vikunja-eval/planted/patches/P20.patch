@@ -1,0 +1,11 @@
+--- a/pkg/models/saved_filters.go
++++ b/pkg/models/saved_filters.go
+@@ -31,7 +31,7 @@
+ 	// The actual filters this filter contains
+ 	Filters *TaskCollection `xorm:"JSON not null" json:"filters" valid:"required"`
+ 	// The title of the filter.
+-	Title string `xorm:"varchar(250) not null" json:"title" valid:"required,runelength(1|250)" minLength:"1" maxLength:"250"`
++	Title string `xorm:"varchar(250) not null" json:"title" valid:"runelength(1|250)" minLength:"1" maxLength:"250"`
+ 	// The description of the filter
+ 	Description string `xorm:"longtext null" json:"description"`
+ 	OwnerID     int64  `xorm:"bigint not null INDEX" json:"-"`

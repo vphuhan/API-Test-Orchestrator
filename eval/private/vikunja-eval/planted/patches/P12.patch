@@ -1,0 +1,11 @@
+--- a/pkg/models/tasks.go
++++ b/pkg/models/tasks.go
+@@ -1195,8 +1195,6 @@
+ 			newTask.EndDate = newTask.EndDate.Add(repeatDuration)
+ 		}
+ 	}
+-
+-	newTask.Done = false
+ }
+ 
+ func setTaskDatesMonthRepeat(oldTask, newTask *Task) {

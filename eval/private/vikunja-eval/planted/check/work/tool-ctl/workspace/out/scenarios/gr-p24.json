@@ -1,0 +1,1 @@
+{"name": "gr-p24", "account": "alice", "source": "SOURCED: spec models.Project.identifier maxLength 10; RFC 9110 15.6 (5xx chỉ cho lỗi server)", "steps": [{"request": "POST /api/v1/projects/5", "check": true, "body": {"title": "Home", "identifier": "GRTOOLONGID01"}, "expect": ["status < 500", "status >= 400"]}]}

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "alice",
+    "role": "owner of projects Home, Work, Private; admin of team Family",
+    "headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IiIsImVtYWlsUmVtaW5kZXJzRW5hYmxlZCI6ZmFsc2UsImV4cCI6MjExMTQ2NDUzMywiaWQiOjEsImlzTG9jYWxVc2VyIjp0cnVlLCJsb25nIjp0cnVlLCJuYW1lIjoiIiwidHlwZSI6MSwidXNlcm5hbWUiOiJhbGljZSJ9.75e1DBQ0yjEB1imH6kVR2dsWJQKuTYF7P5Cw8wfbMvQ"
+    }
+  },
+  {
+    "name": "bob",
+    "role": "member of team Family (read-write on Home); owner of Bob Garage",
+    "headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IiIsImVtYWlsUmVtaW5kZXJzRW5hYmxlZCI6ZmFsc2UsImV4cCI6MjExMTQ2NDUzMywiaWQiOjIsImlzTG9jYWxVc2VyIjp0cnVlLCJsb25nIjp0cnVlLCJuYW1lIjoiIiwidHlwZSI6MSwidXNlcm5hbWUiOiJib2IifQ.P7VqBioixhsq1y7chCii0Y21bTynisAt0E7ZheB9los"
+    }
+  },
+  {
+    "name": "carol",
+    "role": "read-only share on Work",
+    "headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IiIsImVtYWlsUmVtaW5kZXJzRW5hYmxlZCI6ZmFsc2UsImV4cCI6MjExMTQ2NDUzNCwiaWQiOjMsImlzTG9jYWxVc2VyIjp0cnVlLCJsb25nIjp0cnVlLCJuYW1lIjoiIiwidHlwZSI6MSwidXNlcm5hbWUiOiJjYXJvbCJ9.7_iszWplNhvFg_xWV3vM1e8qwWEqYSYxEmyxhjHUQ0I"
+    }
+  },
+  {
+    "name": "dave",
+    "role": "no shares",
+    "headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IiIsImVtYWlsUmVtaW5kZXJzRW5hYmxlZCI6ZmFsc2UsImV4cCI6MjExMTQ2NDUzNCwiaWQiOjQsImlzTG9jYWxVc2VyIjp0cnVlLCJsb25nIjp0cnVlLCJuYW1lIjoiIiwidHlwZSI6MSwidXNlcm5hbWUiOiJkYXZlIn0.YuadVX-qX8JYdsxSI9egV_lEEmGuw1jjoonaITnhwz4"
+    }
+  }
+]

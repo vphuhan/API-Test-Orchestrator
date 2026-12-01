@@ -1,0 +1,1 @@
+{"name": "gr-p06", "account": "dave", "source": "INFERRED: spec GET /teams/{id} có 403 cho người không có quyền; danh sách team chỉ gồm team mình thuộc", "steps": [{"request": "GET /api/v1/teams/1", "check": true, "expect": ["status == 403"]}]}

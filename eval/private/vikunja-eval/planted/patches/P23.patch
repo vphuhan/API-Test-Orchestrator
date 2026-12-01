@@ -1,0 +1,17 @@
+--- a/pkg/models/link_sharing.go
++++ b/pkg/models/link_sharing.go
+@@ -145,12 +145,12 @@
+ 	share.Hash = utils.MakeRandomString(40)
+ 
+ 	if share.Password != "" {
+-		share.SharingType = SharingTypeWithPassword
+ 		share.Password, err = user.HashPassword(share.Password)
+ 		if err != nil {
+ 			return
+ 		}
+-	} else {
++	}
++	if share.SharingType == SharingTypeUnknown {
+ 		share.SharingType = SharingTypeWithoutPassword
+ 	}
+ 

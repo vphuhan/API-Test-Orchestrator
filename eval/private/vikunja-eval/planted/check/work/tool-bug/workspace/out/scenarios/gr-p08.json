@@ -1,0 +1,1 @@
+{"name": "gr-p08", "account": "dave", "source": "SOURCED: spec GET /projects: chỉ project người dùng có quyền", "steps": [{"request": "GET /api/v1/projects", "check": true, "expect": ["status == 200", "all(x.owner.id == 4 for x in body)"]}]}

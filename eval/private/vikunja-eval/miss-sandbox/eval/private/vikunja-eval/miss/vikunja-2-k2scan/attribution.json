@@ -1,0 +1,192 @@
+[
+ {
+  "card": "UP-01",
+  "stage": "found",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-02",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-03",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K7"
+   ]
+  }
+ },
+ {
+  "card": "UP-04",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K6",
+    "K7"
+   ]
+  }
+ },
+ {
+  "card": "UP-05",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K6",
+    "K7"
+   ]
+  }
+ },
+ {
+  "card": "UP-06",
+  "stage": "found",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-07",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K6",
+    "K7"
+   ]
+  }
+ },
+ {
+  "card": "UP-08",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K5"
+   ]
+  }
+ },
+ {
+  "card": "UP-09",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-10",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-11",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-12",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-13",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-14",
+  "stage": "found",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-15",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-16",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "rule": "rule_unit",
+   "origins": [
+    "analyst"
+   ],
+   "probe_reached": false
+  }
+ },
+ {
+  "card": "UP-17",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-18",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [],
+   "rule": "generic",
+   "origins": [
+    "skeleton"
+   ],
+   "probe_reached": false
+  }
+ },
+ {
+  "card": "UP-19",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K1",
+    "K2"
+   ],
+   "rule": "generic",
+   "origins": [
+    "skeleton"
+   ],
+   "probe_reached": true
+  }
+ },
+ {
+  "card": "UP-20",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-21",
+  "stage": "found",
+  "sub": null,
+  "extra": {}
+ }
+]

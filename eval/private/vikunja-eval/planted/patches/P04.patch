@@ -1,0 +1,10 @@
+--- a/pkg/models/task_assignees_rights.go
++++ b/pkg/models/task_assignees_rights.go
+@@ -42,5 +42,6 @@
+ 	if err != nil {
+ 		return false, err
+ 	}
+-	return project.CanUpdate(s, a)
++	can, _, err := project.CanRead(s, a)
++	return can, err
+ }

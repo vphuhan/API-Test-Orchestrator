@@ -2,7 +2,7 @@ id: vikunja-eval
 project: vikunja
 issue: upstream
 source: "Vikunja (go-vikunja/vikunja), image chính thức vikunja/api:0.22.1 (bản lỗi) và vikunja/vikunja:0.24.6 (bản vá để chấm), tải 01/12/2026; chưa dùng ở cả hai repo"
-version: "bản lỗi vikunja/api:0.22.1; bản vá vikunja/vikunja:0.24.6; không lỗi cài sẵn, lỗi là các bản sửa giữa hai bản"
+version: "bản chạy agent m2-vikunja-planted:0.22.1 (vikunja/api:0.22.1 dựng lại từ source/, có lỗi cài sẵn, oracle kín của grader); lỗi upstream là các bản sửa giữa 0.22.1 và vikunja/vikunja:0.24.6 (bản vá để chấm); từ 02/12/2026"
 split: final  # bộ nhiều lỗi mới 01/12; không tune theo case này
 spec: openapi.json
 # Spec gốc (Swagger 2.0) có basePath /api/v1; agent_input/openapi.json là bản đã gắn tiền tố /api/v1 vào path.
@@ -10,6 +10,7 @@ spec_path: /__use_local_spec__
 agent_input: agent_input
 env:
   compose: env/compose.yml
+  build: env/build.sh   # dựng m2-vikunja-planted:0.22.1 từ source/ nếu máy chưa có
   upstream: http://sut:3456
   init: env/init.sh
   reset: env/reset.sh

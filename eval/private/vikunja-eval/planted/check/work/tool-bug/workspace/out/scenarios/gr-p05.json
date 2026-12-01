@@ -1,0 +1,1 @@
+{"name": "gr-p05", "account": "bob", "source": "INFERRED: các operation anh em ẩn email người khác; email là dữ liệu riêng (OWASP API3)", "steps": [{"request": "GET /api/v1/teams/1", "check": true, "expect": ["status == 200", "all(not m.email for m in body.members)"]}]}

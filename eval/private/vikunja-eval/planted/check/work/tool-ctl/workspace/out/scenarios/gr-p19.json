@@ -1,0 +1,1 @@
+{"name": "gr-p19", "account": "alice", "source": "SOURCED: spec models.Bucket.limit minimum 0", "steps": [{"request": "PUT /api/v1/projects/5/buckets", "check": true, "body": {"title": "gr-{{uniq}}", "limit": -1}, "expect": ["status == 400"]}]}

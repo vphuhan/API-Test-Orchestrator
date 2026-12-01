@@ -1,0 +1,11 @@
+--- a/pkg/models/project.go
++++ b/pkg/models/project.go
+@@ -409,7 +409,7 @@
+ 		Join("LEFT", "users_projects ul", "ul.project_id = l."+projectCol).
+ 		Where(builder.And(
+ 			builder.Or(
+-				builder.Eq{"tm2.user_id": userID},
++				builder.NotNull{"tm2.user_id"},
+ 				builder.Eq{"ul.user_id": userID},
+ 				builder.Eq{"l.owner_id": userID},
+ 			),

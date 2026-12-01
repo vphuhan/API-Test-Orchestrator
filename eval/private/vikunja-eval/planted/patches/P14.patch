@@ -1,0 +1,10 @@
+--- a/pkg/models/label.go
++++ b/pkg/models/label.go
+@@ -104,7 +104,6 @@
+ 		ID(l.ID).
+ 		Cols(
+ 			"title",
+-			"description",
+ 			"hex_color",
+ 		).
+ 		Update(l)

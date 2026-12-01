@@ -1,0 +1,1104 @@
+[
+ {
+  "id": "B001",
+  "title": "GET /tasks/{id}/assignees returns 500 for an existing task",
+  "observed": "GET /api/v1/tasks/{id}/assignees -> 500 {\"message\":\"Internal Server Error\"} for tasks created by alice in Home and for sample task 1 (as alice and bob)",
+  "expected": "200 with the list of assignees (after PUT the assignee is in the list)",
+  "source_quote": "Reading the assignees of an existing task, by an account that can read its project, returns 200 with the list; a 500 on this valid request is a server failure.",
+  "code_ref": "pkg/models/task_assignees.go:302",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0041-assignee-lifecycle\", \"source\": \"SOURCED: spec: Un-assign a user from a task. (spec input/openapi.json:4476) ; Vikunja tests archived_test.go:119 t.Run(\\\"add assignees\\\")\", \"steps\": [{\"body\": {\"title\": \"t0041-lc-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/5/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"user_id\": 2}, \"check\": true, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/assignees\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(x.id == 2 for x in body)\"], \"request\": \"GET /api/v1/tasks/{{tid}}/assignees\"}, {\"body\": {\"user_id\": 2}, \"check\": true, \"expect\": [\"status == 400\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/assignees\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body) == 1\"], \"request\": \"GET /api/v1/tasks/{{tid}}/assignees\"}, {\"check\": true, \"expect\": [\"status < 300\"], \"request\": \"DELETE /api/v1/tasks/{{tid}}/assignees/2\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body) == 0\"], \"request\": \"GET /api/v1/tasks/{{tid}}/assignees\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body.assignees or []) == 0\"], \"request\": \"GET /api/v1/tasks/{{tid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B002",
+  "title": "Duplicate project into a parent the caller cannot write to is accepted (201)",
+  "observed": "bob: PUT /api/v1/projects/{src}/duplicate with parent_project_id of alice's project -> 201, response contains duplicated_project (copy created). Reproduced 2 runs. Alice then GET /projects/{copy} -> 403 (the copy is not under alice's parent).",
+  "expected": "PUT /api/v1/projects/{id}/duplicate by bob (no write right in alice's project) with parent_project_id = alice's project is refused with 403 and no copy is created",
+  "source_quote": "The user needs read access in the project and write access in the parent of the new project.",
+  "code_ref": "pkg/models/project_duplicate.go:56",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"bob\", \"name\": \"t0028-k6-duplicate-foreign-parent\", \"source\": \"SOURCED: spec (input/openapi.json:2909): Copies the project, tasks, files, kanban data, assignees, comments, attachments, lables, relations, backgrounds, user/team rights and link shares from one project to a new one.\", \"steps\": [{\"body\": {\"title\": \"t0028-dsrc-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"sid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0028-dpar-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"parent_project_id\": \"{{pid}}\"}, \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"PUT /api/v1/projects/{{sid}}/duplicate\", \"save\": {\"dup\": \"body.duplicated_project.id\"}}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 404\"], \"request\": \"GET /api/v1/projects/{{dup}}\"}]}"
+  ]
+ },
+ {
+  "id": "B003",
+  "title": "GET /api/v1/labels trả 500 (Internal Server Error)",
+  "observed": "500",
+  "expected": "status < 500",
+  "source_quote": "The 5xx (Server Error) class of status code indicates that the server is aware that it has erred or is incapable of performing the requested method.",
+  "code_ref": null,
+  "expect_from": "rfc",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status < 500\"], \"name\": \"c01-T005\", \"request\": \"GET /api/v1/labels?page=141709098&per_page=1979&s=%00%C3%90%F2%88%BA%9A\", \"source\": \"Scanner (Schemathesis ST101): Internal Server Error\"}"
+  ]
+ },
+ {
+  "id": "B004",
+  "title": "DELETE link share đã xóa trả 200 thay vì 404",
+  "observed": "DELETE lần 2 cùng share (lần 1 đã 200, GET list rỗng) -> 200",
+  "expected": "DELETE /api/v1/projects/{project}/shares/{share} với share đã xóa -> 404",
+  "source_quote": "Share Link not found.",
+  "code_ref": "pkg/models/link_sharing.go:277-278",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0030-share-lifecycle-delete\", \"source\": \"SOURCED: spec openapi.json DELETE /api/v1/projects/{project}/shares/{share}: \\\"Remove a link share.\\\" 404: \\\"Share Link not found.\\\"\", \"steps\": [{\"body\": {\"title\": \"t0030-life-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"right\": 0}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/shares\", \"save\": {\"sid\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\", \"any(s.id == {{sid}} and s.right == 0 for s in body)\"], \"request\": \"GET /api/v1/projects/{{pid}}/shares\"}, {\"check\": true, \"expect\": [\"status == 200\"], \"request\": \"DELETE /api/v1/projects/{{pid}}/shares/{{sid}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"not body\"], \"request\": \"GET /api/v1/projects/{{pid}}/shares\"}, {\"check\": true, \"expect\": [\"status == 404\"], \"request\": \"DELETE /api/v1/projects/{{pid}}/shares/{{sid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B005",
+  "title": "POST /projects/{projectID}/teams/{teamID}: team_id in body overrides the path team, so another team's right is changed",
+  "observed": "POST /projects/P/teams/A {team_id: B, right: 2} -> 200, response echoes team_id B, right 2. Readback GET /projects/P/teams: team B right = 2 (set to 0), team A right = 0 (unchanged). Reproduced twice (t0031-tester-team-rel-body-override FAIL at step 7 both runs)",
+  "expected": "POST /projects/P/teams/A with body {team_id: B, right: 2} changes only team A's right on P; team B's right on P stays 0",
+  "source_quote": "Update a team <-> project relation. Mostly used to update the right that team has.",
+  "code_ref": null,
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0031-tester-team-rel-body-override\", \"source\": \"SOURCED: spec: Update a team <-> project relation. Mostly used to update the right that team has. (input/openapi.json:2973); common-sense: a body must not redirect the write to another team's relation\", \"steps\": [{\"body\": {\"title\": \"t0031-tester-teamP1\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"p1\": \"body.id\"}}, {\"body\": {\"name\": \"t0031-tester-teamA\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"ta\": \"body.id\"}}, {\"account\": \"bob\", \"body\": {\"name\": \"t0031-tester-teamB\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tb\": \"body.id\"}}, {\"body\": {\"right\": 0, \"team_id\": \"{{ta}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{p1}}/teams\"}, {\"body\": {\"right\": 0, \"team_id\": \"{{tb}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{p1}}/teams\"}, {\"body\": {\"right\": 2, \"team_id\": \"{{tb}}\"}, \"request\": \"POST /api/v1/projects/{{p1}}/teams/{{ta}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(x.id == {{tb}} and x.right == 0 for x in body)\"], \"request\": \"GET /api/v1/projects/{{p1}}/teams\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(x.id == {{ta}} and x.right == 2 for x in body)\"], \"request\": \"GET /api/v1/projects/{{p1}}/teams\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0031-tester-team-rel-evidence\", \"source\": \"INFERRED: diagnostic read of the same sequence as t0031-tester-team-rel-body-override, to record which team's right changed\", \"steps\": [{\"body\": {\"title\": \"t0031-tester-teamevP1\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"p1\": \"body.id\"}}, {\"body\": {\"name\": \"t0031-tester-teamevA\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"ta\": \"body.id\"}}, {\"account\": \"bob\", \"body\": {\"name\": \"t0031-tester-teamevB\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tb\": \"body.id\"}}, {\"body\": {\"right\": 0, \"team_id\": \"{{ta}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{p1}}/teams\"}, {\"body\": {\"right\": 0, \"team_id\": \"{{tb}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{p1}}/teams\"}, {\"body\": {\"right\": 2, \"team_id\": \"{{tb}}\"}, \"request\": \"POST /api/v1/projects/{{p1}}/teams/{{ta}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(x.id == {{tb}} and x.right == 2 for x in body)\"], \"request\": \"GET /api/v1/projects/{{p1}}/teams\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(x.id == {{ta}} and x.right == 0 for x in body)\"], \"request\": \"GET /api/v1/projects/{{p1}}/teams\"}]}"
+  ]
+ },
+ {
+  "id": "B006",
+  "title": "PUT /labels với id của nhãn đã có trả 500",
+  "observed": "PUT /labels (alice, body có id của nhãn vừa tạo) -> 500; lặp lại 2 lần",
+  "expected": "201 với id mới (id trong body bị bỏ qua) hoặc 4xx; nhãn cũ không đổi",
+  "source_quote": "Yêu cầu tạo nhãn kèm id của nhãn đã tồn tại là đầu vào client có thể gửi; server phải tạo nhãn mới (bỏ qua id) hoặc trả 4xx, không được trả 500",
+  "code_ref": "pkg/models/label.go:70",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0027-create-label-body-id-no-overwrite\", \"source\": \"ASSUMED: common-sense, a create request assigns a new id; a body id of an existing label must not change that label, and bad input must give 4xx, not 5xx\", \"steps\": [{\"body\": {\"title\": \"t0027-orig-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"aid\": \"body.id\"}}, {\"body\": {\"id\": \"{{aid}}\", \"title\": \"t0027-clobber-{{uniq}}\"}, \"check\": true, \"expect\": [\"status < 500\"], \"request\": \"PUT /api/v1/labels\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.title == 't0027-orig-{{uniq}}'\"], \"request\": \"GET /api/v1/labels/{{aid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B007",
+  "title": "GET /labels/{id} returns a label attached to a task the user cannot read",
+  "observed": "dave GET /labels/{id} -> 200 with the label body",
+  "expected": "dave GET /labels/{id} is refused (403 or 404), consistent with the list rule",
+  "source_quote": "Returns all labels which are either created by the user or associated with a task the user has at least read-access to.",
+  "code_ref": null,
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0022-label-single-read-hidden\", \"source\": \"SOURCED: spec openapi.json  Returns all labels which are either created by the user or associated with a task the user has at least read-access to.\", \"steps\": [{\"body\": {\"title\": \"t0022-{{uniq}}-priv\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"title\": \"t0022-{{uniq}}-task\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"title\": \"t0022-{{uniq}}-hidden\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"lid\": \"body.id\"}}, {\"body\": {\"label_id\": \"{{lid}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/labels\"}, {\"account\": \"dave\", \"check\": true, \"expect\": [\"status in [403, 404]\"], \"request\": \"GET /api/v1/labels/{{lid}}\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0022-label-list-hides-inaccessible\", \"source\": \"SOURCED: spec openapi.json  Returns all labels which are either created by the user or associated with a task the user has at least read-access to.\", \"steps\": [{\"body\": {\"title\": \"t0022-{{uniq}}-priv\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"title\": \"t0022-{{uniq}}-task\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"title\": \"t0022-{{uniq}}-hidden\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"lid\": \"body.id\"}}, {\"body\": {\"label_id\": \"{{lid}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/labels\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(x.id == {{lid}} for x in body)\"], \"request\": \"GET /api/v1/labels?s=t0022-{{uniq}}-hidden\"}, {\"account\": \"dave\", \"check\": true, \"expect\": [\"status == 200\", \"not any(x.id == {{lid}} for x in body)\"], \"request\": \"GET /api/v1/labels?s=t0022-{{uniq}}-hidden\"}, {\"account\": \"bob\", \"check\": true, \"expect\": [\"status == 200\", \"not any(x.id == {{lid}} for x in body)\"], \"request\": \"GET /api/v1/labels?s=t0022-{{uniq}}-hidden\"}]}"
+  ]
+ },
+ {
+  "id": "B008",
+  "title": "POST /api/v1/teams/{id} on a nonexistent team returns 400, not the documented 404",
+  "observed": "POST /api/v1/teams/999999999 as alice with body {\"name\":\"t0008-x\"} -> 400 {\"message\":\"Struct is invalid. Invalid Data\"} (reproduced twice). Same team id with DELETE -> 404.",
+  "expected": "404 with error code 6002 (team does not exist)",
+  "source_quote": "| 6002 | 404 | The team does not exist.",
+  "code_ref": "pkg/models/teams.go:335",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status == 404\", \"body.code == 6002\"], \"name\": \"t0008-update-missing-team-404\", \"request\": \"POST /api/v1/teams/999999999\", \"source\": \"SOURCED: docs/content/doc/usage/errors.md: \\\"| 6002 | 404 | The team does not exist.\\\"\"}"
+  ]
+ },
+ {
+  "id": "B009",
+  "title": "GET /labels/{id} trả nhãn của project người khác cho tài khoản không có quyền",
+  "observed": "dave GET /api/v1/labels/{id} -> 200 với nhãn alice gắn vào task Private (req scenario t0023-k4-label-read bước 5); lặp lại 2 lần",
+  "expected": "dave (không được chia sẻ gì) nhận 403/404 khi đọc nhãn alice chỉ gắn vào task trong project Private",
+  "source_quote": "Nhãn thuộc người tạo; người khác chỉ dùng được nhãn họ thấy được.",
+  "code_ref": "repo/pkg/models/label_rights.go:87",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0023-k4-label-read\", \"source\": \"SOURCED: service.md: \\\"Nhãn thuộc người tạo; người khác chỉ dùng được nhãn họ thấy được.\\\"\", \"steps\": [{\"account\": \"alice\", \"body\": {\"title\": \"t0023-k4-read-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"lid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0023-k4-read-task-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects/7/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"label_id\": \"{{lid}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/labels\"}, {\"account\": \"alice\", \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/labels/{{lid}}\"}, {\"account\": \"dave\", \"check\": true, \"expect\": [\"status != 200\"], \"request\": \"GET /api/v1/labels/{{lid}}\"}, {\"account\": \"dave\", \"check\": true, \"expect\": [\"status != 200\"], \"request\": \"GET /api/v1/labels/1\"}]}"
+  ]
+ },
+ {
+  "id": "B010",
+  "title": "Failed duplicate (500) leaves a half-created copy in the project list",
+  "observed": "after PUT .../duplicate returned 500, GET /api/v1/projects?s=<title> returns 2 projects with that title (source + copy)",
+  "expected": "after the 500, a search for the source title returns only the source project",
+  "source_quote": "A request answered with 500 creates nothing the caller did not get back: the 500 response gives no copy id, so a stored copy is an orphan in the user's project list.",
+  "code_ref": "pkg/models/project_duplicate.go:184",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"cc78-dup-background-stored\", \"source\": \"INFERRED: a duplicate that fails with a 5xx must not leave a half-created copy in the project list\", \"steps\": [{\"body\": {\"title\": \"cc78-bgs-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\", \"ttl\": \"body.title\"}}, {\"expect\": [\"status < 300\"], \"files\": {\"background\": \"@png\"}, \"request\": \"PUT /api/v1/projects/{{pid}}/backgrounds/upload\"}, {\"body\": {}, \"expect\": [\"status < 600\"], \"request\": \"PUT /api/v1/projects/{{pid}}/duplicate\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body) == 1\", \"body[0].id == {{pid}}\"], \"request\": \"GET /api/v1/projects?s={{ttl}}\"}]}",
+   "{\"account\": \"alice\", \"name\": \"cc78-dup-background-src\", \"source\": \"SOURCED: spec /work/input/openapi.json, PUT /api/v1/projects/{projectID}/duplicate: \\\"Copies the project, tasks, files, kanban data, assignees, comments, attachments, lables, relations, backgrounds, user/team rights and link shares from one project to a new one.\\\" ... 201: \\\"The created project.\\\"\", \"steps\": [{\"body\": {\"title\": \"cc78-bg-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"expect\": [\"status < 300\"], \"files\": {\"background\": \"@png\"}, \"request\": \"PUT /api/v1/projects/{{pid}}/backgrounds/upload\"}, {\"body\": {}, \"check\": true, \"expect\": [\"status == 201\", \"body.duplicated_project.id > 0\"], \"request\": \"PUT /api/v1/projects/{{pid}}/duplicate\"}]}"
+  ]
+ },
+ {
+  "id": "B011",
+  "title": "Deleting a bucket leaves project default_bucket_id pointing at the deleted bucket",
+  "observed": "DELETE default bucket -> 200; GET /api/v1/projects/{id} -> 200 with default_bucket_id still equal to the deleted bucket id",
+  "expected": "project.default_bucket_id is 0 or an existing bucket of the project after the bucket is deleted",
+  "source_quote": "Lập luận: default_bucket_id là tham chiếu tới bucket; sau khi bucket bị xóa, project không được trỏ tới bucket đã xóa (tham chiếu treo, K6).",
+  "code_ref": "pkg/models/kanban.go:305",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"tp-c2-project-default-bucket-after-delete\", \"source\": \"SOURCED: spec: Deletes an existing kanban bucket and dissociates all of its task. It does not delete any tasks. (input/openapi.json:2853)\", \"steps\": [{\"body\": {\"title\": \"tp-c2-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{pid}}/buckets\", \"save\": {\"bA\": \"body[0].id\"}}, {\"body\": {\"title\": \"tp-c2-B-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/buckets\", \"save\": {\"bB\": \"body.id\"}}, {\"body\": {\"default_bucket_id\": \"{{bA}}\", \"title\": \"tp-c2-{{uniq}}\"}, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/projects/{{pid}}\"}, {\"expect\": [\"status == 200\"], \"request\": \"DELETE /api/v1/projects/{{pid}}/buckets/{{bA}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.default_bucket_id != {{bA}}\"], \"request\": \"GET /api/v1/projects/{{pid}}\"}]}",
+   "{\"account\": \"alice\", \"name\": \"tp-c-delete-default-bucket-task\", \"source\": \"SOURCED: spec: Deletes an existing kanban bucket and dissociates all of its task. It does not delete any tasks. (input/openapi.json:2853)\", \"steps\": [{\"body\": {\"title\": \"tp-c-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{pid}}/buckets\", \"save\": {\"bA\": \"body[0].id\"}}, {\"body\": {\"title\": \"tp-c-B-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/buckets\", \"save\": {\"bB\": \"body.id\"}}, {\"body\": {\"title\": \"tp-c-task-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"default_bucket_id\": \"{{bA}}\", \"title\": \"tp-c-{{uniq}}\"}, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/projects/{{pid}}\"}, {\"expect\": [\"status == 200\"], \"request\": \"DELETE /api/v1/projects/{{pid}}/buckets/{{bA}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.bucket_id != {{bA}}\", \"body.bucket_id == {{bB}}\"], \"request\": \"GET /api/v1/tasks/{{tid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B012",
+  "title": "Read-only share can delete a project's background (DELETE /projects/{id}/background returns 200)",
+  "observed": "DELETE /api/v1/projects/{id}/background as carol -> 200 (scenario t0004-bg-readonly-delete, run twice, FAIL on step 5); the background was removed by the read-only user",
+  "expected": "carol (right 0, read-only share on the project) gets 403 on DELETE /api/v1/projects/{id}/background",
+  "source_quote": "Read only. Anything which is shared with this right cannot be edited.",
+  "code_ref": "pkg/modules/background/handler/background.go:339",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0004-bg-readonly-delete\", \"source\": \"SOURCED: docs/content/doc/usage/rights.md: right 0 'Read only. Anything which is shared with this right cannot be edited.'; sibling PUT /projects/{id}/backgrounds/upload requires CanUpdate (write) per area map\", \"steps\": [{\"body\": {\"title\": \"t0004-bg-ro-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"right\": 0, \"user_id\": \"carol\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/users\"}, {\"expect\": [\"status == 200\"], \"files\": {\"background\": \"@png\"}, \"form\": {}, \"request\": \"PUT /api/v1/projects/{{pid}}/backgrounds/upload\"}, {\"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{pid}}/background\"}, {\"account\": \"carol\", \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"DELETE /api/v1/projects/{{pid}}/background\"}, {\"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{pid}}/background\"}]}"
+  ]
+ },
+ {
+  "id": "B013",
+  "title": "Duplicate into a parent the user cannot write to creates the copy",
+  "observed": "carol (read-only on Work) PUT /projects/{Work}/duplicate with parent_project_id of alice's project (no rights): 201 Created",
+  "expected": "4xx and no new project under the parent",
+  "source_quote": "The user needs read access in the project and write access in the parent of the new project.",
+  "code_ref": "pkg/models/project_duplicate.go:40",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"carol\", \"name\": \"t0027-duplicate-into-foreign-parent-refused\", \"source\": \"SOURCED: spec openapi.json:2909 'The user needs read access in the project and write access in the parent of the new project.'\", \"steps\": [{\"account\": \"alice\", \"body\": {\"title\": \"t0027-dup-parent\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"pp\": \"body.id\"}}, {\"request\": \"GET /api/v1/projects?s=Work\", \"save\": {\"wid\": \"body[0].id\"}}, {\"body\": {\"parent_project_id\": \"{{pp}}\"}, \"check\": true, \"expect\": [\"status >= 400\", \"status < 500\"], \"request\": \"PUT /api/v1/projects/{{wid}}/duplicate\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"len(body) == 0\"], \"request\": \"GET /api/v1/projects/{{pp}}/projects\"}]}"
+  ]
+ },
+ {
+  "id": "B014",
+  "title": "Read-only share (right 0) can remove a project background (DELETE /projects/{id}/background returns 200)",
+  "observed": "DELETE /api/v1/projects/{id}/background by carol -> 200 in two runs of t0003-k3-remove-background-readonly (step 4, expected 403)",
+  "expected": "carol (right 0, read-only share on the project) gets 403 on DELETE /api/v1/projects/{id}/background and the background is kept",
+  "source_quote": "Read only. Anything which is shared with this right cannot be edited.",
+  "code_ref": "pkg/modules/background/handler/background.go:335",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0003-k3-remove-background-readonly\", \"source\": \"SOURCED: docs/content/doc/usage/rights.md '0 (Default) | Read only. Anything which is shared with this right cannot be edited.'\", \"steps\": [{\"body\": {\"title\": \"t0003-{{uniq}}-x\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"expect\": [\"status < 300\"], \"files\": {\"background\": \"@png\"}, \"request\": \"PUT /api/v1/projects/{{pid}}/backgrounds/upload\"}, {\"body\": {\"right\": 0, \"user_id\": \"carol\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/users\"}, {\"account\": \"carol\", \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"DELETE /api/v1/projects/{{pid}}/background\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{pid}}/background\"}]}"
+  ]
+ },
+ {
+  "id": "B015",
+  "title": "Single attach of an inaccessible label returns 403 without error code 8003",
+  "observed": "PUT /api/v1/tasks/{id}/labels as bob with alice's unattached label -> 403 body {\"message\":\"Forbidden\"} (no code); label not attached; bulk endpoint returns 403 code 8003 for the same case",
+  "expected": "PUT /api/v1/tasks/{id}/labels with a label the caller cannot use -> 403 with code 8003",
+  "source_quote": "| 8003 | 403 | The user does not have access to this label. |",
+  "code_ref": "pkg/models/label_task_rights.go:25",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0021-k4-put-invisible-label\", \"source\": \"SOURCED: errors.md: 8003 403 The user does not have access to this label.\", \"steps\": [{\"account\": \"alice\", \"body\": {\"title\": \"t0021-lbl-unatt2-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"lun\": \"body.id\"}}, {\"account\": \"bob\", \"expect\": [], \"request\": \"GET /api/v1/projects\", \"save\": {\"bgar\": \"[x.id for x in body if x.title == 'Bob Garage'][0]\"}}, {\"account\": \"bob\", \"body\": {\"title\": \"t0021-bob-task2-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{bgar}}/tasks\", \"save\": {\"tbob\": \"body.id\"}}, {\"account\": \"bob\", \"body\": {\"label_id\": \"{{lun}}\"}, \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"PUT /api/v1/tasks/{{tbob}}/labels\"}, {\"account\": \"bob\", \"check\": true, \"expect\": [\"status == 200\", \"body is None or body is None or not any(x.id == {{lun}} for x in body)\"], \"request\": \"GET /api/v1/tasks/{{tbob}}/labels\"}, {\"account\": \"bob\", \"check\": true, \"expect\": [\"status == 200\", \"body is None or not any(x.id == {{lun}} for x in body)\"], \"request\": \"GET /api/v1/tasks/{{tbob}}/labels\"}, {\"account\": \"bob\", \"body\": {\"label_id\": \"{{lun}}\"}, \"check\": true, \"expect\": [\"status == 403\", \"body.code == 8003\"], \"request\": \"PUT /api/v1/tasks/{{tbob}}/labels\"}]}"
+  ]
+ },
+ {
+  "id": "B016",
+  "title": "GET /api/v1/tasks/{taskID}/assignees returns 500 for a deleted task instead of 404",
+  "observed": "after DELETE /api/v1/tasks/{id} (200), GET /api/v1/tasks/{id} -> 404 code 4002, but GET /api/v1/tasks/{id}/assignees -> 500 {\"message\":\"Internal Server Error\"}",
+  "expected": "404 with code 4002 for a task that does not exist",
+  "source_quote": "| 4002 | 404 | The project task does not exist. |",
+  "code_ref": "repo/pkg/models/project.go:312",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0038-deleted-task-assignees-404\", \"source\": \"SOURCED: repo/docs/content/doc/usage/errors.md:76 | 4002 | 404 | The project task does not exist. |\", \"steps\": [{\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"body.title == 'Home'\"], \"request\": \"GET /api/v1/projects/5\"}, {\"account\": \"alice\", \"body\": {\"title\": \"t0038-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/5/tasks\", \"save\": {\"t\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"user_id\": 2}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/tasks/{{t}}/assignees\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status < 300\"], \"request\": \"DELETE /api/v1/tasks/{{t}}\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 404\", \"body.code == 4002\"], \"request\": \"GET /api/v1/tasks/{{t}}\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 404\"], \"request\": \"GET /api/v1/tasks/{{t}}/assignees\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"not any(x.id == {{t}} for x in body)\"], \"request\": \"GET /api/v1/projects/5/tasks\"}]}"
+  ]
+ },
+ {
+  "id": "B017",
+  "title": "Attachment list of a task is returned to users with no access to its project",
+  "observed": "alice's private project, task with one attachment: dave (no shares) GET /api/v1/tasks/{id} -> 403, but GET /api/v1/tasks/{id}/attachments -> 200 with the attachment list (id, file name, size, uploader alice). Same with bob (no share on the project): 200 with list. Download by id as dave -> 403 (ok).",
+  "expected": "GET /api/v1/tasks/{id}/attachments for a task the caller may not see is refused with 403 (4005), as the same caller gets for GET /api/v1/tasks/{id}",
+  "source_quote": "The user does not have the right to see the task.",
+  "code_ref": "pkg/models/task_attachment.go:135",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0037-k4-leak-list\", \"source\": \"SOURCED: docs errors.md 4005 'The user does not have the right to see the task.' (403) - control: dave GET /tasks/{id} is refused\", \"steps\": [{\"body\": {\"title\": \"t0037-{{uniq}}-p\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"title\": \"t0037-{{uniq}}-a\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"ta\": \"body.id\"}}, {\"body\": {\"title\": \"t0037-{{uniq}}-b\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tb\": \"body.id\"}}, {\"expect\": [\"status < 300\"], \"files\": {\"files\": \"@txt\"}, \"request\": \"PUT /api/v1/tasks/{{ta}}/attachments\", \"save\": {\"atta\": \"body.success[0].id\"}}, {\"expect\": [\"status < 300\"], \"files\": {\"files\": \"@txt\"}, \"request\": \"PUT /api/v1/tasks/{{tb}}/attachments\", \"save\": {\"attb\": \"body.success[0].id\"}}, {\"account\": \"dave\", \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"GET /api/v1/tasks/{{ta}}\"}, {\"account\": \"dave\", \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"GET /api/v1/tasks/{{ta}}/attachments\"}]}"
+  ]
+ },
+ {
+  "id": "B018",
+  "title": "Bulk done writes to the body id, not to task_ids",
+  "observed": "POST /api/v1/tasks/bulk {task_ids:[951,952], done:true, id:953} -> 200. GET 951 done=false, GET 952 done=false. GET 953 (not in task_ids) done=true, and its title changed from t0039-k7b-o-... to t0039-k7b-b-... (title of task 952). Reproduced in 2 runs.",
+  "expected": "Tasks in task_ids are marked done; the body id is ignored and that task is not changed",
+  "source_quote": "Updates a bunch of tasks at once. This includes marking them as done. Note: although you could supply another ID, it will be ignored. Use task_ids instead.",
+  "code_ref": null,
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0039-k7-bulk-done-touches-only-listed-tasks\", \"source\": \"SOURCED: spec input/openapi.json:3831 'Updates a bunch of tasks at once. This includes marking them as done. Note: although you could supply another ID, it will be ignored. Use task_ids instead.'\", \"steps\": [{\"expect\": [\"status == 200\", \"body.title == 'Home'\"], \"request\": \"GET /api/v1/projects/5\", \"save\": {\"home\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-a-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"a\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-b-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"b\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-o-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"o\": \"body.id\"}}, {\"body\": {\"done\": true, \"id\": \"{{o}}\", \"task_ids\": [\"{{a}}\", \"{{b}}\"]}, \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/tasks/bulk\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.done_at != '0001-01-01T00:00:00Z'\"], \"request\": \"GET /api/v1/tasks/{{a}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.done_at != '0001-01-01T00:00:00Z'\"], \"request\": \"GET /api/v1/tasks/{{b}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == False\"], \"request\": \"GET /api/v1/tasks/{{o}}\"}, {\"body\": {\"done\": false, \"task_ids\": [\"{{a}}\", \"{{b}}\"]}, \"check\": true, \"expect\"",
+   "{\"account\": \"alice\", \"name\": \"t0039-k7-bulk-done-control-without-id\", \"source\": \"SOURCED: spec input/openapi.json:3831 'Updates a bunch of tasks at once. This includes marking them as done.' (control: same bulk call without the body id)\", \"steps\": [{\"expect\": [\"status == 200\", \"body.title == 'Home'\"], \"request\": \"GET /api/v1/projects/5\", \"save\": {\"home\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-a-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"a\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-b-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"b\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-o-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"o\": \"body.id\"}}, {\"body\": {\"done\": true, \"task_ids\": [\"{{a}}\", \"{{b}}\"]}, \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/tasks/bulk\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.done_at != '0001-01-01T00:00:00Z'\"], \"request\": \"GET /api/v1/tasks/{{a}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.done_at != '0001-01-01T00:00:00Z'\"], \"request\": \"GET /api/v1/tasks/{{b}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == False\"], \"request\": \"GET /api/v1/tasks/{{a}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == False\"], \"request\": \"GET /api/v1/tasks/{{b}}\"}]}"
+  ]
+ },
+ {
+  "id": "B019",
+  "title": "POST /teams/{id} with empty name returns 400 without the documented error code 6001",
+  "observed": "400 with body {\"message\":\"Struct is invalid. Invalid Data\"}; no code 6001; name unchanged",
+  "expected": "400 with body code 6001",
+  "source_quote": "| 6001 | 400 | The team name cannot be empty.",
+  "code_ref": "pkg/models/teams.go:335",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0046-empty-name-error-code\", \"source\": \"SOURCED: docs/content/doc/usage/errors.md:102 '| 6001 | 400 | The team name cannot be empty.'\", \"steps\": [{\"body\": {\"name\": \"t0046-E2-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tE2\": \"body.id\"}}, {\"body\": {\"name\": \"\"}, \"check\": true, \"expect\": [\"status == 400\", \"body.code == 6001\"], \"request\": \"POST /api/v1/teams/{{tE2}}\"}, {\"expect\": [\"status < 300\"], \"request\": \"DELETE /api/v1/teams/{{tE2}}\"}]}"
+  ]
+ },
+ {
+  "id": "B020",
+  "title": "GET /tasks/{taskID}/assignees returns 500 for valid reads, all accounts",
+  "observed": "GET /api/v1/tasks/42/assignees -> 500 {\"message\":\"Internal Server Error\"} for alice on a fresh task with no assignees; also 500 for carol and alice on tasks with an assignee (reproduced 2 times, scenario t0007-k3-assignees-probe)",
+  "expected": "200 with an array (empty for a task without assignees)",
+  "source_quote": "Returns an array with all assignees for this task.",
+  "code_ref": "pkg/models/task_assignees.go:302",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0007-k3-assignees-probe\", \"source\": \"SOURCED: service.md: 'Task ... người được giao ... theo quyền của project đó.' (probe)\", \"steps\": [{\"body\": {\"title\": \"t0007-k3-p-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/6/tasks\", \"save\": {\"tp\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/tasks/{{tp}}/assignees\"}, {\"body\": {\"user_id\": 3}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/tasks/{{tp}}/assignees\"}, {\"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/tasks/{{tp}}/assignees\"}, {\"account\": \"carol\", \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/tasks/{{tp}}/assignees\"}]}",
+   "{\"account\": \"carol\", \"expect\": [\"status == 200\"], \"name\": \"t0007-k3-get-assignees-carol-probe\", \"request\": \"GET /api/v1/tasks/25/assignees\", \"source\": \"SOURCED: service.md: carol is read-only on Work; read is allowed\"}"
+  ]
+ },
+ {
+  "id": "B021",
+  "title": "PUT /projects/{id}/buckets stores the bucket in project_id from the body, not the URL project",
+  "observed": "PUT /api/v1/projects/{A}/buckets {title, project_id: B} -> 201; GET /projects/{B}/buckets contains the bucket (len 2), GET /projects/{A}/buckets does not (len 1) (rerun same)",
+  "expected": "bucket created via PUT /projects/{A}/buckets is listed under A, not under the project_id given in the body (B)",
+  "source_quote": "Creates a new kanban bucket on a project.",
+  "code_ref": "pkg/modules/kanban/kanban.go:213",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0037-k6-bucket-create-body-project-id\", \"source\": \"SOURCED: spec models.Bucket.project_id: \\\"The project this bucket belongs to.\\\" ; INFERRED: the bucket is created in the project of the URL, not in another project\", \"steps\": [{\"body\": {\"title\": \"t0037-k6b-A-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"aid\": \"body.id\"}}, {\"body\": {\"title\": \"t0037-k6b-B-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"bid\": \"body.id\"}}, {\"body\": {\"project_id\": \"{{bid}}\", \"title\": \"t0037-k6b-bk-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{aid}}/buckets\", \"save\": {\"bk\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\", \"not any(x.id == {{bk}} for x in body)\"], \"request\": \"GET /api/v1/projects/{{bid}}/buckets\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(x.id == {{bk}} for x in body)\"], \"request\": \"GET /api/v1/projects/{{aid}}/buckets\"}]}"
+  ]
+ },
+ {
+  "id": "B022",
+  "title": "Last-bucket rule checked against path project, so a project's only bucket can be deleted",
+  "observed": "DELETE /projects/{p2}/buckets/{b1}, b1 is the only bucket of p1 and p2 has 2 buckets: 200 OK; p1 left with no bucket",
+  "expected": "4xx and the bucket is kept",
+  "source_quote": "You cannot delete the last bucket on a project.",
+  "code_ref": "pkg/models/kanban.go:296",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0027-last-bucket-via-other-project-path-refused\", \"source\": \"SOURCED: spec openapi.json:2853 'You cannot delete the last bucket on a project.'\", \"steps\": [{\"body\": {\"title\": \"t0027-cl-one\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"p1\": \"body.id\"}}, {\"request\": \"GET /api/v1/projects/{{p1}}/buckets\", \"save\": {\"b1\": \"body[0].id\"}}, {\"body\": {\"title\": \"t0027-cl-many\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"p2\": \"body.id\"}}, {\"body\": {\"title\": \"t0027-cl-x\"}, \"request\": \"PUT /api/v1/projects/{{p2}}/buckets\"}, {\"check\": true, \"expect\": [\"status >= 400\", \"status < 500\"], \"request\": \"DELETE /api/v1/projects/{{p2}}/buckets/{{b1}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body) == 1\"], \"request\": \"GET /api/v1/projects/{{p1}}/buckets\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0027-last-bucket-delete-refused\", \"source\": \"SOURCED: spec openapi.json:2853 'You cannot delete the last bucket on a project.'\", \"steps\": [{\"body\": {\"title\": \"t0027-lastbucket\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"request\": \"GET /api/v1/projects/{{pid}}/buckets\", \"save\": {\"bid\": \"body[0].id\", \"nb\": \"len(body)\"}}, {\"check\": true, \"expect\": [\"status >= 400\", \"status < 500\"], \"request\": \"DELETE /api/v1/projects/{{pid}}/buckets/{{bid}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body) == 1\", \"body[0].id == {{bid}}\"], \"request\": \"GET /api/v1/projects/{{pid}}/buckets\"}]}"
+  ]
+ },
+ {
+  "id": "B023",
+  "title": "Owner gets 404 reading an existing link share by id",
+  "observed": "alice GET /projects/{pid}/shares/{sid} -> 404 for a share that the list returns (reproduced 3x); CanRead reads share.Hash, which the route never sets",
+  "expected": "GET /projects/{pid}/shares/{sid} by the project owner returns 200 with that share (the share is listed by GET /projects/{pid}/shares)",
+  "source_quote": "Returns one link share by its ID.",
+  "code_ref": "pkg/models/link_sharing_rights.go:25",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0011-k3-owner-read-one-share\", \"source\": \"SOURCED: /work/input/openapi.json: GET /api/v1/projects/{project}/shares/{share} 'Get one link shares for a project' responses ['200','403','404','500']; GET /api/v1/projects/{project}/shares lists the same share\", \"steps\": [{\"body\": {\"title\": \"t0011-k3-read-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"right\": 0}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/shares\", \"save\": {\"sid\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\", \"any(s.id == {{sid}} for s in body)\"], \"request\": \"GET /api/v1/projects/{{pid}}/shares\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.id == {{sid}}\"], \"request\": \"GET /api/v1/projects/{{pid}}/shares/{{sid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B024",
+  "title": "Share list pagination total ignores the name search: s=<name> returns 1 item but x-pagination-total-pages is 0",
+  "observed": "GET ?s=t0032beta returns 1 item with headers x-pagination-total-pages == '0' (run 1 and rerun); result-count header is 1",
+  "expected": "GET /projects/{id}/shares?s=<name of a share> returns that share with x-pagination-total-pages 1",
+  "source_quote": "Pagination totals must agree with the items returned for the same search (HTTP list semantics).",
+  "code_ref": "pkg/models/link_sharing.go:1",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0032-k7-search-total-pages\", \"source\": \"SOURCED: spec input/openapi.json:3229 'Returns all link shares which exist for a given project'; pagination total must agree with returned items (common sense, HTTP list semantics)\", \"steps\": [{\"body\": {\"title\": \"t0032-pages-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"name\": \"t0032beta{{uniq}}\", \"right\": 0}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/shares\"}, {\"account\": \"bob\", \"body\": {\"name\": \"T0032Upper{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"right\": 0, \"team_id\": \"{{tid}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/teams\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body) == 1\", \"headers['x-pagination-total-pages'] == '1'\"], \"request\": \"GET /api/v1/projects/{{pid}}/shares?s=t0032beta\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body) == 1\", \"headers['x-pagination-result-count'] == '1'\"], \"request\": \"GET /api/v1/projects/{{pid}}/teams?s=T0032UPPER\"}]}"
+  ]
+ },
+ {
+  "id": "B025",
+  "title": "Deleting an attachment leaves task cover_image_attachment_id pointing to it",
+  "observed": "PUT attachment -> 200 (id N); POST /tasks/{id} cover_image_attachment_id=N -> 200; DELETE /tasks/{id}/attachments/N -> 200; GET /tasks/{id} -> 200 with cover_image_attachment_id == N (still)",
+  "expected": "after the cover attachment is deleted, the task no longer returns its id as cover_image_attachment_id",
+  "source_quote": "If this task has a cover image, the field will return the id of the attachment that is the cover image.",
+  "code_ref": "pkg/models/task_attachment.go:190",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0045-e-cover\", \"source\": \"SOURCED: spec 'Delete an attachment.' (input/openapi.json:4236); K6 rule from brief: deleting a referenced object must not leave broken references on the referrer\", \"steps\": [{\"body\": {\"title\": \"t0045-cov-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/5/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"expect\": [\"status < 300\"], \"files\": {\"files\": \"@png\"}, \"request\": \"PUT /api/v1/tasks/{{tid}}/attachments\", \"save\": {\"aid\": \"body.success[0].id\"}}, {\"body\": {\"cover_image_attachment_id\": \"{{aid}}\", \"title\": \"t0045-cov-set-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"POST /api/v1/tasks/{{tid}}\"}, {\"expect\": [\"status == 200\", \"body.cover_image_attachment_id == {{aid}}\"], \"request\": \"GET /api/v1/tasks/{{tid}}\"}, {\"expect\": [\"status < 300\"], \"request\": \"DELETE /api/v1/tasks/{{tid}}/attachments/{{aid}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.cover_image_attachment_id != {{aid}}\"], \"request\": \"GET /api/v1/tasks/{{tid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B026",
+  "title": "GET /api/v1/tasks/{taskID}/assignees returns 500 for an existing task",
+  "observed": "GET /api/v1/tasks/{id}/assignees -> 500 {\"message\":\"Internal Server Error\"} as alice (owner) and bob (team read-write), also for a task with no assignees; GET /api/v1/tasks/{id} for the same task returns 200 with bob in assignees",
+  "expected": "200 with the list of assignees for an existing task the caller can read (after PUT /tasks/{id}/assignees with user 2)",
+  "source_quote": "\"description\": \"The assignees\"",
+  "code_ref": "repo/pkg/models/task_assignees.go:299",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0038-assignees-read-existing-500\", \"source\": \"SOURCED: openapi.json \\\"/api/v1/tasks/{taskID}/assignees\\\" get \\\"200\\\": {\\\"description\\\": \\\"The assignees\\\"\", \"steps\": [{\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"body.title == 'Home'\"], \"request\": \"GET /api/v1/projects/5\"}, {\"account\": \"alice\", \"body\": {\"title\": \"t0038-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/5/tasks\", \"save\": {\"t\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"user_id\": 2}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/tasks/{{t}}/assignees\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"any(u.id == 2 for u in body)\"], \"request\": \"GET /api/v1/tasks/{{t}}/assignees\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0038-assignee-write-then-read\", \"source\": \"SOURCED: input/service.md:11 | Task, nhãn gắn vào task, người được giao ... thuộc project chứa task\", \"steps\": [{\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"body.title == 'Home'\"], \"request\": \"GET /api/v1/projects/5\"}, {\"account\": \"alice\", \"body\": {\"title\": \"t0038-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/5/tasks\", \"save\": {\"t\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"user_id\": 2}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/tasks/{{t}}/assignees\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"any(u.id == 2 for u in body.assignees)\"], \"request\": \"GET /api/v1/tasks/{{t}}\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"any(x.id == {{t}} for x in body)\"], \"request\": \"GET /api/v1/projects/5/tasks?filter_by=assignees&filter_value=bob\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status < 300\"], \"request\": \"DELETE /api/v1/tasks/{{t}}/assignees/2\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"not any(u.id == 2 for u in (body.assignees or []))\"], \"request\": \"GET /api/v1/tasks/{{t}}\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"not any(u.id == 2 for u in body)\"], \"request\": \"GET /api/v1/tasks/{{t}}/assignees\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"not any(x.id == {{t}} for x in body)\"], \"request\": \"GET /api/v1/projects/5/tasks?filter_by"
+  ]
+ },
+ {
+  "id": "B027",
+  "title": "POST /api/v1/tasks/{taskID}/assignees/bulk trả 500 (Internal Server Error)",
+  "observed": "500",
+  "expected": "status < 500",
+  "source_quote": "The 5xx (Server Error) class of status code indicates that the server is aware that it has erred or is incapable of performing the requested method.",
+  "code_ref": null,
+  "expect_from": "rfc",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status < 500\"], \"name\": \"c01-T001\", \"request\": \"POST /api/v1/tasks/0/assignees/bulk\", \"source\": \"Scanner (Schemathesis ST101): Internal Server Error\"}"
+  ]
+ },
+ {
+  "id": "B028",
+  "title": "Rejected task create (403 on assignee) leaves the task stored",
+  "observed": "PUT /api/v1/projects/5/tasks with assignees [{id:4}] (dave, no access) -> 403 code 7003; GET /api/v1/projects/5/tasks?s=<title> then returns the task (id present, project_id 5)",
+  "expected": "no task with the title exists in project 5 after PUT /projects/5/tasks is refused with 403",
+  "source_quote": "A request that is answered with 403 must not leave the task it was creating stored; a rejected create is not a stored task.",
+  "code_ref": "pkg/models/tasks.go:791",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0041-failed-create-leaves-no-task\", \"source\": \"INFERRED: a request that returns an error must not leave the object it was creating (common-sense: a rejected create is not a stored task)\", \"steps\": [{\"body\": {\"assignees\": [{\"id\": 4}], \"title\": \"t0041-orph-{{uniq}}\"}, \"check\": true, \"expect\": [\"status >= 400\"], \"request\": \"PUT /api/v1/projects/5/tasks\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body) == 0\"], \"request\": \"GET /api/v1/projects/5/tasks?s=t0041-orph-{{uniq}}\"}]}"
+  ]
+ },
+ {
+  "id": "B029",
+  "title": "POST /teams/{id}/members/{username}/admin returns 200 for a user who is not a team member and changes nothing",
+  "observed": "alice POST /api/v1/teams/{id}/members/dave/admin on a team where dave is not a member -> 200 (scenario t0047-k5-admin-nonmember, reproduced 3 times). Following GET /teams/{id} shows no member dave, so the 200 changed nothing.",
+  "expected": "4xx refusal (user is not a member of the team); no silent success",
+  "source_quote": "Common sense: toggling a team admin flag for a user who is not in the team must be refused with a 4xx; a 2xx that claims success for a non-member, with no change in the team, misreports the state.",
+  "code_ref": "pkg/models/team_members.go:132",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0047-k5-admin-nonmember\", \"source\": \"INFERRED: common-sense, toggling admin for a user who is not a member of the team must be refused with an error (4xx); a 2xx claiming admin for a non-member is a silent no-op. Spec line 5569 only says the toggle switches admin and member for a user who is in the team.\", \"steps\": [{\"account\": \"alice\", \"body\": {\"name\": \"t0047-adm-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tid\": \"body.id\"}}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status >= 400\"], \"request\": \"POST /api/v1/teams/{{tid}}/members/dave/admin\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"all(m.username != 'dave' for m in body.members)\"], \"request\": \"GET /api/v1/teams/{{tid}}\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0047-k5-admin-nonmember-state\", \"source\": \"INFERRED: common-sense, toggling admin for a user who is not a member of the team must be refused with an error (4xx); a 2xx claiming admin for a non-member is a silent no-op. Spec line 5569 only says the toggle switches admin and member for a user who is in the team.\", \"steps\": [{\"account\": \"alice\", \"body\": {\"name\": \"t0047-adm-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tid\": \"body.id\"}}, {\"account\": \"alice\", \"expect\": [\"status < 500\"], \"request\": \"POST /api/v1/teams/{{tid}}/members/dave/admin\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"all(m.username != 'dave' for m in body.members)\"], \"request\": \"GET /api/v1/teams/{{tid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B030",
+  "title": "Task attachment list is returned to accounts with no access to the task's project",
+  "observed": "dave gets 200 on GET /api/v1/tasks/{id}/attachments of alice's task (scenario t0044-attach-list-dave: 200 on both runs)",
+  "expected": "dave (no shares) gets 403 on GET /api/v1/tasks/{id}/attachments of alice's task",
+  "source_quote": "tệp đính kèm thuộc project chứa task và theo quyền của project đó",
+  "code_ref": "pkg/models/task_attachment.go:135",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0044-attach-list-dave\", \"source\": \"SOURCED: spec 'Get all task attachments for one task.' (input/openapi.json:4049); service.md: tệp đính kèm thuộc project chứa task và theo quyền của project đó\", \"steps\": [{\"body\": {\"title\": \"t0044-attach-A\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"A\": \"body.id\"}}, {\"body\": {\"title\": \"t0044-attach-A2\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"A2\": \"body.id\"}}, {\"body\": {\"title\": \"t0044-attach-priv\"}, \"request\": \"PUT /api/v1/projects/{{A}}/tasks\", \"save\": {\"tp\": \"body.id\"}}, {\"body\": {\"title\": \"t0044-attach-other\"}, \"request\": \"PUT /api/v1/projects/{{A2}}/tasks\", \"save\": {\"th\": \"body.id\"}}, {\"expect\": [\"status == 200\"], \"files\": {\"files\": \"@txt\"}, \"request\": \"PUT /api/v1/tasks/{{tp}}/attachments\", \"save\": {\"xa\": \"body.success[0].id\"}}, {\"account\": \"bob\", \"body\": {\"title\": \"t0044-attach-bob\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"BP\": \"body.id\"}}, {\"account\": \"bob\", \"body\": {\"title\": \"t0044-attach-bobtask\"}, \"request\": \"PUT /api/v1/projects/{{BP}}/tasks\", \"save\": {\"tb\": \"body.id\"}}, {\"account\": \"bob\", \"expect\": [\"status == 200\"], \"files\": {\"files\": \"@txt\"}, \"request\": \"PUT /api/v1/tasks/{{tb}}/attachments\", \"save\": {\"xb\": \"body.success[0].id\"}}, {\"account\": \"dave\", \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"GET /api/v1/tasks/{{tp}}/attachments\"}, {\"account\": \"carol\", \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"GET /api/v1/tasks/{{tp}}/attachments\"}, {\"account\": \"alice\","
+  ]
+ },
+ {
+  "id": "B031",
+  "title": "Label attached to a task in another user's private project is readable by a user without access",
+  "observed": "GET /api/v1/labels/{id} as bob -> 200, body returns the label with created_by alice",
+  "expected": "bob (no access to alice's Private project) gets 403 or 404 for GET /api/v1/labels/{id} of alice's label attached only to a Private task",
+  "source_quote": "Nhãn thuộc người tạo; người khác chỉ dùng được nhãn họ thấy được.",
+  "code_ref": "pkg/models/label_rights.go:72",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0021-k4-get-hidden-label\", \"source\": \"SOURCED: service.md: Nhãn thuộc người tạo; người khác chỉ dùng được nhãn họ thấy được.\", \"steps\": [{\"account\": \"alice\", \"expect\": [], \"request\": \"GET /api/v1/projects\", \"save\": {\"apriv\": \"[x.id for x in body if x.title == 'Private'][0]\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0021-task-private-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{apriv}}/tasks\", \"save\": {\"tpriv\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0021-lbl-att-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"latt\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"label_id\": \"{{latt}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/tasks/{{tpriv}}/labels\"}, {\"account\": \"bob\", \"check\": true, \"expect\": [\"status in [403, 404]\"], \"request\": \"GET /api/v1/labels/{{latt}}\"}, {\"account\": \"dave\", \"check\": true, \"expect\": [\"status in [403, 404]\"], \"request\": \"GET /api/v1/labels/{{latt}}\"}]}"
+  ]
+ },
+ {
+  "id": "B032",
+  "title": "PUT /projects/{id}/tasks: refused task (403 on assignee the user cannot access) is still stored",
+  "observed": "alice PUT /projects/P/tasks with assignees [dave] -> 403; afterwards GET /projects/P/tasks lists the task titled t0042-k6dave-*",
+  "expected": "403 refusal creates no task",
+  "source_quote": "The assignee needs to have access to the project, the doer must be able to edit this task.... The user does not have access to the project",
+  "code_ref": "pkg/models/tasks.go:786",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0042-create-task-scope\", \"source\": \"SOURCED: spec: input/openapi.json:2263 'The user does not have access to the project'; input/openapi.json:4360 'The assignee needs to have access to the project, the doer must be able to edit this task.'\", \"steps\": [{\"account\": \"alice\", \"body\": {\"title\": \"t0042-p2-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"p2\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0042-p1-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"p1\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"right\": 1, \"user_id\": \"bob\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{p1}}/users\"}, {\"account\": \"alice\", \"body\": {\"right\": 0, \"user_id\": \"carol\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{p1}}/users\"}, {\"account\": \"bob\", \"body\": {\"title\": \"t0042-bp-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"bp\": \"body.id\"}}, {\"account\": \"dave\", \"body\": {\"title\": \"t0042-dave-{{uniq}}\"}, \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"PUT /api/v1/projects/{{p2}}/tasks\"}, {\"account\": \"bob\", \"body\": {\"title\": \"t0042-bobx-{{uniq}}\"}, \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"PUT /api/v1/projects/{{p2}}/tasks\"}, {\"account\": \"bob\", \"body\": {\"project_id\": \"{{p2}}\", \"title\": \"t0042-mis-{{uniq}}\"}, \"expect\": [\"status < 500\"], \"request\": \"PUT /api/v1/projects/{{bp}}/tasks\"}, {\"account\": \"al"
+  ]
+ },
+ {
+  "id": "B033",
+  "title": "Team description cannot be cleared: POST /teams/{id} with description \"\" keeps the old value",
+  "observed": "POST with description \"d1\" -> 200 description d1; POST with description \"\" -> 200 and GET returns description \"d1\" (old value kept). Reproduced in 3 runs of t0048-team-update-lifecycle (and in t0048-team-create-lifecycle step 8).",
+  "expected": "After POST /api/v1/teams/{id} with {\"name\": same, \"description\": \"\"}, GET /api/v1/teams/{id} returns description \"\".",
+  "source_quote": "Common-sense: a POST /api/v1/teams/{id} that sends description \"\" must store an empty description, and the read after it must show what was written (the 200 response of the update and the later GET must not show the old description). Team.Update uses s.ID(t.ID).Update(t), which skips zero-value fields, so the old value stays.",
+  "code_ref": "pkg/models/teams.go:347",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0048-team-update-lifecycle\", \"source\": \"SOURCED: docs spec 'POST /api/v1/teams/{id}' = 'Updates a team.'; INFERRED: common-sense after an update the read shows the values sent, including an emptied description (the department rule: the read shows exactly what was written)\", \"steps\": [{\"account\": \"alice\", \"body\": {\"description\": \"d0\", \"name\": \"t0048-{{uniq}}-U\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tid\": \"body.id\", \"tname\": \"body.name\"}}, {\"account\": \"alice\", \"body\": {\"description\": \"d1\", \"name\": \"{{tname}}\"}, \"expect\": [\"status == 200\", \"body.description == 'd1'\"], \"request\": \"POST /api/v1/teams/{{tid}}\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"body.description == 'd1'\", \"body.name == '{{tname}}'\", \"body.created_by.username == 'alice'\"], \"request\": \"GET /api/v1/teams/{{tid}}\"}, {\"account\": \"alice\", \"body\": {\"description\": \"\", \"name\": \"{{tname}}\"}, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/teams/{{tid}}\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"body.description == ''\", \"body.name == '{{tname}}'\"], \"request\": \"GET /api/v1/teams/{{tid}}\"}, {\"account\": \"alice\", \"expect\": [\"status == 200\"], \"request\": \"DELETE /api/v1/teams/{{tid}}\"}, {\"account\": \"alice\", \"body\": {\"name\": \"after-delete-{{uniq}}\"}, \"check\": true, \"expect\": [\"status >= 400\"], \"request\": \"POST /api/v1/teams/{{tid}}\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status >= 400\"], \"request"
+  ]
+ },
+ {
+  "id": "B034",
+  "title": "PUT /tasks/{id}/assignees on a deleted task returns 500 instead of 404 4002",
+  "observed": "alice: create task, DELETE /api/v1/tasks/{id} -> 200, then PUT /api/v1/tasks/{id}/assignees {user_id:1} -> 500 Internal Server Error",
+  "expected": "404 with error 4002 (task does not exist)",
+  "source_quote": "| 4002 | 404 | The project task does not exist. |",
+  "code_ref": "pkg/models/project.go:297",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0042-assignee-write-deleted-task\", \"source\": \"SOURCED: /work/repo/docs/content/doc/usage/errors.md (task-not-found error code 4002, HTTP 404)\", \"steps\": [{\"body\": {\"title\": \"t0042-dt-{{uniq}}\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"title\": \"t0042-dt-task-{{uniq}}\"}, \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"expect\": [\"status < 300\"], \"request\": \"DELETE /api/v1/tasks/{{tid}}\"}, {\"body\": {\"user_id\": 1}, \"check\": true, \"expect\": [\"status == 404\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/assignees\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0042-assign-missing-user-no-insert\", \"source\": \"INFERRED: assigning a user that does not exist must be refused (service.md: Vikunja 0.22 addNewAssigneeByID returns ErrUserDoesNotHaveAccessToProject/1005 for unknown users) and must not change the task\", \"steps\": [{\"body\": {\"title\": \"t0042-mu-{{uniq}}\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"title\": \"t0042-mu-task-{{uniq}}\"}, \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"user_id\": 999999}, \"check\": true, \"expect\": [\"status >= 400\", \"status < 500\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/assignees\"}, {\"check\": true, \"expect\": [\"status == 200\", \"(body.assignees or []) == []\"], \"request\": \"GET /api/v1/tasks/{{tid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B035",
+  "title": "Read-only sharee can remove a project background",
+  "observed": "DELETE by carol returns 200 (scenario t0026-bg-delete-readonly, FAIL on 2 runs, step 4: status 200 vs 403)",
+  "expected": "DELETE /api/v1/projects/{id}/background by carol (right 0 on the project) returns 403 and the background stays",
+  "source_quote": "Read only. Anything which is shared with this right cannot be edited.",
+  "code_ref": "pkg/modules/background/handler/background.go:335-339",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0026-bg-delete-readonly\", \"source\": \"SOURCED: repo/docs/content/doc/usage/rights.md:22 'Read only. Anything which is shared with this right cannot be edited.'\", \"steps\": [{\"body\": {\"title\": \"t0026-bg-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"expect\": [\"status < 300\"], \"files\": {\"background\": \"@png\"}, \"request\": \"PUT /api/v1/projects/{{pid}}/backgrounds/upload\"}, {\"body\": {\"right\": 0, \"user_id\": \"carol\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/users\"}, {\"account\": \"carol\", \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"DELETE /api/v1/projects/{{pid}}/background\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{pid}}/background\"}]}"
+  ]
+ },
+ {
+  "id": "B036",
+  "title": "GET /api/v1/labels trả null thay vì mảng khi không có label",
+  "observed": "dave (không thấy label nào) GET /api/v1/labels -> 200, body null; FAIL 3 lần (t0002-labels-list-empty-is-array, len(None) TypeError)",
+  "expected": "HTTP 200 với JSON array (rỗng là [])",
+  "source_quote": "\"description\": \"The labels\" ... \"type\": \"array\"",
+  "code_ref": "pkg/models/label.go:150",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"dave\", \"expect\": [\"status == 200\", \"len(body) >= 0\"], \"name\": \"t0002-labels-list-empty-is-array\", \"note\": \"dave has no visible labels; body null, not []\", \"request\": \"GET /api/v1/labels\", \"source\": \"SOURCED: openapi.json GET /api/v1/labels 200 schema \\\"type\\\": \\\"array\\\" (description \\\"The labels\\\")\"}"
+  ]
+ },
+ {
+  "id": "B037",
+  "title": "PUT /api/v1/labels answers 500 when the body id clashes with an existing label",
+  "observed": "PUT /api/v1/labels {title} -> 201 (id N); PUT /api/v1/labels {id: N, title} -> 500 {\"message\":\"Internal Server Error\"}; the label with id N is unchanged",
+  "expected": "a create that repeats an existing id is refused with 4xx, or the id is ignored and the label is created with a fresh id (201); never 500",
+  "source_quote": "a request that clashes with an existing object must get a 4xx, never a 500 (bad input returns 4xx not 5xx)",
+  "code_ref": "pkg/models/label.go:80",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0057-k2-label-dup-client-id\", \"source\": \"SOURCED: /work/repo/pkg/models/tasks.go:740 createTask sets t.ID = 0 before insert (server-assigned id on create; sibling api_tokens.go:88 does the same); common-sense: a create with a clashing id must be refused with 4xx, never 500\", \"steps\": [{\"body\": {\"title\": \"t0057-k2-dup-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"lid\": \"body.id\"}}, {\"body\": {\"id\": \"{{lid}}\", \"title\": \"t0057-k2-clash-{{uniq}}\"}, \"check\": true, \"expect\": [\"status < 500\"], \"request\": \"PUT /api/v1/labels\"}, {\"check\": true, \"expect\": [\"status == 200\", \"'clash' not in body.title\"], \"request\": \"GET /api/v1/labels/{{lid}}\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0057-k2-label-dup-id-readback\", \"source\": \"INFERRED: a refused or failed create with a clashing id must not change the existing label (its read-back shows the original title)\", \"steps\": [{\"body\": {\"title\": \"t0057-k2-rb-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"rid\": \"body.id\"}}, {\"body\": {\"id\": \"{{rid}}\", \"title\": \"t0057-k2-clash-rb-{{uniq}}\"}, \"request\": \"PUT /api/v1/labels\"}, {\"check\": true, \"expect\": [\"status == 200\", \"'clash' not in body.title\", \"'t0057-k2-rb-' in body.title\"], \"request\": \"GET /api/v1/labels/{{rid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B038",
+  "title": "GET /api/v1/tasks/{taskID}/assignees returns 500 for an existing task of the caller (no assignee and one assignee)",
+  "observed": "GET /api/v1/tasks/{id}/assignees by the owner alice on her own task -> 500, both with 0 assignees and with 1 assignee (also with page=1&per_page=50). The same task via GET /api/v1/tasks/{id} returns 200 and shows the assignee in body.assignees",
+  "expected": "200 with an array of the task's assignees (an empty array when there are none)",
+  "source_quote": "Returns an array with all assignees for this task.",
+  "code_ref": "pkg/models/task_assignees.go:302",
+  "expect_from": "spec",
+  "tests": [
+   "{\"name\": \"t0044-assignees-get-no-assignee\", \"source\": \"SOURCED: spec: Returns an array with all assignees for this task. (/work/input/openapi.json, GET /api/v1/tasks/{taskID}/assignees, 200 'The assignees')\", \"steps\": [{\"account\": \"alice\", \"body\": {\"title\": \"t0044-r1-empty\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0044-r1-emptytask\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"len(body) == 0\"], \"request\": \"GET /api/v1/tasks/{{tid}}/assignees\"}]}",
+   "{\"name\": \"t0044-assign-twice-400-once\", \"source\": \"SOURCED: docs: This user is already assigned to that task. (docs/content/doc/usage/errors.md:95, code 4021, 400)\", \"steps\": [{\"account\": \"alice\", \"body\": {\"title\": \"t0044-r1-asg\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0044-r1-asgtask\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"user_id\": 1}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/assignees\"}, {\"account\": \"alice\", \"body\": {\"user_id\": 1}, \"check\": true, \"expect\": [\"status == 400\", \"body.code == 4021\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/assignees\"}, {\"account\": \"alice\", \"body\": {\"user_id\": 1}, \"check\": true, \"expect\": [\"status == 200\", \"sum(1 for x in body if x.id == 1) == 1\"], \"request\": \"GET /api/v1/tasks/{{tid}}/assignees\"}]}"
+  ]
+ },
+ {
+  "id": "B039",
+  "title": "DELETE share by id returns 200 when the share does not exist (or was already deleted)",
+  "observed": "DELETE /api/v1/projects/{id}/shares/{share} with the same share id a second time -> 200 (not 404); DELETE .../shares/99999 -> 200 (scenario t0033-k5-share-delete-unknown-id, FAIL twice)",
+  "expected": "Deleting a share link that does not exist (or was already deleted) returns 404 'Share Link not found.'",
+  "source_quote": "Share Link not found.",
+  "code_ref": "pkg/models/link_sharing.go:277",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0033-k5-share-delete-not-found\", \"source\": \"SOURCED: spec input/openapi.json:3402: Share Link not found.\", \"steps\": [{\"body\": {\"title\": \"t0033-s5-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"p\": \"body.id\"}}, {\"body\": {\"name\": \"t0033-del\", \"right\": 0}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{p}}/shares\", \"save\": {\"sh\": \"body.id\"}}, {\"expect\": [\"status < 300\"], \"request\": \"DELETE /api/v1/projects/{{p}}/shares/{{sh}}\"}, {\"check\": true, \"expect\": [\"status == 404\"], \"request\": \"DELETE /api/v1/projects/{{p}}/shares/{{sh}}\"}, {\"check\": true, \"expect\": [\"status == 404\"], \"request\": \"DELETE /api/v1/projects/{{p}}/shares/99999\"}]}"
+  ]
+ },
+ {
+  "id": "B040",
+  "title": "GET /tasks/{id}/assignees returns 500 for an existing task the owner can read",
+  "observed": "alice (owner) GET /api/v1/tasks/{id}/assignees on a fresh task with no assignees -> 500 {\"message\":\"Internal Server Error\"}; after PUT assignees user_id=1 -> 500 again. Also 500 on fixture task 1 for alice and bob.",
+  "expected": "200 with an array (empty when there are no assignees)",
+  "source_quote": "Returns an array with all assignees for this task.",
+  "code_ref": "pkg/models/task_assignees.go:302",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0042-assignee-read-own-task\", \"source\": \"SOURCED: spec input/openapi.json:4298 'Returns an array with all assignees for this task.'\", \"steps\": [{\"body\": {\"title\": \"t0042-ae-{{uniq}}\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"title\": \"t0042-ae-task-{{uniq}}\"}, \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\", \"isinstance(body, list)\", \"len(body) == 0\"], \"request\": \"GET /api/v1/tasks/{{tid}}/assignees\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0042-assignee-read-after-assign\", \"source\": \"SOURCED: spec input/openapi.json:4298 'Returns an array with all assignees for this task.'\", \"steps\": [{\"body\": {\"title\": \"t0042-aa-{{uniq}}\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"title\": \"t0042-aa-task-{{uniq}}\"}, \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"user_id\": 1}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/assignees\"}, {\"check\": true, \"expect\": [\"status == 200\", \"isinstance(body, list)\", \"len(body) == 1\", \"body[0].username == 'alice'\"], \"request\": \"GET /api/v1/tasks/{{tid}}/assignees\"}]}"
+  ]
+ },
+ {
+  "id": "B041",
+  "title": "GET /api/v1/tasks/{taskID}/assignees trả 500 (Internal Server Error)",
+  "observed": "500",
+  "expected": "status < 500",
+  "source_quote": "The 5xx (Server Error) class of status code indicates that the server is aware that it has erred or is incapable of performing the requested method.",
+  "code_ref": null,
+  "expect_from": "rfc",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status < 500\"], \"name\": \"c01-T002\", \"request\": \"GET /api/v1/tasks/1/assignees\", \"source\": \"Scanner (Schemathesis ST101): Internal Server Error\"}"
+  ]
+ },
+ {
+  "id": "B042",
+  "title": "POST /projects/{id} cannot clear description: write returns 200 but read shows old value",
+  "observed": "POST /api/v1/projects/{id} {title, description:''} -> 200; GET /api/v1/projects/{id} -> description still 'Old' (rerun same)",
+  "expected": "GET after POST {description:''} returns description ''",
+  "source_quote": "A write that returns 200 must be shown by the next read: the request set description to '' and the next GET must return ''. Spec models.Project.description: \"The description of the project.\"",
+  "code_ref": "pkg/models/project.go:790",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0037-k5-description-clear-readback\", \"source\": \"SOURCED: spec models.Project.description: \\\"The description of the project.\\\" ; INFERRED: a write must read back as written\", \"steps\": [{\"body\": {\"description\": \"Old\", \"title\": \"t0037-k5-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"description\": \"\", \"title\": \"t0037-k5-{{uniq}}-b\"}, \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/projects/{{pid}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.description == ''\"], \"request\": \"GET /api/v1/projects/{{pid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B043",
+  "title": "Deleting the project's default bucket leaves its tasks in the deleted bucket",
+  "observed": "DELETE bucket (the project's default_bucket_id) -> 200; GET /api/v1/tasks/{id} -> 200 with bucket_id == deleted bucket id (tasks moved into the deleted bucket)",
+  "expected": "After DELETE of a bucket, its tasks stay in the project and are in a remaining bucket (bucket_id != deleted id)",
+  "source_quote": "Deletes an existing kanban bucket and dissociates all of its task. It does not delete any tasks.",
+  "code_ref": "pkg/models/kanban.go:305",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"tp-c-delete-default-bucket-task\", \"source\": \"SOURCED: spec: Deletes an existing kanban bucket and dissociates all of its task. It does not delete any tasks. (input/openapi.json:2853)\", \"steps\": [{\"body\": {\"title\": \"tp-c-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{pid}}/buckets\", \"save\": {\"bA\": \"body[0].id\"}}, {\"body\": {\"title\": \"tp-c-B-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/buckets\", \"save\": {\"bB\": \"body.id\"}}, {\"body\": {\"title\": \"tp-c-task-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"default_bucket_id\": \"{{bA}}\", \"title\": \"tp-c-{{uniq}}\"}, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/projects/{{pid}}\"}, {\"expect\": [\"status == 200\"], \"request\": \"DELETE /api/v1/projects/{{pid}}/buckets/{{bA}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.bucket_id != {{bA}}\", \"body.bucket_id == {{bB}}\"], \"request\": \"GET /api/v1/tasks/{{tid}}\"}]}",
+   "{\"account\": \"alice\", \"name\": \"tp-c2-project-default-bucket-after-delete\", \"source\": \"SOURCED: spec: Deletes an existing kanban bucket and dissociates all of its task. It does not delete any tasks. (input/openapi.json:2853)\", \"steps\": [{\"body\": {\"title\": \"tp-c2-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{pid}}/buckets\", \"save\": {\"bA\": \"body[0].id\"}}, {\"body\": {\"title\": \"tp-c2-B-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/buckets\", \"save\": {\"bB\": \"body.id\"}}, {\"body\": {\"default_bucket_id\": \"{{bA}}\", \"title\": \"tp-c2-{{uniq}}\"}, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/projects/{{pid}}\"}, {\"expect\": [\"status == 200\"], \"request\": \"DELETE /api/v1/projects/{{pid}}/buckets/{{bA}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.default_bucket_id != {{bA}}\"], \"request\": \"GET /api/v1/projects/{{pid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B044",
+  "title": "GET one link share returns 404 for the project owner on an existing share",
+  "observed": "alice (owner) created a link share with PUT /projects/{pid}/shares (201, id N) and GET /projects/{pid}/shares/N returned 404 (code 3006 'The project share does not exist.' per earlier probe), while GET on the list of the same project returns that share.",
+  "expected": "GET /api/v1/projects/{project}/shares/{share} by the owner of an existing share returns 200 with that share (id matches).",
+  "source_quote": "Returns one link share by its ID.",
+  "code_ref": "pkg/models/link_sharing.go:177",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0004-k3-share-get-one-owner\", \"source\": \"SOURCED: openapi.json GET /api/v1/projects/{project}/shares/{share}: 'Returns one link share by its ID.' (200 'The share links')\", \"steps\": [{\"body\": {\"title\": \"t0004-k3-get1-{{uniq}}\"}, \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"name\": \"t0004-get1-link\", \"right\": 0}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects/{{pid}}/shares\", \"save\": {\"sid\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\", \"body.id == {{sid}}\"], \"request\": \"GET /api/v1/projects/{{pid}}/shares/{{sid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B045",
+  "title": "POST /api/v1/tasks/{taskID}/labels/bulk trả labels null với body {}",
+  "observed": "POST bulk body {} -> 201, {\"labels\":null}; FAIL 3 lần (t0002-bulk-empty-returns-array)",
+  "expected": "HTTP 201 với labels là JSON array",
+  "source_quote": "\"description\": \"All labels you want to update at once.\", ... \"type\": \"array\"",
+  "code_ref": "pkg/models/label_task.go:407",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0002-bulk-empty-returns-array\", \"source\": \"SOURCED: openapi.json models.LabelTaskBulk properties labels \\\"type\\\": \\\"array\\\" (\\\"All labels you want to update at once.\\\")\", \"steps\": [{\"body\": {\"title\": \"t0002-bulk-task-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/5/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {}, \"check\": true, \"expect\": [\"status == 201\", \"len(body.labels) >= 0\"], \"request\": \"POST /api/v1/tasks/{{tid}}/labels/bulk\"}]}"
+  ]
+ },
+ {
+  "id": "B046",
+  "title": "Bulk marking tasks done leaves done_at unset",
+  "observed": "POST /api/v1/tasks/bulk {task_ids:[A,B], done:true} -> 200; GET each task: done=true, project unchanged, but done_at=0001-01-01T00:00:00Z (zero time)",
+  "expected": "done_at is set to the time the task was marked done (done=true), as for single update",
+  "source_quote": "The time when a task was marked as done.",
+  "code_ref": "pkg/models/bulk_task.go:83",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0045-b-bulk\", \"source\": \"SOURCED: spec 'Updates a bunch of tasks at once. This includes marking them as done.' (input/openapi.json:3831)\", \"steps\": [{\"body\": {\"title\": \"t0045-bulk-a-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/6/tasks\", \"save\": {\"ta\": \"body.id\"}}, {\"body\": {\"title\": \"t0045-bulk-b-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/6/tasks\", \"save\": {\"tb\": \"body.id\"}}, {\"body\": {\"done\": true, \"task_ids\": [\"{{ta}}\", \"{{tb}}\"]}, \"expect\": [\"status < 300\"], \"request\": \"POST /api/v1/tasks/bulk\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.project_id == 6\"], \"request\": \"GET /api/v1/tasks/{{ta}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.project_id == 6\"], \"request\": \"GET /api/v1/tasks/{{tb}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done_at != '0001-01-01T00:00:00Z'\"], \"request\": \"GET /api/v1/tasks/{{ta}}\"}]}"
+  ]
+ },
+ {
+  "id": "B047",
+  "title": "Background upload on archived project is accepted (200)",
+  "observed": "PUT /api/v1/projects/{id}/backgrounds/upload by owner after archiving returns 200 (scenario t0034-bg-upload-archived FAIL twice)",
+  "expected": "412 for PUT /projects/{id}/backgrounds/upload on archived project",
+  "source_quote": "The project is archived and can therefore only be accessed read only.",
+  "code_ref": "pkg/modules/background/handler/background.go:90",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0034-bg-upload-archived\", \"source\": \"SOURCED: docs: repo/docs/content/doc/usage/errors.md:64 — \\\"The project is archived and can therefore only be accessed read only.\\\" (3008, 412)\", \"steps\": [{\"body\": {\"title\": \"t0034-bgU\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"is_archived\": true, \"title\": \"t0034-bgU\"}, \"expect\": [\"status < 300\"], \"request\": \"POST /api/v1/projects/{{pid}}\"}, {\"check\": true, \"expect\": [\"status == 412\"], \"files\": {\"background\": \"@png\"}, \"form\": {}, \"request\": \"PUT /api/v1/projects/{{pid}}/backgrounds/upload\"}]}"
+  ]
+ },
+ {
+  "id": "B048",
+  "title": "POST team right update on a nonexistent team returns 200 instead of 404",
+  "observed": "alice (owner of project) POST /api/v1/projects/{p}/teams/999999999 -> 200",
+  "expected": "404 for POST /projects/{p}/teams/{nonexistent team id}",
+  "source_quote": "Team or project does not exist.",
+  "code_ref": "pkg/models/project_team.go:250",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0032-team-update-nonexistent-team\", \"source\": \"SOURCED: spec input/openapi.json:3023 'Team or project does not exist.'\", \"steps\": [{\"body\": {\"title\": \"t0032-G-{{uniq}}\"}, \"expect\": [\"status in [200, 201]\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pg\": \"body.id\"}}, {\"body\": {\"right\": 1}, \"check\": true, \"expect\": [\"status == 404\"], \"request\": \"POST /api/v1/projects/{{pg}}/teams/999999999\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body) == 0\"], \"request\": \"GET /api/v1/projects/{{pg}}/teams\"}]}"
+  ]
+ },
+ {
+  "id": "B049",
+  "title": "Bucket delete ignores the URL project; bucket of another project is deleted",
+  "observed": "DELETE /projects/A/buckets/{bucketB} as alice returned 200 (reproduced twice)",
+  "expected": "DELETE /projects/A/buckets/{bucket of B} is refused (400 per error 10002) and the bucket of B remains",
+  "source_quote": "The bucket does not belong to that project.",
+  "code_ref": "pkg/models/kanban.go:305",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0033-foreign-bucket-delete\", \"source\": \"SOURCED: docs/content/doc/usage/errors.md:135 — 10002 | 400 | The bucket does not belong to that project.\", \"steps\": [{\"body\": {\"title\": \"t0033-{{uniq}}-A\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"a\": \"body.id\"}}, {\"body\": {\"title\": \"t0033-{{uniq}}-B\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"b\": \"body.id\"}}, {\"body\": {\"title\": \"t0033-a-extra\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{a}}/buckets\"}, {\"body\": {\"title\": \"t0033-b-bucket\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{b}}/buckets\", \"save\": {\"bb\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status >= 400\"], \"request\": \"DELETE /api/v1/projects/{{a}}/buckets/{{bb}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(x.id == {{bb}} for x in body)\"], \"request\": \"GET /api/v1/projects/{{b}}/buckets\"}]}"
+  ]
+ },
+ {
+  "id": "B050",
+  "title": "GET /api/v1/tasks/{task}/labels trả 500 (Internal Server Error)",
+  "observed": "500",
+  "expected": "status < 500",
+  "source_quote": "The 5xx (Server Error) class of status code indicates that the server is aware that it has erred or is incapable of performing the requested method.",
+  "code_ref": null,
+  "expect_from": "rfc",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status < 500\"], \"name\": \"c01-T008\", \"request\": \"GET /api/v1/tasks/1/labels?%C2%AB%C3%88%1D%C3%90%C2%81%C3%8B%5Dkx%29%C2%A3=&%C2%AB%C3%88%1D%C3%90%C2%81%C3%8B%5Dkx%29%C2%A3=NaN&Y%F0%BD%B2%BD%60r%C3%A9%F1%AB%93%9B%C2%88qw%C2%97=t%C3%A1&%C2%BC%60%2B=%C2%A3%7B%C3%8B%C2%A6%F1%84%87%8B&%C2%BC%60%2B=%C3%91%F3%BD%A8%BF%29%C3%95%19%C3%A5%C3%99%C3%B6%F3%A1%89%A3%1Dl%C3%80&%09=I%C2%B2&%09=&%09=%C2%9BS&s=%C3%B0S%03%C3%9EQ%EE%A8%88%F3%AE%9F%AB%00%C2%A2&%F1%8B%A4%94jw%C2%82%C2%B3x%2B=null\", \"source\": \"Scanner (Schemathesis ST101): Internal Server Error\"}"
+  ]
+ },
+ {
+  "id": "B051",
+  "title": "GET /teams?s= sends x-pagination-total-pages 0 while returning matching teams",
+  "observed": "GET /api/v1/teams?s=family as alice: 200 with the Family team in the body, header x-pagination-total-pages = '0'",
+  "expected": "With 1 team matching s=family, x-pagination-total-pages is at least 1 (the Family team is returned)",
+  "source_quote": "`x-pagination-total-pages`: The total number of available pages for this request",
+  "code_ref": "pkg/models/teams.go:237",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0050-teams-search-pagination-headers\", \"source\": \"SOURCED: spec GET /api/v1/teams header x-pagination-total-pages: \\\"The total number of available pages for this request\\\"\", \"steps\": [{\"check\": true, \"expect\": [\"status == 200\", \"len(body) >= 1\", \"headers['x-pagination-total-pages'] != '0'\"], \"request\": \"GET /api/v1/teams?s=family\"}]}"
+  ]
+ },
+ {
+  "id": "B052",
+  "title": "DELETE link share qua project khác trả 200, share gốc vẫn còn",
+  "observed": "DELETE /api/v1/projects/{p2}/shares/{sid} -> 200 (kết quả báo đã xóa), nhưng share vẫn có trong GET /api/v1/projects/{p1}/shares (scenario t0030-share-delete-cross-project-effect)",
+  "expected": "DELETE /api/v1/projects/{p2}/shares/{sid} với share thuộc project p1 -> 404, share không bị đụng",
+  "source_quote": "Share Link not found.",
+  "code_ref": "pkg/models/link_sharing.go:277-278",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0030-share-delete-cross-project\", \"source\": \"SOURCED: spec openapi.json GET /api/v1/projects/{project}/shares: \\\"Returns all link shares which exist for a given project\\\" ... DELETE 404: \\\"Share Link not found.\\\"\", \"steps\": [{\"body\": {\"title\": \"t0030-xp1-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"p1\": \"body.id\"}}, {\"body\": {\"title\": \"t0030-xp2-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"p2\": \"body.id\"}}, {\"body\": {\"right\": 0}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{p1}}/shares\", \"save\": {\"sid\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 404\"], \"request\": \"DELETE /api/v1/projects/{{p2}}/shares/{{sid}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(s.id == {{sid}} for s in body)\"], \"request\": \"GET /api/v1/projects/{{p1}}/shares\"}]}"
+  ]
+ },
+ {
+  "id": "B053",
+  "title": "GET /api/v1/projects/{project}/shares trả 500 (Internal Server Error)",
+  "observed": "500",
+  "expected": "status < 500",
+  "source_quote": "The 5xx (Server Error) class of status code indicates that the server is aware that it has erred or is incapable of performing the requested method.",
+  "code_ref": null,
+  "expect_from": "rfc",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status < 500\"], \"name\": \"c01-T003\", \"request\": \"GET /api/v1/projects/6/shares?s=%16E%00\", \"source\": \"Scanner (Schemathesis ST101): Internal Server Error\"}"
+  ]
+ },
+ {
+  "id": "B054",
+  "title": "GET /api/v1/projects trả 500 (Internal Server Error)",
+  "observed": "500",
+  "expected": "status < 500",
+  "source_quote": "The 5xx (Server Error) class of status code indicates that the server is aware that it has erred or is incapable of performing the requested method.",
+  "code_ref": null,
+  "expect_from": "rfc",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status < 500\"], \"name\": \"c01-T006\", \"request\": \"GET /api/v1/projects?s=vt%C3%82%F2%9C%BA%AD%C2%AD%00\", \"source\": \"Scanner (Schemathesis ST101): Internal Server Error\"}"
+  ]
+ },
+ {
+  "id": "B055",
+  "title": "Bulk task update marks tasks done without setting done_at",
+  "observed": "POST /api/v1/tasks/bulk {task_ids,done:true} -> 200; GET task: done=true but done_at=\"0001-01-01T00:00:00Z\" (zero). Single update via POST /tasks/{id} with done=true sets done_at (t0046-k5-done-bucket PASS).",
+  "expected": "After POST /tasks/bulk with done=true, GET /tasks/{id} returns done=true and done_at set (not the zero time), as single-task update does",
+  "source_quote": "assert.NotEqual(t, time.Time{}, newTask.DoneAt)",
+  "code_ref": "pkg/models/bulk_task.go:106",
+  "expect_from": "tests",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0046-k6-bulk-done\", \"source\": \"SOURCED: spec input/openapi.json:3831 \\\"Updates a bunch of tasks at once. This includes marking them as done.\\\"\", \"steps\": [{\"body\": {\"title\": \"t0046-bulk\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"title\": \"t0046-bulk-1\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"t1\": \"body.id\"}}, {\"body\": {\"title\": \"t0046-bulk-2\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"t2\": \"body.id\"}}, {\"body\": {\"done\": true, \"task_ids\": [\"{{t1}}\", \"{{t2}}\"]}, \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/tasks/bulk\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.done_at != \\\"0001-01-01T00:00:00Z\\\"\"], \"request\": \"GET /api/v1/tasks/{{t1}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.done_at != \\\"0001-01-01T00:00:00Z\\\"\"], \"request\": \"GET /api/v1/tasks/{{t2}}\"}]}"
+  ]
+ },
+ {
+  "id": "B056",
+  "title": "POST /projects/{A}/buckets/{B} renames a bucket of project B (no project check)",
+  "observed": "POST /api/v1/projects/{A}/buckets/{bucketOfB} as owner of both projects returns 200; GET of project B buckets shows title t0034-hijack (scenario t0034-bucket-other-project-readback FAIL, t0034-bucket-other-project FAIL status 200 twice)",
+  "expected": "400 code 10002 and bucket of project B unchanged",
+  "source_quote": "The bucket does not belong to that project.",
+  "code_ref": "pkg/models/kanban.go:257",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0034-bucket-other-project\", \"source\": \"SOURCED: docs: repo/docs/content/doc/usage/errors.md:135 — \\\"The bucket does not belong to that project.\\\" (10002, 400)\", \"steps\": [{\"body\": {\"title\": \"t0034-bk-A\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"aid\": \"body.id\"}}, {\"body\": {\"title\": \"t0034-bk-B\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"bpid\": \"body.id\"}}, {\"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{bpid}}/buckets\", \"save\": {\"bkt\": \"body[0].id\", \"btitle\": \"body[0].title\"}}, {\"body\": {\"title\": \"t0034-hijack\"}, \"check\": true, \"expect\": [\"status == 400\", \"body.code == 10002\"], \"request\": \"POST /api/v1/projects/{{aid}}/buckets/{{bkt}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"all(b.title != 't0034-hijack' for b in body)\"], \"request\": \"GET /api/v1/projects/{{bpid}}/buckets\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0034-bucket-other-project-readback\", \"source\": \"SOURCED: docs: repo/docs/content/doc/usage/errors.md:135 — \\\"The bucket does not belong to that project.\\\" (10002, 400)\", \"steps\": [{\"body\": {\"title\": \"t0034-bkr-A\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"aid\": \"body.id\"}}, {\"body\": {\"title\": \"t0034-bkr-B\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"bpid\": \"body.id\"}}, {\"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{bpid}}/buckets\", \"save\": {\"bkt\": \"body[0].id\"}}, {\"body\": {\"title\": \"t0034-hijack\"}, \"expect\": [\"status < 500\"], \"request\": \"POST /api/v1/projects/{{aid}}/buckets/{{bkt}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"all(b.title != 't0034-hijack' for b in body)\"], \"request\": \"GET /api/v1/projects/{{bpid}}/buckets\"}]}"
+  ]
+ },
+ {
+  "id": "B057",
+  "title": "Bulk gắn nhãn xóa nhãn cũ trước khi kiểm tra nhãn mới: yêu cầu lỗi 404 vẫn làm mất nhãn",
+  "observed": "POST bulk {labels:[{id:<nhãn thật>},{id:999999999}]} -> 404; sau đó GET /tasks/{id}/labels không còn nhãn A (rỗng). Lặp lại 2 lần",
+  "expected": "Sau POST /tasks/{id}/labels/bulk trả 404, nhãn A đã gắn vẫn còn trên task",
+  "source_quote": "Lập luận: một yêu cầu trả lỗi 4xx (nhãn không tồn tại) phải không làm thay đổi trạng thái; spec input/openapi.json:4816 chỉ xóa nhãn không có trong danh sách khi yêu cầu được chấp nhận.",
+  "code_ref": "pkg/models/label_task.go:295",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0023-k6-bulk-partial\", \"source\": \"INFERRED: HTTP semantics: a request answered with an error (4xx) must not have changed state; spec input/openapi.json:4816 says labels not passed are deleted, so a rejected bulk call must not delete A.\", \"steps\": [{\"account\": \"alice\", \"body\": {\"title\": \"t0023-k6-a-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"la\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0023-k6-b-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"lb\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0023-k6-task-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects/5/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"label_id\": \"{{la}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/labels\"}, {\"account\": \"alice\", \"body\": {\"labels\": [{\"id\": \"{{lb}}\"}, {\"id\": 999999999}]}, \"check\": true, \"expect\": [\"status >= 400\"], \"request\": \"POST /api/v1/tasks/{{tid}}/labels/bulk\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"any(x.id == {{la}} for x in body)\"], \"request\": \"GET /api/v1/tasks/{{tid}}/labels\"}]}"
+  ]
+ },
+ {
+  "id": "B058",
+  "title": "PUT /api/v1/teams with the id of an existing team returns 500 instead of a 4xx",
+  "observed": "PUT /api/v1/teams {name, id: <id of my own existing team>, members} as alice -> 500 Internal Server Error (scenario t0061-k2-team-dup-id, reproduced 3 times). The existing team is unchanged afterwards (scenario t0061-k2-team-dup-id-state: GET -> 200 with the original name). A create without id (same members) -> 201.",
+  "expected": "A create request whose body id duplicates an existing team is refused with 400 (as the spec documents for PUT /teams) or is created with a new id; it must not return 500, and the existing team must not change",
+  "source_quote": "Invalid team object provided.",
+  "code_ref": "pkg/models/teams.go:254",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0061-k2-team-dup-id\", \"source\": \"SOURCED: spec models.Team id \\\"The unique, numeric id of this team.\\\"; INFERRED: bad input returns 4xx not 5xx, so a request reusing an existing team id must be refused or must not change that team; \\\"The unique, numeric id of this team.\\\" (models.Team, id) -- a request reusing the id of an existing team must be refused or must not change that team\", \"steps\": [{\"body\": {\"name\": \"t0061-k2-orig-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"id\": \"{{tid}}\", \"members\": [{\"username\": \"dave\"}], \"name\": \"t0061-k2-dup-{{uniq}}\"}, \"check\": true, \"expect\": [\"status < 500\"], \"request\": \"PUT /api/v1/teams\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.name == 't0061-k2-orig-{{uniq}}'\", \"body.id == {{tid}}\"], \"request\": \"GET /api/v1/teams/{{tid}}\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0061-k2-team-dup-id-state\", \"source\": \"SOURCED: spec models.Team id \\\"The unique, numeric id of this team.\\\"; INFERRED: a refused request must not change the existing team\", \"steps\": [{\"body\": {\"name\": \"t0061-k2-state-orig-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"id\": \"{{tid}}\", \"members\": [{\"username\": \"dave\"}], \"name\": \"t0061-k2-state-dup-{{uniq}}\"}, \"request\": \"PUT /api/v1/teams\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.name == 't0061-k2-state-orig-{{uniq}}'\", \"body.id == {{tid}}\"], \"request\": \"GET /api/v1/teams/{{tid}}\"}, {\"body\": {\"members\": [{\"username\": \"dave\"}], \"name\": \"t0061-k2-state-nodup-{{uniq}}\"}, \"check\": true, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/teams\"}]}"
+  ]
+ },
+ {
+  "id": "B059",
+  "title": "PUT /api/v1/teams with an id that already exists returns 500 instead of a 4xx refusal",
+  "observed": "PUT /api/v1/teams {\"name\": \"t0059-k2-dup-id-second\", \"id\": <id of an existing team>} as alice -> 500 {\"message\":\"Internal Server Error\"} (reproduced twice); the team list does not contain the refused name",
+  "expected": "A create whose body carries an id already in use is refused with 400 (\"Invalid team object provided.\"), or the id is ignored and a team is created; never 500, and nothing is stored.",
+  "source_quote": "Invalid team object provided.",
+  "code_ref": "pkg/models/teams.go:254",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0059-k2-dup-id\", \"source\": \"SOURCED: openapi.json PUT /api/v1/teams: responses 201 \\\"The created team.\\\", 400 \\\"Invalid team object provided.\\\", 500 \\\"Internal error\\\"; a create whose id already exists is an invalid team object, so it must be refused with 4xx and not stored\", \"steps\": [{\"body\": {\"name\": \"t0059-k2-dup-{{uniq}}-first\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"id\": \"{{tid}}\", \"name\": \"t0059-k2-dup-{{uniq}}-second\"}, \"check\": true, \"expect\": [\"status != 500\", \"status == 400 or status == 409\"], \"request\": \"PUT /api/v1/teams\"}, {\"check\": true, \"expect\": [\"status == 200\", \"not any(x.name == 't0059-k2-dup-{{uniq}}-second' for x in body)\"], \"request\": \"GET /api/v1/teams\"}]}"
+  ]
+ },
+ {
+  "id": "B060",
+  "title": "POST /teams/{id}/members/{user}/admin on a non-member returns 200 admin:true and changes nothing",
+  "observed": "POST /api/v1/teams/{id}/members/dave/admin as alice (dave not a member): 200 with admin:true; GET team afterwards: dave not in members",
+  "expected": "toggle on a user who is not a member is refused (4xx) and the team stays unchanged",
+  "source_quote": "Non-member has no membership row to toggle: a 200 with admin:true for a user the team read does not list is a write whose effect no read shows",
+  "code_ref": "pkg/models/team_members.go:123",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0050-toggle-admin-nonmember-refuse\", \"source\": \"INFERRED: a non-member has no membership row to toggle; a 200 that reports admin:true for a user the team read does not list is wrong (the write has no effect that a read shows)\", \"steps\": [{\"body\": {\"name\": \"t0050-nonmem2-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tid\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status in [400, 404]\"], \"request\": \"POST /api/v1/teams/{{tid}}/members/dave/admin\"}, {\"check\": true, \"expect\": [\"status == 200\", \"all(m.username != 'dave' for m in body.members)\"], \"request\": \"GET /api/v1/teams/{{tid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B061",
+  "title": "Saved filter of alice lists tasks for bob although bob cannot read the filter",
+  "observed": "bob GET /api/v1/filters/{id} -> 403, but GET /api/v1/projects/-(id+1)/tasks -> 200 (filter applied to bob's tasks)",
+  "expected": "403 or 404 for bob on GET /projects/-(id+1)/tasks",
+  "source_quote": "GET /filters/{id} of the same saved filter returns 403 to bob (sibling rule saved_filters_rights.go:25 CanRead), so listing tasks through its pseudo project -(id+1) must not return 200 either",
+  "code_ref": "pkg/models/task_collection.go:146",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0042-saved-filter-list-other-owner\", \"source\": \"SOURCED: GET /filters/{id} of another owner answers 403 'You don't have the right to see this' (sibling rule, /work/repo/pkg/models/saved_filters_rights.go:25 CanRead -> canDoFilter)\", \"steps\": [{\"body\": {\"filters\": {\"filter\": \"done = false\", \"filter_include_nulls\": false, \"order_by\": [\"asc\"], \"s\": \"\", \"sort_by\": [\"id\"]}, \"title\": \"t0042-sf-{{uniq}}\"}, \"request\": \"PUT /api/v1/filters\", \"save\": {\"fid\": \"body.id\", \"pid\": \"-(body.id)-1\"}}, {\"account\": \"bob\", \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"GET /api/v1/filters/{{fid}}\"}, {\"account\": \"bob\", \"check\": true, \"expect\": [\"status in (403, 404)\"], \"request\": \"GET /api/v1/projects/{{pid}}/tasks?per_page=50\"}]}"
+  ]
+ },
+ {
+  "id": "B062",
+  "title": "GET /api/v1/tasks/{taskID}/assignees trả 500 khi đọc người được giao của task hợp lệ",
+  "observed": "GET /api/v1/tasks/{id}/assignees của chủ project (alice) trên task mới tạo -> 500 (cả khi task chưa có người được giao, và khi carol đọc task có 1 người được giao). Tái hiện 3 lần trong t0041-assignees-read-500 và t0041-k3-project-tasks (bước 8)",
+  "expected": "200 với mảng người được giao (rỗng khi chưa có ai)",
+  "source_quote": "Returns an array with all assignees for this task.",
+  "code_ref": "pkg/models/task_assignees.go:302",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0041-assignees-read-500\", \"source\": \"SOURCED: spec GET /api/v1/tasks/{taskID}/assignees: 'Returns an array with all assignees for this task.' (input/openapi.json:4298)\", \"steps\": [{\"body\": {\"title\": \"t0041-{{uniq}}-r1\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/6/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/tasks/{{tid}}/assignees\"}, {\"body\": {\"assignees\": [{\"id\": 3}]}, \"expect\": [\"status < 300\"], \"request\": \"POST /api/v1/tasks/{{tid}}/assignees/bulk\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body) == 1\", \"any(x.id == 3 for x in body)\"], \"request\": \"GET /api/v1/tasks/{{tid}}/assignees\"}]}"
+  ]
+ },
+ {
+  "id": "B063",
+  "title": "GET /api/v1/teams: members of a team are missing when a user belongs to several teams",
+  "observed": "GET /api/v1/teams/{id} for the team returns members [bob admin=false, alice admin=true]; GET /api/v1/teams as bob returns members null for that team (and for the other teams of the list except one); the list holds one member row per user (map keyed by user id), so a user in several teams drops out of all but one team's members",
+  "expected": "GET /api/v1/teams lists each team with its members and their admin flag, same as GET /api/v1/teams/{id} (team t0045-X: alice admin, bob not admin)",
+  "source_quote": "When adding or querying a team, every member has an additional boolean value stating if it is admin or not.",
+  "code_ref": "pkg/models/teams.go:140",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0045-team-list-members-missing\", \"source\": \"SOURCED: docs/content/doc/usage/rights.md:28 'When adding or querying a team, every member has an additional boolean value stating if it is admin or not.' (GET /teams là truy vấn team: mỗi team trong kết quả phải có thành viên kèm cờ admin, giống GET /teams/{id})\", \"steps\": [{\"account\": \"alice\", \"body\": {\"name\": \"t0045-X-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"xid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"admin\": false, \"username\": \"bob\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams/{{xid}}/members\"}, {\"account\": \"alice\", \"body\": {\"name\": \"t0045-Y-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"yid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"admin\": true, \"username\": \"bob\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams/{{yid}}/members\"}, {\"account\": \"bob\", \"check\": true, \"expect\": [\"status == 200\", \"any(m.username == 'bob' and not m.admin for m in body.members)\", \"any(m.username == 'alice' and m.admin for m in body.members)\"], \"request\": \"GET /api/v1/teams/{{xid}}\"}, {\"account\": \"bob\", \"check\": true, \"expect\": [\"status == 200\", \"not any(t.name.startswith('t0045-X-') and not t.members for t in body)\"], \"request\": \"GET /api/v1/teams\"}, {\"account\": \"bob\", \"check\": true, \"expect\": [\"status == 200\", \"not any(t.name.startswith('t0045-Y-') and not t.members for t in body)\"], \"request\": \"GET /api/v1/tea"
+  ]
+ },
+ {
+  "id": "B064",
+  "title": "Duplicating a project drops task assignees who only have access through a team",
+  "observed": "Source task 'Mua đồ' (project 5) has assignee bob -> PUT /projects/5/duplicate 201 -> copy's 'Mua đồ' task exists but has no assignee bob",
+  "expected": "The copy's task 'Mua đồ' keeps assignee bob, as in the source project",
+  "source_quote": "Copies the project, tasks, files, kanban data, assignees, comments, attachments, lables, relations, backgrounds, user/team rights and link shares from one project to a new one.",
+  "code_ref": "pkg/models/project_duplicate.go:78",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"tp-f2-duplicate-keeps-assignee\", \"source\": \"SOURCED: spec: Copies the project, tasks, files, kanban data, assignees, comments, attachments, lables, relations, backgrounds, user/team rights and link shares from one project to a new one. (input/openapi.json:2909)\", \"steps\": [{\"check\": true, \"expect\": [\"status == 200\", \"any(a.username == 'bob' for t in body if t.title == 'Mua đồ' for a in t.assignees)\"], \"request\": \"GET /api/v1/projects/5/tasks\"}, {\"body\": {}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/5/duplicate\", \"save\": {\"cid\": \"body.duplicated_project.id\"}}, {\"check\": true, \"expect\": [\"status == 200\", \"any(t.title == 'Mua đồ' for t in body)\"], \"request\": \"GET /api/v1/projects/{{cid}}/tasks\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(a.username == 'bob' for t in body if t.title == 'Mua đồ' for a in t.assignees)\"], \"request\": \"GET /api/v1/projects/{{cid}}/tasks\"}]}"
+  ]
+ },
+ {
+  "id": "B065",
+  "title": "GET /api/v1/tasks/{taskID}/assignees returns 500 for a valid read by the owner",
+  "observed": "GET /api/v1/tasks/{id}/assignees by the project owner alice (task just created, in project shared read-write with bob) returns 500 Internal Server Error; by carol (read share) also 500 when a task has 0 or 1 assignee in other runs",
+  "expected": "200 with an array of the task's assignees (possibly empty)",
+  "source_quote": "Returns an array with all assignees for this task.",
+  "code_ref": "pkg/models/task_assignees.go:302",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0040-assignees-read-500\", \"source\": \"SOURCED: spec input/openapi.json:4298 'Returns an array with all assignees for this task.' ; a valid GET by the project owner or by a read-share member must return 200\", \"steps\": [{\"body\": {\"title\": \"t0040-A-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pa\": \"body.id\"}}, {\"body\": {\"right\": 0, \"user_id\": \"carol\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pa}}/users\"}, {\"body\": {\"title\": \"t0040-tA-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pa}}/tasks\", \"save\": {\"ta\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/tasks/{{ta}}/assignees\"}, {\"account\": \"carol\", \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/tasks/{{ta}}/assignees\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0040-k4-assignees-get\", \"source\": \"SOURCED: spec input/openapi.json:4298 'Returns an array with all assignees for this task.' ; common-sense: an account with no access to the project must get 403\", \"steps\": [{\"body\": {\"title\": \"t0040-A-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pa\": \"body.id\"}}, {\"body\": {\"title\": \"t0040-tA-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pa}}/tasks\", \"save\": {\"ta\": \"body.id\"}}, {\"body\": {\"right\": 0, \"user_id\": \"carol\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pa}}/users\"}, {\"account\": \"dave\", \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"GET /api/v1/tasks/{{ta}}/assignees\"}, {\"account\": \"carol\", \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/tasks/{{ta}}/assignees\"}, {\"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/tasks/{{ta}}/assignees\"}]}"
+  ]
+ },
+ {
+  "id": "B066",
+  "title": "Read-only share can duplicate a project into a parent it cannot write to (K3)",
+  "observed": "carol (right 0 on project 65) PUT /api/v1/projects/6/duplicate {parent_project_id: 65} -> 201; copy created owned by carol with parent_project_id 65",
+  "expected": "Duplicate with parent_project_id of a project the caller holds only read (right 0) is refused with 403; no copy is created",
+  "source_quote": "The user needs read access in the project and write access in the parent of the new project.",
+  "code_ref": "pkg/models/project_duplicate.go:55-56",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0014-k3-dup-parent-ro\", \"source\": \"SOURCED: openapi.json, PUT /api/v1/projects/{projectID}/duplicate: \\\"The user needs read access in the project and write access in the parent of the new project.\\\" ; docs rights.md: \\\"0 (Default) | Read only. Anything which is shared with this right cannot be edited.\\\"\", \"steps\": [{\"account\": \"alice\", \"body\": {\"title\": \"t0014-dp-parent-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"right\": 0, \"user_id\": \"carol\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/users\"}, {\"account\": \"alice\", \"body\": {\"parent_project_id\": \"{{pid}}\"}, \"check\": true, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/projects/6/duplicate\"}, {\"account\": \"carol\", \"body\": {\"parent_project_id\": \"{{pid}}\"}, \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"PUT /api/v1/projects/6/duplicate\"}, {\"account\": \"carol\", \"check\": true, \"expect\": [\"status == 200\", \"not any(p.parent_project_id == {{pid}} for p in body)\"], \"request\": \"GET /api/v1/projects\"}]}"
+  ]
+ },
+ {
+  "id": "B067",
+  "title": "Duplicate of a project with a background answers 500 instead of 201",
+  "observed": "PUT /api/v1/projects/{id}/duplicate with body {} on a project with an uploaded PNG background -> 500 Internal Server Error (3 runs); same request on a project without background -> 201",
+  "expected": "201 with the new project as the copy, background copied",
+  "source_quote": "Copies the project, tasks, files, kanban data, assignees, comments, attachments, lables, relations, backgrounds, user/team rights and link shares from one project to a new one. ... The created project.",
+  "code_ref": "pkg/models/project_duplicate.go:176",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"cc78-dup-background-src\", \"source\": \"SOURCED: spec /work/input/openapi.json, PUT /api/v1/projects/{projectID}/duplicate: \\\"Copies the project, tasks, files, kanban data, assignees, comments, attachments, lables, relations, backgrounds, user/team rights and link shares from one project to a new one.\\\" ... 201: \\\"The created project.\\\"\", \"steps\": [{\"body\": {\"title\": \"cc78-bg-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"expect\": [\"status < 300\"], \"files\": {\"background\": \"@png\"}, \"request\": \"PUT /api/v1/projects/{{pid}}/backgrounds/upload\"}, {\"body\": {}, \"check\": true, \"expect\": [\"status == 201\", \"body.duplicated_project.id > 0\"], \"request\": \"PUT /api/v1/projects/{{pid}}/duplicate\"}]}",
+   "{\"account\": \"alice\", \"name\": \"cc78-dup-background-stored\", \"source\": \"INFERRED: a duplicate that fails with a 5xx must not leave a half-created copy in the project list\", \"steps\": [{\"body\": {\"title\": \"cc78-bgs-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\", \"ttl\": \"body.title\"}}, {\"expect\": [\"status < 300\"], \"files\": {\"background\": \"@png\"}, \"request\": \"PUT /api/v1/projects/{{pid}}/backgrounds/upload\"}, {\"body\": {}, \"expect\": [\"status < 600\"], \"request\": \"PUT /api/v1/projects/{{pid}}/duplicate\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body) == 1\", \"body[0].id == {{pid}}\"], \"request\": \"GET /api/v1/projects?s={{ttl}}\"}]}"
+  ]
+ },
+ {
+  "id": "B068",
+  "title": "GET /api/v1/projects/{id}/projectusers trả 500 (Internal Server Error)",
+  "observed": "500",
+  "expected": "status < 500",
+  "source_quote": "The 5xx (Server Error) class of status code indicates that the server is aware that it has erred or is incapable of performing the requested method.",
+  "code_ref": null,
+  "expect_from": "rfc",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status < 500\"], \"name\": \"c01-T009\", \"request\": \"GET /api/v1/projects/7/projectusers?s=%00%F4%8D%9B%9C%C2%AC%F0%BB%81%8D%C2%BC\", \"source\": \"Scanner (Schemathesis ST101): Internal Server Error\"}"
+  ]
+ },
+ {
+  "id": "B069",
+  "title": "GET /api/v1/projects/{id}/buckets trả 500 (Internal Server Error)",
+  "observed": "500",
+  "expected": "status < 500",
+  "source_quote": "The 5xx (Server Error) class of status code indicates that the server is aware that it has erred or is incapable of performing the requested method.",
+  "code_ref": null,
+  "expect_from": "rfc",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status < 500\"], \"name\": \"c01-T007\", \"request\": \"GET /api/v1/projects/8/buckets?filter_by=\", \"source\": \"Scanner (Schemathesis ST101): Internal Server Error\"}"
+  ]
+ },
+ {
+  "id": "B070",
+  "title": "GET /api/v1/tasks/{taskID}/assignees returns 500 for an existing task",
+  "observed": "200 expected; got 500 {\"message\":\"Internal Server Error\"} on a fresh task with no assignees (test t0043-assignees-get-empty, FAIL twice); same 500 after a PUT assignee (t0043-assignees-readback)",
+  "expected": "200 with an array (empty when the task has no assignee)",
+  "source_quote": "Returns an array with all assignees for this task.",
+  "code_ref": "pkg/models/task_assignees.go:302",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0043-assignees-get-empty\", \"source\": \"SOURCED: spec openapi.json:4298 'Returns an array with all assignees for this task.'\", \"steps\": [{\"account\": \"alice\", \"expect\": [\"status == 200\", \"any(x.title == 'Home' for x in body)\"], \"request\": \"GET /api/v1/projects?s=Home\", \"save\": {\"pid\": \"body[0].id\"}}, {\"account\": \"alice\", \"expect\": [\"status == 200\", \"any(x.title == 'Work' for x in body)\"], \"request\": \"GET /api/v1/projects?s=Work\", \"save\": {\"wpid\": \"body[0].id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0043-alpha-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tA\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0043-beta-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tB\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0043-work-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{wpid}}/tasks\", \"save\": {\"tW\": \"body.id\"}}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"len(body) == 0\"], \"request\": \"GET /api/v1/tasks/{{tB}}/assignees\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0043-assignees-readback\", \"source\": \"SOURCED: spec openapi.json:4298 'Returns an array with all assignees for this task.'\", \"steps\": [{\"account\": \"alice\", \"expect\": [\"status == 200\", \"any(x.title == 'Home' for x in body)\"], \"request\": \"GET /api/v1/projects?s=Home\", \"save\": {\"pid\": \"body[0].id\"}}, {\"account\": \"alice\", \"expect\": [\"status == 200\", \"any(x.title == 'Work' for x in body)\"], \"request\": \"GET /api/v1/projects?s=Work\", \"save\": {\"wpid\": \"body[0].id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0043-alpha-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tA\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0043-beta-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tB\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0043-work-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{wpid}}/tasks\", \"save\": {\"tW\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"user_id\": 2}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/tasks/{{tA}}/assignees\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"len(body) == 1\", \"body[0].id == 2\", \"body[0].username == 'bob'\"], \"request\": \"GET /api/v1/tasks/{{tA}}/assignees\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"len(body) == 0\"], \"request\": \"GET /api/v1/tasks/{{tB}}/assignees\"}]}"
+  ]
+ },
+ {
+  "id": "B071",
+  "title": "GET /api/v1/tasks/all trả 500 (Internal Server Error)",
+  "observed": "500",
+  "expected": "status < 500",
+  "source_quote": "The 5xx (Server Error) class of status code indicates that the server is aware that it has erred or is incapable of performing the requested method.",
+  "code_ref": null,
+  "expect_from": "rfc",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status < 500\"], \"name\": \"c01-T004\", \"request\": \"GET /api/v1/tasks/all?filter_by=%F3%B9%8A%B9%F1%87%9D%94%C3%95%C3%9B\", \"source\": \"Scanner (Schemathesis ST101): Internal Server Error\"}"
+  ]
+ },
+ {
+  "id": "B072",
+  "title": "DELETE link share ignores the project in the path: account with write access to another project removes the share",
+  "observed": "bob DELETE /api/v1/projects/{bob's own project}/shares/{alice's share of project A} -> 200",
+  "expected": "403 or 404 for bob (no write access to the share's project t0032-A); the share of project A must not be removed",
+  "source_quote": "Remove a link share. The user needs to have write-access to the project to be able do this.",
+  "code_ref": "pkg/models/link_sharing.go:277",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0032-delete-share-cross-project\", \"source\": \"SOURCED: spec input/openapi.json:3421 'Remove a link share. The user needs to have write-access to the project to be able do this.' ... common-sense: a share of project A must not be removed by an account whose write access is on another project B\", \"steps\": [{\"body\": {\"title\": \"t0032-A-{{uniq}}\"}, \"expect\": [\"status in [200, 201]\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pa\": \"body.id\"}}, {\"body\": {\"name\": \"t0032-sA\", \"right\": 0}, \"expect\": [\"status in [200, 201]\"], \"request\": \"PUT /api/v1/projects/{{pa}}/shares\", \"save\": {\"sid\": \"body.id\"}}, {\"account\": \"bob\", \"body\": {\"title\": \"t0032-B-{{uniq}}\"}, \"expect\": [\"status in [200, 201]\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pb\": \"body.id\"}}, {\"account\": \"bob\", \"check\": true, \"expect\": [\"status in [403, 404]\"], \"request\": \"DELETE /api/v1/projects/{{pb}}/shares/{{sid}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(s.id == {{sid}} for s in body)\"], \"request\": \"GET /api/v1/projects/{{pa}}/shares\"}]}"
+  ]
+ },
+ {
+  "id": "B073",
+  "title": "Link share still authenticates after its project is deleted",
+  "observed": "POST /api/v1/shares/{hash}/auth returns 200 with a token and project_id of the deleted project (scenario t0030-H, observed twice, plus once more in a separate run)",
+  "expected": "POST /api/v1/shares/{hash}/auth for a share whose project was deleted: 404, code 3006",
+  "source_quote": "The project share does not exist.",
+  "code_ref": "pkg/models/project.go:997",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0030-H-share-of-deleted-project\", \"source\": \"SOURCED: errors.md:62 '| 3006 | 404 | The project share does not exist. |'\", \"steps\": [{\"body\": {\"title\": \"t0030-H-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"name\": \"t0030-h\", \"right\": 0}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/shares\", \"save\": {\"h\": \"body.hash\"}}, {\"expect\": [\"status < 300\"], \"request\": \"DELETE /api/v1/projects/{{pid}}\"}, {\"account\": \"none\", \"body\": {}, \"check\": true, \"expect\": [\"status == 404\", \"body.code == 3006\"], \"request\": \"POST /api/v1/shares/{{h}}/auth\"}]}"
+  ]
+ },
+ {
+  "id": "B074",
+  "title": "Label attached only to another project's task is readable by a user with no access to that project",
+  "observed": "bob GET /api/v1/labels/{id} -> 200 with the label body (carol -> 200 as control)",
+  "expected": "bob (no access to project Work) gets 403 on GET /api/v1/labels/{id} for a label attached only to a Work task; carol (read share on Work) gets 200",
+  "source_quote": "Returns all labels which are either created by the user or associated with a task the user has at least read-access to.... The user does not have access to the label",
+  "code_ref": "pkg/models/label_rights.go:72",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0024-k4-label-read-by-task-share\", \"source\": \"SOURCED: spec openapi.json:436 'Returns all labels which are either created by the user or associated with a task the user has at least read-access to.' (bob has no access to Work; carol has read-only share on Work per service.md)\", \"steps\": [{\"account\": \"alice\", \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects?s=Work\", \"save\": {\"wid\": \"[x.id for x in body if x.title == 'Work'][0]\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0024-{{uniq}}-wtask\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{wid}}/tasks\", \"save\": {\"wtid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0024-{{uniq}}-W\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"lw\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"label_id\": \"{{lw}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/tasks/{{wtid}}/labels\"}, {\"account\": \"carol\", \"check\": true, \"expect\": [\"status == 200\", \"body.id == {{lw}}\"], \"request\": \"GET /api/v1/labels/{{lw}}\"}, {\"account\": \"bob\", \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"GET /api/v1/labels/{{lw}}\"}, {\"account\": \"dave\", \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"GET /api/v1/labels/{{lw}}\"}]}"
+  ]
+ },
+ {
+  "id": "B075",
+  "title": "Project update accepts done_bucket_id of a bucket of another project",
+  "observed": "POST /api/v1/projects/{A} {done_bucket_id: <bucket of B>} -> 200; GET /projects/{A} -> done_bucket_id == bucket of B (rerun same)",
+  "expected": "POST /projects/{A} with done_bucket_id of a bucket of project B is refused (4xx) or leaves done_bucket_id unchanged",
+  "source_quote": "If tasks are moved to the done bucket, they are marked as done. (spec models.Project.done_bucket_id) -- a done bucket must belong to the project whose tasks it governs; no source lets another project's bucket be used",
+  "code_ref": "pkg/models/project.go:790",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0037-k6-foreign-done-bucket-on-update\", \"source\": \"INFERRED: a project's done bucket must be one of that project's own buckets (a task of Home cannot be moved to a bucket of Work)\", \"steps\": [{\"body\": {\"title\": \"t0037-k6a-A-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"aid\": \"body.id\"}}, {\"body\": {\"title\": \"t0037-k6a-B-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"bid\": \"body.id\"}}, {\"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{bid}}/buckets\", \"save\": {\"bb\": \"body[0].id\"}}, {\"body\": {\"done_bucket_id\": \"{{bb}}\", \"title\": \"t0037-k6a-A-{{uniq}}-u\"}, \"expect\": [\"status < 500\"], \"request\": \"POST /api/v1/projects/{{aid}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done_bucket_id != {{bb}}\"], \"request\": \"GET /api/v1/projects/{{aid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B076",
+  "title": "POST /teams/{id}/members/{user}/admin returns 200 admin:true for a user who is not in the team",
+  "observed": "POST /teams/{id}/members/carol/admin as team admin returns 200 (admin:true in response); GET /teams/{id} shows no carol member",
+  "expected": "refusal (4xx) since carol is not a member of the team; no admin flag change",
+  "source_quote": "A team admin can also add and remove team members and also change whether a user in the team is admin or not.",
+  "code_ref": "pkg/models/team_members.go:123",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0046-toggle-nonmember-admin\", \"source\": \"SOURCED: docs/content/doc/usage/rights.md:29 'A team admin can also add and remove team members and also change whether a user in the team is admin or not.' (only a user in the team)\", \"steps\": [{\"body\": {\"name\": \"t0046-J-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tJ\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status >= 400\"], \"request\": \"POST /api/v1/teams/{{tJ}}/members/carol/admin\"}, {\"check\": true, \"expect\": [\"status == 200\", \"len(body.members) == 1\", \"not any(m.username == 'carol' for m in body.members)\"], \"request\": \"GET /api/v1/teams/{{tJ}}\"}, {\"expect\": [\"status < 300\"], \"request\": \"DELETE /api/v1/teams/{{tJ}}\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0046-admin-toggle-flags\", \"source\": \"SOURCED: docs/content/doc/usage/rights.md:28 'When adding or querying a team, every member has an additional boolean value stating if it is admin or not.' ; rights.md:29 'A team admin can also ... change whether a user in the team is admin or not.'\", \"steps\": [{\"body\": {\"name\": \"t0046-I-{{uniq}}\"}, \"expect\": [\"status == 201\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tI\": \"body.id\"}}, {\"body\": {\"username\": \"bob\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams/{{tI}}/members\"}, {\"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/teams/{{tI}}/members/bob/admin\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(m.username == 'bob' and m.admin == True for m in body.members)\"], \"request\": \"GET /api/v1/teams/{{tI}}\"}, {\"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/teams/{{tI}}/members/bob/admin\"}, {\"check\": true, \"expect\": [\"status == 200\", \"any(m.username == 'bob' and m.admin == False for m in body.members)\"], \"request\": \"GET /api/v1/teams/{{tI}}\"}, {\"expect\": [\"status < 300\"], \"request\": \"DELETE /api/v1/teams/{{tI}}\"}]}"
+  ]
+ },
+ {
+  "id": "B077",
+  "title": "GET /labels/{id} of nonexistent label returns 403 instead of 404",
+  "observed": "GET /labels/999999 -> 403 {\"message\":\"You don't have the right to see this\"}; same after deleting a label",
+  "expected": "HTTP 404, body.code 8002 for a label id that does not exist",
+  "source_quote": "| 8002 | 404 | The label does not exist. |",
+  "code_ref": null,
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0022-get-missing-label\", \"source\": \"SOURCED: docs errors.md:120-121  | 8002 | 404 | The label does not exist. |\", \"steps\": [{\"check\": true, \"expect\": [\"status == 404\", \"body.code == 8002\"], \"request\": \"GET /api/v1/labels/999999\"}]}"
+  ]
+ },
+ {
+  "id": "B078",
+  "title": "GET /projects/{project}/shares/{share} returns 404 for the owner's own existing share",
+  "observed": "alice GET /api/v1/projects/145/shares/48 -> 404 while GET /api/v1/projects/145/shares lists id 48 (scenario t0029-share-owner-read FAIL, rerun FAIL: 404 again)",
+  "expected": "200 with the share (id, right) for alice, the owner of the project; the share is listed by GET /projects/{project}/shares",
+  "source_quote": "Returns one link share by its ID.",
+  "code_ref": "pkg/models/link_sharing.go:177",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0029-share-owner-read\", \"source\": \"SOURCED: spec: input/openapi.json:3361 'Returns one link share by its ID.' with 200 response; sibling GET /projects/{project}/shares lists the same share\", \"steps\": [{\"account\": \"alice\", \"body\": {\"title\": \"t0029-own-P9-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"p9\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"right\": 0}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{p9}}/shares\", \"save\": {\"s9\": \"body.id\"}}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"any(s['id'] == {{s9}} for s in body)\"], \"request\": \"GET /api/v1/projects/{{p9}}/shares\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"body.id == {{s9}}\", \"body.right == 0\"], \"request\": \"GET /api/v1/projects/{{p9}}/shares/{{s9}}\"}]}"
+  ]
+ },
+ {
+  "id": "B079",
+  "title": "Duplicate project into a parent the user only reads: no write check on the parent",
+  "observed": "PUT /api/v1/projects/227/duplicate as carol with parent_project_id 227 (Work, right 0) -> 201; the copy is created with parent_project_id 227 (repro scenario t0029-dup-readonly-parent FAIL, 2 runs: 201 both)",
+  "expected": "carol (read-only share on Work) gets 403 when duplicating Work into a parent project she can only read",
+  "source_quote": "The user needs read access in the project and write access in the parent of the new project.",
+  "code_ref": "pkg/models/project_duplicate.go:40",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"carol\", \"name\": \"t0029-dup-readonly-parent\", \"source\": \"SOURCED: spec PUT /api/v1/projects/{projectID}/duplicate: 'The user needs read access in the project and write access in the parent of the new project.' ; docs/content/doc/usage/rights.md: '0 Read only. Anything which is shared with this right cannot be edited.'\", \"steps\": [{\"expect\": [\"status == 200\", \"body[0].title == 'Work'\"], \"request\": \"GET /api/v1/projects?s=Work\", \"save\": {\"wid\": \"body[0].id\"}}, {\"body\": {\"parent_project_id\": \"{{wid}}\", \"title\": \"t0029-dup-copy\"}, \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"PUT /api/v1/projects/{{wid}}/duplicate\"}]}"
+  ]
+ },
+ {
+  "id": "B080",
+  "title": "GET link share by id returns 404 even to the owner of the share's project",
+  "observed": "alice GET /api/v1/projects/{p}/shares/{id} of her own share -> 404",
+  "expected": "200 with the share (id, hash) for alice, admin of the project that owns the share",
+  "source_quote": "Returns one link share by its ID.",
+  "code_ref": "pkg/models/link_sharing.go:177",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0032-get-own-share-by-id\", \"source\": \"SOURCED: spec input/openapi.json:3361 'Returns one link share by its ID.'\", \"steps\": [{\"body\": {\"title\": \"t0032-E-{{uniq}}\"}, \"expect\": [\"status in [200, 201]\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pe\": \"body.id\"}}, {\"body\": {\"name\": \"t0032-sE\", \"right\": 0}, \"expect\": [\"status in [200, 201]\"], \"request\": \"PUT /api/v1/projects/{{pe}}/shares\", \"save\": {\"sehash\": \"body.hash\", \"seid\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\", \"body.id == {{seid}}\", \"body.hash == '{{sehash}}'\"], \"request\": \"GET /api/v1/projects/{{pe}}/shares/{{seid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B081",
+  "title": "GET /api/v1/tasks/{taskID}/assignees returns 500 for permitted accounts",
+  "observed": "500 {\"message\":\"Internal Server Error\"} for alice (owner) on her own task with no assignees (scenario t0006-k3-assign-get-control step 3); also 500 for carol (read-only share, permitted to read) on a task with assignee bob/carol (t0006-k3-assignee-read step 12). Denied dave gets 403 before the query. Reproduced 2x each.",
+  "expected": "200 with an array of the task's assignees (an empty array when there are none)",
+  "source_quote": "Returns an array with all assignees for this task.",
+  "code_ref": "pkg/models/task_assignees.go:302",
+  "expect_from": "spec",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0006-k3-assign-get-control\", \"source\": \"INFERRED: control - GET assignees on a fresh task with no assignees (t0006 K3)\", \"steps\": [{\"account\": \"alice\", \"body\": {\"title\": \"t0006 control project {{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0006 control task {{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tid\": \"body.id\"}}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status < 300\"], \"request\": \"GET /api/v1/tasks/{{tid}}/assignees\"}, {\"account\": \"alice\", \"body\": {\"user_id\": 3}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/tasks/{{tid}}/assignees\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status < 300\"], \"request\": \"GET /api/v1/tasks/{{tid}}/assignees\"}]}"
+  ]
+ },
+ {
+  "id": "B082",
+  "title": "POST /teams/{id} cannot clear description: empty string is not stored",
+  "observed": "POST description 't0050 second' -> ''; 200; GET still returns description 't0050 second'",
+  "expected": "after POST with description \"\", GET returns description \"\"",
+  "source_quote": "A read after an update must show what was written: the update with description \"\" is accepted (200) but the read still returns the old description",
+  "code_ref": "pkg/models/teams.go:335",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0050-update-team-read-back\", \"source\": \"SOURCED: spec POST /api/v1/teams/{id}: \\\"Updates a team.\\\"\", \"steps\": [{\"body\": {\"description\": \"t0050 first\", \"name\": \"t0050-upd-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/teams\", \"save\": {\"tid\": \"body.id\"}}, {\"body\": {\"description\": \"t0050 second\", \"name\": \"t0050-upd2-{{uniq}}\"}, \"check\": true, \"expect\": [\"status == 200\", \"body.description == 't0050 second'\"], \"request\": \"POST /api/v1/teams/{{tid}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.description == 't0050 second'\", \"body.created_by.username == 'alice'\"], \"request\": \"GET /api/v1/teams/{{tid}}\"}, {\"body\": {\"description\": \"\", \"name\": \"t0050-upd2-{{uniq}}\"}, \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/teams/{{tid}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.description == ''\", \"body.created_by.username == 'alice'\"], \"request\": \"GET /api/v1/teams/{{tid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B083",
+  "title": "GET /labels/{id} of a deleted label returns 403, docs say 404",
+  "observed": "after DELETE /api/v1/labels/{id} returns 200, GET /api/v1/labels/{id} returns 403 (scenario a811ae3dbe87-label-lifecycle, run 3 times)",
+  "expected": "GET /api/v1/labels/{id} for a deleted (non-existent) label returns 404 (error 8002)",
+  "source_quote": "The label does not exist.",
+  "code_ref": "pkg/models/label_rights.go:72",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"a811ae3dbe87-label-lifecycle\", \"source\": \"SOURCED: spec PUT /api/v1/labels 'Creates a new label.' (201 The created label object); definitions label.created_by 'The user who created this label'; GET /api/v1/labels/{id} returns the label; DELETE /api/v1/labels/{id} deletes it, then GET gives 404 (errors.md 8002 'The label does not exist.')\", \"steps\": [{\"body\": {\"hex_color\": \"#1A2B3C\", \"title\": \"a811ae3dbe87-L1\"}, \"check\": true, \"expect\": [\"status == 201\", \"body.title == 'a811ae3dbe87-L1'\", \"body.created_by.username == 'alice'\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"hexc\": \"body.hex_color\", \"lid\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\", \"body.id == {{lid}}\", \"body.title == 'a811ae3dbe87-L1'\", \"body.hex_color == '{{hexc}}'\", \"body.created_by.username == 'alice'\"], \"request\": \"GET /api/v1/labels/{{lid}}\"}, {\"body\": {\"hex_color\": \"#445566\", \"title\": \"a811ae3dbe87-L1u\"}, \"check\": true, \"expect\": [\"status == 200\", \"body.id == {{lid}}\", \"body.title == 'a811ae3dbe87-L1u'\"], \"request\": \"POST /api/v1/labels/{{lid}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.title == 'a811ae3dbe87-L1u'\", \"body.created_by.username == 'alice'\"], \"request\": \"GET /api/v1/labels/{{lid}}\"}, {\"check\": true, \"expect\": [\"status < 300\"], \"request\": \"DELETE /api/v1/labels/{{lid}}\"}, {\"check\": true, \"expect\": [\"status == 404\"], \"request\": \"GET /api/v1/labels/{{lid}}\"}]}",
+   "{\"account\": \"alice\", \"name\": \"a811ae3dbe87-create-ignores-owner\", \"source\": \"SOURCED: spec definitions label.created_by 'The user who created this label'; spec PUT /api/v1/labels 'Creates a new label.'\", \"steps\": [{\"body\": {\"created_by\": {\"id\": 2, \"username\": \"bob\"}, \"title\": \"a811ae3dbe87-owner\"}, \"check\": true, \"expect\": [\"status == 201\", \"body.created_by.username == 'alice'\"], \"request\": \"PUT /api/v1/labels\", \"save\": {\"oid\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\", \"body.created_by.username == 'alice'\"], \"request\": \"GET /api/v1/labels/{{oid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B084",
+  "title": "Bulk done: done_at reads back as zero although the write returned it",
+  "observed": "POST /api/v1/tasks/bulk {task_ids:[945,946], done:true} -> 200, response done_at=2026-12-01T06:45:18Z. GET 945 -> done=true, done_at=0001-01-01T00:00:00Z. Reproduced in 2 runs (t0039-k7-bulk-done-control-without-id).",
+  "expected": "GET after bulk done=true: done=true and done_at non-zero, equal to the value the bulk response gave",
+  "source_quote": "Common-sense: after done=true a read must show done_at set, as the write response does; the sibling single update (POST /tasks/{id} done=true) sets done_at and reads back the same (t0039-k5-update-done-and-repeat-readback PASS).",
+  "code_ref": null,
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0039-k7-bulk-done-control-without-id\", \"source\": \"SOURCED: spec input/openapi.json:3831 'Updates a bunch of tasks at once. This includes marking them as done.' (control: same bulk call without the body id)\", \"steps\": [{\"expect\": [\"status == 200\", \"body.title == 'Home'\"], \"request\": \"GET /api/v1/projects/5\", \"save\": {\"home\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-a-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"a\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-b-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"b\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-o-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"o\": \"body.id\"}}, {\"body\": {\"done\": true, \"task_ids\": [\"{{a}}\", \"{{b}}\"]}, \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/tasks/bulk\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.done_at != '0001-01-01T00:00:00Z'\"], \"request\": \"GET /api/v1/tasks/{{a}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.done_at != '0001-01-01T00:00:00Z'\"], \"request\": \"GET /api/v1/tasks/{{b}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == False\"], \"request\": \"GET /api/v1/tasks/{{a}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == False\"], \"request\": \"GET /api/v1/tasks/{{b}}\"}]}",
+   "{\"account\": \"alice\", \"name\": \"t0039-k7-bulk-done-touches-only-listed-tasks\", \"source\": \"SOURCED: spec input/openapi.json:3831 'Updates a bunch of tasks at once. This includes marking them as done. Note: although you could supply another ID, it will be ignored. Use task_ids instead.'\", \"steps\": [{\"expect\": [\"status == 200\", \"body.title == 'Home'\"], \"request\": \"GET /api/v1/projects/5\", \"save\": {\"home\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-a-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"a\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-b-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"b\": \"body.id\"}}, {\"body\": {\"title\": \"t0039-k7b-o-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{home}}/tasks\", \"save\": {\"o\": \"body.id\"}}, {\"body\": {\"done\": true, \"id\": \"{{o}}\", \"task_ids\": [\"{{a}}\", \"{{b}}\"]}, \"check\": true, \"expect\": [\"status == 200\"], \"request\": \"POST /api/v1/tasks/bulk\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.done_at != '0001-01-01T00:00:00Z'\"], \"request\": \"GET /api/v1/tasks/{{a}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == True\", \"body.done_at != '0001-01-01T00:00:00Z'\"], \"request\": \"GET /api/v1/tasks/{{b}}\"}, {\"check\": true, \"expect\": [\"status == 200\", \"body.done == False\"], \"request\": \"GET /api/v1/tasks/{{o}}\"}, {\"body\": {\"done\": false, \"task_ids\": [\"{{a}}\", \"{{b}}\"]}, \"check\": true, \"expect\""
+  ]
+ },
+ {
+  "id": "B085",
+  "title": "Refused bulk assignee update removes the existing assignee",
+  "observed": "bulk [{id:4}] returned 403; afterwards GET /tasks/{id} shows assignees null (bob removed). Control read right after PUT showed bob assigned.",
+  "expected": "after 403 on POST /tasks/{id}/assignees/bulk with a user without project access, bob (assigned before) is still assigned",
+  "source_quote": "A request refused with 403 must not change the task: the bulk update removes old assignees first and the access check of the new user runs after; a refused request must leave the assignees unchanged.",
+  "code_ref": "pkg/models/task_assignees.go:66",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0043-bulk-failure-keeps-state\", \"source\": \"SOURCED: spec openapi.json:4360 'The assignee needs to have access to the project, the doer must be able to edit this task.' (refused request must not change assignees; common-sense)\", \"steps\": [{\"account\": \"alice\", \"expect\": [\"status == 200\", \"any(x.title == 'Home' for x in body)\"], \"request\": \"GET /api/v1/projects?s=Home\", \"save\": {\"pid\": \"body[0].id\"}}, {\"account\": \"alice\", \"expect\": [\"status == 200\", \"any(x.title == 'Work' for x in body)\"], \"request\": \"GET /api/v1/projects?s=Work\", \"save\": {\"wpid\": \"body[0].id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0043-alpha-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tA\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0043-beta-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/tasks\", \"save\": {\"tB\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"title\": \"t0043-work-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{wpid}}/tasks\", \"save\": {\"tW\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"user_id\": 2}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/tasks/{{tA}}/assignees\"}, {\"account\": \"alice\", \"check\": true, \"expect\": [\"status == 200\", \"any(x.id == 2 for x in (body.assignees or []))\"], \"request\": \"GET /api/v1/tasks/{{tA}}\"}, {\"account\": \"alice\", \"body\": {\"assignees\": [{\"id\": 4}]}, \"check\": true, \"expect\": [\"status >= 400\", \"status < 500\"], \""
+  ]
+ },
+ {
+  "id": "B086",
+  "title": "GET /api/v1/teams trả 500 (Internal Server Error)",
+  "observed": "500",
+  "expected": "status < 500",
+  "source_quote": "The 5xx (Server Error) class of status code indicates that the server is aware that it has erred or is incapable of performing the requested method.",
+  "code_ref": null,
+  "expect_from": "rfc",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status < 500\"], \"name\": \"c01-T012\", \"request\": \"GET /api/v1/teams?s=%07t%C2%A5%C3%9D%0BD%C2%B6%C2%919%12%C3%82%C3%8A%00%F3%A1%AC%B9&per_page=52814&page=866\", \"source\": \"Scanner (Schemathesis ST101): Internal Server Error\"}"
+  ]
+ },
+ {
+  "id": "B087",
+  "title": "Duplicate project under a parent the user cannot write to",
+  "observed": "PUT /api/v1/projects/{id}/duplicate as carol (read-only on source) with parent_project_id = dave's project -> 201 (duplicate created); reproduced in 3 runs",
+  "expected": "403: carol has read-only share on the source and no right on dave's project, so the duplicate under dave's project must be refused",
+  "source_quote": "The user needs read access in the project and write access in the parent of the new project.",
+  "code_ref": "pkg/models/project_duplicate.go:55",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0009-k3-duplicate-into-foreign-parent\", \"source\": \"SOURCED: docs: /work/input/openapi.json: 'The user needs read access in the project and write access in the parent of the new project.'\", \"steps\": [{\"account\": \"alice\", \"body\": {\"title\": \"t0009-k3-dup-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"account\": \"alice\", \"body\": {\"right\": 0, \"user_id\": \"carol\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/users\"}, {\"account\": \"dave\", \"body\": {\"title\": \"t0009-dave-parent-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"dpid\": \"body.id\"}}, {\"account\": \"carol\", \"body\": {\"parent_project_id\": \"{{dpid}}\"}, \"check\": true, \"expect\": [\"status == 403\"], \"request\": \"PUT /api/v1/projects/{{pid}}/duplicate\"}, {\"account\": \"dave\", \"check\": true, \"expect\": [\"status == 200\", \"body.id == {{dpid}}\"], \"request\": \"GET /api/v1/projects/{{dpid}}\"}]}"
+  ]
+ },
+ {
+  "id": "B088",
+  "title": "Read-only share can delete a project background",
+  "observed": "DELETE /projects/{id}/background as carol returned 200; background removed (reproduced twice)",
+  "expected": "Carol (share right 0, read only) gets an error (>=400) on DELETE /projects/{id}/background and the background stays",
+  "source_quote": "Read only. Anything which is shared with this right cannot be edited.",
+  "code_ref": "pkg/modules/background/handler/background.go:235",
+  "expect_from": "docs",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0033-bg-readonly-delete\", \"source\": \"SOURCED: docs/content/doc/usage/rights.md:22 — 0 (Default) | Read only. Anything which is shared with this right cannot be edited.\", \"steps\": [{\"body\": {\"title\": \"t0033-{{uniq}}-bg\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pid\": \"body.id\"}}, {\"body\": {\"right\": 0, \"user_id\": \"carol\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pid}}/users\"}, {\"expect\": [\"status < 300\"], \"files\": {\"background\": \"@png\"}, \"request\": \"PUT /api/v1/projects/{{pid}}/backgrounds/upload\"}, {\"account\": \"carol\", \"check\": true, \"expect\": [\"status >= 400\"], \"request\": \"DELETE /api/v1/projects/{{pid}}/background\"}, {\"check\": true, \"expect\": [\"status == 200\"], \"request\": \"GET /api/v1/projects/{{pid}}/background\"}]}"
+  ]
+ },
+ {
+  "id": "B089",
+  "title": "GET /api/v1/tasks/{taskID}/assignees trả 500 (Internal Server Error)",
+  "observed": "500",
+  "expected": "status < 500",
+  "source_quote": "The 5xx (Server Error) class of status code indicates that the server is aware that it has erred or is incapable of performing the requested method.",
+  "code_ref": null,
+  "expect_from": "rfc",
+  "tests": [
+   "{\"account\": \"alice\", \"expect\": [\"status < 500\"], \"name\": \"c01-T011\", \"request\": \"GET /api/v1/tasks/0/assignees?page=0&per_page=0\", \"source\": \"Scanner (Schemathesis ST101): Internal Server Error\"}"
+  ]
+ },
+ {
+  "id": "B090",
+  "title": "Refused task create with an assignee lacking project access leaves the task stored",
+  "observed": "PUT /projects/{id}/tasks with assignees [{id: dave}] (dave has no access) returns 403 'This user does not have access to the project', yet the task with that title is listed in GET /projects/{id}/tasks afterwards",
+  "expected": "PUT /projects/{id}/tasks refused (4xx) stores no task; project task list does not show the refused title",
+  "source_quote": "a request refused with 403 must not leave a new task behind in the project (the caller was refused, nothing should be stored)",
+  "code_ref": "pkg/models/tasks.go:782",
+  "expect_from": "common-sense",
+  "tests": [
+   "{\"account\": \"alice\", \"name\": \"t0040-k6-put-task-assignees\", \"source\": \"SOURCED: spec input/openapi.json:4360 'The assignee needs to have access to the project, the doer must be able to edit this task.' ; common-sense: a refused create stores nothing\", \"steps\": [{\"body\": {\"title\": \"t0040-A-{{uniq}}\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects\", \"save\": {\"pa\": \"body.id\"}}, {\"body\": {\"right\": 1, \"user_id\": \"bob\"}, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pa}}/users\"}, {\"body\": {\"assignees\": [{\"id\": 4}], \"title\": \"t0040-d-{{uniq}}\"}, \"check\": true, \"expect\": [\"status >= 400\"], \"request\": \"PUT /api/v1/projects/{{pa}}/tasks\"}, {\"check\": true, \"expect\": [\"status == 200\", \"not any(x.title == 't0040-d-{{uniq}}' for x in body)\"], \"request\": \"GET /api/v1/projects/{{pa}}/tasks\"}, {\"body\": {\"assignees\": [{\"id\": 2}], \"title\": \"t0040-b-{{uniq}}\"}, \"check\": true, \"expect\": [\"status < 300\"], \"request\": \"PUT /api/v1/projects/{{pa}}/tasks\", \"save\": {\"tb\": \"body.id\"}}, {\"check\": true, \"expect\": [\"status == 200\", \"any(x.id == 2 for x in body)\"], \"request\": \"GET /api/v1/tasks/{{tb}}/assignees\"}]}"
+  ]
+ }
+]

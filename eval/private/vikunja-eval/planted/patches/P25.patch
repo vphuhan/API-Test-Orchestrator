@@ -1,0 +1,11 @@
+--- a/pkg/models/error.go
++++ b/pkg/models/error.go
+@@ -1489,7 +1489,7 @@
+ // HTTPError holds the http error description
+ func (err ErrSavedFilterDoesNotExist) HTTPError() web.HTTPError {
+ 	return web.HTTPError{
+-		HTTPCode: http.StatusNotFound,
++		HTTPCode: http.StatusPreconditionFailed,
+ 		Code:     ErrCodeSavedFilterDoesNotExist,
+ 		Message:  "This saved filter does not exist.",
+ 	}

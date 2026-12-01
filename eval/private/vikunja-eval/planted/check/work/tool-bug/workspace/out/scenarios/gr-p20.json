@@ -1,0 +1,1 @@
+{"name": "gr-p20", "account": "alice", "source": "SOURCED: spec models.SavedFilter.title minLength 1", "steps": [{"request": "PUT /api/v1/filters", "check": true, "body": {"title": "", "filters": {"filter": "done = false", "filter_by": ["done"], "filter_value": ["false"], "filter_comparator": ["equals"]}}, "expect": ["status == 400"]}]}

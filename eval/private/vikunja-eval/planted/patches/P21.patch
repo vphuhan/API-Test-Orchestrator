@@ -1,0 +1,11 @@
+--- a/pkg/models/kanban.go
++++ b/pkg/models/kanban.go
+@@ -30,7 +30,7 @@
+ 	// The unique, numeric id of this bucket.
+ 	ID int64 `xorm:"bigint autoincr not null unique pk" json:"id" param:"bucket"`
+ 	// The title of this bucket.
+-	Title string `xorm:"text not null" valid:"required" minLength:"1" json:"title"`
++	Title string `xorm:"text not null" minLength:"1" json:"title"`
+ 	// The project this bucket belongs to.
+ 	ProjectID int64 `xorm:"bigint not null" json:"project_id" param:"project"`
+ 	// All tasks which belong to this bucket.
