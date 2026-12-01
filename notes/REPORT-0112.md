@@ -118,7 +118,8 @@ Hạn mức bị chặn từ khoảng 06:32 tới 12:28 nên kế hoạch dừng
 | Finding accepted (Reviewer) / Scanner verified | 37 / 0 | 42 / 11 |
 | Lỗi catalog K1, K2 bắt được (9 card, 2 gốc) | 4 card, 1 gốc | 4 card, 2 gốc |
 | Lỗi catalog K3 đến K7 bắt được (6 card, 6 gốc) | 1 | 3 |
-| Lỗi thật theo upstream check (finding): Tester / Scanner | 2 / không chạy | 5 / 4 (2 gốc) |
+| Lỗi thật theo upstream check, finding (gốc): Tester / Scanner | 2 (2) / không chạy | 5 (3) / 4 (2) |
+| Gốc lỗi thật khác nhau, gộp hai nguồn | 2 | 4 (1 trong đó PASS do đổi API) |
 
 Cách chấm (0 token): `upstream_check.py` và `diff_replay.py` với nhãn `vk-0.24.6`, `miss_attrib.py` với catalog của grader. Lỗi catalog "bắt được" là `found_alias` (test của một finding đã báo kích hoạt lỗi theo replay); card Vikunja chưa có `evidence` nên `found` luôn 0.
 
@@ -138,4 +139,4 @@ Cách chấm (0 token): `upstream_check.py` và `diff_replay.py` với nhãn `vk
 - Precision của finding accepted chưa đo. Upstream check chỉ tách được lỗi đã sửa; phần `still_fails` (31/37 và 25/42) gồm cả lỗi thật chưa sửa lẫn finding sai, cần chấm mù (tốn token, chờ anh duyệt).
 - Nhiễu replay lần đầu 9,6% và 10,5% (tiêu chí F47 2%). Nguồn: body bị kit cắt ở 600 ký tự lệch điểm cắt (68%), hash ngẫu nhiên của link share, danh sách không có thứ tự cố định. Đã sửa `diff_replay.py` (chung, ghi ở F47 mục 5) và tính lại từ log: 0,4% và 0,6%; nhãn F47 ở bảng trên không đổi.
 - `unstable` trong upstream check (4 và 12 finding accepted) chưa xét lại; upstream check so kết quả check của test, không so body, nên không chịu nhiễu trên.
-- Lỗi thật của Tester (5 finding) chưa gộp theo gốc.
+- Gốc của lỗi thật do Tester tìm (đọc finding, 0 token): `id` do client gửi khi tạo object gây 500 (label, team; gốc K2 lớn của catalog), assignee của task đã xóa hoặc không tồn tại trả 500 thay vì 404 (trùng gốc với Scanner), saved filter cho người không đọc được filter vẫn xem task qua filter (K4). `vikunja-1` có hai gốc đầu.
