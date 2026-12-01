@@ -25,7 +25,7 @@ Kế hoạch: `notes/NIGHT-PLAN-0112.md`. Mọi tính năng mới vào `develop`
 | F29 phần 2 | Analyst xuyên area (`analyst_cross`) | L0, L1 VAmPI | `docs/features/F29-cross-area.md` |
 | F22 Manager | Manager ở mốc 50%, 75%: xếp ưu tiên area | L0 | `docs/features/F22-budget-checkpoint.md` |
 | F47 | Miss analysis, differential replay, catalog | L0, 20 lượt thật, kiểm tay 15 nhãn | `docs/features/F47-miss-analysis.md` |
-| F48 | UI cả pipeline | L0, trình duyệt | `docs/features/F48-ui-pipeline.md` |
+| F48 | UI cả pipeline | L0, trình duyệt, trợ lý qua intake thật | `docs/features/F48-ui-pipeline.md` |
 
 ## 3. Lượt đo
 Bench v2: 6 area Mealie, đối chứng là 3 lượt hiệu chỉnh `f41-cal-1..3` (bug key 22, 20, 23; trung bình 21,7). Component run chép ledger `f41-cal-1` rồi chạy lại phần cần đo (F41 mục 2.3). Bug key đếm bằng `bench_score.py` sau `upstream_check.py` (lỗi thật: FAIL trên v3.0.0, PASS trên v3.31.0). USD là phần chi mới của lượt (bỏ phần chép từ lượt gốc).
@@ -104,3 +104,6 @@ Catalog Mealie: 117 lỗi đã biết sau khi bỏ trùng (32 cài sẵn, 60 tro
 
 ## 8. Chi phí
 Relay đêm nay khoảng 31,5 USD: lượt đo trên Mealie 22,9 (8 lượt), M5 Superset 1,45, NetBox 3,39, grader chấm mù 3,77. M2 VAmPI và mọi bước chấm khác (upstream check, replay, miss analysis) 0 token. Grader session chạy bằng tài khoản Claude của ứng dụng, không qua relay.
+
+## 9. Sau 07:00
+Hạn mức bị chặn từ khoảng 06:32 tới 12:28 nên kế hoạch dừng ở mốc 06:31. Sau khi mở lại: kiểm trợ lý của UI qua intake thật (test brief B001 đúng dạng). Không chạy thêm lượt đo nào.

@@ -29,8 +29,10 @@ UI của F38 chỉ xem report, trả lời human queue và duyệt brief. Ngư�
 ## 5. Kiểm thử
 - **01/12, trình duyệt lần một** (bản chép `f41-cal-1`, `qadept serve` cổng 8791): trang trắng. `app.js` lỗi cú pháp vì lệnh thay chuỗi `route();` đổi cả lời gọi trong hàm. Sửa, kiểm cú pháp bằng `node`.
 - **01/12, trình duyệt lần hai:** Thiết lập, Tiến độ và chi phí, Chạy, Trợ lý hiện đúng dữ liệu (4,28 USD trên trần 6, 41/41 operation có kết luận, chi phí theo 6 area). Hai lỗi giao diện: chấm "đang chạy" luôn hiện (CSS đè thuộc tính `hidden`), đường dẫn dài xuống dòng xấu; đã sửa. Theme tối và màn 375 px: không cuộn ngang (`scrollWidth` 375). Không lỗi console. **Tiêu chí 2 đạt.**
-- **01/12, thao tác thật** (0 token): hỏi `tiến độ` trả lời từ ledger; gửi inbox ra `I001`; "Chạy tiếp" chạy `qadept run`, log hiện "không có campaign đang dở" đúng với campaign đã xong. Chat qua intake (tốn token) chưa thử trên UI; đường `qadept intake` đã có L2 ở F22. **Tiêu chí 3 đạt** (trừ chat intake).
+- **01/12, thao tác thật** (0 token): hỏi `tiến độ` trả lời từ ledger; gửi inbox ra `I001`; "Chạy tiếp" chạy `qadept run`, log hiện "không có campaign đang dở" đúng với campaign đã xong. **Tiêu chí 3 đạt.**
 - **01/12, L0:** 3 test mới; lần đầu một test lỗi vì `job()` đọc `Path("")` (thư mục hiện tại) khi chưa có log, lỗi thật, đã sửa. Cả bộ 225/225. **Tiêu chí 1 đạt.**
+
+- **01/12 12:39, trợ lý qua intake thật** (relay, bản chép `f24-cal1`, server UI khởi động với biến relay): gửi "Kiểm kỹ phân quyền giữa các household cho mealplan và shopping list item trước khi release"; tiến trình con `qadept intake` chạy, khi xong trợ lý hiện test brief B001 (draft): 3 area, 6 luật, phần không kiểm, 4 câu hỏi cho người, nút duyệt brief. Lỗi nhỏ thấy được: `job()` chỉ thu hồi tiến trình con khi có request tới API, nên ngoài UI tiến trình đã xong vẫn hiện như đang sống tới lần hỏi kế tiếp; không ảnh hưởng UI.
 
 ## 6. Đánh giá theo phần
 - Chạy và theo dõi: đủ cho một người dùng một máy. Chưa có hàng đợi nhiều lượt, chưa có xác thực (chỉ nghe 127.0.0.1).
