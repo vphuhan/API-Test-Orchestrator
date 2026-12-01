@@ -1,0 +1,9 @@
+--- a/pkg/models/project_users_rights.go
++++ b/pkg/models/project_users_rights.go
+@@ -44,5 +44,5 @@
+ 
+ 	// Get the project and check if the user has write access on it
+ 	l := Project{ID: lu.ProjectID}
+-	return l.IsAdmin(s, a)
++	return l.CanWrite(s, a)
+ }

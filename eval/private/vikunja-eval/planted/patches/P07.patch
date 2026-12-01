@@ -1,0 +1,18 @@
+--- a/pkg/models/link_sharing.go
++++ b/pkg/models/link_sharing.go
+@@ -214,12 +214,10 @@
+ 
+ 	var shares []*LinkSharing
+ 	query := s.
+-		Where(builder.And(
++		Where(builder.Or(
+ 			builder.Eq{"project_id": share.ProjectID},
+-			builder.Or(
+-				db.ILIKE("hash", search),
+-				db.ILIKE("name", search),
+-			),
++			db.ILIKE("hash", search),
++			db.ILIKE("name", search),
+ 		))
+ 
+ 	if limit > 0 {

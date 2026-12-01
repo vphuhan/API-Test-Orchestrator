@@ -1,4 +1,5 @@
-# Vikunja: bản lỗi vikunja/api:0.22.1, bản vá để chấm vikunja/vikunja:0.24.6 (upstream_check, diff_replay).
+# Vikunja: bản chạy agent m2-vikunja-planted:0.22.1 (dựng từ source/ bằng env/build.sh, nền vikunja/api:0.22.1);
+# bản vá để chấm vikunja/vikunja:0.24.6 (upstream_check, diff_replay đổi qua VIKUNJA_IMAGE).
 # Mạng svc là internal: chỉ proxy benchmark nối vào được, agent không gọi thẳng service.
 networks:
   svc:
@@ -9,7 +10,7 @@ services:
     environment: {POSTGRES_DB: vikunja, POSTGRES_USER: vikunja, POSTGRES_PASSWORD: vikunja-bench}
     networks: [svc]
   sut:
-    image: ${VIKUNJA_IMAGE:-vikunja/api:0.22.1}
+    image: ${VIKUNJA_IMAGE:-m2-vikunja-planted:0.22.1}
     depends_on: [db]
     restart: on-failure   # DB chưa sẵn sàng lúc khởi động thì app thoát; khởi động lại tới khi kết nối được
     environment:

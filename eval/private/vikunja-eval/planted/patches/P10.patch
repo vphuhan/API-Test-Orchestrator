@@ -1,0 +1,12 @@
+--- a/pkg/models/label_rights.go
++++ b/pkg/models/label_rights.go
+@@ -25,7 +25,8 @@
+ 
+ // CanUpdate checks if a user can update a label
+ func (l *Label) CanUpdate(s *xorm.Session, a web.Auth) (bool, error) {
+-	return l.isLabelOwner(s, a) // Only owners should be allowed to update a label
++	has, _, err := l.hasAccessToLabel(s, a)
++	return has, err
+ }
+ 
+ // CanDelete checks if a user can delete a label

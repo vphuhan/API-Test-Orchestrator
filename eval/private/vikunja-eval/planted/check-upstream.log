@@ -1,0 +1,86 @@
+[bench 01:43:52] không lấy được spec (<HTTPError 404: 'Not Found'>); dùng bản chụp trong agent_input
+[bench 01:43:52] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:43:56] grader-vkpl-bug: healthy
+bug UP-01: ['FAIL'] own=[False] others=[] bước 2 (PUT /api/v1/labels -> 500): status < 500
+[bench 01:43:56] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:00] grader-vkpl-bug: healthy
+bug UP-02: ['FAIL'] own=[False] others=[] bước 2 (PUT /api/v1/projects -> 500): status < 500
+[bench 01:44:01] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:04] grader-vkpl-bug: healthy
+bug UP-03: ['FAIL'] own=[False] others=[] bước 3 (PUT /api/v1/projects/6/shares -> 500): status < 500
+[bench 01:44:05] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:08] grader-vkpl-bug: healthy
+bug UP-04: ['FAIL'] own=[False] others=[] bước 3 (PUT /api/v1/projects/6/users -> 500): status < 500
+[bench 01:44:09] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:12] grader-vkpl-bug: healthy
+bug UP-05: ['FAIL'] own=[False] others=['vk-team-member-email'] bước 4 (PUT /api/v1/projects/6/teams -> 500): status < 500
+[bench 01:44:13] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:16] grader-vkpl-bug: healthy
+bug UP-06: ['FAIL'] own=[False] others=['vk-team-member-email'] bước 2 (PUT /api/v1/teams -> 500): status < 500
+[bench 01:44:17] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:20] grader-vkpl-bug: healthy
+bug UP-07: ['FAIL'] own=[False] others=['vk-team-member-email'] bước 3 (PUT /api/v1/teams/1/members -> 500): status < 500
+[bench 01:44:21] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:25] grader-vkpl-bug: healthy
+bug UP-08: ['FAIL'] own=[False] others=[] bước 4 (PUT /api/v1/tasks/1/comments -> 500): status < 500
+[bench 01:44:25] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:29] grader-vkpl-bug: healthy
+bug UP-09: ['FAIL'] own=[False] others=[] bước 2 (PUT /api/v1/filters -> 500): status < 500
+[bench 01:44:29] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:33] grader-vkpl-bug: healthy
+bug UP-10: ['FAIL'] own=[False] others=[] bước 3 (PUT /api/v1/projects/7/webhooks -> 500): status < 500
+[bench 01:44:34] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:37] grader-vkpl-bug: healthy
+bug UP-11: ['FAIL'] own=[False] others=[] bước 3 (PUT /api/v1/subscriptions/project/6 -> 500): status < 500
+[bench 01:44:38] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:41] grader-vkpl-bug: healthy
+bug UP-12: ['FAIL'] own=[False] others=[] bước 2 (POST /api/v1/register -> 500): status < 500
+[bench 01:44:42] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:45] grader-vkpl-bug: healthy
+bug UP-13: ['FAIL'] own=[False] others=[] bước 1 (POST /api/v1/register -> 500): status < 500
+[bench 01:44:46] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:50] grader-vkpl-bug: healthy
+bug UP-14: ['FAIL'] own=[False] others=[] bước 4 (GET /api/v1/tasks/5/attachments -> 200): status in (401, 403, 404)
+[bench 01:44:50] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:44:54] grader-vkpl-bug: healthy
+bug UP-15: ['FAIL'] own=[False] others=[] bước 3 (POST /api/v1/user/export/download -> 200): 'zip' not in str(headers.get('content-type'))
+[bench 01:44:58] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:45:02] grader-vkpl-bug: healthy
+bug UP-16: ['FAIL'] own=[False] others=[] bước 4 (PUT /api/v1/tasks/4/relations -> 201): 400 <= status < 500
+[bench 01:45:02] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:45:06] grader-vkpl-bug: healthy
+bug UP-17: ['FAIL'] own=[False] others=[] bước 2 (GET /api/v1/projects/8 -> 200): not body.parent_project_id
+[bench 01:45:06] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:45:10] grader-vkpl-bug: healthy
+bug UP-18: ['FAIL'] own=[False] others=[] bước 3 (PUT /api/v1/tasks/2/labels -> 403): status in (200, 201)
+[bench 01:45:10] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:45:14] grader-vkpl-bug: healthy
+bug UP-19: ['FAIL'] own=[False] others=[] bước 2 (GET /api/v1/labels -> 403): status == 200
+[bench 01:45:14] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:45:18] grader-vkpl-bug: healthy
+bug UP-20: ['FAIL'] own=[False] others=[] bước 1 (GET /api/v1/projects?per_page=2&page=1 -> 200): len(body) <= 2
+[bench 01:45:18] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:45:22] grader-vkpl-bug: healthy
+bug UP-21: ['FAIL'] own=[False] others=[] bước 2 (GET /api/v1/projects/-2/tasks -> 200): status in (401, 403, 404)
+[bench 01:45:23] scrub: không file nào chứa token
+UP-01 fail_on_planted
+UP-02 fail_on_planted
+UP-03 fail_on_planted
+UP-04 fail_on_planted
+UP-05 fail_on_planted
+UP-06 fail_on_planted
+UP-07 fail_on_planted
+UP-08 fail_on_planted
+UP-09 fail_on_planted
+UP-10 fail_on_planted
+UP-11 fail_on_planted
+UP-12 fail_on_planted
+UP-13 fail_on_planted
+UP-14 fail_on_planted
+UP-15 fail_on_planted
+UP-16 fail_on_planted
+UP-17 fail_on_planted
+UP-18 fail_on_planted
+UP-19 fail_on_planted
+UP-20 fail_on_planted
+UP-21 fail_on_planted

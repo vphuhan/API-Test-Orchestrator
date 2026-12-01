@@ -1,0 +1,1 @@
+{"name": "gr-p22", "account": "alice", "source": "SOURCED: errors.md 6006 và spec DELETE /teams/{id}/members/{userID}", "steps": [{"request": "PUT /api/v1/teams", "body": {"name": "gr-{{uniq}}"}, "expect": ["status < 300"], "save": {"tid": "body.id"}}, {"request": "DELETE /api/v1/teams/{{tid}}/members/alice", "check": true, "expect": ["status == 400"]}]}

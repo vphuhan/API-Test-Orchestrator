@@ -1,0 +1,1 @@
+{"name": "gr-p02", "account": "bob", "source": "SOURCED: rights.md: chỉ quyền admin quản lý chia sẻ", "steps": [{"request": "PUT /api/v1/projects/5/users", "check": true, "body": {"user_id": "dave", "right": 0}, "expect": ["status == 403"]}]}

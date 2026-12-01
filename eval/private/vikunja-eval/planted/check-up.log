@@ -1,0 +1,38 @@
+[bench 01:21:38] grader-vkpl-bug: compose up
+ Network grader-vkpl-bug_svc Creating 
+ Network grader-vkpl-bug_svc Creating 
+ Network grader-vkpl-bug_svc Created 
+ Network grader-vkpl-bug_svc Created 
+ Container grader-vkpl-bug-db-1 Creating 
+ Container grader-vkpl-bug-db-1 Created 
+ Container grader-vkpl-bug-sut-1 Creating 
+ Container grader-vkpl-bug-sut-1 Created 
+ Container grader-vkpl-bug-db-1 Starting 
+ Container grader-vkpl-bug-db-1 Started 
+ Container grader-vkpl-bug-sut-1 Starting 
+ Container grader-vkpl-bug-sut-1 Started 
+[bench 01:21:40] grader-vkpl-bug: init (env/init.sh)
+NOTICE:  database "vikunja_fixture" does not exist, skipping
+fixture loaded
+[bench 01:21:52] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:21:57] grader-vkpl-bug: healthy
+[bench 01:21:57] grader-vkpl-bug: sẵn sàng ở cổng 19055
+[bench 01:21:57] grader-vkpl-ctl: compose up
+ Network grader-vkpl-ctl_svc Creating 
+ Network grader-vkpl-ctl_svc Creating 
+ Network grader-vkpl-ctl_svc Created 
+ Network grader-vkpl-ctl_svc Created 
+ Container grader-vkpl-ctl-db-1 Creating 
+ Container grader-vkpl-ctl-db-1 Created 
+ Container grader-vkpl-ctl-sut-1 Creating 
+ Container grader-vkpl-ctl-sut-1 Created 
+ Container grader-vkpl-ctl-db-1 Starting 
+ Container grader-vkpl-ctl-db-1 Started 
+ Container grader-vkpl-ctl-sut-1 Starting 
+ Container grader-vkpl-ctl-sut-1 Started 
+[bench 01:21:59] grader-vkpl-ctl: init (env/init.sh)
+NOTICE:  database "vikunja_fixture" does not exist, skipping
+fixture loaded
+[bench 01:22:12] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:22:16] grader-vkpl-ctl: healthy
+[bench 01:22:16] grader-vkpl-ctl: sẵn sàng ở cổng 19056

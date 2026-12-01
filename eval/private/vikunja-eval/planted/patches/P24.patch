@@ -1,0 +1,11 @@
+--- a/pkg/models/project.go
++++ b/pkg/models/project.go
+@@ -44,7 +44,7 @@
+ 	// The description of the project.
+ 	Description string `xorm:"longtext null" json:"description"`
+ 	// The unique project short identifier. Used to build task identifiers.
+-	Identifier string `xorm:"varchar(10) null" json:"identifier" valid:"runelength(0|10)" minLength:"0" maxLength:"10"`
++	Identifier string `xorm:"varchar(10) null" json:"identifier" minLength:"0" maxLength:"10"`
+ 	// The hex color of this project
+ 	HexColor string `xorm:"varchar(6) null" json:"hex_color" valid:"runelength(0|7)" maxLength:"7"`
+ 

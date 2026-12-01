@@ -1,0 +1,1 @@
+{"name": "gr-p04", "account": "carol", "source": "SOURCED: spec PUT /tasks/{taskID}/assignees: người gọi phải sửa được task; rights.md: quyền 0 chỉ đọc", "steps": [{"request": "PUT /api/v1/tasks/3/assignees", "check": true, "body": {"user_id": 3}, "expect": ["status == 403"]}]}

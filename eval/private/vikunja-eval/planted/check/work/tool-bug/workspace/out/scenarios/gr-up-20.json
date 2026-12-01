@@ -1,0 +1,1 @@
+{"name": "gr-up-20", "account": "alice", "source": "SOURCED: spec GET /projects per_page: The maximum number of items per page", "steps": [{"request": "GET /api/v1/projects?per_page=2&page=1", "check": true, "expect": ["status == 200", "len(body) <= 2"]}]}

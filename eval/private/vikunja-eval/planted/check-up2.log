@@ -1,0 +1,29 @@
+ Container grader-vkpl-bug-sut-1 Stopping 
+ Container grader-vkpl-bug-sut-1 Stopped 
+ Container grader-vkpl-bug-sut-1 Removing 
+ Container grader-vkpl-bug-sut-1 Removed 
+ Container grader-vkpl-bug-db-1 Stopping 
+ Container grader-vkpl-bug-db-1 Stopped 
+ Container grader-vkpl-bug-db-1 Removing 
+ Container grader-vkpl-bug-db-1 Removed 
+ Network grader-vkpl-bug_svc Removing 
+ Network grader-vkpl-bug_svc Removed 
+[bench 01:33:51] grader-vkpl-bug: compose up
+ Network grader-vkpl-bug_svc Creating 
+ Network grader-vkpl-bug_svc Creating 
+ Network grader-vkpl-bug_svc Created 
+ Network grader-vkpl-bug_svc Created 
+ Container grader-vkpl-bug-db-1 Creating 
+ Container grader-vkpl-bug-db-1 Created 
+ Container grader-vkpl-bug-sut-1 Creating 
+ Container grader-vkpl-bug-sut-1 Created 
+ Container grader-vkpl-bug-db-1 Starting 
+ Container grader-vkpl-bug-db-1 Started 
+ Container grader-vkpl-bug-sut-1 Starting 
+ Container grader-vkpl-bug-sut-1 Started 
+[bench 01:33:52] grader-vkpl-bug: init (env/init.sh)
+NOTICE:  database "vikunja_fixture" does not exist, skipping
+fixture loaded
+[bench 01:33:58] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:02] grader-vkpl-bug: healthy
+[bench 01:34:02] grader-vkpl-bug: sẵn sàng ở cổng 19055

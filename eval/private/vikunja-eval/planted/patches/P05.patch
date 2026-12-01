@@ -1,0 +1,10 @@
+--- a/pkg/models/teams.go
++++ b/pkg/models/teams.go
+@@ -159,7 +159,6 @@
+ 		if _, exists := teamMap[u.TeamID]; !exists {
+ 			continue
+ 		}
+-		u.User.Email = ""
+ 		teamMap[u.TeamID].Members = append(teamMap[u.TeamID].Members, u)
+ 	}
+ 

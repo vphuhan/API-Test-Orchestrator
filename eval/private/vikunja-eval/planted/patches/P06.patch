@@ -1,0 +1,10 @@
+--- a/pkg/models/teams_rights.go
++++ b/pkg/models/teams_rights.go
+@@ -66,7 +66,6 @@
+ 	tm := &TeamMember{}
+ 	can, err := s.
+ 		Where("team_id = ?", t.ID).
+-		And("user_id = ?", a.GetID()).
+ 		Get(tm)
+ 
+ 	maxRights := 0

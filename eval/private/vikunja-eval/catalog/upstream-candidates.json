@@ -48,7 +48,22 @@
    }
   },
   "detect": "diff_replay",
-  "evidence": [],
+  "evidence": [
+   {
+    "run": "vikunja-1",
+    "finding": "t0057.a1.F001",
+    "test": "t0057/t0057-k2-label-dup-client-id",
+    "status": "accepted",
+    "blind": "B037"
+   },
+   {
+    "run": "vikunja-2-k2scan",
+    "finding": "t0027.a1.F002",
+    "test": "t0027/t0027-create-label-body-id-no-overwrite",
+    "status": "accepted",
+    "blind": "B006"
+   }
+  ],
   "root": "create-accepts-client-id",
   "upstream": {
    "version": "0.24.3",
@@ -371,7 +386,22 @@
    }
   },
   "detect": "diff_replay",
-  "evidence": [],
+  "evidence": [
+   {
+    "run": "vikunja-1",
+    "finding": "t0059.a1.F001",
+    "test": "t0059/t0059-k2-dup-id",
+    "status": "accepted",
+    "blind": "B059"
+   },
+   {
+    "run": "vikunja-2-k2scan",
+    "finding": "t0061.a1.F001",
+    "test": "t0061/t0061-k2-team-dup-id",
+    "status": "accepted",
+    "blind": "B058"
+   }
+  ],
   "root": "create-accepts-client-id",
   "upstream": {
    "version": "0.24.3",
@@ -906,7 +936,22 @@
    }
   },
   "detect": "diff_replay",
-  "evidence": [],
+  "evidence": [
+   {
+    "run": "vikunja-1",
+    "finding": "t0037.a1.F001",
+    "test": "t0037/t0037-k4-leak-list",
+    "status": "accepted",
+    "blind": "B017"
+   },
+   {
+    "run": "vikunja-2-k2scan",
+    "finding": "t0044.a1.F001",
+    "test": "t0044/t0044-attach-list-dave",
+    "status": "accepted",
+    "blind": "B030"
+   }
+  ],
   "upstream": {
    "version": "0.24.5",
    "changelog": "(attachments) Check permissions when accessing all attachments"
@@ -1361,7 +1406,15 @@
    }
   },
   "detect": "diff_replay",
-  "evidence": [],
+  "evidence": [
+   {
+    "run": "vikunja-2-k2scan",
+    "finding": "t0042.a1.F003",
+    "test": "t0042/t0042-saved-filter-list-other-owner",
+    "status": "accepted",
+    "blind": "B061"
+   }
+  ],
   "upstream": {
    "version": "0.24.5",
    "changelog": "(saved filters) Check permissions when accessing tasks of a filter"

@@ -1,0 +1,784 @@
+{
+ "UP-01": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (PUT /api/v1/labels -> 500): status < 500",
+    "traffic": "traffic/bug/UP-01-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/labels",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"urgent\",\"description\":\"\",\"hex_color\":\"e8445a\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:33:58Z\",\"updated\":\"2026-12-01T18:33:58Z\"}]\n"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/labels",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-02": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (PUT /api/v1/projects -> 500): status < 500",
+    "traffic": "traffic/bug/UP-02-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":null,\"b"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/projects",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-03": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (PUT /api/v1/projects/6/shares -> 500): status < 500",
+    "traffic": "traffic/bug/UP-03-0.jsonl",
+    "rows": 3,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":null,\"b"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/projects/6/shares",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"hash\":\"i5WPeMbOuyER1NAPfYojMChLKWs3oRnGyJ46dL9w\",\"name\":\"work-readonly-link\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:33:5"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/projects/6/shares",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-04": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (PUT /api/v1/projects/6/users -> 500): status < 500",
+    "traffic": "traffic/bug/UP-04-0.jsonl",
+    "rows": 3,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":null,\"b"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/projects/7/users",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"user_id\":\"dave\",\"right\":0,\"created\":\"2026-12-01T18:44:08.821015166Z\",\"updated\":\"2026-12-01T18:44:08.821020833Z\"}\n"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/projects/6/users",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-05": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 4 (PUT /api/v1/projects/6/teams -> 500): status < 500",
+    "traffic": "traffic/bug/UP-05-0.jsonl",
+    "rows": 4,
+    "own": false,
+    "others": [
+     "vk-team-member-email"
+    ],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":null,\"b"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/teams",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"name\":\"Family\",\"description\":\"alice và bob\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"members\":[{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/projects/7/teams",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"team_id\":1,\"right\":0,\"created\":\"2026-12-01T18:44:12.879043377Z\",\"updated\":\"2026-12-01T18:44:12.879045752Z\"}\n"
+     },
+     {
+      "step": 4,
+      "method": "PUT",
+      "path": "/api/v1/projects/6/teams",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-06": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (PUT /api/v1/teams -> 500): status < 500",
+    "traffic": "traffic/bug/UP-06-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [
+     "vk-team-member-email"
+    ],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/teams",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"name\":\"Family\",\"description\":\"alice và bob\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"members\":[{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/teams",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-07": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (PUT /api/v1/teams/1/members -> 500): status < 500",
+    "traffic": "traffic/bug/UP-07-0.jsonl",
+    "rows": 3,
+    "own": false,
+    "others": [
+     "vk-team-member-email"
+    ],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/teams",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"name\":\"Family\",\"description\":\"alice và bob\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"members\":[{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/teams/1/members",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":3,\"username\":\"carol\",\"admin\":false,\"created\":\"2026-12-01T18:44:21.090546881Z\"}\n"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/teams/1/members",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-08": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 4 (PUT /api/v1/tasks/1/comments -> 500): status < 500",
+    "traffic": "traffic/bug/UP-08-0.jsonl",
+    "rows": 4,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":null,\"b"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"Mua đồ\",\"description\":\"Mua đồ (fixture)\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":["
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/v1/tasks/1/comments",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"comment\":\"Nhớ mua sữa\",\"author\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:33:58Z\",\"updated\":\"2026-12-01T18:33:58Z\"}]\n"
+     },
+     {
+      "step": 4,
+      "method": "PUT",
+      "path": "/api/v1/tasks/1/comments",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-09": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (PUT /api/v1/filters -> 500): status < 500",
+    "traffic": "traffic/bug/UP-09-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":1,\"filters\":{\"sort_by\":null,\"order_by\":null,\"filter_by\":[\"done\"],\"filter_value\":[\"false\"],\"filter_comparator\":[\"equals\"],\"filter_concat\":\"\",\"filter_include_nulls\":false},\"title\":\"gr-a-9043f1\",\"description\":\"\",\"owner\":null,\"is_favorite\":false,\"created\":\"2026-12-01T18:44:29.501469635Z\",\"updated\""
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-10": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (PUT /api/v1/projects/7/webhooks -> 500): status < 500",
+    "traffic": "traffic/bug/UP-10-0.jsonl",
+    "rows": 3,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":null,\"b"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/projects/7/webhooks",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":1,\"target_url\":\"http://example.invalid/gr\",\"events\":[\"task.deleted\"],\"project_id\":7,\"secret\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:44:33.663882137Z\",\"updated\":\"2026-12-01T18:44:33.6638848"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/projects/7/webhooks",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-11": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (PUT /api/v1/subscriptions/project/6 -> 500): status < 500",
+    "traffic": "traffic/bug/UP-11-0.jsonl",
+    "rows": 3,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":null,\"b"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/subscriptions/project/7",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"entity\":\"project\",\"entity_id\":7,\"user\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:44:37.792957305Z\"}\n"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/subscriptions/project/6",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-12": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/v1/register -> 500): status < 500",
+    "traffic": "traffic/bug/UP-12-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/user",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\",\"settings\":{\"name\":\"\",\"email_reminders_enabled\":false,\"discoverable_by_name\":false,\"discoverable_by_email\":false,\"overdue_tasks_reminders_enabled\":true,\"overdue_tasks_reminders_time\":\"9:00\",\"defaul"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/register",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-13": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/v1/register -> 500): status < 500",
+    "traffic": "traffic/bug/UP-13-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/register",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-14": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 4 (GET /api/v1/tasks/5/attachments -> 200): status in (401, 403, 404)",
+    "traffic": "traffic/bug/UP-14-0.jsonl",
+    "rows": 4,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":null,\"b"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/projects/7/tasks",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":5,\"title\":\"Việc riêng\",\"description\":\"Việc riêng (fixture)\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":7,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assi"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/tasks/5/attachments",
+      "status": 200,
+      "ok": true,
+      "body": "{\"errors\":null,\"success\":[{\"id\":1,\"task_id\":5,\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"file\":{\"id\":1,\"name\":\"probe.txt\",\"mime\":\"\",\"size\":6,\"created\":\"2026-12-01T18:44:50.399280255Z\"},\"created\":\"2026-12-01T18:44:50.401081172"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/v1/tasks/5/attachments",
+      "status": 200,
+      "ok": false,
+      "body": "[{\"id\":1,\"task_id\":5,\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"file\":{\"id\":1,\"name\":\"probe.txt\",\"mime\":\"\",\"size\":6,\"created\":\"2026-12-01T18:44:50Z\"},\"created\":\"2026-12-01T18:44:50Z\"}]\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-15": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (POST /api/v1/user/export/download -> 200): 'zip' not in str(headers.get('content-type'))",
+    "traffic": "traffic/bug/UP-15-0.jsonl",
+    "rows": 4,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/user/export/request",
+      "status": 200,
+      "ok": true,
+      "body": "{\"message\":\"Successfully requested data export. We will send you an email when it's ready.\"}\n"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/user/export/download",
+      "status": 200,
+      "ok": true,
+      "body": "PK\u0003\u0004\u0014\u0000\b\u0000\b\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\t\u0000\u0000\u0000data.json�Ϗ�4\u0014����{\u0001)#��iC�p\u0000\u000e $F �V��6��]\u001c��h5gā\u0003⸗]�H\b��U���?�� 7?�t����tv�j4�S���������g�\u0006�5u$��\u0000��#��\u001b��\u0000\u0012\"�\\Rΐ���h\u0000L�\t\u0005��C��\b�x1�c\u0001Lzs��\u0006\"=���V��4����\u0019�W9��K�[�\u0016fi\u0014�&\u001e\u0016$�\u000b\b�;�Q\u0002:�1�M\u0005OY�Q6�\"����o4f�(\u0015^����v�M��\u000b*�Zk�\u0013�{dۃ���\u0000,�ÐeX�+Ӻ2�k�q\u0007\u0003�\u001e�t�΃�7��FAi}RnK�dV\rr�\u0013"
+     },
+     {
+      "step": 3,
+      "method": "POST",
+      "path": "/api/v1/user/export/download",
+      "status": 200,
+      "ok": false,
+      "body": "PK\u0003\u0004\u0014\u0000\b\u0000\b\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\t\u0000\u0000\u0000data.json�Ϗ�4\u0014����{\u0001)#��iC�p\u0000\u000e $F �V��6��]\u001c��h5gā\u0003⸗]�H\b��U���?�� 7?�t����tv�j4�S���������g�\u0006�5u$��\u0000��#��\u001b��\u0000\u0012\"�\\Rΐ���h\u0000L�\t\u0005��C��\b�x1�c\u0001Lzs��\u0006\"=���V��4����\u0019�W9��K�[�\u0016fi\u0014�&\u001e\u0016$�\u000b\b�;�Q\u0002:�1�M\u0005OY�Q6�\"����o4f�(\u0015^����v�M��\u000b*�Zk�\u0013�{dۃ���\u0000,�ÐeX�+Ӻ2�k�q\u0007\u0003�\u001e�t�΃�7��FAi}RnK�dV\rr�\u0013"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-16": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 4 (PUT /api/v1/tasks/4/relations -> 201): 400 <= status < 500",
+    "traffic": "traffic/bug/UP-16-0.jsonl",
+    "rows": 4,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":null,\"b"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/projects/6/tasks",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":3,\"title\":\"Báo cáo quý\",\"description\":\"Báo cáo quý (fixture)\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":6,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"as"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/tasks/3/relations",
+      "status": 201,
+      "ok": true,
+      "body": "{\"task_id\":3,\"other_task_id\":4,\"relation_kind\":\"subtask\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:45:02.247841553Z\"}\n"
+     },
+     {
+      "step": 4,
+      "method": "PUT",
+      "path": "/api/v1/tasks/4/relations",
+      "status": 201,
+      "ok": false,
+      "body": "{\"task_id\":4,\"other_task_id\":3,\"relation_kind\":\"subtask\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:45:02.253481969Z\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-17": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (GET /api/v1/projects/8 -> 200): not body.parent_project_id",
+    "traffic": "traffic/bug/UP-17-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/8/shares",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"hash\":\"wMx9CLULKpD23nSWRoZKKCeR5Fovhm0tHYCTT46h\",\"name\":\"\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:45:06.347967221Z\",\"updated\":\"2026-12-01T18:45:06.3"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/projects/8",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":8,\"title\":\"Home / Garden\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":5,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-18": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (PUT /api/v1/tasks/2/labels -> 403): status in (200, 201)",
+    "traffic": "traffic/bug/UP-18-0.jsonl",
+    "rows": 3,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/shares",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"hash\":\"AW9ldYJB3v45EQ77vkXboVwyzHz1BWybmKmN7O3r\",\"name\":\"\",\"right\":1,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:45:10.423735709Z\",\"updated\":\"2026-12-01T18:45:10.4"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":1,\"title\":\"Mua đồ\",\"description\":\"Mua đồ (fixture)\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":["
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/tasks/2/labels",
+      "status": 403,
+      "ok": false,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-19": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (GET /api/v1/labels -> 403): status == 200",
+    "traffic": "traffic/bug/UP-19-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/shares",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"hash\":\"9AN6joAD0yXgXmFHx368BKaZJH7TucjmzmjbcD4Q\",\"name\":\"\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:45:14.540058627Z\",\"updated\":\"2026-12-01T18:45:14.5"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/labels",
+      "status": 403,
+      "ok": false,
+      "body": "{\"code\":1,\"message\":\"You're not allowed to do this.\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-20": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/v1/projects?per_page=2&page=1 -> 200): len(body) <= 2",
+    "traffic": "traffic/bug/UP-20-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects?per_page=2&page=1",
+      "status": 200,
+      "ok": false,
+      "body": "[{\"id\":1,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":null,\"b"
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ },
+ "UP-21": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (GET /api/v1/projects/-2/tasks -> 200): status in (401, 403, 404)",
+    "traffic": "traffic/bug/UP-21-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":1,\"filters\":{\"sort_by\":null,\"order_by\":null,\"filter_by\":[\"done\"],\"filter_value\":[\"false\"],\"filter_comparator\":[\"equals\"],\"filter_concat\":\"\",\"filter_include_nulls\":false},\"title\":\"gr-084fce\",\"description\":\"\",\"owner\":null,\"is_favorite\":false,\"created\":\"2026-12-01T18:45:22.562598048Z\",\"updated\":\""
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/projects/-2/tasks",
+      "status": 200,
+      "ok": false,
+      "body": "[{\"id\":1,\"title\":\"Mua đồ\",\"description\":\"Mua đồ (fixture)\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":["
+     }
+    ]
+   }
+  ],
+  "verdict": "fail_on_planted"
+ }
+}

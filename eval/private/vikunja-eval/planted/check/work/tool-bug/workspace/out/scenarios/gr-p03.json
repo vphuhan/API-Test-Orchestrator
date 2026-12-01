@@ -1,0 +1,1 @@
+{"name": "gr-p03", "account": "bob", "source": "INFERRED: rights.md: quyền admin mới quản lý chia sẻ; link share quyền admin không được tạo bởi người chỉ có quyền đọc ghi", "steps": [{"request": "PUT /api/v1/projects/5/shares", "check": true, "body": {"right": 2, "name": "gr-{{uniq}}"}, "expect": ["status == 403"]}]}

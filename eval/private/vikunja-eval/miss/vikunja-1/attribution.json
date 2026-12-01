@@ -1,0 +1,227 @@
+[
+ {
+  "card": "UP-01",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-02",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-03",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K5",
+    "K7"
+   ]
+  }
+ },
+ {
+  "card": "UP-04",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-05",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K5",
+    "K6",
+    "K7"
+   ]
+  }
+ },
+ {
+  "card": "UP-06",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-07",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K6",
+    "K7"
+   ]
+  }
+ },
+ {
+  "card": "UP-08",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K5"
+   ]
+  }
+ },
+ {
+  "card": "UP-09",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-10",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-11",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-12",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-13",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-14",
+  "stage": "found_alias",
+  "sub": "same_test",
+  "extra": {}
+ },
+ {
+  "card": "UP-15",
+  "stage": "out",
+  "sub": null,
+  "extra": {}
+ },
+ {
+  "card": "UP-16",
+  "stage": "G7",
+  "sub": "accepted_behavior",
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "rule": "rule_unit",
+   "origins": [
+    "analyst"
+   ],
+   "probe_reached": false,
+   "trigger_tests": [
+    "t0037/t0037-k6-delete"
+   ]
+  }
+ },
+ {
+  "card": "UP-17",
+  "stage": "G7",
+  "sub": "accepted_behavior",
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K7"
+   ],
+   "rule": "rule_unit",
+   "origins": [
+    "analyst"
+   ],
+   "probe_reached": true,
+   "trigger_tests": [
+    "t0029/t0029-background-lifecycle"
+   ]
+  }
+ },
+ {
+  "card": "UP-18",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "rule": "rule_unit",
+   "origins": [
+    "analyst",
+    "skeleton"
+   ],
+   "probe_reached": false
+  }
+ },
+ {
+  "card": "UP-19",
+  "stage": "G6",
+  "sub": "no_trigger",
+  "extra": {
+   "near_aspects": [
+    "K4",
+    "K7"
+   ],
+   "rule": "generic",
+   "origins": [
+    "skeleton"
+   ],
+   "probe_reached": true
+  }
+ },
+ {
+  "card": "UP-20",
+  "stage": "G2",
+  "sub": null,
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K4",
+    "K7"
+   ]
+  }
+ },
+ {
+  "card": "UP-21",
+  "stage": "G7",
+  "sub": "accepted_behavior",
+  "extra": {
+   "near_aspects": [
+    "K3",
+    "K5",
+    "K6",
+    "K7"
+   ],
+   "rule": "rule_unit",
+   "origins": [
+    "analyst"
+   ],
+   "probe_reached": false,
+   "trigger_tests": [
+    "t0041/t0041-k7-filter-concat-bob",
+    "t0044/t0044-done-filter-reflects-state",
+    "t0044/t0044-task-create-foreign-bucket-refused"
+   ]
+  }
+ }
+]

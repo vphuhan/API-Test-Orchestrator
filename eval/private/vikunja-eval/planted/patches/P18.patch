@@ -1,0 +1,14 @@
+--- a/pkg/models/project_team.go
++++ b/pkg/models/project_team.go
+@@ -249,11 +249,6 @@
+ // @Router /projects/{projectID}/teams/{teamID} [post]
+ func (tl *TeamProject) Update(s *xorm.Session, _ web.Auth) (err error) {
+ 
+-	// Check if the right is valid
+-	if err := tl.Right.isValid(); err != nil {
+-		return err
+-	}
+-
+ 	_, err = s.
+ 		Where("project_id = ? AND team_id = ?", tl.ProjectID, tl.TeamID).
+ 		Cols("right").

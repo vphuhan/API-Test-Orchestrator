@@ -1,0 +1,17 @@
+--- a/pkg/models/tasks.go
++++ b/pkg/models/tasks.go
+@@ -676,9 +676,11 @@
+ 	}
+ 
+ 	// If there is a bucket set, make sure they belong to the same project as the task
+-	err = checkBucketAndTaskBelongToSameProject(task, bucket)
+-	if err != nil {
+-		return
++	if originalTask != nil {
++		err = checkBucketAndTaskBelongToSameProject(task, bucket)
++		if err != nil {
++			return
++		}
+ 	}
+ 
+ 	// Check the bucket limit

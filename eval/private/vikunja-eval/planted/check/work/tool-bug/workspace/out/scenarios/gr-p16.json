@@ -1,0 +1,1 @@
+{"name": "gr-p16", "account": "alice", "source": "SOURCED: errors.md 10002: bucket phải thuộc project của task", "steps": [{"request": "PUT /api/v1/projects/5/tasks", "check": true, "body": {"title": "gr-{{uniq}}", "bucket_id": 6}, "expect": ["status == 400"]}]}

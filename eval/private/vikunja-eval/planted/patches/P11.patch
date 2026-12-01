@@ -1,0 +1,11 @@
+--- a/pkg/models/project_rights.go
++++ b/pkg/models/project_rights.go
+@@ -151,7 +151,7 @@
+ 	// If the project is archived and the user tries to un-archive it, let the request through
+ 	archivedErr := ErrProjectIsArchived{}
+ 	is := errors.As(err, &archivedErr)
+-	if is && !p.IsArchived && archivedErr.ProjectID == p.ID {
++	if is && archivedErr.ProjectID == p.ID {
+ 		err = nil
+ 	}
+ 	return canUpdate, err

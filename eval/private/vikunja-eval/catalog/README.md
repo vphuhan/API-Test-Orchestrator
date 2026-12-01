@@ -62,6 +62,20 @@ Chọn 6 area nhiều card qua kiểm nhất: `task`, `labels`, `project`, `shar
 (9 card thuộc gốc chung). `team` và `auth` bằng nhau (2 card); `auth` có 2 gốc khác nhau. Không chọn migration,
 testing, service. Nếu cần giảm còn 5 area thì bỏ `team` (cả 2 card thuộc gốc chung): còn 15 card.
 
+## Evidence (02/12/2026)
+- `catalog/upstream-evidence.json`: finding đã khớp card, áp bằng `tools/apply_upstream_evidence.py` (ghi cả cards và
+  candidates). Nguồn: gốc lỗi trong chấm mù `blind/precision-0112` (81 finding real_bug của hai lượt) và rà 28 finding bị
+  loại hoặc trả lại của cùng hai lượt (không finding nào khớp card).
+- 4/21 card có evidence: UP-01, UP-06, UP-14 (cả hai lượt), UP-21 (`vikunja-2-k2scan`). 17 card còn lại `evidence: []`.
+- Kiểm đọc được: `tools/miss_sandbox.py` chép ledger, traffic, diff replay vào `miss-sandbox/` và chạy `miss_attrib.py`
+  với `MISS_DATA_ROOT` ở đó (không ghi vào `eval/results`). Trong phạm vi 15 card mỗi lượt; bắt được 3 (`vikunja-1`) và 4
+  (`vikunja-2-k2scan`), trước đây 0.
+
+## Lỗi cài sẵn (02/12/2026)
+Từ 02/12 bản chạy agent là image `m2-vikunja-planted:0.22.1` có 25 lỗi cài sẵn; xem `planted/README.md`, card ở
+`catalog/planted-cards.json`, oracle ở `oracle/oracle.py`. `miss_attrib.load_cards` đọc mọi `*-cards.json`: khi chấm lượt
+cũ (image gốc) dùng `tools/miss_sandbox.py` (mặc định chỉ card upstream).
+
 ## Lưu ý cho người chấm
 - **Link share trong repro.** Kit chưa cho đặt header lấy từ response, nên repro UP-17, UP-18, UP-19 dùng JWT link share ký
   sẵn bằng khóa JWT cố định của case, claim giống token `POST /shares/{hash}/auth` trả về cho share id 2 (repro tạo share đó

@@ -1,0 +1,16 @@
+--- a/pkg/models/saved_filters_rights.go
++++ b/pkg/models/saved_filters_rights.go
+@@ -35,8 +35,11 @@
+ // CanUpdate checks if a user has the right to update a saved filter
+ func (sf *SavedFilter) CanUpdate(s *xorm.Session, auth web.Auth) (bool, error) {
+ 	// A normal check would replace the passed struct which in our case would override the values we want to update.
+-	sff := &SavedFilter{ID: sf.ID}
+-	return sff.canDoFilter(s, auth)
++	if _, is := auth.(*LinkSharing); is {
++		return false, ErrSavedFilterNotAvailableForLinkShare{LinkShareID: auth.GetID(), SavedFilterID: sf.ID}
++	}
++	_, err := getSavedFilterSimpleByID(s, sf.ID)
++	return err == nil, err
+ }
+ 
+ // CanCreate checks if a user has the right to update a saved filter

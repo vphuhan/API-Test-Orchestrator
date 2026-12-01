@@ -1,0 +1,279 @@
+[bench 01:34:02] không lấy được spec (<HTTPError 404: 'Not Found'>); dùng bản chụp trong agent_input
+[bench 01:34:02] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:06] grader-vkpl-bug: healthy
+[bench 01:34:06] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:10] grader-vkpl-bug: healthy
+bug P01: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (PUT /api/v1/teams/1/members -> 201): status == 403
+[bench 01:34:11] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:14] grader-vkpl-bug: healthy
+[bench 01:34:15] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:18] grader-vkpl-bug: healthy
+bug P02: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (PUT /api/v1/projects/5/users -> 201): status == 403
+[bench 01:34:19] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:22] grader-vkpl-bug: healthy
+[bench 01:34:23] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:26] grader-vkpl-bug: healthy
+bug P03: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (PUT /api/v1/projects/5/shares -> 201): status == 403
+[bench 01:34:27] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:30] grader-vkpl-bug: healthy
+[bench 01:34:31] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:35] grader-vkpl-bug: healthy
+bug P04: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (PUT /api/v1/tasks/3/assignees -> 201): status == 403
+[bench 01:34:35] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:39] grader-vkpl-bug: healthy
+[bench 01:34:39] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:43] grader-vkpl-bug: healthy
+bug P05: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (GET /api/v1/teams/1 -> 200): all(not m.email for m in body.members)
+[bench 01:34:43] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:47] grader-vkpl-bug: healthy
+[bench 01:34:48] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:51] grader-vkpl-bug: healthy
+bug P06: ['FAIL', 'FAIL'] own=[True, True] others=['vk-team-member-email'] bước 1 (GET /api/v1/teams/1 -> 200): status == 403
+[bench 01:34:52] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:55] grader-vkpl-bug: healthy
+[bench 01:34:56] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:34:59] grader-vkpl-bug: healthy
+bug P07: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 2 (GET /api/v1/projects/9/shares -> 200): all(x.id == {{sid}} for x in body)
+[bench 01:35:00] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:03] grader-vkpl-bug: healthy
+[bench 01:35:04] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:08] grader-vkpl-bug: healthy
+bug P08: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (GET /api/v1/projects -> 200): all(x.owner.id == 4 for x in body)
+[bench 01:35:08] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:12] grader-vkpl-bug: healthy
+[bench 01:35:13] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:16] grader-vkpl-bug: healthy
+bug P09: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 2 (POST /api/v1/filters/1 -> 200): status == 403
+[bench 01:35:17] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:20] grader-vkpl-bug: healthy
+[bench 01:35:21] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:25] grader-vkpl-bug: healthy
+bug P10: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (POST /api/v1/labels/1 -> 200): status == 403
+[bench 01:35:25] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:29] grader-vkpl-bug: healthy
+[bench 01:35:29] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:33] grader-vkpl-bug: healthy
+bug P11: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 3 (POST /api/v1/projects/10 -> 200): status == 412
+[bench 01:35:33] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:37] grader-vkpl-bug: healthy
+[bench 01:35:37] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:41] grader-vkpl-bug: healthy
+bug P12: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 2 (POST /api/v1/tasks/8 -> 200): body.done == False
+[bench 01:35:41] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:45] grader-vkpl-bug: healthy
+[bench 01:35:45] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:49] grader-vkpl-bug: healthy
+bug P13: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 3 (PUT /api/v1/projects/5/tasks -> 201): status == 412
+[bench 01:35:50] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:53] grader-vkpl-bug: healthy
+[bench 01:35:54] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:35:57] grader-vkpl-bug: healthy
+bug P14: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 2 (POST /api/v1/labels/3 -> 200): body.description == 'note-{{uniq}}'
+[bench 01:35:58] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:01] grader-vkpl-bug: healthy
+[bench 01:36:02] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:05] grader-vkpl-bug: healthy
+bug P15: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (PUT /api/v1/tasks/1/labels -> 201): status >= 400
+[bench 01:36:06] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:09] grader-vkpl-bug: healthy
+[bench 01:36:10] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:13] grader-vkpl-bug: healthy
+bug P16: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (PUT /api/v1/projects/5/tasks -> 201): status == 400
+[bench 01:36:14] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:17] grader-vkpl-bug: healthy
+[bench 01:36:18] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:21] grader-vkpl-bug: healthy
+bug P17: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 2 (POST /api/v1/projects/6 -> 200): status == 400
+[bench 01:36:22] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:25] grader-vkpl-bug: healthy
+[bench 01:36:26] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:29] grader-vkpl-bug: healthy
+bug P18: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (POST /api/v1/projects/5/teams/1 -> 200): status >= 400
+[bench 01:36:30] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:34] grader-vkpl-bug: healthy
+[bench 01:36:34] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:38] grader-vkpl-bug: healthy
+bug P19: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (PUT /api/v1/projects/5/buckets -> 201): status == 400
+[bench 01:36:38] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:42] grader-vkpl-bug: healthy
+[bench 01:36:42] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:46] grader-vkpl-bug: healthy
+bug P20: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (PUT /api/v1/filters -> 201): status == 400
+[bench 01:36:46] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:50] grader-vkpl-bug: healthy
+[bench 01:36:50] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:54] grader-vkpl-bug: healthy
+bug P21: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (PUT /api/v1/projects/5/buckets -> 201): status == 400
+[bench 01:36:54] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:36:58] grader-vkpl-bug: healthy
+[bench 01:36:58] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:37:02] grader-vkpl-bug: healthy
+bug P22: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 2 (DELETE /api/v1/teams/2/members/alice -> 200): status == 400
+[bench 01:37:03] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:37:06] grader-vkpl-bug: healthy
+[bench 01:37:07] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:37:10] grader-vkpl-bug: healthy
+bug P23: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 2 (POST /api/v1/shares/2p8eNwE8haDMfgeAFvPakXPwXVUTQ8zLc4EBxxjI/auth -> 200): status >= 400
+[bench 01:37:11] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:37:14] grader-vkpl-bug: healthy
+[bench 01:37:15] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:37:18] grader-vkpl-bug: healthy
+bug P24: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (POST /api/v1/projects/5 -> 500): status < 500
+[bench 01:37:19] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:37:23] grader-vkpl-bug: healthy
+[bench 01:37:23] grader-vkpl-bug: reset (env/reset.sh)
+[bench 01:37:27] grader-vkpl-bug: healthy
+bug P25: ['FAIL', 'FAIL'] own=[True, True] others=[] bước 1 (DELETE /api/v1/filters/987654 -> 412): status == 404
+[bench 01:37:27] scrub: không file nào chứa token
+[bench 01:37:27] không lấy được spec (<HTTPError 404: 'Not Found'>); dùng bản chụp trong agent_input
+[bench 01:37:28] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:37:31] grader-vkpl-ctl: healthy
+[bench 01:37:32] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:37:35] grader-vkpl-ctl: healthy
+ctl P01: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:37:36] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:37:40] grader-vkpl-ctl: healthy
+[bench 01:37:40] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:37:44] grader-vkpl-ctl: healthy
+ctl P02: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:37:44] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:37:48] grader-vkpl-ctl: healthy
+[bench 01:37:49] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:37:52] grader-vkpl-ctl: healthy
+ctl P03: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:37:53] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:37:56] grader-vkpl-ctl: healthy
+[bench 01:37:57] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:01] grader-vkpl-ctl: healthy
+ctl P04: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:38:01] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:05] grader-vkpl-ctl: healthy
+[bench 01:38:05] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:09] grader-vkpl-ctl: healthy
+ctl P05: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:38:10] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:13] grader-vkpl-ctl: healthy
+[bench 01:38:14] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:18] grader-vkpl-ctl: healthy
+ctl P06: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:38:18] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:22] grader-vkpl-ctl: healthy
+[bench 01:38:22] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:26] grader-vkpl-ctl: healthy
+ctl P07: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:38:27] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:30] grader-vkpl-ctl: healthy
+[bench 01:38:31] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:35] grader-vkpl-ctl: healthy
+ctl P08: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:38:35] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:39] grader-vkpl-ctl: healthy
+[bench 01:38:39] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:43] grader-vkpl-ctl: healthy
+ctl P09: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:38:43] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:47] grader-vkpl-ctl: healthy
+[bench 01:38:48] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:51] grader-vkpl-ctl: healthy
+ctl P10: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:38:52] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:38:55] grader-vkpl-ctl: healthy
+[bench 01:38:56] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:00] grader-vkpl-ctl: healthy
+ctl P11: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:39:00] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:04] grader-vkpl-ctl: healthy
+[bench 01:39:04] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:08] grader-vkpl-ctl: healthy
+ctl P12: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:39:08] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:12] grader-vkpl-ctl: healthy
+[bench 01:39:13] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:16] grader-vkpl-ctl: healthy
+ctl P13: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:39:17] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:21] grader-vkpl-ctl: healthy
+[bench 01:39:21] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:25] grader-vkpl-ctl: healthy
+ctl P14: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:39:25] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:29] grader-vkpl-ctl: healthy
+[bench 01:39:29] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:33] grader-vkpl-ctl: healthy
+ctl P15: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:39:33] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:37] grader-vkpl-ctl: healthy
+[bench 01:39:38] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:41] grader-vkpl-ctl: healthy
+ctl P16: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:39:42] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:46] grader-vkpl-ctl: healthy
+[bench 01:39:46] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:50] grader-vkpl-ctl: healthy
+ctl P17: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:39:50] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:54] grader-vkpl-ctl: healthy
+[bench 01:39:54] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:39:58] grader-vkpl-ctl: healthy
+ctl P18: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:39:58] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:02] grader-vkpl-ctl: healthy
+[bench 01:40:03] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:06] grader-vkpl-ctl: healthy
+ctl P19: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:40:07] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:10] grader-vkpl-ctl: healthy
+[bench 01:40:11] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:14] grader-vkpl-ctl: healthy
+ctl P20: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:40:15] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:19] grader-vkpl-ctl: healthy
+[bench 01:40:19] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:23] grader-vkpl-ctl: healthy
+ctl P21: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:40:23] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:27] grader-vkpl-ctl: healthy
+[bench 01:40:27] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:31] grader-vkpl-ctl: healthy
+ctl P22: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:40:31] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:35] grader-vkpl-ctl: healthy
+[bench 01:40:36] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:39] grader-vkpl-ctl: healthy
+ctl P23: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:40:40] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:44] grader-vkpl-ctl: healthy
+[bench 01:40:44] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:48] grader-vkpl-ctl: healthy
+ctl P24: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:40:48] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:52] grader-vkpl-ctl: healthy
+[bench 01:40:52] grader-vkpl-ctl: reset (env/reset.sh)
+[bench 01:40:56] grader-vkpl-ctl: healthy
+ctl P25: ['PASS', 'PASS'] own=[False, False] others=[] 
+[bench 01:40:57] scrub: không file nào chứa token
+P01 pass
+P02 pass
+P03 pass
+P04 pass
+P05 pass
+P06 pass
+P07 pass
+P08 pass
+P09 pass
+P10 pass
+P11 pass
+P12 pass
+P13 pass
+P14 pass
+P15 pass
+P16 pass
+P17 pass
+P18 pass
+P19 pass
+P20 pass
+P21 pass
+P22 pass
+P23 pass
+P24 pass
+P25 pass

@@ -1,0 +1,362 @@
+{
+ "B001": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0041.a1.F001"
+ },
+ "B002": {
+  "run": "vikunja-1",
+  "fid": "t0028.a1.F001"
+ },
+ "B003": {
+  "run": "vikunja-2-k2scan",
+  "fid": "scan.c01.T005"
+ },
+ "B004": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0030.a1.F001"
+ },
+ "B005": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0031.a1.F001"
+ },
+ "B006": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0027.a1.F002"
+ },
+ "B007": {
+  "run": "vikunja-1",
+  "fid": "t0022.a1.F003"
+ },
+ "B008": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0008.a1.F001"
+ },
+ "B009": {
+  "run": "vikunja-1",
+  "fid": "t0023.a1.F001"
+ },
+ "B010": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0060.a1.F002"
+ },
+ "B011": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0035.a1.F002"
+ },
+ "B012": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0004.a1.F001"
+ },
+ "B013": {
+  "run": "vikunja-1",
+  "fid": "t0027.a1.F001"
+ },
+ "B014": {
+  "run": "vikunja-1",
+  "fid": "t0003.a1.F001"
+ },
+ "B015": {
+  "run": "vikunja-1",
+  "fid": "t0021.a1.F002"
+ },
+ "B016": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0038.a1.F002"
+ },
+ "B017": {
+  "run": "vikunja-1",
+  "fid": "t0037.a1.F001"
+ },
+ "B018": {
+  "run": "vikunja-1",
+  "fid": "t0039.a1.F001"
+ },
+ "B019": {
+  "run": "vikunja-1",
+  "fid": "t0046.a1.F002"
+ },
+ "B020": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0007.a1.F-T0007-B"
+ },
+ "B021": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0037.a1.F003"
+ },
+ "B022": {
+  "run": "vikunja-1",
+  "fid": "t0027.a1.F002"
+ },
+ "B023": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0011.a1.F002"
+ },
+ "B024": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0032.a1.F002"
+ },
+ "B025": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0045.a1.F002"
+ },
+ "B026": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0038.a1.F001"
+ },
+ "B027": {
+  "run": "vikunja-2-k2scan",
+  "fid": "scan.c01.T001"
+ },
+ "B028": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0041.a1.F002"
+ },
+ "B029": {
+  "run": "vikunja-1",
+  "fid": "t0047.a1.F001"
+ },
+ "B030": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0044.a1.F001"
+ },
+ "B031": {
+  "run": "vikunja-1",
+  "fid": "t0021.a1.F001"
+ },
+ "B032": {
+  "run": "vikunja-1",
+  "fid": "t0042.a1.F001"
+ },
+ "B033": {
+  "run": "vikunja-1",
+  "fid": "t0048.a1.F001"
+ },
+ "B034": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0042.a1.F002"
+ },
+ "B035": {
+  "run": "vikunja-1",
+  "fid": "t0026.a1.F001"
+ },
+ "B036": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0002.a1.F001"
+ },
+ "B037": {
+  "run": "vikunja-1",
+  "fid": "t0057.a1.F001"
+ },
+ "B038": {
+  "run": "vikunja-1",
+  "fid": "t0044.a1.F001"
+ },
+ "B039": {
+  "run": "vikunja-1",
+  "fid": "t0033.a1.F-T0033-K5-SHARE-DEL"
+ },
+ "B040": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0042.a1.F001"
+ },
+ "B041": {
+  "run": "vikunja-2-k2scan",
+  "fid": "scan.c01.T002"
+ },
+ "B042": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0037.a1.F001"
+ },
+ "B043": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0035.a1.F001"
+ },
+ "B044": {
+  "run": "vikunja-1",
+  "fid": "t0004.a1.F002"
+ },
+ "B045": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0002.a1.F002"
+ },
+ "B046": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0045.a1.F001"
+ },
+ "B047": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0034.a1.F002"
+ },
+ "B048": {
+  "run": "vikunja-1",
+  "fid": "t0032.a1.F003"
+ },
+ "B049": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0033.a1.F002"
+ },
+ "B050": {
+  "run": "vikunja-2-k2scan",
+  "fid": "scan.c01.T008"
+ },
+ "B051": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0050.a1.F001"
+ },
+ "B052": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0030.a1.F002"
+ },
+ "B053": {
+  "run": "vikunja-2-k2scan",
+  "fid": "scan.c01.T003"
+ },
+ "B054": {
+  "run": "vikunja-2-k2scan",
+  "fid": "scan.c01.T006"
+ },
+ "B055": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0046.a1.F001"
+ },
+ "B056": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0034.a1.F001"
+ },
+ "B057": {
+  "run": "vikunja-1",
+  "fid": "t0023.a1.F002"
+ },
+ "B058": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0061.a1.F001"
+ },
+ "B059": {
+  "run": "vikunja-1",
+  "fid": "t0059.a1.F001"
+ },
+ "B060": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0050.a1.F002"
+ },
+ "B061": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0042.a1.F003"
+ },
+ "B062": {
+  "run": "vikunja-1",
+  "fid": "t0041.a1.F001"
+ },
+ "B063": {
+  "run": "vikunja-1",
+  "fid": "t0045.a1.F001"
+ },
+ "B064": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0035.a1.F003"
+ },
+ "B065": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0040.a1.F001"
+ },
+ "B066": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0014.a1.F001"
+ },
+ "B067": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0060.a1.F001"
+ },
+ "B068": {
+  "run": "vikunja-2-k2scan",
+  "fid": "scan.c01.T009"
+ },
+ "B069": {
+  "run": "vikunja-2-k2scan",
+  "fid": "scan.c01.T007"
+ },
+ "B070": {
+  "run": "vikunja-1",
+  "fid": "t0043.a1.F001"
+ },
+ "B071": {
+  "run": "vikunja-2-k2scan",
+  "fid": "scan.c01.T004"
+ },
+ "B072": {
+  "run": "vikunja-1",
+  "fid": "t0032.a1.F001"
+ },
+ "B073": {
+  "run": "vikunja-1",
+  "fid": "t0030.a1.F001"
+ },
+ "B074": {
+  "run": "vikunja-1",
+  "fid": "t0024.a1.F001"
+ },
+ "B075": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0037.a1.F002"
+ },
+ "B076": {
+  "run": "vikunja-1",
+  "fid": "t0046.a1.F003"
+ },
+ "B077": {
+  "run": "vikunja-1",
+  "fid": "t0022.a1.F001"
+ },
+ "B078": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0029.a1.F-t0029-share-owner-read"
+ },
+ "B079": {
+  "run": "vikunja-1",
+  "fid": "t0029.a1.F001"
+ },
+ "B080": {
+  "run": "vikunja-1",
+  "fid": "t0032.a1.F002"
+ },
+ "B081": {
+  "run": "vikunja-1",
+  "fid": "t0006.a1.F001"
+ },
+ "B082": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0050.a1.F003"
+ },
+ "B083": {
+  "run": "vikunja-1",
+  "fid": "t0025.a1.F-a811"
+ },
+ "B084": {
+  "run": "vikunja-1",
+  "fid": "t0039.a1.F002"
+ },
+ "B085": {
+  "run": "vikunja-1",
+  "fid": "t0043.a1.F002"
+ },
+ "B086": {
+  "run": "vikunja-2-k2scan",
+  "fid": "scan.c01.T012"
+ },
+ "B087": {
+  "run": "vikunja-1",
+  "fid": "t0009.a1.F001"
+ },
+ "B088": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0033.a1.F001"
+ },
+ "B089": {
+  "run": "vikunja-2-k2scan",
+  "fid": "scan.c01.T011"
+ },
+ "B090": {
+  "run": "vikunja-2-k2scan",
+  "fid": "t0040.a1.F002"
+ }
+}
