@@ -1,0 +1,26 @@
+# F55. Kịch bản nhiều bước cho lỗi chuyển trạng thái
+
+Trạng thái: thiết kế · Mốc: W5 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` (aspect K5), `docs/features/F47-miss-analysis.md` mục 2.2
+
+## 1. Mục tiêu
+Lỗi cần chuỗi nhiều bước (`trigger_needs: multi_step`) bắt được 0% trên các lượt 01/12, rơi ở G0 và G6 (`notes/REPORT-0112.md`). Unit K5 hiện là một unit cho mỗi resource, không nêu chuỗi trạng thái nào cần thử, và Tester thường dừng ở một hoặc hai request.
+
+## 2. Thiết kế
+- **Analyst viết giả thuyết dạng chuỗi:** thêm vào prompt Analyst (và Analyst vòng hai) một mục bắt buộc cho resource có trạng thái: liệt kê trạng thái và chuyển đổi được tài liệu nêu, rồi sinh rule unit K5 dạng `{precondition_steps, forbidden_action, expected}` với nguồn trích. Trần 3 unit mỗi resource.
+- **Tester dùng mẫu kịch bản:** unit K5 có `basis.sequence` nạp skill `state_transition` (nháp Codex, đã rà) và một mẫu `kit scenario` gồm dựng tiền đề, xác nhận tiền đề bằng đọc lại, hành động bị cấm, đọc lại.
+- Không đổi kit; chỉ prompt Analyst, prompt Tester (đoạn `<!--if:sequence-->`) và nạp skill như F52.
+- Cờ `sequence_units` mặc định tắt.
+
+## 3. Tiêu chí xong và đo tác động
+- L0: Analyst ingest nhận rule unit dạng chuỗi; Tester nhận skill; prompt render đúng theo cờ.
+- Khâu mục tiêu: G0 và G6 cho lỗi `multi_step`, `prior_state`. Đo bằng lượt full Mealie bench so với `night-base-1`; chỉ số chính: upstream fixed bug, số lỗi `multi_step` và `prior_state` rơi ở G6. Chỉ số canh: số turn và chi phí Tester không tăng quá 40%, tỷ lệ `inconclusive` không tăng quá 5 điểm.
+- Ngưỡng nhận: upstream fixed bug tăng ít nhất 3, hoặc số lỗi `multi_step` bắt được tăng mà upstream fixed bug không giảm.
+
+## 4. Thay đổi code
+(chưa làm đêm 02/12: không còn stack trống để đo trong đêm; làm sau F52, F53)
+
+## 5. Kiểm thử
+(chưa)
+
+## 7. Còn mở
+- Ưu tiên sau F52 và F53 theo xếp hạng lợi ích trên chi phí (1,11).

@@ -89,7 +89,13 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | F46 | Clarification: Tester ghi câu hỏi khi expectation mơ hồ, Analyst trả lời theo lô có nguồn trích, phần còn lại lên human queue (F23) | 0 rồi nhỏ | kiểm, L2 không đạt (`f46-c-clarify`: 17/17 câu lên người vì docs không nêu luật quyền; giữ tắt; `docs/features/F46-clarification.md`) |
 | F37 | `kit cross-account`, `kit mass-assign` cho K3, K4, K6 | 0 | kiểm (`docs/features/F37-authz-tools.md`) |
 | F49 | K2 giao lại cho agent theo luật, Scanner chạy cùng campaign (chỉ cấu hình) | nhỏ | kiểm: `vikunja-2-k2scan` (5,43 USD) bắt 7/15 lỗi catalog so với 5/15 của `vikunja-1`, gốc lỗi catalog 5 so với 2, lỗi thật 9 so với 2 (Scanner 4 ngoài catalog); precision chấm mù 98% (lượt 1 100%), 28 gốc lỗi khác nhau so với 21; đạt cả bốn ngưỡng; K2 cho agent chưa thêm, chờ sửa K2 và lặp trên Mealie (`docs/features/F49-k2-scanner-together.md`) |
-| F50 | Scanner chạy nền song song với các session; Verifier chờ Scanner | 0 | kiểm (L0; L1 fake; chỉ số canh đo ở lượt thật đầu tiên; `docs/features/F50-scanner-background.md`) |
+| F50 | Scanner chạy nền song song với các session; Verifier chờ Scanner | 0 | xong (lượt thật `night-base-1`: finding không tái hiện 3,3 %; `docs/features/F50-scanner-background.md`) |
+| F51 | Stack Mealie thứ hai (`mealie-multi-eval-b`, cổng 19127) để chạy hai lượt song song | 0 | xong (merge develop 02/12) |
+| F52 | Unit theo quan hệ giữa object (K6/K4: không tồn tại, khác phạm vi, đã xóa) | nhỏ | không nhận: `night-relation` 42 upstream fixed bug so với 44 (branch `research/relation-units`; `docs/features/F52-relation-units.md`) |
+| F53 | Unit giá trị biên theo schema (K2) | nhỏ | đo: `night-boundary` đang chạy (branch `research/boundary-units`; `docs/features/F53-boundary-units.md`) |
+| F54 | Reviewer rà mẫu unit `passed` (bật `review_passed_sample`) | nhỏ | đo: bước 1 đạt, bước 2 `night-review-passed` đang chạy (branch `research/review-passed`; `docs/features/F54-review-passed.md`) |
+| F55 | Kịch bản nhiều bước cho lỗi chuyển trạng thái | vừa | thiết kế (`docs/features/F55-multistep-scenarios.md`) |
+| F56 | Tự chạy vòng tiếp theo trong campaign (Manager viết yêu cầu) | vừa | thiết kế, đủ điều kiện build theo vòng hai đêm 02/12 (`docs/features/F56-auto-next-run.md`) |
 
 **Nháp cho F22 (anh nêu 29/11, chưa thiết kế):** test plan theo yêu cầu người dùng, thay cho plan do code lập.
 - Hiện tại: code sinh unit theo khuôn, Dispatcher lấy việc theo role rồi id; `priority` từ risk của Analyst chỉ có tác dụng trong area; budget chỉ có trần mỗi task và trần campaign.

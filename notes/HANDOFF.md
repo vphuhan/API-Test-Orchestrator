@@ -138,3 +138,13 @@
 - **F49** (`docs/features/F49-k2-scanner-together.md`, anh duyệt chạy): K1 để Scanner, K2 Scanner quét trước rồi Analyst và Tester kiểm theo luật, Scanner bật. Chỉ đổi cấu hình. Lượt `vikunja-2-k2scan` (tag `vikunja-freeze`, như `vikunja-1` thêm `--aspects K2,K3,K4,K5,K6 --scanner`) xong 16:12, 5,43 USD. Chờ phiên "last run" (local_a70869db…) chấm cả hai lượt theo F49 mục 3.
 - Chấm mù: session này lỡ mở `eval/private/vikunja-eval/catalog/` (README, card UP-01), không đọc thêm; ghi ở F49 mục 5.
 - Chưa commit: F49, dòng F49 trong `notes/PLAN.md`, mục này.
+
+## 02/12 đêm (kế hoạch `notes/NIGHT-PLAN-0212.md`, báo cáo `notes/REPORT-0212.md`)
+- **Git:** `develop` (worktree `.claude/worktrees/dev`) nhận F41, F50, độ đo và scorecard, grader qua relay (`ce89f6c`, tag `night0212-base`), F51, holdout Vikunja, case Gitea (`f2eed37`), tài liệu F54 đến F56, report. `main` chưa đổi, chưa push. Checkout chính detached ở develop, dùng chạy lượt. Branch đo: `research/relation-units` (F52, không nhận), `research/boundary-units` (F53), `research/review-passed` (F54), mỗi cái một worktree cùng tên trong `.claude/worktrees/`.
+- **Worktree chạy lượt:** cần chép `eval/cases/<case>/env/secret` và nối `eval/cases/mealie-multi-eval/source` về checkout chính (không nằm trong git), nếu không Mealie sập hoặc agent không có code. Kết quả lượt nằm trong `eval/results/` của worktree; nối symlink về `eval/results/` của checkout chính để chấm (`night-relation` đã làm vậy).
+- **Số chính:** đo chuẩn 44 upstream fixed bug (đối chứng 29,7); vòng hai tích lũy 56 trên 6 area bench (73 tính cả 3 area intake mở thêm); F52 42 (không nhận).
+- **Đang chạy lúc 08:00:** `night-boundary` (F53, stack chính, từ worktree boundary), `night-review-passed` (F54 bước 2, stack B, từ worktree review-passed), chấm `night-vk-base` (`eval/results/grade-night-vk-base.sh`, log cùng tên). Chấm F53, F54 theo mẫu `eval/results/grade-night-relation.sh` (case B: bỏ `--baseline` vì scorecard tìm lượt đối chứng trong thư mục case B).
+- **Grader:** `eval/harness/grader_relay.py` chạy `claude -p` qua relay với config riêng (bỏ mọi biến `CLAUDE*`, `ANTHROPIC*` của app). Tóm tắt grader ở `eval/results/grader/<tên>.md`; chi tiết ở `eval/private/`, session phát triển không đọc.
+- **Gitea:** case `gitea-eval` sẵn sàng, chưa chạy agent. Máy hay hết pool địa chỉ network Docker; chạy `docker network prune -f` trước lượt.
+- **Slide mentor:** https://claude.ai/artifact/3ew1UmSFcuMLgB8ASbhB71 (11 trang, bản 7; nguồn trong scratchpad của session, có thể mất).
+- **Việc tiếp:** mục 8 của `notes/REPORT-0212.md`.
