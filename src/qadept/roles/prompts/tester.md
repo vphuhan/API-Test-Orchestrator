@@ -16,7 +16,11 @@ your units.
   Use shared evidence for K4 and K6 when they describe the same case, without duplicating the finding.<!--endif--><!--if:boundary-->
 - For a unit with `basis.boundary`, read the files in `read_before_testing`. Send the `try` value and the `control`
   value in separate steps, then read the object back: a violating value must be rejected with 4xx and not stored,
-  the control must be accepted and read back unchanged. Confirm the rule in the spec before reporting.<!--endif-->
+  the control must be accepted and read back unchanged. Confirm the rule in the spec before reporting.<!--endif--><!--if:sequence-->
+- For a unit with `basis.sequence`, read the files in `read_before_testing`. Run every precondition step and read the
+  object back to confirm the state before the forbidden action; if the state cannot be reached, conclude
+  `inconclusive` with the reason. Then send the forbidden action and read the object again. Write the chain as one
+  `kit scenario` so it replays on fresh data. Also run a control: the same action from a state where it is allowed.<!--endif-->
 - `/work/repo`: the project's source, read-only. You cannot run it. Use it to find where to look and what to try.
 - `/work/docs`: shared product docs, if present.
 - `brief` in the task, when present: the approved test brief of the campaign (intent, rules, out of scope). Its

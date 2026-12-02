@@ -160,6 +160,24 @@ def _verbatim(roots, source, quote):
     return all(f in text for f in frags), f"{m['root']}/{m['path']}", int(m["line"])
 
 
+
+SEQUENCE_MAX = 3  # F55: tối đa unit chuỗi trạng thái mỗi operation
+
+
+def sequence_of(u):
+    """F55: `sequence` hợp lệ của unit K5 ({precondition_steps, forbidden_action, expected}) hoặc None."""
+    sq = u.get("sequence")
+    if u.get("aspect") != "K5" or not isinstance(sq, dict):
+        return None
+    steps = sq.get("precondition_steps")
+    if not isinstance(steps, list) or not 1 <= len(steps) <= 6 or not all(isinstance(x, str) and x.strip() for x in steps):
+        return None
+    act, exp = sq.get("forbidden_action"), sq.get("expected")
+    if not (isinstance(act, str) and act.strip() and isinstance(exp, str) and exp.strip()):
+        return None
+    return {"precondition_steps": [x.strip()[:300] for x in steps], "forbidden_action": act.strip()[:300],
+            "expected": exp.strip()[:300]}
+
 def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ingest", followup=False):
     """`roots`: {"repo": thư mục host hoặc {tên: thư mục}, "input": ..., "docs": ...}. `map_dir`: nơi lưu area map bền.
 
@@ -215,9 +233,13 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
             continue
         eid = kept_exp[ex]["id"] if isinstance(ex, int) else None
         hyp = (u.get("hypothesis") or "")[:600]
+        seq = sequence_of(u)  # F55: chuỗi trạng thái cho K5
+        if seq and sum(1 for k in cand if k["subject"] == u["subject"] and "sequence" in k["basis"]) >= SEQUENCE_MAX:
+            seq = None
         # F40: giả thuyết vòng hai không có expectation lấy mã theo giả thuyết, không thì trùng unit vòng một
         uid = unit_id(department, "operation", u["subject"], u["aspect"],
-                      eid if eid or not followup else "fu:" + hashlib.sha1(hyp.encode("utf-8")).hexdigest()[:12])
+                      "seq:" + hashlib.sha1(json.dumps(seq, sort_keys=True).encode("utf-8")).hexdigest()[:12] if seq
+                      else eid if eid or not followup else "fu:" + hashlib.sha1(hyp.encode("utf-8")).hexdigest()[:12])
         if (uid in have or any(k["id"] == uid for k in cand)) and task.get("run") and not eid and hyp:
             # F45: run sau, hypothesis mới trên (operation, aspect) đã có unit: mã theo hypothesis thay vì bỏ
             uid = unit_id(department, "operation", u["subject"], u["aspect"],
@@ -233,7 +255,8 @@ def ingest_analyst(ledger, task, out_dir, roots, department, map_dir, actor="ing
                      "basis": {"hypothesis": hyp, **({"run": task["run"]} if task.get("run") else {}), **({"round": 2, "followup_of": str(u.get("followup_of") or "gap")[:80]}
                                                      if followup and not task.get("cross") else {}),
                                **({"cross": [str(x) for x in (u.get("related_areas") or [])][:6]}
-                                  if task.get("cross") else {})}})
+                                  if task.get("cross") else {}),
+                               **({"sequence": seq} if seq else {})}})
     # F34: cắt theo hạng, không theo thứ tự agent viết; sort ổn định giữ thứ tự viết trong cùng hạng
     cand.sort(key=lambda k: -k["priority"])
     cap = int(task.get("max_units") or MAX_UNITS) if followup else MAX_UNITS

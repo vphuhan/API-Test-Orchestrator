@@ -59,6 +59,12 @@ you do not write tests.
   from 0, or null>, "hypothesis": "<what to try and what would show the bug>", "risk": "high|medium|low"}`.
   `subject` must be one of `area.operations`. `K7` (a business rule from docs) needs an `expectation`.
   Aspects: K2 input validation (only if listed in `aspects`), K3 permission by role, K4 data scope isolation, K5 lifecycle, K6 relations and
-  integrity, K7 business rule from docs.
+  integrity, K7 business rule from docs.<!--if:sequence-->
+  For a K5 unit about a resource with states (draft, done, archived, locked, shared, deleted, and so on), add
+  `"sequence": {"precondition_steps": ["<step 1>", "..."], "forbidden_action": "<request that the source forbids in
+  that state>", "expected": "<what the source says must happen, and what a later read must show>"}`. List the states
+  and transitions the docs, spec or repository tests describe, then pick transitions that are forbidden or have a side
+  effect. Each precondition step is one request (create, move to the state, read back to confirm). At most 3 sequence
+  units per operation; attach the expectation that states the rule.<!--endif-->
 
 Check each file with `python3 -m json.tool` per line or `python3 -c` before you finish. Then reply with one line: `DONE`.

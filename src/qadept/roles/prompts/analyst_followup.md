@@ -42,7 +42,13 @@ vague ones: each hypothesis says what to do, with which accounts, and what respo
   `{"subject": "METHOD /path", "aspect": "K3|K4|K5|K6|K7", "expectation": <line in your expectations.jsonl from 0, or
   null>, "hypothesis": "<what to try and what would show the bug>", "risk": "high|medium|low",
   "followup_of": "<finding id, unit id, or gap>"}`. At most `max_units`; `subject` must be one of `area.operations`;
-  use only the aspects in `aspects`; `K7` needs an `expectation`.
+  use only the aspects in `aspects`; `K7` needs an `expectation`.<!--if:sequence-->
+  For a K5 unit about a resource with states (draft, done, archived, locked, shared, deleted, and so on), add
+  `"sequence": {"precondition_steps": ["<step 1>", "..."], "forbidden_action": "<request that the source forbids in
+  that state>", "expected": "<what the source says must happen, and what a later read must show>"}`. List the states
+  and transitions the docs, spec or repository tests describe, then pick transitions that are forbidden or have a side
+  effect. Each precondition step is one request (create, move to the state, read back to confirm). At most 3 sequence
+  units per operation; attach the expectation that states the rule.<!--endif-->
 - `followup.md` (optional): short notes on what the findings tell about the code, and why you chose these units.
 
 Write `expectations.jsonl` even if it is empty. Check each file with `python3 -c` before you finish. Then reply with

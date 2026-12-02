@@ -13,6 +13,7 @@ def flags_of(cfg):
     return {"standards": bool(cfg.get("standards", False)),  # F43, mặc định tắt
             "relation": bool((cfg.get("relation_units") or {}).get("enabled")),  # F52, mặc định tắt
             "boundary": bool((cfg.get("boundary_units") or {}).get("enabled")),  # F53, mặc định tắt
+            "sequence": bool((cfg.get("sequence_units") or {}).get("enabled")),  # F55, mặc định tắt
             "runs": bool(cfg.get("_multi_run", False)),  # F45: bật khi campaign có từ run thứ hai
             "clarify": bool(cfg.get("clarify", False))}  # F46, mặc định tắt
 
