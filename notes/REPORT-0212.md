@@ -122,10 +122,10 @@ Trước lượt agent đầu tiên phải dọn network Docker: máy đã hết
 - Từ 08:34 relay trả `Credit balance is too low` cho session Reviewer (Sonnet) của lượt F54 bước 2 (25 session); ping nhỏ lúc 09:04 vẫn 200. Các lượt khác không bị. Lượt F54 bước 2 đã dừng, cần chạy lại.
 - Relay (không gặp 429 trước 08:34): đo chuẩn 6,54 USD, vòng hai 8,03, holdout Vikunja 10,42, F52 6,20, F54 bước 1 0,80; grader Vikunja 11,7, grader Gitea 24,1. Cộng khoảng 67,8 USD lúc 08:00, chưa tính F53 và F54 bước 2 đang chạy.
 
-## 8. Việc còn lại
-1. Chấm `night-review-passed-2` (F54 bước 2) và `night-vk-final` (holdout cuối đêm, cấu hình đo chuẩn cộng giá trị biên, 99 unit, chạy từ 09:42): đã xếp hàng tự chấm bằng `eval/results/chain-0212-morning.sh`; còn quyết F54 theo ngưỡng và điền bảng holdout đầu và cuối đêm.
-2. Khi đưa giá trị biên sang Vikunja phát hiện `boundaries.py` không đọc body Swagger 2.0; đã sửa (`e3d5bdb`), lượt Mealie không ảnh hưởng (OpenAPI 3).
-3. Build F56 (tự chạy vòng tiếp), rồi F55.
-4. Lượt agent đầu tiên trên Gitea (holdout mới).
-5. Grader bổ sung `DESCRIPTION` cho oracle Vikunja, rồi chạy judge cho `night-vk-base`; điền upstream fixed bug khi `grade-night-vk-base-2.sh` xong.
-6. Anh duyệt: merge `develop` vào `main`; dùng QC Orchestrator design system cho slide hay giữ kiểu hiện tại.
+## 8. Việc còn lại (chốt 15:30 ngày 02/12)
+1. **F56 (tự chạy vòng tiếp):** lượt `night-auto-runs` (stack B, worktree `.claude/worktrees/auto-next-run`) đang ở vòng hai do session `next_run` tự viết yêu cầu (quyền giữa nhóm và vai trò); chấm tự chạy khi lượt dừng (`eval/results/grade-night-auto-runs.sh`, log cùng tên). Quyết theo ngưỡng của `docs/features/F56-auto-next-run.md`: phần vòng hai trên 6 area bench đạt ít nhất 80 % của +12 (vòng hai do người viết), chi phí vòng hai không quá 120 % của 8,03 USD. Tách số theo vòng bằng seq của `run.started` như `next_run.last_run_stats`.
+2. **Scorecard holdout Vikunja cuối đêm:** diff replay đang chạy (`eval/results/grade-night-vk-final.log`); scorecard ghi vào `eval/results/night-vk-final/vikunja-eval/scorecard.md` khi xong. Số chính đã có ở mục 4.
+3. **Holdout cho kịch bản nhiều bước:** chưa đo trên Vikunja (nhận sau lượt cuối đêm); chạy một lượt Vikunja với cấu hình mặc định mới.
+4. **Lượt agent đầu tiên trên Gitea** với cấu hình mặc định mới; dọn network Docker trước (`docker network prune -f`).
+5. **Ý quan hệ:** chỉ số canh tốt (`inconclusive` giảm 5 điểm) dù upstream fixed bug giảm 2; có thể thử gộp với các ý đã nhận.
+6. **Repo private:** `eval/private` và JWT của tài khoản test đã lên GitHub; gỡ trước nếu chuyển repo sang public.
