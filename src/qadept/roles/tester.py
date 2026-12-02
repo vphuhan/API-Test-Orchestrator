@@ -38,6 +38,10 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
             path = "skills/validation_missing.md"
             files.setdefault(path, (SKILL_DIR / "validation_missing.md").read_text())
             item["basis"]["boundary"]["read_before_testing"] = [f"/work/task/{path}"]
+        if (item.get("basis") or {}).get("sequence"):  # F55
+            path = "skills/state_transition.md"
+            files.setdefault(path, (SKILL_DIR / "state_transition.md").read_text())
+            item["basis"]["sequence"]["read_before_testing"] = [f"/work/task/{path}"]
         if u["expectation"]:
             ex = ledger.one("SELECT * FROM expectations WHERE id = ?", (u["expectation"],))
             if ex:
