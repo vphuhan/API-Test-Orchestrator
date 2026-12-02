@@ -94,7 +94,7 @@ Cập nhật lần cuối: 30/11/2026 (branch `feature/F40-analyst-followup`).
 | F52 | Unit theo quan hệ giữa object (K6/K4: không tồn tại, khác phạm vi, đã xóa) | nhỏ | không nhận: `night-relation` 42 upstream fixed bug so với 44; code có trong develop qua merge F53, mặc định tắt ( `docs/features/F52-relation-units.md`) |
 | F53 | Unit giá trị biên theo schema (K2) | nhỏ | nhận: `night-boundary` 49 upstream fixed bug so với 44, merge develop 02/12 (kèm code F52, mặc định tắt; `docs/features/F53-boundary-units.md`) |
 | F54 | Reviewer rà mẫu unit `passed` (bật `review_passed_sample`) | nhỏ | không nhận: bước 2 `night-review-passed-2` 39 upstream fixed bug so với 44 (G7 giảm 5, G6 tăng 3) (branch `research/review-passed`; `docs/features/F54-review-passed.md`) |
-| F55 | Kịch bản nhiều bước cho lỗi chuyển trạng thái | vừa | đo: code xong trên `research/multistep-scenarios` (L0 252/252), lượt `night-sequence` đang chạy (`docs/features/F55-multistep-scenarios.md`) |
+| F55 | Kịch bản nhiều bước cho lỗi chuyển trạng thái | vừa | nhận: `night-sequence` 51 upstream fixed bug so với 44, merge develop 02/12 (`docs/features/F55-multistep-scenarios.md`) |
 | F56 | Tự chạy vòng tiếp theo trong campaign (Manager viết yêu cầu) | vừa | đo: code xong trên `research/auto-next-run` (L0 253/253, L1 relay đạt), lượt `night-auto-runs` chờ stack B (`docs/features/F56-auto-next-run.md`) |
 
 **Nháp cho F22 (anh nêu 29/11, chưa thiết kế):** test plan theo yêu cầu người dùng, thay cho plan do code lập.

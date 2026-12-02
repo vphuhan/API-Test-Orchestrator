@@ -78,7 +78,7 @@ Năm ý được duyệt, xếp theo ước lợi ích trên chi phí của Code
 | Unit theo quan hệ giữa object | `research/relation-units` | `night-relation` (stack B) | 42 upstream fixed bug, 28 bug key, 6,20 USD; `inconclusive` 17,8 % (đo chuẩn 23,2 %), độ phủ 41/41 | Không nhận (ngưỡng +3) |
 | Unit giá trị biên theo schema | `research/boundary-units` | `night-boundary` (stack chính) | 49 upstream fixed bug, 31 bug key, 5,97 USD; `inconclusive` 18,0 % | Nhận, merge develop (`6feee45`, kèm code của ý quan hệ để tắt) |
 | Tự chạy vòng tiếp theo | `research/auto-next-run` | `night-auto-runs` (stack B, hai run) | build xong sáng 02/12 (L0, L1 relay đạt); lượt đo chờ stack B | chờ |
-| Kịch bản nhiều bước | `research/multistep-scenarios` | `night-sequence` (stack chính) | build xong sáng 02/12 (L0 đạt); lượt đo chạy từ 11:00 | chờ |
+| Kịch bản nhiều bước | `research/multistep-scenarios` | `night-sequence` (stack chính) | 51 upstream fixed bug, 39 bug key, 6,82 USD; 20 unit chuỗi (10 defect); G7 10 xuống 6 | Nhận, merge develop |
 | Reviewer rà unit `passed` | `research/review-passed` | component run, rồi `night-review-passed` (stack B) | bước 1: 13/94 unit bị chê yếu, 2/13 có bước khác biệt (unit được cho là ổn: 16/81) | bước 2 lần đầu hỏng do relay (08:34); chạy lại `night-review-passed-2`: 39 upstream fixed bug, 30 bug key, G7 10 xuống 5 nhưng G6 1 lên 4 | Không nhận |
 
 Skill theo defect class (kiểu Strix): Codex soạn 6 nháp (`research_notes/skills-draft/`), session chính rà và đưa vào `validation_missing` (F53), `reference_integrity`, `object_ownership` (F52). Chưa đo riêng skill; tác động nằm trong số của F52, F53.
