@@ -23,6 +23,8 @@ from .env.docker_tool import ToolContainer
 from .ledger import Ledger
 from .planning import plan_skeleton
 from .planning import spec as specmod
+from .planning.relations import DEFAULT_MAX_PER_AREA
+from .planning.boundaries import DEFAULT_MAX_PER_AREA as BOUNDARY_MAX
 from .report import write_report
 from .report.analysis import write_analysis_report
 from .report.html import write_html_report
@@ -42,12 +44,40 @@ class ConfigError(ValueError):
     pass
 
 
+def relation_limit(cfg):
+    relation = cfg.get("relation_units", {})
+    if not isinstance(relation, dict) or not isinstance(relation.get("enabled", False), bool):
+        raise ConfigError("relation_units phải là mapping và enabled phải là true hoặc false")
+    limit = relation.get("max_per_area", DEFAULT_MAX_PER_AREA)
+    if type(limit) is not int or limit <= 0:
+        raise ConfigError("relation_units.max_per_area phải là số nguyên dương")
+    return limit if relation.get("enabled") else 0
+
+
+def boundary_limit(cfg):
+    b = cfg.get("boundary_units", {})
+    if not isinstance(b, dict) or not isinstance(b.get("enabled", False), bool):
+        raise ConfigError("boundary_units phải là mapping và enabled phải là true hoặc false")
+    limit = b.get("max_per_area", BOUNDARY_MAX)
+    if type(limit) is not int or limit <= 0:
+        raise ConfigError("boundary_units.max_per_area phải là số nguyên dương")
+    return limit if b.get("enabled") else 0
+
+
 def load_config(path):
     path = Path(path).resolve()
     try:
-        cfg = json.loads(path.read_text())
-    except (OSError, ValueError) as e:
+        if path.suffix in (".yaml", ".yml"):  # F26: qadept.yaml cùng schema với qadept.json
+            import yaml
+            cfg = yaml.safe_load(path.read_text()) or {}
+        else:
+            cfg = json.loads(path.read_text())
+    except Exception as e:  # noqa: BLE001  OSError, JSON hoặc YAML sai
         raise ConfigError(f"không đọc được {path}: {e}")
+    if not isinstance(cfg, dict):
+        raise ConfigError(f"{path.name} phải là một mapping")
+    relation_limit(cfg)
+    boundary_limit(cfg)
     mode = cfg.setdefault("mode", "full")
     if mode not in MODES:
         raise ConfigError(f"mode phải là một trong {MODES}, không phải {mode!r}")
@@ -94,6 +124,63 @@ def load_config(path):
         if ws not in ("own", "any"):
             raise ConfigError("target.guard.write_scope phải là own hoặc any")
     return cfg
+
+
+INIT_TEMPLATE = """# qadept.yaml (F26): cấu hình một department. Cùng schema với qadept.json; xem docs/RUNBOOK.md.
+department: {name}
+mode: analyze                 # analyze (chỉ Analyst, không gọi service) hoặc full
+workspace: ws
+spec: input/openapi.json      # chép spec của service vào đây
+aspects: [K3, K4, K5, K6]
+analyst: true
+review: true
+sources:
+  repos: {{{name}: ../repo}}  # repo của service, chỉ đọc
+  docs: {{}}                  # docs chung, ví dụ {{wiki: ../wiki}}
+sandbox:
+  image: bench-agent:3
+  input_dir: input
+  kit_dir: {kit_dir}
+  spec_name: openapi.json
+  model: claude-haiku-5-5
+  effort: high
+role_models: {{analyst: claude-sonnet-5-5, reviewer: claude-sonnet-5-5}}
+auth:
+  mode: env
+  vars: [ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN]
+budget:
+  task: {{usd: 1.0, minutes: 20}}
+  hard_usd: 15
+  soft_usd: 10                # F22: chạm thì báo người, chỉ làm tiếp unit rủi ro cao
+  task_units: 8
+  max_parallel: 2
+  analyst: {{usd: 2.0, minutes: 15}}
+autonomy: {{question: C, budget: C}}   # F23: A tự quyết, B có báo, C đề xuất, D chặn chờ người
+# Full mode trên môi trường thật (F31): bỏ ghi chú và điền
+# target:
+#   upstream: https://<gateway của môi trường test>
+#   accounts_file: ~/.qadept/{name}/accounts.json
+#   env: [TEN_BIEN_MAT_KHAU]
+#   guard: {{write_scope: own, rate_per_sec: 3, max_concurrency: 2}}
+# health: {{url: http://127.0.0.1:<cổng proxy>/, interval_seconds: 15}}   # F20
+"""
+
+
+def cmd_init(directory, name):
+    """F26: tạo qadept.yaml mẫu, thư mục input và workspace. Không ghi đè file đã có."""
+    d = Path(directory).resolve()
+    d.mkdir(parents=True, exist_ok=True)
+    cfg = d / "qadept.yaml"
+    if cfg.exists():
+        print(f"đã có {cfg}, không ghi đè")
+        return 1
+    kit = Path(__file__).resolve().parent.parent / "agent_kit"
+    cfg.write_text(INIT_TEMPLATE.format(name=name, kit_dir=os.path.relpath(kit, d)))
+    for sub in ("input", "ws"):
+        (d / sub).mkdir(exist_ok=True)
+    print(f"đã tạo {cfg}, {d / 'input'}, {d / 'ws'}")
+    print("tiếp: chép spec vào input/, sửa sources, rồi `qadept preflight --config qadept.yaml`")
+    return 0
 
 
 def source_mounts(cfg):
@@ -157,16 +244,22 @@ def sandbox_from(cfg, mode=None):
     names = [n for n in auth.get("vars", []) if os.environ.get(n)] if auth.get("mode") == "env" else []
     if auth.get("mode") == "env" and not names:
         raise ConfigError(f"auth.mode=env nhưng không có biến nào trong {auth.get('vars')} được đặt")
+    from .flags import flags_of, render, render_kit
+    fl = flags_of(cfg)
+    import tempfile
+    kit_root = Path(cfg["workspace"]) if cfg.get("workspace") else Path(tempfile.mkdtemp(prefix="qadept-kit-"))
+    kit_dir = render_kit(sbc["kit_dir"], kit_root / ".kit", fl)  # F43: kit theo cờ của lượt
     return SandboxConfig(
         image=sbc["image"], network=sbc.get("network", "bridge"), base_url=sbc.get("base_url", ""),
         api_url=sbc.get("api_url"),
-        spec_name=sbc.get("spec_name", "openapi.json"), input_dir=Path(sbc["input_dir"]), kit_dir=Path(sbc["kit_dir"]),
+        spec_name=sbc.get("spec_name", "openapi.json"), input_dir=Path(sbc["input_dir"]), kit_dir=kit_dir,
         repo_dir=sbc.get("repo_dir") and Path(sbc["repo_dir"]), docs_dir=sbc.get("docs_dir") and Path(sbc["docs_dir"]),
         auth_args=[x for n in names for x in ("-e", n)], secrets=[os.environ[n] for n in names
                                                                  if not n.endswith("BASE_URL")],
         model=sbc.get("model", "claude-opus-5-5"), effort=sbc.get("effort", "high"), mode=mode or sbc.get("mode", "claude"),
-        prompt=(PROMPTS / "tester.md").read_text(),
-        prompts={r: (PROMPTS / f"{r}.md").read_text() for r in ("tester", "reviewer", "analyst", "intake")},
+        prompt=render((PROMPTS / "tester.md").read_text(), fl),
+        prompts={r: render((PROMPTS / f"{r}.md").read_text(), fl) for r in ("tester", "reviewer", "analyst", "analyst_followup", "analyst_clarify", "analyst_cross", "manager",
+                                                                 "intake")},
         extra_env=sbc.get("extra_env") or {}, name_prefix=_name_prefix(cfg), extra_mounts=source_mounts(cfg))
 
 
@@ -187,6 +280,18 @@ def _campaign(led, goal, brief=None):
     return row["id"]
 
 
+def _requeue(led, campaign, reopen, run_id):
+    """F45: unit trong `reopen` (hoặc unit của finding trong `reopen`) về ready, kèm lý do."""
+    for r in reopen:
+        uids = [r["id"]] if led.one("SELECT 1 AS x FROM units WHERE id = ?", (r["id"],)) else json.loads(
+            (led.one("SELECT units FROM findings WHERE id = ?", (r["id"],)) or {}).get("units") or "[]")
+        for uid in uids:
+            u = led.one("SELECT status FROM units WHERE id = ?", (uid,))
+            if u and u["status"] not in ("ready", "in_progress"):
+                led.append("unit.requeued", "cli", {"id": uid, "reason": r.get("reason") or "run brief",
+                                                    "run": run_id, "source": r["id"]}, campaign=campaign)
+
+
 def cmd_run(cfg, goal, brief=None):
     ws = Path(cfg["workspace"])
     lock = acquire_lock(ws)
@@ -200,17 +305,35 @@ def cmd_run(cfg, goal, brief=None):
 
     signal.signal(signal.SIGTERM, stop)
     try:
+        from . import runs as runmod
         if brief:  # F22: campaign theo test brief đã duyệt; area lấy từ brief
             from .roles.intake import briefs
             b = briefs(led).get(brief)
             if b is None or b["status"] != "approved":
                 raise RuntimeError(f"brief {brief} chưa có hoặc chưa duyệt (`qadept brief approve {brief}`)")
-            if not goal:
-                raise RuntimeError("--brief chỉ dùng cùng --new")
+            is_run = b["brief"].get("kind") == "run"
+            if is_run == bool(goal):
+                raise RuntimeError("run brief (F45) dùng không có --new; test brief của campaign mới dùng cùng --new")
             cfg["areas"] = b["brief"]["scope"]["areas"]
-        cid = _campaign(led, goal, brief)
+        if brief and not goal:  # F45: run mới trong campaign gần nhất
+            row = led.one("SELECT id FROM campaigns ORDER BY started DESC")
+            if row is None:
+                raise RuntimeError("chưa có campaign; dùng --new")
+            cid = row["id"]
+            rid = runmod.start_run(led, cid, b["request"], brief)
+            _requeue(led, cid, b["brief"].get("reopen") or [], rid)
+            print(f"campaign {cid}: run {rid} ({b['request']})", flush=True)
+        else:
+            cid = _campaign(led, goal, brief)
+            if not goal and runmod.multi(led, cid):  # chạy tiếp run đang dở: phạm vi theo run brief
+                from .roles.intake import briefs as _briefs
+                rb = _briefs(led).get(runmod.current(led, cid).get("brief") or "")
+                if rb:
+                    cfg["areas"] = rb["brief"]["scope"]["areas"]
+        cfg["_multi_run"] = runmod.multi(led, cid)
         plan = plan_skeleton(led, cfg["department"], specmod.load(cfg["spec"]), cfg.get("areas"),
-                             tuple(cfg.get("aspects", ("K3", "K5"))), sizing=cfg.get("area_sizing", False))
+                             tuple(cfg.get("aspects", ("K3", "K5"))), sizing=cfg.get("area_sizing", False),
+                             relation_limit=relation_limit(cfg), boundary_limit=boundary_limit(cfg))
         print(f"campaign {cid}: {plan['new_units']} unit mới, area {plan['areas']}", flush=True)
         if cfg.get("target") and cfg["mode"] == "full":
             from .proxy.launch import TargetProxy, write_agent_accounts
@@ -227,15 +350,21 @@ def cmd_run(cfg, goal, brief=None):
         env_cfg = cfg.get("environment") or {}
         verifier = None
         if not analyze:  # analyze mode không gọi service: không cần tool container và Verifier
-            tool = ToolContainer(sb, ws / "tool", f"qa-tool-{cfg['department']}", env_cfg.get("reset_cmd")).start()
+            tool = ToolContainer(sb, ws / "tool", _name_prefix(cfg) + "-tool", env_cfg.get("reset_cmd")).start()
             verifier = Verifier(led, tool, cid, sources=QuoteIndex(sb.input_dir, sb.docs_dir, sb.repo_dir, cfg["spec"]),
                                 repo_dir=sb.repo_dir)
         b = cfg.get("budget") or {}
         areas = tuple(plan["areas"]) if cfg.get("areas") else None
+        background = None
         if not analyze and (cfg.get("scanner") or {}).get("enabled"):  # F17
-            from .scan import run_scanner
-            run_scanner(led, tool, cid, cfg["scanner"], areas, cfg["department"], api_url=sb.api_url or "",
-                        input_dir=sb.input_dir, log=lambda m: print(m, flush=True))
+            from .scan import BackgroundScan, run_scanner
+            if cfg["scanner"].get("background", True):  # F50: quét song song với các session
+                background = BackgroundScan(led, tool, cid, cfg["scanner"], areas, cfg["department"],
+                                            api_url=sb.api_url or "", input_dir=sb.input_dir,
+                                            log=lambda m: print(m, flush=True)).start()
+            else:
+                run_scanner(led, tool, cid, cfg["scanner"], areas, cfg["department"], api_url=sb.api_url or "",
+                            input_dir=sb.input_dir, log=lambda m: print(m, flush=True))
         end_hook = None
         tr = cfg.get("traffic_review") or {}
         if not analyze and tr.get("enabled", True):  # F18, mặc định bật (0 token)
@@ -248,6 +377,16 @@ def cmd_run(cfg, goal, brief=None):
                                    (cfg.get("target") or {}).get("base_path") or "", int(tr.get("max_units", 10)))
                 print(f"rà traffic: {n or 0} triage unit mới", flush=True)
                 return n
+        breaker = None
+        hc = cfg.get("health") or {}
+        if hc.get("url"):  # F20: circuit breaker, URL phải gọi được từ máy chạy qadept
+            from .env.health import CircuitBreaker, http_probe
+            breaker = CircuitBreaker(http_probe(hc["url"], float(hc.get("timeout", 5))),
+                                     interval=float(hc.get("interval_seconds", 15)),
+                                     fail_threshold=int(hc.get("fail_threshold", 3)),
+                                     base_retry=float(hc.get("retry_seconds", 30)),
+                                     max_open=float(hc.get("max_open_minutes", 30)) * 60,
+                                     on_event=lambda k, p: led.append(k, "envops", p, ref=cid, campaign=cid))
         d = Dispatcher(led, DockerSessionBackend(sb),
                        DispatchConfig(campaign=cid, workspace=ws, task_units=b.get("task_units", 8),
                                       task_budget=b.get("task", {"usd": 2.0, "minutes": 20}),
@@ -261,6 +400,16 @@ def cmd_run(cfg, goal, brief=None):
                                       analyst_budget=b.get("analyst", {"usd": 2.0, "minutes": 15}),
                                       analyst_roots=analyst_roots(cfg, sb),
                                       analyst_aspects=allowed_aspects(cfg.get("aspects")), end_hook=end_hook,
+                                      analyst_followup=bool(cfg.get("analyst_followup")),
+                                      cross_area=bool(cfg.get("cross_area")),
+                                      manager=bool(cfg.get("manager")),
+                                      clarify=bool(cfg.get("clarify")),
+                                      health=breaker,
+                                      background=background,
+                                      soft_usd=b.get("soft_usd"),
+                                      checkpoint_hook=_checkpoint_report,
+                                      autonomy=_autonomy_levels(cfg),
+                                      clarify_batch_min=int(cfg.get("clarify_batch_min", 6)),
                                       max_parallel=int(b.get("max_parallel", 1)),
                                       review_budget=b.get("review", {"usd": 1.0, "minutes": 10}),
                                       mounts=tuple((str(h), t) for h, t in ((sb.input_dir, "/work/input"),
@@ -275,6 +424,11 @@ def cmd_run(cfg, goal, brief=None):
             if rows:
                 ok, _ = _cleanup_via(proxy, cfg, ws, rows)
                 print(f"dọn dẹp: {ok}/{len(rows)} object đã xóa hoặc không còn", flush=True)
+        if not analyze and cfg.get("clarify") and \
+                led.one("SELECT status FROM campaigns WHERE id = ?", (cid,))["status"] != "paused":
+            # F46: câu chưa kịp trả lời lên người; campaign tạm dừng thì giữ mở để chạy tiếp
+            from .roles.clarify import close_open
+            close_open(led, cid)
         if not analyze:  # F23: câu hỏi cho người từ unit chưa kết luận được vì thiếu kỳ vọng
             from .human import raise_decisions
             qs = raise_decisions(led, cid)
@@ -304,6 +458,144 @@ def cmd_run(cfg, goal, brief=None):
             proxy.stop()
         led.close()
         release_lock(lock)
+
+
+def cmd_summary(cfg, campaign=None):
+    """F45: campaign summary (0 token): in bản cho người, ghi reports/<campaign>-summary.{md,json}."""
+    from .report.summary import campaign_summary, format_summary
+    led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+    row = led.one("SELECT id FROM campaigns WHERE id = ?", (campaign,)) if campaign else led.one(
+        "SELECT id FROM campaigns ORDER BY started DESC")
+    if row is None:
+        print("chưa có campaign")
+        led.close()
+        return 1
+    s = campaign_summary(led, row["id"])
+    led.close()
+    d = Path(cfg["workspace"]) / "reports"
+    d.mkdir(parents=True, exist_ok=True)
+    text = format_summary(s)
+    (d / f"{row['id']}-summary.md").write_text(text + "\n")
+    (d / f"{row['id']}-summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1))
+    print(text)
+    return 0
+
+
+def _autonomy_levels(cfg):
+    from .human import autonomy
+    return autonomy.levels(cfg)
+
+
+def cmd_inbox(cfg, text=None, by="human"):
+    """F23: thêm yêu cầu vào inbox, hoặc liệt kê."""
+    from .human import inbox
+    led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+    if text:
+        print(inbox.add(led, text, by))
+    else:
+        for i in inbox.items(led):
+            print(f"{i['id']} [{i['status']}{' ' + i['run'] if i['run'] else ''}] {i['text']}")
+    led.close()
+    return 0
+
+
+def _checkpoint_report(led, campaign, pct):
+    """F22: progress report (F24) ở mỗi budget checkpoint."""
+    from .report.progress import write_progress
+    p = write_progress(led, campaign, Path(led.path).parent, label=f"checkpoint {pct:.0%}")
+    print(f"budget checkpoint {pct:.0%}: {p}", flush=True)
+
+
+def cmd_progress(cfg, campaign=None, label=None):
+    """F24: progress report (độ phủ, finding mới từ lần báo trước, chi phí, sự cố, câu hỏi mới), 0 token."""
+    from .report.progress import write_progress
+    led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+    row = led.one("SELECT id FROM campaigns WHERE id = ?", (campaign,)) if campaign else led.one(
+        "SELECT id FROM campaigns ORDER BY started DESC")
+    if row is None:
+        print("chưa có campaign")
+        led.close()
+        return 1
+    p = write_progress(led, row["id"], cfg["workspace"], label=label)
+    led.close()
+    print(p.read_text())
+    print(p)
+    return 0
+
+
+def cmd_coverage(cfg, campaign=None, as_json=False):
+    """F24: coverage ledger và cost ledger, 0 token, không ghi event."""
+    from .report.coverage import coverage, default_traffic, format_coverage
+    from .report.cost import cost, format_cost
+    led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+    row = led.one("SELECT id FROM campaigns WHERE id = ?", (campaign,)) if campaign else led.one(
+        "SELECT id FROM campaigns ORDER BY started DESC")
+    cid = row["id"] if row else None
+    cv, cs = coverage(led, cid, default_traffic(cfg["workspace"])), cost(led, cid)
+    led.close()
+    if as_json:
+        print(json.dumps({"coverage": cv, "cost": cs}, ensure_ascii=False, indent=1))
+    else:
+        print(format_coverage(cv) + "\n\n" + format_cost(cs))
+    return 0
+
+
+def _inc_inputs(cfg):
+    sb = sandbox_from(cfg)
+    return specmod.load(cfg["spec"]), analyst_roots(cfg, sb)
+
+
+def cmd_snapshot(cfg, version=None):
+    """F25: baseline snapshot (spec theo operation, file code, docs, câu trích, basis từng unit), 0 token."""
+    from . import incremental as inc
+    ws = Path(cfg["workspace"])
+    led = Ledger(ws / "ledger.db")
+    spec, roots = _inc_inputs(cfg)
+    snap = inc.take(led, spec, roots, ws, version)
+    c = led.one("SELECT id FROM campaigns ORDER BY started DESC")
+    sid, p = inc.save(led, snap, ws, c and c["id"])
+    led.close()
+    print(f"{sid}: {len(snap['spec_ops'])} operation, {len(snap['repo'])} file code, {len(snap['docs'])} file docs, "
+          f"{len(snap['units'])} unit có basis -> {p}")
+    return 0
+
+
+def cmd_diff(cfg, against=None, do_apply=False, version=None):
+    """F25: so bản hiện tại với snapshot (mặc định gần nhất); `--apply` đánh dấu stale, dropped và chụp mới."""
+    from . import incremental as inc
+    ws = Path(cfg["workspace"])
+    led = Ledger(ws / "ledger.db")
+    sid, old = inc.load(ws, against)
+    if old is None:
+        print("chưa có snapshot; chạy `qadept snapshot` trước")
+        led.close()
+        return 1
+    spec, roots = _inc_inputs(cfg)
+    new = inc.take(led, spec, roots, ws, version)
+    d = inc.diff(old, new)
+    aff = inc.impact(old, d, new)
+    print(f"So với {sid}:")
+    print(inc.format_diff(d, aff))
+    if do_apply:
+        c = led.one("SELECT id FROM campaigns ORDER BY started DESC")
+        n = inc.apply(led, aff, c and c["id"])
+        if d["ops"]["added"]:
+            from .planning import plan_skeleton
+            r = plan_skeleton(led, cfg["department"], spec, area_ids=None, aspects=tuple(cfg.get("aspects") or ("K3", "K5")),
+                              sizing=cfg.get("area_sizing", False), relation_limit=relation_limit(cfg), boundary_limit=boundary_limit(cfg))
+            print(f"skeleton cho operation mới: {r['new_units']} unit")
+        sid2, _ = inc.save(led, inc.take(led, spec, roots, ws, version), ws, c and c["id"])
+        print(f"đã ghi: stale {n['stale']} (về ready cho run sau), dropped {n['dropped']}; snapshot mới {sid2}")
+    led.close()
+    return 0
+
+
+def cmd_bundle(cfg, out=None, no_traffic=False):
+    """F28: diagnostic bundle đã lọc bí mật, một file zip."""
+    from .report.bundle import build
+    p, m = build(cfg, out, include_traffic=not no_traffic)
+    print(f"{p}: {len(m['files'])} file" + (f"; bỏ qua: {'; '.join(m['skipped'][:5])}" if m["skipped"] else ""))
+    return 0
 
 
 def cmd_status(cfg):
@@ -337,11 +629,22 @@ def _spec_areas(cfg):
     return pa.size(built) if cfg.get("area_sizing") else built
 
 
-def cmd_intake(cfg, request, diff=None, ticket=None, refine=None):
-    """F22: một session intake ra test brief (chờ người duyệt)."""
+def cmd_intake(cfg, request, diff=None, ticket=None, refine=None, run=False):
+    """F22: một session intake ra test brief (chờ người duyệt). `run` (F45): run brief cho campaign gần nhất."""
     from .roles import intake
     ws = Path(cfg["workspace"])
     led = Ledger(ws / "ledger.db")
+    history = known = None
+    if run:
+        from .report.summary import campaign_summary
+        row = led.one("SELECT id FROM campaigns ORDER BY started DESC")
+        if row is None:
+            print("chưa có campaign; dùng `qadept run --new` trước")
+            led.close()
+            return 1
+        history = campaign_summary(led, row["id"])
+        known = {r["id"] for r in led.query("SELECT id FROM units")} | {r["id"] for r in led.query("SELECT id FROM findings")}
+        cfg["_multi_run"] = True
     files = {}
     for name, path in (("diff.txt", diff), ("ticket.txt", ticket)):
         if path:
@@ -362,13 +665,13 @@ def cmd_intake(cfg, request, diff=None, ticket=None, refine=None):
         previous, answers, request = b["brief"], request, b["request"]
     raw, cost, sdir, err = intake.run_intake(DockerSessionBackend, sb, ws, request, areas, ws / "area-maps", files,
                                              model, budget, previous=previous,
-                                             answers=answers if refine else None)
+                                             answers=answers if refine else None, history=history)
     if raw is None:
         print(f"intake không ra brief.json ({err or 'xem ' + str(sdir / 'out')}); chi phí {cost:.2f} USD")
         led.close()
         return 1
     try:
-        brief, dropped = intake.validate_brief(raw, areas)
+        brief, dropped = intake.validate_brief(raw, areas, known)
     except ValueError as e:
         print(f"brief không hợp lệ: {e}")
         led.close()
@@ -377,7 +680,14 @@ def cmd_intake(cfg, request, diff=None, ticket=None, refine=None):
     led.close()
     print(f"{bid} (chi phí {cost:.2f} USD; bỏ {dropped or 'không'}):")
     print(_brief_text(bid, brief))
-    print(f"Duyệt: qadept brief --config ... approve {bid}; rồi qadept run --config ... --new \"...\" --brief {bid}")
+    if run and cfg.get("run_brief_auto_approve"):  # F45: người chạy tay tự duyệt run brief (cấu hình)
+        led = Ledger(ws / "ledger.db")
+        intake.approve(led, bid, by="auto")
+        led.close()
+        print(f"{bid}: tự duyệt (run_brief_auto_approve)")
+        return 0
+    print(f"Duyệt: qadept brief --config ... approve {bid}; rồi qadept run --config ... "
+          + (f"--brief {bid}" if run else f"--new \"...\" --brief {bid}"))
     return 0
 
 
@@ -436,7 +746,7 @@ def cmd_retest(cfg, label=None):
             cfg["sandbox"].update(network=proxy.net, base_url=proxy.base_url,
                                   api_url=proxy.base_url + (t.get("base_path") or ""))
         sb = sandbox_from(cfg)
-        tool = ToolContainer(sb, ws / "tool", f"qa-tool-{cfg['department']}",
+        tool = ToolContainer(sb, ws / "tool", _name_prefix(cfg) + "-tool",
                              (cfg.get("environment") or {}).get("reset_cmd")).start()
         row = led.one("SELECT id FROM campaigns ORDER BY started DESC")
         out = retest(led, tool, row and row["id"], label=label)
@@ -542,18 +852,51 @@ def main(argv=None):
     r = sub.add_parser("run", help="chạy campaign (mới với --new, không thì chạy tiếp)")
     r.add_argument("--config", required=True)
     r.add_argument("--new", metavar="MỤC_TIÊU")
-    r.add_argument("--brief", help="chạy theo test brief đã duyệt (F22)")
+    r.add_argument("--brief", help="chạy theo test brief đã duyệt (F22); không có --new: run brief (F45)")
+    r.add_argument("--request", help="F45: yêu cầu cho run mới của campaign gần nhất (intake ra run brief)")
+    r.add_argument("--from-inbox", action="store_true", help="F23: lấy yêu cầu cũ nhất trong inbox làm --request")
     it = sub.add_parser("intake", help="yêu cầu của dev thành test brief (F22, một session LLM)")
     it.add_argument("--config", required=True)
     it.add_argument("request")
     it.add_argument("--diff", help="file diff của thay đổi")
     it.add_argument("--ticket", help="file văn bản của ticket hoặc user story")
     it.add_argument("--refine", metavar="BRIEF", help="dev trả lời câu hỏi của brief này; đối số request là câu trả lời")
+    it.add_argument("--run", action="store_true", help="F45: run brief cho run mới của campaign gần nhất")
+    sm = sub.add_parser("summary", help="F45: tóm tắt campaign (0 token)")
+    sm.add_argument("--config", required=True)
+    sm.add_argument("--campaign")
     br = sub.add_parser("brief", help="xem hoặc duyệt test brief")
     br.add_argument("--config", required=True)
     br.add_argument("action", nargs="?", choices=["show", "approve"])
     br.add_argument("id", nargs="?")
     br.add_argument("--by", default="human")
+    pg = sub.add_parser("progress", help="F24: progress report, 0 token")
+    pg.add_argument("--config", required=True)
+    pg.add_argument("--campaign")
+    pg.add_argument("--label")
+    cv = sub.add_parser("coverage", help="F24: coverage ledger và cost ledger, 0 token")
+    cv.add_argument("--config", required=True)
+    cv.add_argument("--campaign")
+    cv.add_argument("--json", action="store_true")
+    sn = sub.add_parser("snapshot", help="F25: baseline snapshot, 0 token")
+    sn.add_argument("--config", required=True)
+    sn.add_argument("--version", help="phiên bản service quan sát được")
+    df = sub.add_parser("diff", help="F25: so với snapshot, đánh dấu stale khi --apply, 0 token")
+    df.add_argument("--config", required=True)
+    df.add_argument("--against", help="mã snapshot, mặc định gần nhất")
+    df.add_argument("--apply", action="store_true")
+    df.add_argument("--version")
+    ib = sub.add_parser("inbox", help="F23: gửi yêu cầu cho department, hoặc xem inbox")
+    ib.add_argument("--config", required=True)
+    ib.add_argument("text", nargs="?")
+    ib.add_argument("--by", default="human")
+    ini = sub.add_parser("init", help="F26: tạo qadept.yaml mẫu và thư mục")
+    ini.add_argument("--dir", default=".")
+    ini.add_argument("--name", required=True, help="tên department")
+    bd = sub.add_parser("bundle", help="F28: diagnostic bundle đã lọc bí mật để gửi về")
+    bd.add_argument("--config", required=True)
+    bd.add_argument("--out")
+    bd.add_argument("--no-traffic", action="store_true")
     s = sub.add_parser("status")
     s.add_argument("--config", required=True)
     rp = sub.add_parser("report")
@@ -590,16 +933,57 @@ def main(argv=None):
             print(f"{a.dest}: html {n['html']}, văn bản {n['text']}, html đã có bản .md {n['html_has_md']}, "
                   f"bỏ qua {n['skipped']}")
             return 0
+        if a.cmd == "init":
+            return cmd_init(a.dir, a.name)
         cfg = load_config(a.config)
         if a.cmd == "preflight":
             from .preflight import check
             return 0 if check(cfg)[0] else 1
         if a.cmd == "run":
+            if getattr(a, "from_inbox", False):  # F23: lấy yêu cầu cũ nhất trong inbox làm request
+                from .human import inbox
+                led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+                item = inbox.next_pending(led)
+                if item:
+                    inbox.take(led, item["id"])
+                led.close()
+                if not item:
+                    print("inbox trống")
+                    return 0
+                print(f"inbox {item['id']}: {item['text']}")
+                a.request = item["text"]
+            if a.request:  # F45: intake ra run brief; tự duyệt theo cấu hình thì chạy luôn
+                if a.new or a.brief:
+                    raise RuntimeError("--request không dùng cùng --new hoặc --brief")
+                rc = cmd_intake(cfg, a.request, run=True)
+                if rc != 0:
+                    return rc
+                from .roles.intake import briefs
+                led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+                last = max(briefs(led).values(), key=lambda b: b["id"])
+                led.close()
+                if last["status"] != "approved":
+                    return 0
+                return cmd_run(cfg, None, last["id"])
             return cmd_run(cfg, a.new, a.brief)
+        if a.cmd == "summary":
+            return cmd_summary(cfg, a.campaign)
         if a.cmd == "intake":
-            return cmd_intake(cfg, a.request, a.diff, a.ticket, a.refine)
+            return cmd_intake(cfg, a.request, a.diff, a.ticket, a.refine, run=a.run)
         if a.cmd == "brief":
             return cmd_brief(cfg, a.action, a.id, a.by)
+        if a.cmd == "progress":
+            return cmd_progress(cfg, a.campaign, a.label)
+        if a.cmd == "coverage":
+            return cmd_coverage(cfg, a.campaign, a.json)
+        if a.cmd == "snapshot":
+            return cmd_snapshot(cfg, a.version)
+        if a.cmd == "diff":
+            return cmd_diff(cfg, a.against, a.apply, a.version)
+        if a.cmd == "inbox":
+            return cmd_inbox(cfg, a.text, a.by)
+        if a.cmd == "bundle":
+            return cmd_bundle(cfg, a.out, a.no_traffic)
         if a.cmd == "status":
             return cmd_status(cfg)
         if a.cmd == "retest":
@@ -608,7 +992,7 @@ def main(argv=None):
             return cmd_cleanup(cfg, a.apply)
         if a.cmd == "serve":
             from .ui.server import serve
-            return serve(cfg["workspace"], cfg["sandbox"]["input_dir"], a.port)
+            return serve(cfg["workspace"], cfg["sandbox"]["input_dir"], a.port, cfg_path=a.config)
         if a.cmd == "queue":
             return cmd_queue(cfg, a.refresh, a.all)
         if a.cmd == "decide":

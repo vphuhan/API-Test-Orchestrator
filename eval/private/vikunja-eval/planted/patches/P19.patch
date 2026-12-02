@@ -1,0 +1,11 @@
+--- a/pkg/models/kanban.go
++++ b/pkg/models/kanban.go
+@@ -37,7 +37,7 @@
+ 	Tasks []*Task `xorm:"-" json:"tasks"`
+ 
+ 	// How many tasks can be at the same time on this board max
+-	Limit int64 `xorm:"default 0" json:"limit" minimum:"0" valid:"range(0|9223372036854775807)"`
++	Limit int64 `xorm:"default 0" json:"limit" minimum:"0"`
+ 
+ 	// The number of tasks currently in this bucket
+ 	Count int64 `xorm:"-" json:"count"`

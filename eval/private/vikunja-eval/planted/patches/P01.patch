@@ -1,0 +1,11 @@
+--- a/pkg/models/team_members_rights.go
++++ b/pkg/models/team_members_rights.go
+@@ -53,7 +53,7 @@
+ 
+ 	// A user can add a member to a team if he is admin of that team
+ 	exists, err := s.
+-		Where("user_id = ? AND team_id = ? AND admin = ?", a.GetID(), tm.TeamID, true).
++		Where("user_id = ? AND team_id = ?", a.GetID(), tm.TeamID).
+ 		Get(&TeamMember{})
+ 	return exists, err
+ }

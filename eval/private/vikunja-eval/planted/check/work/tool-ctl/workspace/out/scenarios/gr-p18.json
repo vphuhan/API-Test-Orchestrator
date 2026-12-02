@@ -1,0 +1,1 @@
+{"name": "gr-p18", "account": "alice", "source": "SOURCED: rights.md (0, 1, 2) và errors.md 9001; tạo chia sẻ đã kiểm right", "steps": [{"request": "POST /api/v1/projects/5/teams/1", "check": true, "body": {"right": 5}, "expect": ["status >= 400", "status < 500"]}]}

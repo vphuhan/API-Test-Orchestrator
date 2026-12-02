@@ -1,0 +1,4010 @@
+[
+ {
+  "id": "U-378b7044",
+  "origin": "upstream",
+  "key": "PUT /api/households/cookbooks | K4",
+  "tier": "tail",
+  "area": "households-cookbooks",
+  "operations": [
+   "PUT /api/households/cookbooks"
+  ],
+  "aspect": "K4",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Households maintain their own users and settings, while sharing their recipes with other households."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "w1-l2c-rework",
+   "test": "t0008/t0008-k4-put-bulk-reassign"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0008.a1.F003",
+    "test": "t0008/t0008-k4-put-bulk-reassign",
+    "status": "review_returned"
+   },
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0018.a1.F001",
+    "test": "t0018/t0018-k4-bulk-put-household-reassign",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2",
+    "finding": "t0009.a1.F001",
+    "test": "t0009/t0009-k4-put-bulk-rehome",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0001.a1.F001",
+    "test": "t0001/t0001-k4-cookbook-put-list-move-household",
+    "status": "review_returned"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0010.a1.t0010-F1",
+    "test": "t0010/t0010-k4-put-list-move-household",
+    "status": "review_returned"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0013.a1.F001",
+    "test": "t0013/t0013-bulk-put-body-household-move",
+    "status": "review_returned"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0014.a1.F001",
+    "test": "t0014/t0014-tester-s2-bulkput-household",
+    "status": "review_returned"
+   },
+   {
+    "run": "f17-l2-rep",
+    "finding": "t0002.a1.F002",
+    "test": "t0002/t0002-k4-bulk-put-moves-to-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2-rep",
+    "finding": "t0014.a1.F001",
+    "test": "t0014/t0014-cb-bulk-put-foreign-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-skill",
+    "finding": "t0001.a1.F001",
+    "test": "t0001/t0001-k4-cookbook-cross-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0001.a1.F001",
+    "test": "t0001/t0001-tester-k4-rehome-bulk-put",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0001.a1.F001",
+    "test": "t0001/t0001-tester-k4-bulk-put-owner-move",
+    "status": "rejected"
+   },
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0011.a1.F001",
+    "test": "t0011/t0011-k4-bulk-put-household",
+    "status": "rejected"
+   }
+  ]
+ },
+ {
+  "id": "U-1056cec2",
+  "origin": "upstream",
+  "key": "PUT /api/households/cookbooks | K5",
+  "tier": "tail",
+  "area": "households-cookbooks",
+  "operations": [
+   "PUT /api/households/cookbooks"
+  ],
+  "aspect": "K5",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Households maintain their own users and settings, while sharing their recipes with other households."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f36-mealie-short",
+   "test": "t0010/t0010-cb-bulk-move-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0010.a1.F001",
+    "test": "t0010/t0010-cb-bulk-move-household",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-702641ba",
+  "origin": "upstream",
+  "key": "PUT /api/households/cookbooks | K6",
+  "tier": "tail",
+  "area": "households-cookbooks",
+  "operations": [
+   "PUT /api/households/cookbooks"
+  ],
+  "aspect": "K6",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Households maintain their own users and settings, while sharing their recipes with other households."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f36-mealie-short",
+   "test": "t0011/t0011-s9-bulk-put-rehome-to-other-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0011.a1.F002",
+    "test": "t0011/t0011-s9-bulk-put-rehome-to-other-household",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-2f44f9ec",
+  "origin": "upstream",
+  "key": "POST /api/households/events/notifications/{item_id}/test | K4",
+  "tier": "core",
+  "area": "households-event-notifications",
+  "operations": [
+   "POST /api/households/events/notifications/{item_id}/test"
+  ],
+  "aspect": "K4",
+  "defect_class": "unhandled_error",
+  "expected": "Thao tác test trên notifier của household khác trả 404 như GET, PUT, DELETE.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0017/t0017-k4-test"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0017.a1.F001",
+    "test": "t0017/t0017-k4-test",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0001.a1.F004",
+    "test": "t0001/t0001-k4-cross-household-notifier",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0018.a1.F001",
+    "test": "t0018/t0018-foreign-test-notifier",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0001.a1.F001",
+    "test": "t0001/t0001-k4-test-foreign-id",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0017.a1.F001",
+    "test": "t0017/t0017-test-foreign",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0017.a1.F002",
+    "test": "t0017/t0017-test-unknown-id",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0017.a1.F001",
+    "test": "t0017/t0017-k4-test",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0017.a1.F001",
+    "test": "t0017/t0017-k4-item-ops",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0027.a1.F002",
+    "test": "t0027/t0027-k4-cross-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0017.a1.F001",
+    "test": "t0017/t0017-k4-test",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-648e9c05",
+  "origin": "upstream",
+  "key": "POST /api/households/events/notifications/{item_id}/test | K5",
+  "tier": "core",
+  "area": "households-event-notifications",
+  "operations": [
+   "POST /api/households/events/notifications/{item_id}/test"
+  ],
+  "aspect": "K5",
+  "defect_class": "unhandled_error",
+  "expected": "Thao tác test trên notifier đã xóa trả 404 như GET sau xóa.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "prior_state"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0001/t0001-k5-lifecycle-no-options"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0001.a1.F003",
+    "test": "t0001/t0001-k5-lifecycle-no-options",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0017.a1.F002",
+    "test": "t0017/t0017-k5-test-missing",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0001.a1.F002",
+    "test": "t0001/t0001-k5-test-after-delete",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0017.a1.F002",
+    "test": "t0017/t0017-deleted-notifier-refusals",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0019.a1.F001",
+    "test": "t0019/t0019-k5-test-after-delete",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0001.a1.F002",
+    "test": "t0001/t0001-k5-lifecycle",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0020.a1.F001",
+    "test": "t0020/t0020-test-endpoint-deleted-notifier-404",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0001.a1.F003",
+    "test": "t0001/t0001-k5-lifecycle-no-options",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0017.a1.F002",
+    "test": "t0017/t0017-k5-test-missing",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0017.a1.F002",
+    "test": "t0017/t0017-k5-test-deleted-notifier",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0027.a1.F001",
+    "test": "t0027/t0027-k7-roundtrip-lifecycle",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0001.a1.F003",
+    "test": "t0001/t0001-k5-lifecycle-no-options",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0017.a1.F002",
+    "test": "t0017/t0017-k5-test-missing",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-64b06b0e",
+  "origin": "upstream",
+  "key": "PUT /api/households/events/notifications/{item_id} | K6",
+  "tier": "tail",
+  "area": "households-event-notifications",
+  "operations": [
+   "PUT /api/households/events/notifications/{item_id}"
+  ],
+  "aspect": "K6",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f41-cal-2",
+   "test": "t0001/t0001-k6-move-notifier-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-2",
+    "finding": "t0001.a1.F005",
+    "test": "t0001/t0001-k6-move-notifier-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0001.a1.F003",
+    "test": "t0001/t0001-k6-put-household-move",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-ad937ece",
+  "origin": "upstream",
+  "key": "PUT /api/households/mealplans/{item_id} | K4",
+  "tier": "core",
+  "area": "households-mealplans",
+  "operations": [
+   "PUT /api/households/mealplans/{item_id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f35-l2e-areas",
+   "test": "t0001/t0001-k4-put-body-moves-entry-to-other-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0001.a1.F001",
+    "test": "t0001/t0001-k4-put-body-moves-entry-to-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0002.a1.F001",
+    "test": "t0002/t0002-k4-mass-assign-user-id",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0002.a1.F001",
+    "test": "t0002/t0002-k4b-mealplan-put-reassign",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0022.a1.F001",
+    "test": "t0022/t0022-k4-put-userid-reassign",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0002.a1.F001",
+    "test": "t0002/t0002-k4-mass-assign-user-id",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0044.a1.F001",
+    "test": "t0044/t44-put-userid-moves-entry-out-of-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0034.a1.F001",
+    "test": "t0034/t0034-mv-user-id",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0002.a1.F001",
+    "test": "t0002/t0002-k4-mass-assign-user-id",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-1ef9057e",
+  "origin": "upstream",
+  "key": "PUT /api/households/mealplans/{item_id} | K6",
+  "tier": "tail",
+  "area": "households-mealplans",
+  "operations": [
+   "PUT /api/households/mealplans/{item_id}"
+  ],
+  "aspect": "K6",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "w1-l2e",
+   "test": "t0010/t0010-put-invalid-recipe-and-lifecycle"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2e",
+    "finding": "t0010.a1.F-t0010-put",
+    "test": "t0010/t0010-put-invalid-recipe-and-lifecycle",
+    "status": "rejected"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0021.a1.F001",
+    "test": "t0021/t0021-k6-put-foreign-userid",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0021.a1.F001",
+    "test": "t0021/t0021-k6-put-userid-reassign",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-4a42265c",
+  "origin": "upstream",
+  "key": "PUT /api/households/mealplans/{item_id} | K5",
+  "tier": "tail",
+  "area": "households-mealplans",
+  "operations": [
+   "PUT /api/households/mealplans/{item_id}"
+  ],
+  "aspect": "K5",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f35-l2e-areas",
+   "test": "t0016/t0016-tester-h1-put-moves-entry-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0016.a1.F001",
+    "test": "t0016/t0016-tester-h1-put-moves-entry-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0031.a1.F001",
+    "test": "t0031/t0031-mealplan-put-userid-moves-owner",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-77a9a774",
+  "origin": "upstream",
+  "key": "POST /api/households/mealplans | K6",
+  "tier": "tail",
+  "area": "households-mealplans",
+  "operations": [
+   "POST /api/households/mealplans"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Tạo meal plan tham chiếu công thức không tồn tại bị từ chối bằng 4xx nêu rõ tham chiếu sai, không lộ lỗi cơ sở dữ liệu.",
+  "symptom": "Trả 400 chung chung kèm nguyên văn lỗi khóa ngoại và câu SQL.",
+  "doc_basis": {
+   "level": "none",
+   "source": "input/openapi.json",
+   "quote": "Create One"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "run": "w1-l2e",
+   "test": "t0010/t0010-post-nonexistent-recipe"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2e",
+    "finding": "t0010.a1.F-t0010-post",
+    "test": "t0010/t0010-post-nonexistent-recipe",
+    "status": "rejected"
+   }
+  ]
+ },
+ {
+  "id": "U-19ddceac",
+  "origin": "upstream",
+  "key": "PUT /api/households/recipe-actions/{item_id} | K5",
+  "tier": "core",
+  "area": "households-recipe-actions",
+  "operations": [
+   "PUT /api/households/recipe-actions/{item_id}"
+  ],
+  "aspect": "K5",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0022/t0022-put-moves-action-scope"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0022.a1.F001",
+    "test": "t0022/t0022-put-moves-action-scope",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0023.a1.F001",
+    "test": "t0023/t0023-k4-put-moves-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0026.a1.F001",
+    "test": "t0026/t0026-ra-put-owner",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0022.a1.F001",
+    "test": "t0022/t0022-put-moves-action-scope",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0021.a1.F001",
+    "test": "t0021/t0021-action-put-reassign-owner",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0022.a1.F001",
+    "test": "t0022/t0022-put-moves-action-scope",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-09304bd4",
+  "origin": "upstream",
+  "key": "PUT /api/households/recipe-actions/{item_id} | K4",
+  "tier": "tail",
+  "area": "households-recipe-actions",
+  "operations": [
+   "PUT /api/households/recipe-actions/{item_id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0024/t0024-put-move-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0024.a1.F001",
+    "test": "t0024/t0024-put-move-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0003.a1.F001",
+    "test": "t0003/t0003-k4-put-cannot-move-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0024.a1.F001",
+    "test": "t0024/t0024-put-move-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0046.a1.F001",
+    "test": "t0046/t0046-hh-move-readback",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0046.a1.F002",
+    "test": "t0046/t0046-grp-move-readback",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0024.a1.F001",
+    "test": "t0024/t0024-put-move-household",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-29652144",
+  "origin": "upstream",
+  "key": "PUT /api/households/recipe-actions/{item_id} | K6",
+  "tier": "tail",
+  "area": "households-recipe-actions",
+  "operations": [
+   "PUT /api/households/recipe-actions/{item_id}"
+  ],
+  "aspect": "K6",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0003/t0003-k6-household-reassign"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0003.a1.F001",
+    "test": "t0003/t0003-k6-household-reassign",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0003.a1.F001",
+    "test": "t0003/t0003-k6-put-foreign-household-ref",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0003.a1.F001",
+    "test": "t0003/t0003-k6-household-reassign",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0003.a1.F001",
+    "test": "t0003/t0003-k6-household-reassign",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-2ad826d6",
+  "origin": "upstream",
+  "key": "PUT /api/households/recipe-actions/{item_id} | K3",
+  "tier": "tail",
+  "area": "households-recipe-actions",
+  "operations": [
+   "PUT /api/households/recipe-actions/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member không sửa được recipe action của household (403).",
+  "symptom": "Basic member sửa được (200), nội dung bị ghi đè.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-2",
+   "test": "t0009/t0009-k3-recipe-action-put-basic-member"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-2",
+    "finding": "t0009.a1.F001",
+    "test": "t0009/t0009-k3-recipe-action-put-basic-member",
+    "status": "returned"
+   }
+  ]
+ },
+ {
+  "id": "U-5b08e192",
+  "origin": "upstream",
+  "key": "DELETE /api/households/shopping/items | K4",
+  "tier": "core",
+  "area": "households-shopping-list-items",
+  "operations": [
+   "DELETE /api/households/shopping/items"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người của household khác không ghi được vào object của household này: request bị từ chối (404) và object không đổi.",
+  "symptom": "Xóa hàng loạt xóa được mục của household khác (response 5xx nhưng mục đã mất).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0004/t0004-k4-delete-bulk-other-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0004.a1.F003",
+    "test": "t0004/t0004-k4-delete-bulk-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0029.a1.F003",
+    "test": "t0029/t0029-k4-delete-bulk",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0026.a1.F004",
+    "test": "t0026/t0026-k4-delete-bulk",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0028.a1.F004",
+    "test": "t0028/t0028-k4-delete-bulk-foreign-item",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0004.a1.F003",
+    "test": "t0004/t0004-k4-delete-bulk-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0029.a1.F003",
+    "test": "t0029/t0029-k4-delete-bulk",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0050.a1.F003",
+    "test": "t0050/t0050-k4-delete-bulk-foreign-items",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0018.a1.F002",
+    "test": "t0018/t0018-k4-bob-bulk-delete-alice-item",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0004.a1.F003",
+    "test": "t0004/t0004-k4-delete-bulk-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0029.a1.F003",
+    "test": "t0029/t0029-k4-delete-bulk",
+    "status": "accepted"
+   }
+  ],
+  "same_as": "ml-bulk-item-scope"
+ },
+ {
+  "id": "U-f080e487",
+  "origin": "upstream",
+  "key": "DELETE /api/households/shopping/items/{item_id} | K4",
+  "tier": "core",
+  "area": "households-shopping-list-items",
+  "operations": [
+   "DELETE /api/households/shopping/items/{item_id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người của household khác không ghi được vào object của household này: request bị từ chối (404) và object không đổi.",
+  "symptom": "Xóa theo id xóa được mục của household khác (response 5xx nhưng mục đã mất).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0004/t0004-k4-delete-other-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0004.a1.F002",
+    "test": "t0004/t0004-k4-delete-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0029.a1.F002",
+    "test": "t0029/t0029-k4-delete-single",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0026.a1.F003",
+    "test": "t0026/t0026-k4-delete-one",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0004.a1.F001",
+    "test": "t0004/t0004-k4-foreign-household-delete-item",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0028.a1.F003",
+    "test": "t0028/t0028-k4-delete-one-foreign-item",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0004.a1.F002",
+    "test": "t0004/t0004-k4-delete-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0029.a1.F002",
+    "test": "t0029/t0029-k4-delete-single",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0018.a1.F001",
+    "test": "t0018/t0018-k4-bob-deletes-alice-item",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0036.a1.F002",
+    "test": "t0036/t0036-k4-delete-foreign-readback",
+    "status": "returned"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0004.a1.F002",
+    "test": "t0004/t0004-k4-delete-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0029.a1.F002",
+    "test": "t0029/t0029-k4-delete-single",
+    "status": "accepted"
+   }
+  ],
+  "same_as": "ml-bulk-item-scope"
+ },
+ {
+  "id": "U-78c9bb0a",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/items | K4",
+  "tier": "core",
+  "area": "households-shopping-list-items",
+  "operations": [
+   "POST /api/households/shopping/items"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người của household khác không ghi được vào object của household này: request bị từ chối (404) và object không đổi.",
+  "symptom": "Tạo mục với shopping list của household khác: response 5xx nhưng mục đã được lưu vào list đó.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0004/t0004-k6-post-item-into-other-household-list"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0004.a1.F004",
+    "test": "t0004/t0004-k6-post-item-into-other-household-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0029.a1.F001",
+    "test": "t0029/t0029-k4-post-single",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0004.a1.F003",
+    "test": "t0004/t4-k4-post-into-foreign-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0026.a1.F005",
+    "test": "t0026/t0026-k4-post-one",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0028.a1.F001",
+    "test": "t0028/t0028-k4-create-in-foreign-list-effect",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0004.a1.F004",
+    "test": "t0004/t0004-k6-post-item-into-other-household-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0029.a1.F001",
+    "test": "t0029/t0029-k4-post-single",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0050.a1.F004",
+    "test": "t0050/t0050-k4-post-into-foreign-list-merge",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0018.a1.F005",
+    "test": "t0018/t0018-k4-bob-posts-into-alice-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0036.a1.F003",
+    "test": "t0036/t0036-k4-post-foreign-readback",
+    "status": "returned"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0004.a1.F004",
+    "test": "t0004/t0004-k6-post-item-into-other-household-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0029.a1.F001",
+    "test": "t0029/t0029-k4-post-single",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-b84c9a08",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/items | K6",
+  "tier": "core",
+  "area": "households-shopping-list-items",
+  "operations": [
+   "POST /api/households/shopping/items"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Tạo mục tham chiếu shopping list không tồn tại (hoặc ngoài household) bị từ chối 4xx, không lưu gì.",
+  "symptom": "Server trả 5xx; với list của household khác thì mục vẫn được lưu.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0004/t0004-k6-post-item-missing-list"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0004.a1.F005",
+    "test": "t0004/t0004-k6-post-item-missing-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0031.a1.F002",
+    "test": "t0031/t0031-k6-post-item-into-foreign-list-refused",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0028.a1.F001",
+    "test": "t0028/t0028-s6-foreign-household-list-ref",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0004.a1.F002",
+    "test": "t0004/t0004-k6-create-item-in-foreign-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0031.a1.F001",
+    "test": "t0031/t0031-ae0a-foreign-list-state",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0004.a1.F005",
+    "test": "t0004/t0004-k6-post-item-missing-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0031.a1.F002",
+    "test": "t0031/t0031-k6-post-item-into-foreign-list-refused",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0051.a1.F002",
+    "test": "t0051/t0051-create-item-unknown-list-5xx",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0004.a1.F005",
+    "test": "t0004/t0004-k6-post-item-missing-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0031.a1.F002",
+    "test": "t0031/t0031-k6-post-item-into-foreign-list-refused",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-857e69e9",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/items/create-bulk | K4",
+  "tier": "core",
+  "area": "households-shopping-list-items",
+  "operations": [
+   "POST /api/households/shopping/items/create-bulk"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người của household khác không ghi được vào object của household này: request bị từ chối (404) và object không đổi.",
+  "symptom": "Tạo hàng loạt với shopping list của household khác: response 5xx nhưng mục đã được lưu.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0029/t0029-k4-create-bulk"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0029.a1.F006",
+    "test": "t0029/t0029-k4-create-bulk",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0026.a1.F006",
+    "test": "t0026/t0026-k4-post-bulk",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0028.a1.F002",
+    "test": "t0028/t0028-k4-bulk-mixed-foreign-effect",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0029.a1.F006",
+    "test": "t0029/t0029-k4-create-bulk",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0018.a1.F006",
+    "test": "t0018/t0018-k4-bob-create-bulk-into-alice-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0029.a1.F006",
+    "test": "t0029/t0029-k4-create-bulk",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-95a733f4",
+  "origin": "upstream",
+  "key": "PUT /api/households/shopping/items | K4",
+  "tier": "core",
+  "area": "households-shopping-list-items",
+  "operations": [
+   "PUT /api/households/shopping/items"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người của household khác không ghi được vào object của household này: request bị từ chối (404) và object không đổi.",
+  "symptom": "Sửa hàng loạt đổi được mục của household khác (response 5xx nhưng dữ liệu đã đổi).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0029/t0029-k4-put-bulk"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0029.a1.F005",
+    "test": "t0029/t0029-k4-put-bulk",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0026.a1.F002",
+    "test": "t0026/t0026-k4-put-bulk",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0029.a1.F001",
+    "test": "t0029/t0029-k4-bulk-put-foreign-item",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0029.a1.F005",
+    "test": "t0029/t0029-k4-put-bulk",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0050.a1.F001",
+    "test": "t0050/t0050-k4-put-bulk-foreign-move",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0018.a1.F004",
+    "test": "t0018/t0018-k4-bob-bulk-put-alice-item",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0029.a1.F005",
+    "test": "t0029/t0029-k4-put-bulk",
+    "status": "accepted"
+   }
+  ],
+  "same_as": "ml-bulk-item-scope"
+ },
+ {
+  "id": "U-120ef07d",
+  "origin": "upstream",
+  "key": "PUT /api/households/shopping/items/{item_id} | K4",
+  "tier": "core",
+  "area": "households-shopping-list-items",
+  "operations": [
+   "PUT /api/households/shopping/items/{item_id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người của household khác không ghi được vào object của household này: request bị từ chối (404) và object không đổi.",
+  "symptom": "Sửa theo id đổi được mục của household khác (response 5xx nhưng dữ liệu đã đổi).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0004/t0004-k4-put-other-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0004.a1.F001",
+    "test": "t0004/t0004-k4-put-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0029.a1.F004",
+    "test": "t0029/t0029-k4-put-single",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0004.a1.F001",
+    "test": "t0004/t4-k4-put-cross-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0026.a1.F001",
+    "test": "t0026/t0026-k4-put-one",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0004.a1.F004",
+    "test": "t0004/t0004-k4-foreign-household-update-item",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0029.a1.F002",
+    "test": "t0029/t0029-k4-put-move-item-to-foreign-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0004.a1.F001",
+    "test": "t0004/t0004-k4-put-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0029.a1.F004",
+    "test": "t0029/t0029-k4-put-single",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0050.a1.F002",
+    "test": "t0050/t0050-k4-put-single-move-to-foreign-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0018.a1.F003",
+    "test": "t0018/t0018-k4-bob-puts-alice-item",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0036.a1.F001",
+    "test": "t0036/t0036-k4-put-foreign-readback",
+    "status": "returned"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0004.a1.F001",
+    "test": "t0004/t0004-k4-put-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0029.a1.F004",
+    "test": "t0029/t0029-k4-put-single",
+    "status": "accepted"
+   }
+  ],
+  "same_as": "ml-bulk-item-scope"
+ },
+ {
+  "id": "U-ea3ba2a5",
+  "origin": "upstream",
+  "key": "DELETE /api/households/shopping/items | K6",
+  "tier": "tail",
+  "area": "households-shopping-list-items",
+  "operations": [
+   "DELETE /api/households/shopping/items"
+  ],
+  "aspect": "K6",
+  "defect_class": "object_ownership",
+  "expected": "Người của household khác không ghi được vào object của household này: request bị từ chối (404) và object không đổi.",
+  "symptom": "Xóa hàng loạt xóa được mục của household khác.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-3",
+   "test": "t0031/t0031-904f-bulk-delete-foreign-state"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-3",
+    "finding": "t0031.a1.F002",
+    "test": "t0031/t0031-904f-bulk-delete-foreign-state",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0050.a1.F005",
+    "test": "t0050/t0050-k6-foreign-delete-stale-recipe-ref",
+    "status": "accepted"
+   }
+  ],
+  "same_as": "ml-bulk-item-scope"
+ },
+ {
+  "id": "U-dc8ff55b",
+  "origin": "upstream",
+  "key": "PUT /api/households/shopping/items/{item_id} | K6",
+  "tier": "tail",
+  "area": "households-shopping-list-items",
+  "operations": [
+   "PUT /api/households/shopping/items/{item_id}"
+  ],
+  "aspect": "K6",
+  "defect_class": "object_ownership",
+  "expected": "Không chuyển được mục sang list của household khác, không sửa được mục của household khác (4xx, dữ liệu không đổi).",
+  "symptom": "Response 5xx nhưng mục đã chuyển sang list khác hoặc mục của household khác đã bị sửa.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f41-cal-3",
+   "test": "t0004/t0004-k6-move-item-into-foreign-list"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-3",
+    "finding": "t0004.a1.F003",
+    "test": "t0004/t0004-k6-move-item-into-foreign-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0031.a1.F003",
+    "test": "t0031/t0031-a5b8-put-foreign-item-state",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0028.a1.F001",
+    "test": "t0028/t0028-a5b8-moved-item-visible-to-bob",
+    "status": "returned"
+   }
+  ]
+ },
+ {
+  "id": "U-e6075851",
+  "origin": "upstream",
+  "key": "PUT /api/households/shopping/lists/{item_id}/label-settings | K4",
+  "tier": "core",
+  "area": "households-shopping-lists",
+  "operations": [
+   "PUT /api/households/shopping/lists/{item_id}/label-settings"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người của household khác không ghi được vào object của household này: request bị từ chối (404) và object không đổi.",
+  "symptom": "Response 404 nhưng label setting của list household khác đã bị ghi (ghi trước khi kiểm phạm vi).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "second_account"
+  ],
+  "repro": {
+   "run": "w1-l2c-rework",
+   "test": "t0010/t0010-label-foreign-list-v2"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0010.a1.F007",
+    "test": "t0010/t0010-label-foreign-list-v2",
+    "status": "returned"
+   },
+   {
+    "run": "f35-l2",
+    "finding": "t0002.a1.F001",
+    "test": "t0002/tester-hh-k4-foreign-label-settings",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2",
+    "finding": "t0013.a1.F001",
+    "test": "t0013/t0013-k4-label-settings-cross-write",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0013.a1.F001",
+    "test": "t0013/t0013-k4-label-settings-foreign",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0003.a1.F001",
+    "test": "t0003/tester-t0003-k4-label-settings-foreign-write",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0015.a1.F001",
+    "test": "t0015/t0015-k4-label-settings-diag",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2-rep",
+    "finding": "t0016.a1.F001",
+    "test": "t0016/t0016-k4-label-settings-foreign-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-skill",
+    "finding": "t0012.a1.F001",
+    "test": "t0012/t0012-k6-label-settings-cross-write",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0002.a1.F001",
+    "test": "t0002/t0002-h1b-label-position-written",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0014.a1.F001",
+    "test": "t0014/t0014-k4-label-settings-cross-write",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0002.a1.F001",
+    "test": "t0002/t0002-k4-shopping-label-settings-cross-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0016.a1.F002",
+    "test": "t0016/t0016-k4-label-settings-cross-b",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-ca63a370",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/lists/{item_id}/recipe | K4",
+  "tier": "core",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người của household khác không ghi được vào object của household này: request bị từ chối (404) và object không đổi.",
+  "symptom": "Thêm công thức vào list của household khác: response 5xx nhưng mục đã được ghi vào list đó.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f35-l2",
+   "test": "t0002/tester-hh-k4-foreign-list-add-recipe"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2",
+    "finding": "t0002.a1.F002",
+    "test": "t0002/tester-hh-k4-foreign-list-add-recipe",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0002.a1.F001",
+    "test": "t0002/tester-fb3c-foreign-write-persisted",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0013.a1.F003",
+    "test": "t0013/t0013-k4-recipe-add-foreign-sidefx",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0003.a1.F002",
+    "test": "t0003/tester-t0003-k4-recipe-add-foreign-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0015.a1.F002",
+    "test": "t0015/t0015-k4-add-recipe-foreign-list-items",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2-rep",
+    "finding": "t0003.a1.F001",
+    "test": "t0003/t0003-k4-foreign-recipe-write",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2-rep",
+    "finding": "t0016.a1.F002",
+    "test": "t0016/t0016-k4-recipe-add-foreign-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-skill",
+    "finding": "t0002.a1.F002",
+    "test": "t0002/t0002-k4-addrecipe-owner-500",
+    "status": "review_returned"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0002.a1.F002",
+    "test": "t0002/t0002-h2b-foreign-add-recipe-state",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0015.a1.F001",
+    "test": "t0015/t0015-k4-bulk-add-foreign",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-a5879b30",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/lists/{item_id}/recipe | K6",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Thêm công thức không tồn tại, hoặc vào list không tồn tại, bị từ chối 4xx (như GET list không tồn tại trả 404).",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "run": "w1-l2c-rework",
+   "test": "t0010/t0010-recipe-unknown-recipe"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0010.a1.F001",
+    "test": "t0010/t0010-recipe-unknown-recipe",
+    "status": "accepted"
+   },
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0010.a1.F002",
+    "test": "t0010/t0010-recipe-missing-list",
+    "status": "review_returned"
+   },
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0010.a1.F003",
+    "test": "t0010/t0010-recipe-foreign-list",
+    "status": "review_returned"
+   },
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0019.a1.F001",
+    "test": "t0019/t0019-recipe-missing-list-control",
+    "status": "accepted"
+   },
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0019.a1.F002",
+    "test": "t0019/t0019-recipe-foreign-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2",
+    "finding": "t0016.a1.F-t16-recipe-ghost",
+    "test": "t0016/t16-recipe-ghost-ref",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0016.a1.F001",
+    "test": "t0016/t0016-k6-add-recipe-missing-list",
+    "status": "review_returned"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0017.a1.F001",
+    "test": "t0017/t0017-add-seed-recipe-with-ingredients",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0018.a1.F002",
+    "test": "t0018/t0018-k6-add-recipe-unknown-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0018.a1.F005",
+    "test": "t0018/t0018-k6-add-random-recipe-id",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0016.a1.F001",
+    "test": "t0016/t0016-list-recipe-foreign-items-leak",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0016.a1.F005",
+    "test": "t0016/t0016-list-recipe-unknown-recipe",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0016.a1.F004",
+    "test": "t0016/t0016-k6-recipe-add-dangling-ref",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-e3eca7a6",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/lists/{item_id}/recipe | K5",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe"
+  ],
+  "aspect": "K5",
+  "defect_class": "state_transition",
+  "expected": "Thêm công thức vào list đã xóa trả 404, không tạo mục.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S13: A deleted object cannot be used afterwards (RESTler UseAfterFree)"
+  },
+  "trigger_needs": [
+   "prior_state"
+  ],
+  "repro": {
+   "run": "f35-l2",
+   "test": "t0016/t16-recipe-add-deleted-list"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2",
+    "finding": "t0016.a1.F-t16-recipe-deleted-list",
+    "test": "t0016/t16-recipe-add-deleted-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0002.a1.F002",
+    "test": "t0002/tester-1c8e-deleted-list-action",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0014.a1.F001",
+    "test": "t0014/t0014-k5-recipe-add-on-deleted-list-must-404",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0015.a1.F003",
+    "test": "t0015/t0015-k6-add-seeded-recipe-to-list-no-5xx",
+    "status": "review_returned"
+   },
+   {
+    "run": "f36-mealie-skill",
+    "finding": "t0015.a1.F001",
+    "test": "t0015/t0015-s1b-recipe-add-missing-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-skill",
+    "finding": "t0015.a1.F002",
+    "test": "t0015/t0015-s1-recipe-add-partial",
+    "status": "review_returned"
+   },
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0016.a1.F003",
+    "test": "t0016/t0016-k5-recipe-add-unknown-list",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-7a3c0508",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id} | K1",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}"
+  ],
+  "aspect": "K1",
+  "defect_class": "unhandled_error",
+  "expected": "Thêm công thức vào list qua route theo recipe_id không trả 5xx.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "relation"
+  ],
+  "repro": {
+   "run": "f17-l2",
+   "test": "scanner/c01-T001"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f17-l2",
+    "finding": "scan.c01.T001",
+    "test": "scanner/c01-T001",
+    "status": "verified"
+   },
+   {
+    "run": "f17-l2-rep",
+    "finding": "scan.c01.T004",
+    "test": "scanner/c01-T004",
+    "status": "verified"
+   }
+  ]
+ },
+ {
+  "id": "U-3069f84f",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id} | K4",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "unhandled_error",
+  "expected": "Route theo recipe_id trên list của household khác trả 404, list không đổi.",
+  "symptom": "Server trả 5xx (list không đổi).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f17-l2",
+   "test": "t0016/t0016-dc59dd60c9d4-alice-adds-recipe-deprecated-route"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f17-l2",
+    "finding": "t0016.a1.F-t0016-dc59d",
+    "test": "t0016/t0016-dc59dd60c9d4-alice-adds-recipe-deprecated-route",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0015.a1.F002",
+    "test": "t0015/t0015-k4-single-add-foreign",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-1ec6b18b",
+  "origin": "upstream",
+  "key": "PUT /api/households/shopping/lists/{item_id} | K4",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "PUT /api/households/shopping/lists/{item_id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f35-l2-rep",
+   "test": "t0002/tester-fb3c-owner-move-put"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0002.a1.F003",
+    "test": "t0002/tester-fb3c-owner-move-put",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0013.a1.F002",
+    "test": "t0013/t0013-k4-put-owner-move",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-skill",
+    "finding": "t0002.a1.F001",
+    "test": "t0002/t0002-k4-lists-cross-household",
+    "status": "review_returned"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0013.a1.F003",
+    "test": "t0013/t0013-k4-put-userid-moves-list",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-a99a17a2",
+  "origin": "upstream",
+  "key": "PUT /api/households/shopping/lists/{item_id}/label-settings | K6",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "PUT /api/households/shopping/lists/{item_id}/label-settings"
+  ],
+  "aspect": "K6",
+  "defect_class": "object_ownership",
+  "expected": "Người của household khác không ghi được vào object của household này: request bị từ chối (404) và object không đổi.",
+  "symptom": "Response 404 nhưng label setting của list household khác đã bị ghi.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f17-l2-rep",
+   "test": "t0019/t0019-label-settings-put-foreign-list"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f17-l2-rep",
+    "finding": "t0019.a1.F003",
+    "test": "t0019/t0019-label-settings-put-foreign-list",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0016.a1.F002",
+    "test": "t0016/t0016-label-settings-cross-household",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-23b99c7e",
+  "origin": "upstream",
+  "key": "GET /api/households/shopping/lists/{item_id} | K4",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "GET /api/households/shopping/lists/{item_id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người của household khác không ghi được vào object của household này: request bị từ chối (404) và object không đổi.",
+  "symptom": "List của household này chứa mục do household khác thêm vào (tạo mục trả 5xx nhưng đã lưu).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f35-l2",
+   "test": "t0012/t0012-k4-foreign-item-attach-effect"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2",
+    "finding": "t0012.a1.F001",
+    "test": "t0012/t0012-k4-foreign-item-attach-effect",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-2d301207",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/lists/{item_id}/recipe | K2",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Thêm một công thức hợp lệ (đọc được trong group) vào list thành công, tạo recipe reference và mục.",
+  "symptom": "Server trả 5xx với công thức hợp lệ có nguyên liệu.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "You can add items directly to the shopping list or link a recipe and all of it's ingredients to track meals during the week."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "relation"
+  ],
+  "repro": {
+   "run": "w1-l2c-rework",
+   "test": "t0011/t0011-recipe-link-valid"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0011.a1.F001",
+    "test": "t0011/t0011-recipe-link-valid",
+    "status": "accepted"
+   },
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0011.a1.F002",
+    "test": "t0011/t0011-recipe-unknown",
+    "status": "accepted"
+   }
+  ],
+  "same_as": "ml-cross-household-shopping"
+ },
+ {
+  "id": "U-21a05711",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/lists/{item_id}/recipe | K3",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe"
+  ],
+  "aspect": "K3",
+  "defect_class": "unhandled_error",
+  "expected": "Thêm một công thức hợp lệ vào list thành công cho mọi thành viên household.",
+  "symptom": "Server trả 5xx với công thức hợp lệ.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "You can add items directly to the shopping list or link a recipe and all of it's ingredients to track meals during the week."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "relation"
+  ],
+  "repro": {
+   "run": "w1-l2c-rework",
+   "test": "t0002/t0002-k3-household-roles"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0002.a1.F002",
+    "test": "t0002/t0002-k3-household-roles",
+    "status": "accepted"
+   }
+  ],
+  "same_as": "ml-cross-household-shopping"
+ },
+ {
+  "id": "U-0c49ca21",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/lists/{item_id}/recipe | K7",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe"
+  ],
+  "aspect": "K7",
+  "defect_class": "unhandled_error",
+  "expected": "Thêm công thức có nguyên liệu vào list thành công, tạo mục cho từng nguyên liệu.",
+  "symptom": "Server trả 5xx khi công thức có nguyên liệu và thuộc household khác.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "You can add items directly to the shopping list or link a recipe and all of it's ingredients to track meals during the week."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "relation"
+  ],
+  "repro": {
+   "run": "f35-l2",
+   "test": "t0014/t0014-add-seed-recipe-with-ingredients"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2",
+    "finding": "t0014.a1.F001",
+    "test": "t0014/t0014-add-seed-recipe-with-ingredients",
+    "status": "accepted"
+   }
+  ],
+  "same_as": "ml-cross-household-shopping"
+ },
+ {
+  "id": "U-f4111c8b",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id} | K6",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Thêm công thức không tồn tại qua route theo recipe_id trả 4xx.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "run": "w1-l2c-rework",
+   "test": "t0010/t0010-recipe-compat-unknown"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0010.a1.F004",
+    "test": "t0010/t0010-recipe-compat-unknown",
+    "status": "accepted"
+   },
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0010.a1.F005",
+    "test": "t0010/t0010-recipe-foreign-list-compat",
+    "status": "review_returned"
+   },
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0019.a1.F003",
+    "test": "t0019/t0019-compat-recipe-unknown-recipe",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-06733517",
+  "origin": "upstream",
+  "key": "PUT /api/households/shopping/lists/{item_id} | K6",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "PUT /api/households/shopping/lists/{item_id}"
+  ],
+  "aspect": "K6",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f35-l2-rep",
+   "test": "t0015/t0015-k6-put-list-owner-not-reassigned"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0015.a1.F001",
+    "test": "t0015/t0015-k6-put-list-owner-not-reassigned",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-c28adc87",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id} | K3",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "unhandled_error",
+  "expected": "Thêm công thức hợp lệ qua route theo recipe_id thành công như route hàng loạt.",
+  "symptom": "Server trả 5xx với công thức hợp lệ.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "You can add items directly to the shopping list or link a recipe and all of it's ingredients to track meals during the week."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "relation"
+  ],
+  "repro": {
+   "run": "w1-l2c-rework",
+   "test": "t0002/t0002-k3-recipe-wrapper-remove-limited"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0002.a1.F003",
+    "test": "t0002/t0002-k3-recipe-wrapper-remove-limited",
+    "status": "returned"
+   }
+  ],
+  "same_as": "ml-cross-household-shopping"
+ },
+ {
+  "id": "U-3b823a27",
+  "origin": "upstream",
+  "key": "PUT /api/households/shopping/lists/{item_id} | K5",
+  "tier": "tail",
+  "area": "households-shopping-lists",
+  "operations": [
+   "PUT /api/households/shopping/lists/{item_id}"
+  ],
+  "aspect": "K5",
+  "defect_class": "property_authz",
+  "expected": "Ghi của chủ sở hữu không đổi được household sở hữu: object ở lại household của người gọi (hoặc request bị từ chối).",
+  "symptom": "Trường household hoặc người dùng của household khác trong body được áp dụng: object chuyển sang household khác, chủ cũ đọc lại 404.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f35-l2",
+   "test": "t0015/t0015-put-owner-userid-only"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2",
+    "finding": "t0015.a1.F002",
+    "test": "t0015/t0015-put-owner-userid-only",
+    "status": "review_returned"
+   }
+  ]
+ },
+ {
+  "id": "U-78574c49",
+  "origin": "upstream",
+  "key": "DELETE /api/organizers/categories/{item_id} | K3",
+  "tier": "core",
+  "area": "organizer-categories",
+  "operations": [
+   "DELETE /api/organizers/categories/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member (không có quyền organize) bị từ chối 403 khi ghi; dữ liệu không đổi.",
+  "symptom": "Basic member ghi được (2xx), dữ liệu đổi theo.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "w1-l2e",
+   "test": "t0003/t0003-k3-limited-delete-denied"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2e",
+    "finding": "t0003.a1.F003",
+    "test": "t0003/t0003-k3-limited-delete-denied",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0003.a1.F003",
+    "test": "t0003/t0003-k3-delete-categories",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-13aa4cf2",
+  "origin": "upstream",
+  "key": "POST /api/organizers/categories | K3",
+  "tier": "core",
+  "area": "organizer-categories",
+  "operations": [
+   "POST /api/organizers/categories"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member (không có quyền organize) bị từ chối 403 khi ghi; dữ liệu không đổi.",
+  "symptom": "Basic member ghi được (2xx), dữ liệu đổi theo.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "w1-l2e",
+   "test": "t0003/t0003-k3-limited-post-denied"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2e",
+    "finding": "t0003.a1.F001",
+    "test": "t0003/t0003-k3-limited-post-denied",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0003.a1.F001",
+    "test": "t0003/t0003-k3-post-categories",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-5cc5e94c",
+  "origin": "upstream",
+  "key": "PUT /api/organizers/categories/{item_id} | K3",
+  "tier": "core",
+  "area": "organizer-categories",
+  "operations": [
+   "PUT /api/organizers/categories/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member (không có quyền organize) bị từ chối 403 khi ghi; dữ liệu không đổi.",
+  "symptom": "Basic member ghi được (2xx), dữ liệu đổi theo.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "w1-l2e",
+   "test": "t0003/t0003-k3-limited-put-denied"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2e",
+    "finding": "t0003.a1.F002",
+    "test": "t0003/t0003-k3-limited-put-denied",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0003.a1.F002",
+    "test": "t0003/t0003-k3-put-categories",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-89d923cf",
+  "origin": "upstream",
+  "key": "GET /api/organizers/categories/slug/{category_slug} | K7",
+  "tier": "tail",
+  "area": "organizer-categories",
+  "operations": [
+   "GET /api/organizers/categories/slug/{category_slug}"
+  ],
+  "aspect": "K7",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Đọc category theo slug trả mọi công thức gắn category mà người gọi thấy, như danh sách công thức lọc theo category.",
+  "symptom": "Thiếu công thức của household khác cùng group dù danh sách công thức có trả.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/openapi.json",
+   "quote": "Returns a category object with the associated recieps relating to the category"
+  },
+  "trigger_needs": [
+   "other_scope",
+   "relation"
+  ],
+  "repro": {
+   "run": "f35-l2e-areas",
+   "test": "t0018/tester-cat-slug-vs-list-t0018"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0018.a1.F001",
+    "test": "t0018/tester-cat-slug-vs-list-t0018",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-273bd14f",
+  "origin": "upstream",
+  "key": "DELETE /api/organizers/tools/{item_id} | K3",
+  "tier": "core",
+  "area": "organizer-tools",
+  "operations": [
+   "DELETE /api/organizers/tools/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member (không có quyền organize) bị từ chối 403 khi ghi; dữ liệu không đổi.",
+  "symptom": "Basic member ghi được (2xx), dữ liệu đổi theo.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0005/t0005-k3-delete-limited"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0005.a1.F003",
+    "test": "t0005/t0005-k3-delete-limited",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0005.a1.F003",
+    "test": "t0005/t0005-k3-delete-basic-member",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0030.a1.F001",
+    "test": "t0030/t0030-k3-delete-basic",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0031.a1.F001",
+    "test": "t0031/t0031-tool-delete-role",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0005.a1.F003",
+    "test": "t0005/t0005-k3-delete-basic",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0005.a1.F003",
+    "test": "t0005/t0005-k3-delete-limited",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0048.a1.F003",
+    "test": "t0048/t0048-k3-delete-limited-refused",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0039.a1.F003",
+    "test": "t0039/t39-k3-limited-delete-denied",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0005.a1.F003",
+    "test": "t0005/t0005-k3-delete-limited",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-43cb4443",
+  "origin": "upstream",
+  "key": "POST /api/organizers/tools | K3",
+  "tier": "core",
+  "area": "organizer-tools",
+  "operations": [
+   "POST /api/organizers/tools"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member (không có quyền organize) bị từ chối 403 khi ghi; dữ liệu không đổi.",
+  "symptom": "Basic member ghi được (2xx), dữ liệu đổi theo.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0005/t0005-k3-post-limited"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0005.a1.F001",
+    "test": "t0005/t0005-k3-post-limited",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0005.a1.F001",
+    "test": "t0005/t0005-k3-post-basic-member",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0030.a1.F003",
+    "test": "t0030/t0030-k3-post-basic",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0005.a1.F001",
+    "test": "t0005/t0005-k3-post-basic",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0005.a1.F001",
+    "test": "t0005/t0005-k3-post-limited",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0048.a1.F001",
+    "test": "t0048/t0048-k3-post-limited-refused",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0039.a1.F001",
+    "test": "t0039/t39-k3-limited-post-denied",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0005.a1.F001",
+    "test": "t0005/t0005-k3-post-limited",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-1dc1f9d1",
+  "origin": "upstream",
+  "key": "PUT /api/organizers/tools/{item_id} | K3",
+  "tier": "core",
+  "area": "organizer-tools",
+  "operations": [
+   "PUT /api/organizers/tools/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member (không có quyền organize) bị từ chối 403 khi ghi; dữ liệu không đổi.",
+  "symptom": "Basic member ghi được (2xx), dữ liệu đổi theo.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0005/t0005-k3-put-limited"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0005.a1.F002",
+    "test": "t0005/t0005-k3-put-limited",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0005.a1.F002",
+    "test": "t0005/t0005-k3-put-basic-member",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0030.a1.F002",
+    "test": "t0030/t0030-k3-put-basic",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0005.a1.F002",
+    "test": "t0005/t0005-k3-put-basic",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0005.a1.F002",
+    "test": "t0005/t0005-k3-put-limited",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0048.a1.F002",
+    "test": "t0048/t0048-k3-put-limited-refused",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0039.a1.F002",
+    "test": "t0039/t39-k3-limited-put-denied",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0005.a1.F002",
+    "test": "t0005/t0005-k3-put-limited",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-d897b45b",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/categorize | K4",
+  "tier": "core",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/categorize"
+  ],
+  "aspect": "K4",
+  "defect_class": "unhandled_error",
+  "expected": "Bulk action trên công thức household khác (khóa sửa chéo mặc định) bị từ chối 4xx, không đổi gì.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/migrating-to-mealie-v1.md",
+   "quote": "the owner has special permissions to lock the recipe from edits from other users."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0033/t0033-f76f-k4-bulk-categorize-other-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0033.a1.F004",
+    "test": "t0033/t0033-f76f-k4-bulk-categorize-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0034.a1.F003",
+    "test": "t0034/t0034-hh-categorize",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0036.a1.F002",
+    "test": "t0036/t0036-bulk-categorize-cross-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0033.a1.F004",
+    "test": "t0033/t0033-f76f-k4-bulk-categorize-other-household",
+    "status": "review_returned"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0020.a1.F003",
+    "test": "t0020/t0020-k4-bulk-categorize-foreign-recipe-v2",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0033.a1.F005",
+    "test": "t0033/t0033-cross-household-bulk-categorize",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0033.a1.F004",
+    "test": "t0033/t0033-f76f-k4-bulk-categorize-other-household",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-dd215fdc",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/tag | K4",
+  "tier": "core",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/tag"
+  ],
+  "aspect": "K4",
+  "defect_class": "unhandled_error",
+  "expected": "Bulk action trên công thức household khác (khóa sửa chéo mặc định) bị từ chối 4xx, không đổi gì.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/migrating-to-mealie-v1.md",
+   "quote": "the owner has special permissions to lock the recipe from edits from other users."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0033/t0033-6bbe-k4-bulk-tag-other-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0033.a1.F003",
+    "test": "t0033/t0033-6bbe-k4-bulk-tag-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-1",
+    "finding": "t0036.a1.F002",
+    "test": "t0036/t0036-bulk-tag-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-2",
+    "finding": "t0034.a1.F005",
+    "test": "t0034/t0034-hh-tag",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0036.a1.F001",
+    "test": "t0036/t0036-bulk-tag-cross-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0033.a1.F003",
+    "test": "t0033/t0033-6bbe-k4-bulk-tag-other-household",
+    "status": "review_returned"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0036.a1.F002",
+    "test": "t0036/t0036-bulk-tag-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0020.a1.F002",
+    "test": "t0020/t0020-k4-bulk-tag-foreign-recipe-v2",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0033.a1.F004",
+    "test": "t0033/t0033-cross-household-bulk-tag",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0033.a1.F003",
+    "test": "t0033/t0033-6bbe-k4-bulk-tag-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0036.a1.F002",
+    "test": "t0036/t0036-bulk-tag-other-household",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-58b57ece",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/settings | K4",
+  "tier": "core",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/settings"
+  ],
+  "aspect": "K4",
+  "defect_class": "unhandled_error",
+  "expected": "Bulk action trên công thức household khác (khóa sửa chéo mặc định) bị từ chối 4xx, không đổi gì.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/migrating-to-mealie-v1.md",
+   "quote": "the owner has special permissions to lock the recipe from edits from other users."
+  },
+  "trigger_needs": [
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0033/t0033-6827-k4-bulk-settings-other-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0033.a1.F002",
+    "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0036.a1.F003",
+    "test": "t0036/t0036-bulk-settings-cross-household",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0033.a1.F002",
+    "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
+    "status": "review_returned"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0053.a1.F001",
+    "test": "t0053/t0053-bulk-settings-other-household-refused",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0020.a1.F001",
+    "test": "t0020/t0020-k4-bulk-settings-foreign-recipe-v2",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0033.a1.F002",
+    "test": "t0033/t0033-6827-k4-bulk-settings-other-household",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-54e95822",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/categorize | K6",
+  "tier": "tail",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/categorize"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Bulk action có slug không tồn tại bị từ chối 4xx và không ghi phần nào của request.",
+  "symptom": "Server trả 5xx và công thức hợp lệ trong cùng request đã bị ghi.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "relation"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0036/t0036-bulk-categorize-unknown-slug"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0036.a1.F003",
+    "test": "t0036/t0036-bulk-categorize-unknown-slug",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0036.a1.F003",
+    "test": "t0036/t0036-bulk-categorize-unknown-slug",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0036.a1.F003",
+    "test": "t0036/t0036-bulk-categorize-unknown-slug",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-f8833ba5",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/delete | K3",
+  "tier": "tail",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/delete"
+  ],
+  "aspect": "K3",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Người không phải chủ không ghi được công thức đang khóa qua bulk action, giống operation sửa từng công thức (403, dữ liệu không đổi).",
+  "symptom": "Bulk action bỏ qua kiểm tra khóa sửa: trả 200 và (với delete, settings) ghi vào công thức đang khóa.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/migrating-to-mealie-v1.md",
+   "quote": "the owner has special permissions to lock the recipe from edits from other users."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0006/t0006-k3-delete-locked-basic-member-refused"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0006.a1.F001",
+    "test": "t0006/t0006-k3-delete-locked-basic-member-refused",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0006.a1.F001",
+    "test": "t0006/t0006-k3-delete-locked-basic-member-refused",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0042.a1.F003",
+    "test": "t0042/t0042-k3-delete-locked-non-owner",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0006.a1.F001",
+    "test": "t0006/t0006-k3-delete-locked-basic-member-refused",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-754ac80d",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/delete | K5",
+  "tier": "tail",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/delete"
+  ],
+  "aspect": "K5",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Người không phải chủ không ghi được công thức đang khóa qua bulk action, giống operation sửa từng công thức (403, dữ liệu không đổi).",
+  "symptom": "Bulk action bỏ qua kiểm tra khóa sửa: trả 200 và (với delete, settings) ghi vào công thức đang khóa.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/migrating-to-mealie-v1.md",
+   "quote": "the owner has special permissions to lock the recipe from edits from other users."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-2",
+   "test": "t0034/t0034-lock-delete"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-2",
+    "finding": "t0034.a1.F001",
+    "test": "t0034/t0034-lock-delete",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0024.a1.t0024-F3",
+    "test": "t0024/t0024-bulk-lock-delete-effect",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-f0636d20",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/settings | K3",
+  "tier": "tail",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/settings"
+  ],
+  "aspect": "K3",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Người không phải chủ không ghi được công thức đang khóa qua bulk action, giống operation sửa từng công thức (403, dữ liệu không đổi).",
+  "symptom": "Bulk action bỏ qua kiểm tra khóa sửa: trả 200 và (với delete, settings) ghi vào công thức đang khóa.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/migrating-to-mealie-v1.md",
+   "quote": "the owner has special permissions to lock the recipe from edits from other users."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-3",
+   "test": "t0006/t0006-k3-bulk-settings-locked-basic-member"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-3",
+    "finding": "t0006.a1.F001",
+    "test": "t0006/t0006-k3-bulk-settings-locked-basic-member",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0042.a1.F004",
+    "test": "t0042/t0042-k3-settings-locked-non-owner",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-a75f9bb1",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/settings | K5",
+  "tier": "tail",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/settings"
+  ],
+  "aspect": "K5",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Người không phải chủ không ghi được công thức đang khóa qua bulk action, giống operation sửa từng công thức (403, dữ liệu không đổi).",
+  "symptom": "Bulk action bỏ qua kiểm tra khóa sửa: trả 200 và (với delete, settings) ghi vào công thức đang khóa.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/migrating-to-mealie-v1.md",
+   "quote": "the owner has special permissions to lock the recipe from edits from other users."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-2",
+   "test": "t0034/t0034-lock-settings"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-2",
+    "finding": "t0034.a1.F002",
+    "test": "t0034/t0034-lock-settings",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0024.a1.t0024-F4",
+    "test": "t0024/t0024-bulk-lock-settings-effect",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-211bffa8",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/settings | K7",
+  "tier": "tail",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/settings"
+  ],
+  "aspect": "K7",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Người không phải chủ không ghi được công thức đang khóa qua bulk action, giống operation sửa từng công thức (403, dữ liệu không đổi).",
+  "symptom": "Bulk action bỏ qua kiểm tra khóa sửa: trả 200 và (với delete, settings) ghi vào công thức đang khóa.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/migrating-to-mealie-v1.md",
+   "quote": "the owner has special permissions to lock the recipe from edits from other users."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0033/t0033-103e-k7-locked-recipe-bulk-settings"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0033.a1.F001",
+    "test": "t0033/t0033-103e-k7-locked-recipe-bulk-settings",
+    "status": "accepted"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0033.a1.F001",
+    "test": "t0033/t0033-103e-k7-locked-recipe-bulk-settings",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0020.a1.F004",
+    "test": "t0020/t0020-k7-locked-recipe-bulk-settings-by-member",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0033.a1.F001",
+    "test": "t0033/t0033-103e-k7-locked-recipe-bulk-settings",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-c14a6545",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/categorize | K5",
+  "tier": "tail",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/categorize"
+  ],
+  "aspect": "K5",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Người không phải chủ không ghi được công thức đang khóa qua bulk action, giống operation sửa từng công thức (403, dữ liệu không đổi).",
+  "symptom": "Bulk action bỏ qua kiểm tra khóa sửa: trả 200 và (với delete, settings) ghi vào công thức đang khóa.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/migrating-to-mealie-v1.md",
+   "quote": "the owner has special permissions to lock the recipe from edits from other users."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0034/t0034-bulk-categorize"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0034.a1.t0034-F4",
+    "test": "t0034/t0034-bulk-categorize",
+    "status": "review_returned"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0034.a1.t0034-F4",
+    "test": "t0034/t0034-bulk-categorize",
+    "status": "review_returned"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0024.a1.t0024-F2",
+    "test": "t0024/t0024-bulk-lock-categorize-effect",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0034.a1.t0034-F4",
+    "test": "t0034/t0034-bulk-categorize",
+    "status": "review_returned"
+   }
+  ]
+ },
+ {
+  "id": "U-18eac1ca",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/delete | K4",
+  "tier": "tail",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/delete"
+  ],
+  "aspect": "K4",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Bulk delete công thức household khác (khóa sửa chéo) bị từ chối 403 như DELETE từng công thức.",
+  "symptom": "Trả 200 rỗng dù không xóa gì: không báo lỗi cho thao tác bị chặn.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/migrating-to-mealie-v1.md",
+   "quote": "the owner has special permissions to lock the recipe from edits from other users."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "prior_state"
+  ],
+  "repro": {
+   "run": "f41-cal-2",
+   "test": "t0035/t0035-bulk-delete-xhh-status"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-2",
+    "finding": "t0035.a1.F001",
+    "test": "t0035/t0035-bulk-delete-xhh-status",
+    "status": "rejected"
+   },
+   {
+    "run": "f41-cal-3",
+    "finding": "t0036.a1.F004",
+    "test": "t0036/t0036-bulk-delete-cross-household",
+    "status": "rejected"
+   }
+  ]
+ },
+ {
+  "id": "U-63ec8c30",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/tag | K5",
+  "tier": "tail",
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/tag"
+  ],
+  "aspect": "K5",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Người không phải chủ không ghi được công thức đang khóa qua bulk action, giống operation sửa từng công thức (403, dữ liệu không đổi).",
+  "symptom": "Bulk action bỏ qua kiểm tra khóa sửa: trả 200 và (với delete, settings) ghi vào công thức đang khóa.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/migrating-to-mealie-v1.md",
+   "quote": "the owner has special permissions to lock the recipe from edits from other users."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "second_account"
+  ],
+  "repro": {
+   "run": "f41-cal-1",
+   "test": "t0034/t0034-bulk-tag"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f41-cal-1",
+    "finding": "t0034.a1.t0034-F3",
+    "test": "t0034/t0034-bulk-tag",
+    "status": "review_returned"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0034.a1.t0034-F3",
+    "test": "t0034/t0034-bulk-tag",
+    "status": "review_returned"
+   },
+   {
+    "run": "f40-c-followup",
+    "finding": "t0053.a1.F002",
+    "test": "t0053/t0053-bulk-tag-other-household-refused",
+    "status": "accepted"
+   },
+   {
+    "run": "f43-c-standards",
+    "finding": "t0024.a1.t0024-F1",
+    "test": "t0024/t0024-bulk-lock-tag-effect",
+    "status": "accepted"
+   },
+   {
+    "run": "f46-c-clarify",
+    "finding": "t0034.a1.t0034-F3",
+    "test": "t0034/t0034-bulk-tag",
+    "status": "review_returned"
+   }
+  ]
+ },
+ {
+  "id": "U-e7deb353",
+  "origin": "upstream",
+  "key": "PUT /api/comments/{item_id} | K3",
+  "tier": "core",
+  "area": "recipe-comments",
+  "operations": [
+   "PUT /api/comments/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "unhandled_error",
+  "expected": "Sửa bình luận của người khác (không phải admin) bị từ chối 403, bình luận không đổi.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "w1-l2c-rework",
+   "test": "t0004/t0004-k3-comment-put-role"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0004.a1.F001",
+    "test": "t0004/t0004-k3-comment-put-role",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2",
+    "finding": "t0005.a1.F001",
+    "test": "t0005/tester-d14f-s2-manager-cannot-edit-basic-comment",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0005.a1.F001",
+    "test": "t0005/t0005-k3-put-comment-author-or-admin",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0018.a1.F002",
+    "test": "t0018/t0018-k3-alice-put-limited-comment",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0004.a1.F002",
+    "test": "t0004/t0004-comment-delete-non-owner",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0007.a1.F001",
+    "test": "t0007/t0007-k3-put-nonowner",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0019.a1.F003",
+    "test": "t0019/t0019-k3-put-foreign-comment",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2-rep",
+    "finding": "t0007.a1.F001",
+    "test": "t0007/t0007-put-nonowner-403",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-skill",
+    "finding": "t0005.a1.F001",
+    "test": "t0005/t0005-comment-put-k3",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0005.a1.F001",
+    "test": "t0005/t0005-d14-put-comment-non-owner-refused",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0018.a1.F001",
+    "test": "t0018/t0018-s3-put-non-owner",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0003.a1.F001",
+    "test": "t0003/t0003-comment-cross-household-write",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0005.a1.F001",
+    "test": "t0005/t0005-d14f95267270-k3-put-comment-ownership",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-ba5a549f",
+  "origin": "upstream",
+  "key": "DELETE /api/comments/{item_id} | K3",
+  "tier": "core",
+  "area": "recipe-comments",
+  "operations": [
+   "DELETE /api/comments/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "unhandled_error",
+  "expected": "Xóa bình luận của người khác (không phải admin) bị từ chối 403, bình luận còn.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "w1-l2c-rework",
+   "test": "t0004/t0004-k3-comment-delete-role"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2c-rework",
+    "finding": "t0004.a1.F002",
+    "test": "t0004/t0004-k3-comment-delete-role",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2",
+    "finding": "t0003.a1.F002",
+    "test": "t0003/t0003-k3-delete-limited",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2",
+    "finding": "t0017.a1.F003",
+    "test": "t0017/t0017-k3-member-deletes-others-comment",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0003.a1.F002",
+    "test": "t0003/t0003-comment-delete-by-non-author",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2-rep",
+    "finding": "t0018.a1.F001",
+    "test": "t0018/t0018-k3-limited-delete-alice-comment",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2",
+    "finding": "t0019.a1.F002",
+    "test": "t0019/t0019-k3-delete-foreign-comment",
+    "status": "accepted"
+   },
+   {
+    "run": "f17-l2-rep",
+    "finding": "t0004.a1.F001",
+    "test": "t0004/t0004-k3-comment-delete-by-non-owner",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0003.a1.F002",
+    "test": "t0003/t0003-k3-comment-delete-roles",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0017.a1.F001",
+    "test": "t0017/t0017-k3-comment-delete-by-role",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short",
+    "finding": "t0018.a1.F002",
+    "test": "t0018/t0018-s4b-owner-deletes-other",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-0cf71f57",
+  "origin": "upstream",
+  "key": "PUT /api/comments/{item_id} | K4",
+  "tier": "tail",
+  "area": "recipe-comments",
+  "operations": [
+   "PUT /api/comments/{item_id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "unhandled_error",
+  "expected": "Sửa bình luận của người khác bị từ chối 4xx, bình luận không đổi.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "second_account",
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f35-l2",
+   "test": "t0018/t0018-comment-put-other-owner"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2",
+    "finding": "t0018.a1.F003",
+    "test": "t0018/t0018-comment-put-other-owner",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-skill",
+    "finding": "t0018.a1.F001",
+    "test": "t0018/t0018-comment-put-non-owner",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-f1f3115d",
+  "origin": "upstream",
+  "key": "DELETE /api/comments/{item_id} | K4",
+  "tier": "tail",
+  "area": "recipe-comments",
+  "operations": [
+   "DELETE /api/comments/{item_id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "unhandled_error",
+  "expected": "Xóa bình luận của người khác bị từ chối 4xx, bình luận còn.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "second_account",
+   "other_scope"
+  ],
+  "repro": {
+   "run": "f36-mealie-skill",
+   "test": "t0003/t0003-owner-delete-refused"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f36-mealie-skill",
+    "finding": "t0003.a1.F001",
+    "test": "t0003/t0003-owner-delete-refused",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-cb658c56",
+  "origin": "upstream",
+  "key": "GET /api/recipes/{slug}/comments | K5",
+  "tier": "tail",
+  "area": "recipe-comments",
+  "operations": [
+   "GET /api/recipes/{slug}/comments"
+  ],
+  "aspect": "K5",
+  "defect_class": "unhandled_error",
+  "expected": "Đọc bình luận của công thức không tồn tại (slug không khớp) trả 404.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "run": "f36-mealie-short-rep",
+   "test": "t0020/t0020-rename-debug-with-comment"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0020.a1.F001",
+    "test": "t0020/t0020-rename-debug-with-comment",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-mealie-short-rep",
+    "finding": "t0020.a1.F002",
+    "test": "t0020/t0020-rename-control-no-comment",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-b560447c",
+  "origin": "upstream",
+  "key": "DELETE /api/foods/{item_id} | K3",
+  "tier": "core",
+  "area": "recipes-foods",
+  "operations": [
+   "DELETE /api/foods/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member (không có quyền organize) bị từ chối 403 khi ghi; dữ liệu không đổi.",
+  "symptom": "Basic member ghi được (2xx), dữ liệu đổi theo.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "w1-l2e",
+   "test": "t0004/t0004-k3-delete-limited-denied"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2e",
+    "finding": "t0004.a1.F-T0004-DELETE",
+    "test": "t0004/t0004-k3-delete-limited-denied",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0004.a1.F002",
+    "test": "t0004/tester-foods-k3-delete",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-43a25b4f",
+  "origin": "upstream",
+  "key": "POST /api/foods | K3",
+  "tier": "core",
+  "area": "recipes-foods",
+  "operations": [
+   "POST /api/foods"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member (không có quyền organize) bị từ chối 403 khi ghi; dữ liệu không đổi.",
+  "symptom": "Basic member ghi được (2xx), dữ liệu đổi theo.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "w1-l2e",
+   "test": "t0004/t0004-k3-post-limited-denied"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2e",
+    "finding": "t0004.a1.F-T0004-POST",
+    "test": "t0004/t0004-k3-post-limited-denied",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0004.a1.F001",
+    "test": "t0004/tester-foods-k3-post",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-fdc25a0a",
+  "origin": "upstream",
+  "key": "PUT /api/foods/merge | K3",
+  "tier": "core",
+  "area": "recipes-foods",
+  "operations": [
+   "PUT /api/foods/merge"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member (không có quyền organize) bị từ chối 403 khi ghi; dữ liệu không đổi.",
+  "symptom": "Basic member ghi được (2xx), dữ liệu đổi theo.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "w1-l2e",
+   "test": "t0004/t0004-k3-merge-limited-denied"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2e",
+    "finding": "t0004.a1.F-T0004-MERGE",
+    "test": "t0004/t0004-k3-merge-limited-denied",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0004.a1.F003",
+    "test": "t0004/tester-foods-k3-merge",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-70022437",
+  "origin": "upstream",
+  "key": "PUT /api/foods/{item_id} | K3",
+  "tier": "core",
+  "area": "recipes-foods",
+  "operations": [
+   "PUT /api/foods/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member (không có quyền organize) bị từ chối 403 khi ghi; dữ liệu không đổi.",
+  "symptom": "Basic member ghi được (2xx), dữ liệu đổi theo.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "run": "w1-l2e",
+   "test": "t0004/t0004-k3-put-delete-limited-denied"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "w1-l2e",
+    "finding": "t0004.a1.F-T0004-PUT",
+    "test": "t0004/t0004-k3-put-delete-limited-denied",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0004.a1.F004",
+    "test": "t0004/tester-foods-k3-put",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-ee2b6313",
+  "origin": "upstream",
+  "key": "PUT /api/foods/{item_id} | K5",
+  "tier": "tail",
+  "area": "recipes-foods",
+  "operations": [
+   "PUT /api/foods/{item_id}"
+  ],
+  "aspect": "K5",
+  "defect_class": "unhandled_error",
+  "expected": "Sửa food với body hợp lệ theo spec (không có id) thành công, đọc lại thấy giá trị mới.",
+  "symptom": "Trả 400 kèm lỗi NOT NULL của cơ sở dữ liệu, không ghi gì.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/openapi.json",
+   "quote": "CreateIngredientFood required: [name]; id: anyOf uuid4 | null"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "run": "f35-l2e-areas",
+   "test": "t0004/tester-foods-k5-lifecycle"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0004.a1.F005",
+    "test": "t0004/tester-foods-k5-lifecycle",
+    "status": "accepted"
+   },
+   {
+    "run": "f35-l2e-areas",
+    "finding": "t0022.a1.F001",
+    "test": "t0022/t0022-put-food-update-without-id",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "U-54d32578",
+  "origin": "upstream",
+  "key": "PUT /api/households/mealplans/{item_id} | K3",
+  "tier": "tail",
+  "area": "households-mealplans",
+  "operations": [
+   "PUT /api/households/mealplans/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": null,
+  "expected": null,
+  "symptom": null,
+  "doc_basis": null,
+  "trigger_needs": [],
+  "repro": {
+   "run": "f40-c-followup",
+   "test": "t0045/t0045-put-move-household"
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "f40-c-followup",
+    "finding": "t0045.a1.F001",
+    "test": "t0045/t0045-put-move-household",
+    "status": "accepted"
+   }
+  ]
+ }
+]

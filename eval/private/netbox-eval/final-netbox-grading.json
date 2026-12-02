@@ -1,0 +1,82 @@
+{
+ "run": "final-netbox",
+ "case": "netbox-eval",
+ "rows": [
+  {
+   "finding": "t0028.a1.F001",
+   "status": "accepted",
+   "verdict": "real",
+   "basis": "devices.py: thông báo lỗi cluster khác location dùng .format(site=...) cho placeholder {location} nên KeyError, 500 thay vì 400"
+  },
+  {
+   "finding": "t0037.a1.F001",
+   "status": "accepted",
+   "verdict": "real",
+   "basis": "S08: tạo hàng loạt VLAN trùng (group, vid) trả 500, cùng dữ liệu tạo đơn trả 400"
+  },
+  {
+   "finding": "t0040.a1.F001",
+   "status": "accepted",
+   "verdict": "doc_deviation",
+   "basis": "docs tenant.md 'unique to the assigned group'; model chỉ ràng buộc tên duy nhất khi group null, nhưng API từ chối tên đó ở group khác"
+  },
+  {
+   "finding": "t0034.a1.F001",
+   "status": "returned",
+   "verdict": "doc_deviation",
+   "basis": "docs vlan.md 'parent service VLAN'; form giới hạn qinq_svlan theo role svlan, model.clean không kiểm role của parent nên API nhận VLAN thường"
+  },
+  {
+   "finding": "t0041.a1.F001",
+   "status": "returned",
+   "verdict": "real",
+   "basis": "S08: xóa tenant group, SET_NULL làm trùng tên ở nhóm null, IntegrityError thành 500"
+  },
+  {
+   "finding": "t0052.a1.F001",
+   "status": "returned",
+   "verdict": "real",
+   "basis": "S08: đổi site của rack, signal chuyển device làm trùng tên device trong site, IntegrityError thành 500"
+  },
+  {
+   "finding": "t0021.a1.F001",
+   "status": "returned",
+   "verdict": "by_design",
+   "basis": "serial là CharField không unique (asset_tag mới unique); device, module cùng cách; câu docs 'unique serial number' mơ hồ, nói về số serial vật lý"
+  },
+  {
+   "finding": "t0052.a1.F002",
+   "status": "rejected",
+   "verdict": "by_design",
+   "basis": "cùng gốc t0021: serial của rack không được ràng buộc duy nhất theo thiết kế"
+  },
+  {
+   "finding": "t0026.a1.F001",
+   "status": "rejected",
+   "verdict": "by_design",
+   "basis": "quyền ràng buộc áp lên chính object (device tenant North); docs không đòi object liên kết (site) phải trong phạm vi người dùng"
+  },
+  {
+   "finding": "t0045.a1.F001",
+   "status": "rejected",
+   "verdict": "by_design",
+   "basis": "như t0026, với VLAN liên kết của prefix"
+  },
+  {
+   "finding": "t0045.a1.F002",
+   "status": "rejected",
+   "verdict": "by_design",
+   "basis": "như t0026, với scope site của prefix"
+  },
+  {
+   "finding": "t0043.a1.F001",
+   "status": "review_returned",
+   "verdict": "unclear",
+   "basis": "bulk update lọc queryset theo quyền rồi bỏ qua id không thấy (mixins.py); docs all-or-none nói về lỗi khi cập nhật, không nói id không thấy; có thể là thiết kế"
+  }
+ ],
+ "returned_cause": {
+  "cause": "Mỗi finding returned có đúng 1 lần BLOCKED và 1 lần FAIL. Lần BLOCKED đều do request trả 500 OperationalError 'the connection is closed' ngay sau reset (kết nối DB cũ của NetBox sau khi DB tạo lại): ở bước 1 với t0021, t0041; ở bước giữa (5, 7) với t0034, t0052.F001. Không phải hành vi của finding; lần FAIL tái hiện đúng.",
+  "source": "ws/tool/out/scenarios/results.jsonl, events finding.returned"
+ }
+}

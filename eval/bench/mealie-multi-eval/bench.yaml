@@ -1,0 +1,18 @@
+# Bench v2 cho mealie-multi-eval (docs/features/F41-bench-v2.md mục 2.2). Anh duyệt 30/11/2026.
+# Chọn theo eval/bench/mealie-multi-eval/areas-rank.json (bench_areas.py, image chính thức v3.0.0 so với v3.31.0,
+# xếp theo own_authz). Không đọc eval/private. Sau khi duyệt, danh sách không đổi theo kết quả lượt.
+status: approved
+approved: 2026-11-30
+upstream: v3.31.0
+areas:
+  - recipe-bulk-actions            # 8 op, own_authz 88
+  - households-recipe-actions      # 6 op, own_authz 61
+  - households-mealplans           # 7 op, own_authz 19 (đã chạy 2 lượt ở f35-l2e-areas, w1-l2e)
+  - households-shopping-list-items # 8 op, own_authz 17
+  - households-event-notifications # 6 op, own_authz 10
+  - organizer-tools                # 6 op, own_authz 9
+alternates:
+  - users-authentication           # 5 op, own_authz 83; phần lớn đổi ở OIDC và đăng nhập, có thể không kiểm được với tài khoản token sẵn
+  - organizer-categories           # 7 op, own_authz 9 (đã chạy 2 lượt)
+saturated: [households-shopping-lists, recipe-comments, households-cookbooks]
+held_out_cases: [superset-multi-eval]

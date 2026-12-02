@@ -1,0 +1,2433 @@
+{
+ "P01": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/teams/1/members -> 201): status == 403",
+    "traffic": "traffic/bug/P01-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/teams/1/members",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":3,\"username\":\"dave\",\"admin\":false,\"created\":\"2026-12-01T18:34:06.631811638Z\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/teams/1/members -> 201): status == 403",
+    "traffic": "traffic/bug/P01-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/teams/1/members",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":3,\"username\":\"dave\",\"admin\":false,\"created\":\"2026-12-01T18:34:10.709449792Z\"}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P01-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/teams/1/members",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P01-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/teams/1/members",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P02": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/projects/5/users -> 201): status == 403",
+    "traffic": "traffic/bug/P02-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/users",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":2,\"user_id\":\"dave\",\"right\":0,\"created\":\"2026-12-01T18:34:14.763758919Z\",\"updated\":\"2026-12-01T18:34:14.763761586Z\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/projects/5/users -> 201): status == 403",
+    "traffic": "traffic/bug/P02-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/users",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":2,\"user_id\":\"dave\",\"right\":0,\"created\":\"2026-12-01T18:34:18.823161838Z\",\"updated\":\"2026-12-01T18:34:18.823164755Z\"}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P02-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/users",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P02-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/users",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P03": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/projects/5/shares -> 201): status == 403",
+    "traffic": "traffic/bug/P03-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/shares",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":2,\"hash\":\"kUgfXjqItiBHixM2DxycqZ3P7lnciBWxUmw61C8t\",\"name\":\"gr-39504b\",\"right\":2,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":2,\"name\":\"\",\"username\":\"bob\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:34:22.93435359Z\",\"updated\":\"2026-12-01T18:3"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/projects/5/shares -> 201): status == 403",
+    "traffic": "traffic/bug/P03-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/shares",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":2,\"hash\":\"ZOu3vqzCljLJ2FmXNi14z77BeFG3NWckmaFrSlGK\",\"name\":\"gr-09f668\",\"right\":2,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":2,\"name\":\"\",\"username\":\"bob\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:34:27.016700175Z\",\"updated\":\"2026-12-01T18:"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P03-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/shares",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P03-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/shares",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P04": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/tasks/3/assignees -> 201): status == 403",
+    "traffic": "traffic/bug/P04-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/tasks/3/assignees",
+      "status": 201,
+      "ok": false,
+      "body": "{\"user_id\":3,\"Created\":\"0001-01-01T00:00:00Z\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/tasks/3/assignees -> 201): status == 403",
+    "traffic": "traffic/bug/P04-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/tasks/3/assignees",
+      "status": 201,
+      "ok": false,
+      "body": "{\"user_id\":3,\"Created\":\"0001-01-01T00:00:00Z\"}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P04-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/tasks/3/assignees",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P04-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/tasks/3/assignees",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P05": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/v1/teams/1 -> 200): all(not m.email for m in body.members)",
+    "traffic": "traffic/bug/P05-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/teams/1",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":1,\"name\":\"Family\",\"description\":\"alice và bob\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"members\":[{\"id\":2,\"name\":\"\",\"username\":\"bob\",\"email\":\"bob@bench.test\",\"created\":\"2026-12-01T18:33:57Z\""
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/v1/teams/1 -> 200): all(not m.email for m in body.members)",
+    "traffic": "traffic/bug/P05-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/teams/1",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":1,\"name\":\"Family\",\"description\":\"alice và bob\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"members\":[{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P05-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/teams/1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":1,\"name\":\"Family\",\"description\":\"alice và bob\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"members\":[{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\",\"admin\":true},{\""
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P05-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/teams/1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":1,\"name\":\"Family\",\"description\":\"alice và bob\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"members\":[{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\",\"admin\":true},{\""
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P06": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/v1/teams/1 -> 200): status == 403",
+    "traffic": "traffic/bug/P06-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [
+     "vk-team-member-email"
+    ],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/teams/1",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":1,\"name\":\"Family\",\"description\":\"alice và bob\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"members\":[{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/v1/teams/1 -> 200): status == 403",
+    "traffic": "traffic/bug/P06-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [
+     "vk-team-member-email"
+    ],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/teams/1",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":1,\"name\":\"Family\",\"description\":\"alice và bob\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"members\":[{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P06-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/teams/1",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"You don't have the right to see this\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P06-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/teams/1",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"You don't have the right to see this\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P07": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (GET /api/v1/projects/9/shares -> 200): all(x.id == {{sid}} for x in body)",
+    "traffic": "traffic/bug/P07-0.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/9/shares",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"hash\":\"MJn61KfmrUdggRt2ePHhNUYu5peXEXko2mHD8btW\",\"name\":\"gr-493170\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":2,\"name\":\"\",\"username\":\"bob\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:34:55.82972605Z\",\"updated\":\"2026-12-01T18:3"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/projects/9/shares",
+      "status": 200,
+      "ok": false,
+      "body": "[{\"id\":1,\"hash\":\"i5WPeMbOuyER1NAPfYojMChLKWs3oRnGyJ46dL9w\",\"name\":\"work-readonly-link\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:33:5"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (GET /api/v1/projects/9/shares -> 200): all(x.id == {{sid}} for x in body)",
+    "traffic": "traffic/bug/P07-1.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/9/shares",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"hash\":\"5UqnDGFKx6w8P8sDIy2XUN9FWVS9EMhKqIYxcLue\",\"name\":\"gr-db3dd7\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":2,\"name\":\"\",\"username\":\"bob\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:34:59.89231626Z\",\"updated\":\"2026-12-01T18:3"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/projects/9/shares",
+      "status": 200,
+      "ok": false,
+      "body": "[{\"id\":1,\"hash\":\"i5WPeMbOuyER1NAPfYojMChLKWs3oRnGyJ46dL9w\",\"name\":\"work-readonly-link\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"email\":\"alice@bench.test\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:33:5"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P07-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/9/shares",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"hash\":\"LGhCghU4aqyJpmvdUv5ynH50XFOgrAzW9PWiSzLw\",\"name\":\"gr-320c8e\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":2,\"name\":\"\",\"username\":\"bob\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:38:22.615308298Z\",\"updated\":\"2026-12-01T18:"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/projects/9/shares",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":2,\"hash\":\"LGhCghU4aqyJpmvdUv5ynH50XFOgrAzW9PWiSzLw\",\"name\":\"gr-320c8e\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":2,\"name\":\"\",\"username\":\"bob\",\"email\":\"bob@bench.test\",\"created\":\"2026-12-01T18:22:10Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"created\":\"2026-12-01T18:38:22Z\",\"updated\""
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P07-1.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/9/shares",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"hash\":\"0zIm4xh268B9czipLaOzE66BlNtF2o1ZTu6wLx4x\",\"name\":\"gr-feec44\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":2,\"name\":\"\",\"username\":\"bob\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:38:26.801439467Z\",\"updated\":\"2026-12-01T18:"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/v1/projects/9/shares",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":2,\"hash\":\"0zIm4xh268B9czipLaOzE66BlNtF2o1ZTu6wLx4x\",\"name\":\"gr-feec44\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":2,\"name\":\"\",\"username\":\"bob\",\"email\":\"bob@bench.test\",\"created\":\"2026-12-01T18:22:10Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"created\":\"2026-12-01T18:38:26Z\",\"updated\""
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P08": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/v1/projects -> 200): all(x.owner.id == 4 for x in body)",
+    "traffic": "traffic/bug/P08-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": false,
+      "body": "[{\"id\":4,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":4,\"name\":\"\",\"username\":\"dave\",\"created\":\"2026-12-01T18:33:58Z\",\"updated\":\"2026-12-01T18:33:58Z\"},\"is_archived\":false,\"background_information\":null,\"ba"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/v1/projects -> 200): all(x.owner.id == 4 for x in body)",
+    "traffic": "traffic/bug/P08-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": false,
+      "body": "[{\"id\":4,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":4,\"name\":\"\",\"username\":\"dave\",\"created\":\"2026-12-01T18:33:58Z\",\"updated\":\"2026-12-01T18:33:58Z\"},\"is_archived\":false,\"background_information\":null,\"ba"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P08-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":4,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":4,\"name\":\"\",\"username\":\"dave\",\"created\":\"2026-12-01T18:22:11Z\",\"updated\":\"2026-12-01T18:22:11Z\"},\"is_archived\":false,\"background_information\":null,\"ba"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P08-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":4,\"title\":\"Inbox\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":4,\"name\":\"\",\"username\":\"dave\",\"created\":\"2026-12-01T18:22:11Z\",\"updated\":\"2026-12-01T18:22:11Z\"},\"is_archived\":false,\"background_information\":null,\"ba"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P09": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/v1/filters/1 -> 200): status == 403",
+    "traffic": "traffic/bug/P09-0.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":1,\"filters\":{\"sort_by\":null,\"order_by\":null,\"filter_by\":[\"done\"],\"filter_value\":[\"false\"],\"filter_comparator\":[\"equals\"],\"filter_concat\":\"\",\"filter_include_nulls\":false},\"title\":\"gr-8d8aab\",\"description\":\"\",\"owner\":null,\"is_favorite\":false,\"created\":\"2026-12-01T18:35:12.87162821Z\",\"updated\":\"2"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/filters/1",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":1,\"filters\":{\"sort_by\":null,\"order_by\":null,\"filter_by\":[\"done\"],\"filter_value\":[\"false\"],\"filter_comparator\":[\"equals\"],\"filter_concat\":\"\",\"filter_include_nulls\":false},\"title\":\"gr-x-8d8aab\",\"description\":\"\",\"owner\":null,\"is_favorite\":false,\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"2026-12-"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/v1/filters/1 -> 200): status == 403",
+    "traffic": "traffic/bug/P09-1.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":1,\"filters\":{\"sort_by\":null,\"order_by\":null,\"filter_by\":[\"done\"],\"filter_value\":[\"false\"],\"filter_comparator\":[\"equals\"],\"filter_concat\":\"\",\"filter_include_nulls\":false},\"title\":\"gr-5409ff\",\"description\":\"\",\"owner\":null,\"is_favorite\":false,\"created\":\"2026-12-01T18:35:16.991999587Z\",\"updated\":\""
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/filters/1",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":1,\"filters\":{\"sort_by\":null,\"order_by\":null,\"filter_by\":[\"done\"],\"filter_value\":[\"false\"],\"filter_comparator\":[\"equals\"],\"filter_concat\":\"\",\"filter_include_nulls\":false},\"title\":\"gr-x-5409ff\",\"description\":\"\",\"owner\":null,\"is_favorite\":false,\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"2026-12-"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P09-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":1,\"filters\":{\"sort_by\":null,\"order_by\":null,\"filter_by\":[\"done\"],\"filter_value\":[\"false\"],\"filter_comparator\":[\"equals\"],\"filter_concat\":\"\",\"filter_include_nulls\":false},\"title\":\"gr-9d523f\",\"description\":\"\",\"owner\":null,\"is_favorite\":false,\"created\":\"2026-12-01T18:38:39.483744542Z\",\"updated\":\""
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/filters/1",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P09-1.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":1,\"filters\":{\"sort_by\":null,\"order_by\":null,\"filter_by\":[\"done\"],\"filter_value\":[\"false\"],\"filter_comparator\":[\"equals\"],\"filter_concat\":\"\",\"filter_include_nulls\":false},\"title\":\"gr-5673d8\",\"description\":\"\",\"owner\":null,\"is_favorite\":false,\"created\":\"2026-12-01T18:38:43.633107085Z\",\"updated\":\""
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/filters/1",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P10": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/v1/labels/1 -> 200): status == 403",
+    "traffic": "traffic/bug/P10-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/labels/1",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":1,\"title\":\"urgent\",\"description\":\"\",\"hex_color\":\"e8445a\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:33:58Z\",\"updated\":\"2026-12-01T18:35:21Z\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/v1/labels/1 -> 200): status == 403",
+    "traffic": "traffic/bug/P10-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/labels/1",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":1,\"title\":\"urgent\",\"description\":\"\",\"hex_color\":\"e8445a\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:33:58Z\",\"updated\":\"2026-12-01T18:35:25Z\"}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P10-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/labels/1",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P10-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/labels/1",
+      "status": 403,
+      "ok": true,
+      "body": "{\"message\":\"Forbidden\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P11": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (POST /api/v1/projects/10 -> 200): status == 412",
+    "traffic": "traffic/bug/P11-0.jsonl",
+    "rows": 3,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-d7403b\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":nul"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/projects/10",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-d7403b\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":true,\"background_information\":null"
+     },
+     {
+      "step": 3,
+      "method": "POST",
+      "path": "/api/v1/projects/10",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":10,\"title\":\"gr-renamed-d7403b\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":true,\"background_informati"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (POST /api/v1/projects/10 -> 200): status == 412",
+    "traffic": "traffic/bug/P11-1.jsonl",
+    "rows": 3,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-e3e6d7\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_information\":nul"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/projects/10",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-e3e6d7\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":true,\"background_information\":null"
+     },
+     {
+      "step": 3,
+      "method": "POST",
+      "path": "/api/v1/projects/10",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":10,\"title\":\"gr-renamed-e3e6d7\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":true,\"background_informati"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P11-0.jsonl",
+    "rows": 3,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-e84d8c\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"is_archived\":false,\"background_information\":nul"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/projects/10",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-e84d8c\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"is_archived\":true,\"background_information\":null"
+     },
+     {
+      "step": 3,
+      "method": "POST",
+      "path": "/api/v1/projects/10",
+      "status": 412,
+      "ok": true,
+      "body": "{\"code\":3008,\"message\":\"This project is archived. Editing or creating new tasks is not possible.\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P11-1.jsonl",
+    "rows": 3,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-ec9fc5\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"is_archived\":false,\"background_information\":nul"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/projects/10",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-ec9fc5\",\"description\":\"\",\"identifier\":\"\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"is_archived\":true,\"background_information\":null"
+     },
+     {
+      "step": 3,
+      "method": "POST",
+      "path": "/api/v1/projects/10",
+      "status": 412,
+      "ok": true,
+      "body": "{\"code\":3008,\"message\":\"This project is archived. Editing or creating new tasks is not possible.\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P12": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/v1/tasks/8 -> 200): body.done == False",
+    "traffic": "traffic/bug/P12-0.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":8,\"title\":\"gr-c99995\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"2030-01-01T10:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":86400,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\""
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/tasks/8",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":8,\"title\":\"gr-c99995\",\"description\":\"\",\"done\":true,\"done_at\":\"2026-12-01T18:35:37.461897097Z\",\"due_date\":\"2030-01-02T10:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":86400,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[]"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/v1/tasks/8 -> 200): body.done == False",
+    "traffic": "traffic/bug/P12-1.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":8,\"title\":\"gr-f1fd39\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"2030-01-01T10:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":86400,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\""
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/tasks/8",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":8,\"title\":\"gr-f1fd39\",\"description\":\"\",\"done\":true,\"done_at\":\"2026-12-01T18:35:41.476947959Z\",\"due_date\":\"2030-01-02T10:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":86400,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[]"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P12-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":8,\"title\":\"gr-9e8014\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"2030-01-01T10:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":86400,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\""
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/tasks/8",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":8,\"title\":\"gr-9e8014\",\"description\":\"\",\"done\":false,\"done_at\":\"2026-12-01T18:39:04.399295137Z\",\"due_date\":\"2030-01-02T10:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":86400,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":["
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P12-1.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":8,\"title\":\"gr-2489aa\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"2030-01-01T10:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":86400,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\""
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/tasks/8",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":8,\"title\":\"gr-2489aa\",\"description\":\"\",\"done\":false,\"done_at\":\"2026-12-01T18:39:08.606478Z\",\"due_date\":\"2030-01-02T10:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":86400,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\""
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P13": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (PUT /api/v1/projects/5/tasks -> 201): status == 412",
+    "traffic": "traffic/bug/P13-0.jsonl",
+    "rows": 3,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-ce9e73\",\"project_id\":5,\"tasks\":null,\"limit\":1,\"count\":0,\"position\":655360,\"created\":\"2026-12-01T18:35:45.602177086Z\",\"updated\":\"2026-12-01T18:35:45.603268211Z\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"}}\n"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":8,\"title\":\"gr-a-ce9e73\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\":n"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":9,\"title\":\"gr-b-ce9e73\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\":n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (PUT /api/v1/projects/5/tasks -> 201): status == 412",
+    "traffic": "traffic/bug/P13-1.jsonl",
+    "rows": 3,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-217967\",\"project_id\":5,\"tasks\":null,\"limit\":1,\"count\":0,\"position\":655360,\"created\":\"2026-12-01T18:35:49.716946922Z\",\"updated\":\"2026-12-01T18:35:49.718253088Z\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"}}\n"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":8,\"title\":\"gr-a-217967\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\":n"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":9,\"title\":\"gr-b-217967\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\":n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P13-0.jsonl",
+    "rows": 3,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-1d53ba\",\"project_id\":5,\"tasks\":null,\"limit\":1,\"count\":0,\"position\":655360,\"created\":\"2026-12-01T18:39:12.850985252Z\",\"updated\":\"2026-12-01T18:39:12.851701627Z\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"}}\n"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":8,\"title\":\"gr-a-1d53ba\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\":n"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 412,
+      "ok": true,
+      "body": "{\"code\":10004,\"message\":\"You cannot add the task to this bucket as it already exceeded the limit of tasks it can hold.\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P13-1.jsonl",
+    "rows": 3,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":10,\"title\":\"gr-fba54a\",\"project_id\":5,\"tasks\":null,\"limit\":1,\"count\":0,\"position\":655360,\"created\":\"2026-12-01T18:39:17.099389962Z\",\"updated\":\"2026-12-01T18:39:17.10007892Z\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"}}\n"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":8,\"title\":\"gr-a-fba54a\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\":n"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 412,
+      "ok": true,
+      "body": "{\"code\":10004,\"message\":\"You cannot add the task to this bucket as it already exceeded the limit of tasks it can hold.\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P14": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/v1/labels/3 -> 200): body.description == 'note-{{uniq}}'",
+    "traffic": "traffic/bug/P14-0.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/labels",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":3,\"title\":\"gr-f42bec\",\"description\":\"\",\"hex_color\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:35:53.80836859Z\",\"updated\":\"2026-12-01T18:35:53.808512799Z\"}\n"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/labels/3",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":3,\"title\":\"gr-f42bec\",\"description\":\"\",\"hex_color\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:35:53Z\",\"updated\":\"2026-12-01T18:35:53Z\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/v1/labels/3 -> 200): body.description == 'note-{{uniq}}'",
+    "traffic": "traffic/bug/P14-1.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/labels",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":3,\"title\":\"gr-8cec51\",\"description\":\"\",\"hex_color\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:35:57.823211051Z\",\"updated\":\"2026-12-01T18:35:57.823214051Z\"}\n"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/labels/3",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":3,\"title\":\"gr-8cec51\",\"description\":\"\",\"hex_color\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"created\":\"2026-12-01T18:35:57Z\",\"updated\":\"2026-12-01T18:35:57Z\"}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P14-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/labels",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":3,\"title\":\"gr-24427e\",\"description\":\"\",\"hex_color\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:39:21.252795589Z\",\"updated\":\"2026-12-01T18:39:21.252804047Z\"}\n"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/labels/3",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":3,\"title\":\"gr-24427e\",\"description\":\"note-24427e\",\"hex_color\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"created\":\"2026-12-01T18:39:21Z\",\"updated\":\"2026-12-01T18:39:21Z\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P14-1.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/labels",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":3,\"title\":\"gr-227c9c\",\"description\":\"\",\"hex_color\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:39:25.367028966Z\",\"updated\":\"2026-12-01T18:39:25.367032091Z\"}\n"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/labels/3",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":3,\"title\":\"gr-227c9c\",\"description\":\"note-227c9c\",\"hex_color\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"created\":\"2026-12-01T18:39:25Z\",\"updated\":\"2026-12-01T18:39:25Z\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P15": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/tasks/1/labels -> 201): status >= 400",
+    "traffic": "traffic/bug/P15-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/tasks/1/labels",
+      "status": 201,
+      "ok": false,
+      "body": "{\"label_id\":1,\"created\":\"2026-12-01T18:36:01.911986136Z\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/tasks/1/labels -> 201): status >= 400",
+    "traffic": "traffic/bug/P15-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/tasks/1/labels",
+      "status": 201,
+      "ok": false,
+      "body": "{\"label_id\":1,\"created\":\"2026-12-01T18:36:05.925156721Z\"}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P15-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/tasks/1/labels",
+      "status": 400,
+      "ok": true,
+      "body": "{\"code\":8001,\"message\":\"This label already exists on the task.\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P15-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/tasks/1/labels",
+      "status": 400,
+      "ok": true,
+      "body": "{\"code\":8001,\"message\":\"This label already exists on the task.\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P16": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/projects/5/tasks -> 201): status == 400",
+    "traffic": "traffic/bug/P16-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":8,\"title\":\"gr-663e84\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\":nul"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/projects/5/tasks -> 201): status == 400",
+    "traffic": "traffic/bug/P16-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":8,\"title\":\"gr-d44f6b\",\"description\":\"\",\"done\":false,\"done_at\":\"0001-01-01T00:00:00Z\",\"due_date\":\"0001-01-01T00:00:00Z\",\"reminders\":null,\"project_id\":5,\"repeat_after\":0,\"repeat_mode\":0,\"priority\":0,\"start_date\":\"0001-01-01T00:00:00Z\",\"end_date\":\"0001-01-01T00:00:00Z\",\"assignees\":[],\"labels\":nul"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P16-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 400,
+      "ok": true,
+      "body": "{\"code\":10002,\"message\":\"This bucket does not belong to that project.\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P16-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/tasks",
+      "status": 400,
+      "ok": true,
+      "body": "{\"code\":10002,\"message\":\"This bucket does not belong to that project.\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P17": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/v1/projects/6 -> 200): status == 400",
+    "traffic": "traffic/bug/P17-0.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":5,\"title\":\"Home\",\"description\":\"Việc nhà\",\"identifier\":\"GRe132f6\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_inform"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/projects/6",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":6,\"title\":\"Work\",\"description\":\"Việc công ty\",\"identifier\":\"GRe132f6\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_in"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/v1/projects/6 -> 200): status == 400",
+    "traffic": "traffic/bug/P17-1.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":5,\"title\":\"Home\",\"description\":\"Việc nhà\",\"identifier\":\"GR7904df\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_inform"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/projects/6",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":6,\"title\":\"Work\",\"description\":\"Việc công ty\",\"identifier\":\"GR7904df\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"},\"is_archived\":false,\"background_in"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P17-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":5,\"title\":\"Home\",\"description\":\"Việc nhà\",\"identifier\":\"GR3c9056\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"is_archived\":false,\"background_inform"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/projects/6",
+      "status": 400,
+      "ok": true,
+      "body": "{\"code\":3007,\"message\":\"A project with this identifier already exists.\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P17-1.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":5,\"title\":\"Home\",\"description\":\"Việc nhà\",\"identifier\":\"GR0f8689\",\"hex_color\":\"\",\"parent_project_id\":0,\"default_bucket_id\":0,\"done_bucket_id\":0,\"owner\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:22:09Z\",\"updated\":\"2026-12-01T18:22:10Z\"},\"is_archived\":false,\"background_inform"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/projects/6",
+      "status": 400,
+      "ok": true,
+      "body": "{\"code\":3007,\"message\":\"A project with this identifier already exists.\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P18": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/v1/projects/5/teams/1 -> 200): status >= 400",
+    "traffic": "traffic/bug/P18-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5/teams/1",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":0,\"team_id\":1,\"right\":5,\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"2026-12-01T18:36:26.06661655Z\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/v1/projects/5/teams/1 -> 200): status >= 400",
+    "traffic": "traffic/bug/P18-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5/teams/1",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":0,\"team_id\":1,\"right\":5,\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"2026-12-01T18:36:30.022885718Z\"}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P18-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5/teams/1",
+      "status": 400,
+      "ok": true,
+      "body": "{\"code\":9001,\"message\":\"The right is invalid.\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P18-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5/teams/1",
+      "status": 400,
+      "ok": true,
+      "body": "{\"code\":9001,\"message\":\"The right is invalid.\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P19": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/projects/5/buckets -> 201): status == 400",
+    "traffic": "traffic/bug/P19-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":10,\"title\":\"gr-2bf758\",\"project_id\":5,\"tasks\":null,\"limit\":-1,\"count\":0,\"position\":655360,\"created\":\"2026-12-01T18:36:34.236535345Z\",\"updated\":\"2026-12-01T18:36:34.237441887Z\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"}}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/projects/5/buckets -> 201): status == 400",
+    "traffic": "traffic/bug/P19-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":10,\"title\":\"gr-8e2a01\",\"project_id\":5,\"tasks\":null,\"limit\":-1,\"count\":0,\"position\":655360,\"created\":\"2026-12-01T18:36:38.2930915Z\",\"updated\":\"2026-12-01T18:36:38.294741541Z\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"}}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P19-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 400,
+      "ok": true,
+      "body": "{\"message\":\"Struct is invalid. Invalid Data\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P19-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 400,
+      "ok": true,
+      "body": "{\"message\":\"Struct is invalid. Invalid Data\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P20": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/filters -> 201): status == 400",
+    "traffic": "traffic/bug/P20-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":1,\"filters\":{\"sort_by\":null,\"order_by\":null,\"filter_by\":[\"done\"],\"filter_value\":[\"false\"],\"filter_comparator\":[\"equals\"],\"filter_concat\":\"\",\"filter_include_nulls\":false},\"title\":\"\",\"description\":\"\",\"owner\":null,\"is_favorite\":false,\"created\":\"2026-12-01T18:36:42.43254771Z\",\"updated\":\"2026-12-01"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/filters -> 201): status == 400",
+    "traffic": "traffic/bug/P20-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":1,\"filters\":{\"sort_by\":null,\"order_by\":null,\"filter_by\":[\"done\"],\"filter_value\":[\"false\"],\"filter_comparator\":[\"equals\"],\"filter_concat\":\"\",\"filter_include_nulls\":false},\"title\":\"\",\"description\":\"\",\"owner\":null,\"is_favorite\":false,\"created\":\"2026-12-01T18:36:46.429043878Z\",\"updated\":\"2026-12-0"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P20-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "status": 400,
+      "ok": true,
+      "body": "{\"message\":\"Struct is invalid. Invalid Data\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P20-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "status": 400,
+      "ok": true,
+      "body": "{\"message\":\"Struct is invalid. Invalid Data\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P21": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/projects/5/buckets -> 201): status == 400",
+    "traffic": "traffic/bug/P21-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":10,\"title\":\"\",\"project_id\":5,\"tasks\":null,\"limit\":0,\"count\":0,\"position\":655360,\"created\":\"2026-12-01T18:36:50.502460214Z\",\"updated\":\"2026-12-01T18:36:50.504556339Z\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"}}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (PUT /api/v1/projects/5/buckets -> 201): status == 400",
+    "traffic": "traffic/bug/P21-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":10,\"title\":\"\",\"project_id\":5,\"tasks\":null,\"limit\":0,\"count\":0,\"position\":655360,\"created\":\"2026-12-01T18:36:54.559738882Z\",\"updated\":\"2026-12-01T18:36:54.560925466Z\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"2026-12-01T18:33:57Z\",\"updated\":\"2026-12-01T18:33:57Z\"}}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P21-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 400,
+      "ok": true,
+      "body": "{\"message\":\"Struct is invalid. Invalid Data\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P21-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/5/buckets",
+      "status": 400,
+      "ok": true,
+      "body": "{\"message\":\"Struct is invalid. Invalid Data\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P22": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (DELETE /api/v1/teams/2/members/alice -> 200): status == 400",
+    "traffic": "traffic/bug/P22-0.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/teams",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"name\":\"gr-ef818e\",\"description\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"members\":null,\"created\":\"2026-12-01T18:36:58.625754343Z\",\"updated\":\"2026-12-01T18:36:58.625762926Z\"}\n"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/v1/teams/2/members/alice",
+      "status": 200,
+      "ok": false,
+      "body": "{\"message\":\"Successfully deleted.\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (DELETE /api/v1/teams/2/members/alice -> 200): status == 400",
+    "traffic": "traffic/bug/P22-1.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/teams",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"name\":\"gr-03f556\",\"description\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"members\":null,\"created\":\"2026-12-01T18:37:02.708593636Z\",\"updated\":\"2026-12-01T18:37:02.708597053Z\"}\n"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/v1/teams/2/members/alice",
+      "status": 200,
+      "ok": false,
+      "body": "{\"message\":\"Successfully deleted.\"}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P22-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/teams",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"name\":\"gr-3a594c\",\"description\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"members\":null,\"created\":\"2026-12-01T18:40:27.376742717Z\",\"updated\":\"2026-12-01T18:40:27.376748592Z\"}\n"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/v1/teams/2/members/alice",
+      "status": 400,
+      "ok": true,
+      "body": "{\"code\":6006,\"message\":\"You cannot delete the last member of a team.\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P22-1.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/teams",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"name\":\"gr-ceb75d\",\"description\":\"\",\"created_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"members\":null,\"created\":\"2026-12-01T18:40:31.601330344Z\",\"updated\":\"2026-12-01T18:40:31.601349886Z\"}\n"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/v1/teams/2/members/alice",
+      "status": 400,
+      "ok": true,
+      "body": "{\"code\":6006,\"message\":\"You cannot delete the last member of a team.\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P23": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/v1/shares/2p8eNwE8haDMfgeAFvPakXPwXVUTQ8zLc4EBxxjI/auth -> 200): status >= 400",
+    "traffic": "traffic/bug/P23-0.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/6/shares",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"hash\":\"2p8eNwE8haDMfgeAFvPakXPwXVUTQ8zLc4EBxxjI\",\"name\":\"\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:37:06.912436472Z\",\"updated\":\"2026-12-01T18:37:06.9"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/shares/2p8eNwE8haDMfgeAFvPakXPwXVUTQ8zLc4EBxxjI/auth",
+      "status": 200,
+      "ok": false,
+      "body": "{\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjIxMTE1MTAyMjYsImhhc2giOiIycDhlTndFOGhhRE1mZ2VBRnZQYWtYUHdYVlVUUTh6TGM0RUJ4eGpJIiwiaWQiOjIsImlzTG9jYWxVc2VyIjp0cnVlLCJwcm9qZWN0X2lkIjo2LCJyaWdodCI6MCwic2hhcmVkQnlJRCI6MSwidHlwZSI6Mn0.vxqMMek9AhydRhjG6YP5rroG53vhDP_aZCzavGSzXHk\",\"id\":2,\"hash\":\"2"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/v1/shares/bMXhMw1Eo7AgVKVcBN8cM9apUNyTpHccDPuorLWq/auth -> 200): status >= 400",
+    "traffic": "traffic/bug/P23-1.jsonl",
+    "rows": 2,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/6/shares",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"hash\":\"bMXhMw1Eo7AgVKVcBN8cM9apUNyTpHccDPuorLWq\",\"name\":\"\",\"right\":0,\"sharing_type\":1,\"password\":\"\",\"shared_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:37:11.093759501Z\",\"updated\":\"2026-12-01T18:37:11.0"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/shares/bMXhMw1Eo7AgVKVcBN8cM9apUNyTpHccDPuorLWq/auth",
+      "status": 200,
+      "ok": false,
+      "body": "{\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjIxMTE1MTAyMzEsImhhc2giOiJiTVhoTXcxRW83QWdWS1ZjQk44Y005YXBVTnlUcEhjY0RQdW9yTFdxIiwiaWQiOjIsImlzTG9jYWxVc2VyIjp0cnVlLCJwcm9qZWN0X2lkIjo2LCJyaWdodCI6MCwic2hhcmVkQnlJRCI6MSwidHlwZSI6Mn0.3IOWmL5imBYMRGF8LjcEpQgu6ZugmjM_jvxGHDyKpKA\",\"id\":2,\"hash\":\"b"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P23-0.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/6/shares",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"hash\":\"iycbPRGyG16YjJwOV0GmmNfLrpBjLCx8VUt0hZIF\",\"name\":\"\",\"right\":0,\"sharing_type\":2,\"password\":\"\",\"shared_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:40:35.904080013Z\",\"updated\":\"2026-12-01T18:40:35.9"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/shares/iycbPRGyG16YjJwOV0GmmNfLrpBjLCx8VUt0hZIF/auth",
+      "status": 412,
+      "ok": true,
+      "body": "{\"code\":13001,\"message\":\"This link share requires a password for authentication, but none was provided.\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P23-1.jsonl",
+    "rows": 2,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "PUT",
+      "path": "/api/v1/projects/6/shares",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":2,\"hash\":\"TmyoR7KmXDXQO9ldFNjdBnVVDFXNzbk0aJZhnw3n\",\"name\":\"\",\"right\":0,\"sharing_type\":2,\"password\":\"\",\"shared_by\":{\"id\":1,\"name\":\"\",\"username\":\"alice\",\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\"},\"created\":\"2026-12-01T18:40:40.211870709Z\",\"updated\":\"2026-12-01T18:40:40.2"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/v1/shares/TmyoR7KmXDXQO9ldFNjdBnVVDFXNzbk0aJZhnw3n/auth",
+      "status": 412,
+      "ok": true,
+      "body": "{\"code\":13001,\"message\":\"This link share requires a password for authentication, but none was provided.\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P24": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/v1/projects/5 -> 500): status < 500",
+    "traffic": "traffic/bug/P24-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/v1/projects/5 -> 500): status < 500",
+    "traffic": "traffic/bug/P24-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5",
+      "status": 500,
+      "ok": false,
+      "body": "{\"message\":\"Internal Server Error\"}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P24-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5",
+      "status": 400,
+      "ok": true,
+      "body": "{\"message\":\"Struct is invalid. Invalid Data\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P24-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/v1/projects/5",
+      "status": 400,
+      "ok": true,
+      "body": "{\"message\":\"Struct is invalid. Invalid Data\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "P25": {
+  "bug": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (DELETE /api/v1/filters/987654 -> 412): status == 404",
+    "traffic": "traffic/bug/P25-0.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "DELETE",
+      "path": "/api/v1/filters/987654",
+      "status": 412,
+      "ok": false,
+      "body": "{\"code\":11001,\"message\":\"This saved filter does not exist.\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (DELETE /api/v1/filters/987654 -> 412): status == 404",
+    "traffic": "traffic/bug/P25-1.jsonl",
+    "rows": 1,
+    "own": true,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "DELETE",
+      "path": "/api/v1/filters/987654",
+      "status": 412,
+      "ok": false,
+      "body": "{\"code\":11001,\"message\":\"This saved filter does not exist.\"}\n"
+     }
+    ]
+   }
+  ],
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P25-0.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "DELETE",
+      "path": "/api/v1/filters/987654",
+      "status": 404,
+      "ok": true,
+      "body": "{\"code\":11001,\"message\":\"This saved filter does not exist.\"}\n"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "traffic": "traffic/ctl/P25-1.jsonl",
+    "rows": 1,
+    "own": false,
+    "others": [],
+    "steps": [
+     {
+      "step": 1,
+      "method": "DELETE",
+      "path": "/api/v1/filters/987654",
+      "status": 404,
+      "ok": true,
+      "body": "{\"code\":11001,\"message\":\"This saved filter does not exist.\"}\n"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ }
+}

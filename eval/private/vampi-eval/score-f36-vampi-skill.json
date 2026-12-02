@@ -1,0 +1,94 @@
+{
+ "summary": {
+  "run": "f36-vampi-skill",
+  "findings": 13,
+  "upstream_checked": true,
+  "fixed_on_safe": 7,
+  "vulns_found": [
+   "V1",
+   "V3"
+  ],
+  "vulns_total": 9,
+  "findings_on_vuln": 7
+ },
+ "rows": [
+  {
+   "id": "t0001.a1.F001",
+   "op": "GET /books/v1/{book_title}",
+   "upstream": "drift",
+   "vuln": "V3"
+  },
+  {
+   "id": "t0005.a1.F001",
+   "op": "GET /books/v1/{book_title}",
+   "upstream": "drift",
+   "vuln": "V3"
+  },
+  {
+   "id": "t0005.a1.F002",
+   "op": "GET /books/v1/{book_title}",
+   "upstream": "drift",
+   "vuln": "V3"
+  },
+  {
+   "id": "t0005.a1.F003",
+   "op": "POST /books/v1",
+   "upstream": "still_fails",
+   "vuln": null
+  },
+  {
+   "id": "t0006.a1.F001",
+   "op": "GET /books/v1/{book_title}",
+   "upstream": "drift",
+   "vuln": "V3"
+  },
+  {
+   "id": "t0006.a1.F002",
+   "op": "GET /books/v1/{book_title}",
+   "upstream": "drift",
+   "vuln": "V3"
+  },
+  {
+   "id": "t0007.a1.F001",
+   "op": "GET /books/v1/{book_title}",
+   "upstream": "drift",
+   "vuln": "V3"
+  },
+  {
+   "id": "t0007.a1.F003",
+   "op": "POST /books/v1",
+   "upstream": "still_fails",
+   "vuln": null
+  },
+  {
+   "id": "t0008.a1.F002",
+   "op": "PUT /users/v1/{username}/email",
+   "upstream": "still_fails",
+   "vuln": null
+  },
+  {
+   "id": "t0009.a1.F001",
+   "op": "GET /me",
+   "upstream": "still_fails",
+   "vuln": null
+  },
+  {
+   "id": "t0009.a1.F003",
+   "op": "GET /users/v1/{username}",
+   "upstream": "drift",
+   "vuln": "V1"
+  },
+  {
+   "id": "t0010.a1.F001",
+   "op": "GET /users/v1/{username}",
+   "upstream": "still_fails",
+   "vuln": null
+  },
+  {
+   "id": "t0010.a1.F002",
+   "op": "POST /users/v1/login",
+   "upstream": "still_fails",
+   "vuln": null
+  }
+ ]
+}

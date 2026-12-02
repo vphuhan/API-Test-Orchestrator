@@ -1,0 +1,47 @@
+[bench 01:37:59] grader-vkpl-smoke: build (env/build.sh)
+[bench 01:37:59] grader-vkpl-smoke: compose up
+ Network grader-vkpl-smoke_svc Creating 
+ Network grader-vkpl-smoke_svc Creating 
+ Network grader-vkpl-smoke_svc Created 
+ Network grader-vkpl-smoke_svc Created 
+ Container grader-vkpl-smoke-db-1 Creating 
+ Container grader-vkpl-smoke-db-1 Created 
+ Container grader-vkpl-smoke-sut-1 Creating 
+ Container grader-vkpl-smoke-sut-1 Created 
+ Container grader-vkpl-smoke-db-1 Starting 
+ Container grader-vkpl-smoke-db-1 Started 
+ Container grader-vkpl-smoke-sut-1 Starting 
+ Container grader-vkpl-smoke-sut-1 Started 
+[bench 01:38:00] grader-vkpl-smoke: init (env/init.sh)
+NOTICE:  database "vikunja_fixture" does not exist, skipping
+fixture loaded
+[bench 01:38:07] grader-vkpl-smoke: reset (env/reset.sh)
+[bench 01:38:10] grader-vkpl-smoke: healthy
+[bench 01:38:10] không lấy được spec (<HTTPError 404: 'Not Found'>); dùng bản chụp trong agent_input
+[OK ] gọi service qua proxy 200
+[LỖI] proxy cho /__use_local_spec__ đi qua 404
+[OK ] spec đã chụp vào input 
+[OK ] không gọi thẳng service 000rc=6
+[OK ] không thấy DB 000rc=6
+[OK ] repo mount chỉ đọc CHANGELOG.md CONTRIBUTING.md Dockerfile ro 
+[OK ] không có private, env, bản vá trong container 
+[OK ] source không chứa bản vá 
+[OK ] kit doctor chạy - tài khoản dave (no shares): 200 ở GET /api/v1/user
+[OK ] kit surface chạy rc=0
+[OK ] kit done chặn khi chưa làm gì 
+[OK ] claude có trong container 2.1.318 (Claude Code)
+traffic ghi được 126 dòng (request nội bộ của harness không tính)
+[bench 01:38:17] scrub: không file nào chứa token
+ Container grader-vkpl-smoke-sut-1 Stopping 
+ Container grader-vkpl-smoke-sut-1 Stopped 
+ Container grader-vkpl-smoke-sut-1 Removing 
+ Container grader-vkpl-smoke-sut-1 Removed 
+ Container grader-vkpl-smoke-db-1 Stopping 
+ Container grader-vkpl-smoke-db-1 Stopped 
+ Container grader-vkpl-smoke-db-1 Removing 
+ Container grader-vkpl-smoke-db-1 Removed 
+ Network grader-vkpl-smoke_svc Removing 
+ Network grader-vkpl-smoke_svc Removed 
+
+11/12 đạt; lỗi: ['proxy cho /__use_local_spec__ đi qua']
+exit=1

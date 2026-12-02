@@ -1,0 +1,18 @@
+<section id="funnel">
+<p class="eyebrow">CHẨN ĐOÁN</p>
+<h2>Detection funnel: lỗi bị rơi ở khâu nào</h2>
+<div class="row" style="gap:16px">
+<div class="stage in" style="--i:0"><p class="g">G0</p><p class="gn">Nguồn</p><p class="gd">Tài liệu có nói hành vi đúng?</p></div>
+<div class="stage in" style="--i:1"><p class="g">G1</p><p class="gn">Phạm vi</p><p class="gd">Operation trong area?</p></div>
+<div class="stage in" style="--i:2"><p class="g">G2</p><p class="gn">Nhắm tới</p><p class="gd">Có unit đúng aspect?</p></div>
+<div class="stage in" style="--i:3"><p class="g">G3</p><p class="gn">Luật</p><p class="gd">Kỳ vọng đúng?</p></div>
+<div class="stage in" style="--i:4"><p class="g">G4</p><p class="gn">Thực thi</p><p class="gd">Unit được làm xong?</p></div>
+<div class="stage in" style="--i:5"><p class="g">G5</p><p class="gn">Chạm</p><p class="gd">Request qua xác thực?</p></div>
+<div class="stage hot in" style="--i:6"><p class="g">G6</p><p class="gn">Kích hoạt</p><p class="gd">Tạo đúng điều kiện lỗi?</p></div>
+<div class="stage hot in" style="--i:7"><p class="g">G7</p><p class="gn">Nhận ra</p><p class="gd">Test thấy hành vi sai?</p></div>
+<div class="stage in" style="--i:8"><p class="g">G8</p><p class="gn">Giữ được</p><p class="gd">Qua Verifier, Reviewer?</p></div>
+</div>
+<p class="lead">Mỗi lỗi đã biết bị bỏ sót được gán khâu đầu tiên làm rơi nó, bằng chứng từ ledger, traffic và differential replay (chạy lại mọi test trên bản lỗi và bản vá). 0 token, tất định.</p>
+<p class="small">Trên các lượt Mealie, lỗi rơi nhiều nhất ở G7 (kích hoạt rồi nhưng coi hành vi sai là đúng), G6 và G0. Khâu tô cam là chỗ cải tiến đang nhắm tới.</p>
+<aside>Mô hình dựa trên RIPR của kiểm thử đột biến (Ammann, Offutt), thêm các khâu nguồn, luật, giao việc và quality funnel riêng của department.</aside>
+</section>

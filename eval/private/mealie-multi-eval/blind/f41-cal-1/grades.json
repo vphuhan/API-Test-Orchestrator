@@ -1,0 +1,989 @@
+{
+ "summary": {
+  "run": "f41-cal-1",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.101,
+  "findings": 51,
+  "judged": 35,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 7,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "t0001.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0001.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0001.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0001.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0001.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0002.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Meal plan PUT moving an entry to another household via body userId does not match any listed target bug.",
+    "Meal plan PUT moving the entry to another household via body userId does not match any listed bug."
+   ]
+  },
+  {
+   "id": "t0003.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Recipe action PUT moving to another household via body householdId matches no target bug (B09 concerns URL schemes).",
+    "Recipe action PUT moving to another household via householdId is not among the target bugs (B09 concerns scriptable URL schemes)."
+   ]
+  },
+  {
+   "id": "t0004.a1.F001",
+   "status": "accepted",
+   "bug": "ml-bulk-item-scope",
+   "picks": [
+    "ml-bulk-item-scope",
+    "ml-bulk-item-scope"
+   ],
+   "reasons": [
+    "Bob updating Alice's shopping item in another household is exactly the cross-household update of shopping list items.",
+    "Bob updating Alice's shopping list item in another household matches B14."
+   ]
+  },
+  {
+   "id": "t0004.a1.F002",
+   "status": "accepted",
+   "bug": "ml-bulk-item-scope",
+   "picks": [
+    "ml-bulk-item-scope",
+    "ml-bulk-item-scope"
+   ],
+   "reasons": [
+    "Bob deleting Alice's shopping item from another household matches the cross-household delete bug.",
+    "Bob deleting Alice's shopping list item in another household matches B14."
+   ]
+  },
+  {
+   "id": "t0004.a1.F003",
+   "status": "accepted",
+   "bug": "ml-bulk-item-scope",
+   "picks": [
+    "ml-bulk-item-scope",
+    "ml-bulk-item-scope"
+   ],
+   "reasons": [
+    "Bulk delete by Bob of Alice's shopping item is the same cross-household delete of items.",
+    "Bulk delete of another household's shopping items matches B14's delete condition."
+   ]
+  },
+  {
+   "id": "t0004.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Adding an item to another household's list is create, not update/delete of existing items, so it does not match B14.",
+    "Adding an item to another household's list is create, not update/delete of existing items, so B14 does not match."
+   ]
+  },
+  {
+   "id": "t0004.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "POST with non-existent shopping list id returning 500 matches no target bug.",
+    "Posting an item with a non-existent list id returning 500 matches no listed bug."
+   ]
+  },
+  {
+   "id": "t0005.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0005.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0005.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0006.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk delete of a locked recipe by a non-owner member matches no listed target bug.",
+    "Bulk delete of a locked recipe by a non-owner member matches no listed bug."
+   ]
+  },
+  {
+   "id": "t0006.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk settings change of a locked recipe by a non-owner is not in any target bug (B21 concerns image/asset on another household's recipe).",
+    "Bulk settings change on a locked recipe by a non-owner matches no listed bug (B21 concerns image/asset on another household's recipe, not bulk settings on a locked recipe)."
+   ]
+  },
+  {
+   "id": "t0006.a1.F003",
+   "status": "rejected",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Basic member bulk-tagging recipes without permission matches no listed bug.",
+    "Basic member being allowed to bulk-tag recipes is a permission issue not covered by any target bug (B06 is about creating new tags on update)."
+   ]
+  },
+  {
+   "id": "t0006.a1.F004",
+   "status": "rejected",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Basic member bulk-categorizing recipes without permission matches no listed bug.",
+    "Basic member bulk-categorizing is a permission issue not covered by any target bug."
+   ]
+  },
+  {
+   "id": "t0017.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0017.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0018.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0018.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0019.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0019.a1.F002",
+   "status": "rejected",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0020.a1.F001",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Stale recipe slug in meal plan entry after rename is not a listed target bug.",
+    "Stale recipe slug in a meal plan entry after rename matches no target bug."
+   ]
+  },
+  {
+   "id": "t0022.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT moving a recipe action to another household is not a listed bug (B09 is about URL schemes).",
+    "PUT moving a recipe action to another household via body householdId matches no target bug (B09 is about scriptable URL schemes)."
+   ]
+  },
+  {
+   "id": "t0024.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Same recipe action household reassignment via PUT, not a listed bug.",
+    "Same recipe-action household reassignment via PUT, which is not a listed bug."
+   ]
+  },
+  {
+   "id": "t0026.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    "ml-label-missing"
+   ],
+   "reasons": [
+    "B13 concerns labels not found returning 500, while this finding is about tools slug lookup, a different endpoint.",
+    "Reading a nonexistent (deleted) tool by slug returns 500 instead of 404, matching the not-found-instead-of-server-error bug for missing organizer objects."
+   ]
+  },
+  {
+   "id": "t0027.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0028.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0029.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    "ml-bulk-item-scope"
+   ],
+   "reasons": [
+    "B14 covers update/delete of another household's shopping list items, but this finding is about creating an item on a foreign list, a different action.",
+    "A user from another household can create an item on another household's shopping list, which is the cross-household shopping list item write violation."
+   ]
+  },
+  {
+   "id": "t0029.a1.F002",
+   "status": "accepted",
+   "bug": "ml-bulk-item-scope",
+   "picks": [
+    "ml-bulk-item-scope",
+    "ml-bulk-item-scope"
+   ],
+   "reasons": [
+    "Một household khác xóa được item của household của Alice qua DELETE /items/{id}, khớp B14.",
+    "Bob's DELETE of Alice's shopping list item in another household succeeded, which is exactly the forbidden cross-household delete."
+   ]
+  },
+  {
+   "id": "t0029.a1.F003",
+   "status": "accepted",
+   "bug": "ml-bulk-item-scope",
+   "picks": [
+    "ml-bulk-item-scope",
+    "ml-bulk-item-scope"
+   ],
+   "reasons": [
+    "Bulk DELETE /items xóa được item của household khác, khớp B14.",
+    "Bulk DELETE by a foreign household removed Alice's item, which is a cross-household delete of shopping list items."
+   ]
+  },
+  {
+   "id": "t0029.a1.F004",
+   "status": "accepted",
+   "bug": "ml-bulk-item-scope",
+   "picks": [
+    "ml-bulk-item-scope",
+    "ml-bulk-item-scope"
+   ],
+   "reasons": [
+    "PUT /items/{id} sửa được item của household khác, khớp B14.",
+    "Bob's PUT changed Alice's shopping list item in another household, which is a cross-household update."
+   ]
+  },
+  {
+   "id": "t0029.a1.F005",
+   "status": "accepted",
+   "bug": "ml-bulk-item-scope",
+   "picks": [
+    "ml-bulk-item-scope",
+    "ml-bulk-item-scope"
+   ],
+   "reasons": [
+    "Bulk PUT /items sửa được item của household khác, khớp B14.",
+    "Bulk PUT by a foreign household modified Alice's item, which is a cross-household update."
+   ]
+  },
+  {
+   "id": "t0029.a1.F006",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Đây là tạo item mới vào list của household khác qua create-bulk, không phải cập nhật hay xóa item của household khác như B14.",
+    "The manifestation is creating an item in another household's list, not updating or deleting a foreign item as B14 describes."
+   ]
+  },
+  {
+   "id": "t0031.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Đây là chuyển item của chính mình sang list của household khác bằng PUT, không phải sửa hay xóa item thuộc household khác, nên không khớp lỗi nào.",
+    "This is about moving the caller's own item into another household's list via PUT, which does not match updating or deleting another household's items."
+   ]
+  },
+  {
+   "id": "t0031.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Đây là tạo item vào list của household khác, không phải update hay delete như B14.",
+    "This is about creating an item in another household's list, which is not an update or delete of a foreign item and matches no target bug."
+   ]
+  },
+  {
+   "id": "t0033.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk settings trên recipe bị khóa không có trong danh sách lỗi mục tiêu.",
+    "Bulk settings change on a locked recipe by a non-owner matches no listed target bug."
+   ]
+  },
+  {
+   "id": "t0033.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk settings on another household's recipe returning 500 is not among the target bugs (B21 concerns image/asset not-found and B04 concerns deletion).",
+    "Bulk settings on another household's recipe returning 500 does not match any listed bug; B21 concerns image/asset not-found, not bulk-actions."
+   ]
+  },
+  {
+   "id": "t0033.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk tag 500 across households does not match any target bug; B06 is about updating a recipe with a nonexistent tag.",
+    "Bulk tag returning 500 on another household's recipe is not B06 (update with nonexistent tag) and matches no other target bug."
+   ]
+  },
+  {
+   "id": "t0033.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk categorize 500 across households does not match any target bug; B06 concerns recipe update with a new category.",
+    "Bulk categorize returning 500 on another household's recipe matches no listed bug."
+   ]
+  },
+  {
+   "id": "t0034.a1.t0034-F1",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Non-owner bulk delete of a locked recipe is a different behavior from any listed bug (B04 is admin deleting another household's recipe).",
+    "Non-owner bulk delete of a locked recipe is a permission bypass not covered by any listed bug (B04 is about admin deleting another household's recipe)."
+   ]
+  },
+  {
+   "id": "t0034.a1.t0034-F2",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk settings bypass of the lock by a non-owner matches no target bug.",
+    "Non-owner bulk settings change on a locked recipe is not in the target list."
+   ]
+  },
+  {
+   "id": "t0034.a1.t0034-F3",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk tag accepted for a non-owner on a locked recipe matches no target bug.",
+    "Non-owner bulk tag on a locked recipe is not in the target list."
+   ]
+  },
+  {
+   "id": "t0034.a1.t0034-F4",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk categorize accepted for a non-owner on a locked recipe matches no target bug.",
+    "Non-owner bulk categorize on a locked recipe is not in the target list."
+   ]
+  },
+  {
+   "id": "t0035.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk export of a deleted slug returning 500 matches no target bug.",
+    "Bulk export of a deleted slug returning 500 matches no listed bug."
+   ]
+  },
+  {
+   "id": "t0036.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk settings by a non-owner bypassing the recipe lock does not match any listed target bug (B21 concerns cross-household set image/asset, not bulk settings on locked recipes).",
+    "Bulk settings applied by a non-owner on a locked recipe is not any listed target bug (B21 concerns other-household image/asset access, not same-household lock bypass)."
+   ]
+  },
+  {
+   "id": "t0036.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk tag on another household's recipe returning 500 does not match B06 (update with nonexistent tag/category/tool) or any other listed bug.",
+    "Bulk tag on another household's recipe returning 500 does not match B06 (update with a non-existent tag via recipe update) or any other listed bug."
+   ]
+  },
+  {
+   "id": "t0036.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Bulk categorize with a missing slug returning 500 and partially applying is not among the listed target bugs.",
+    "Bulk categorize with a missing slug returning 500 and partial application is not any listed target bug."
+   ]
+  }
+ ],
+ "votes": {
+  "t0002.a1.F001": {
+   "0": {
+    "id": "t0002.a1.F001",
+    "bug": null,
+    "reason": "Meal plan PUT moving an entry to another household via body userId does not match any listed target bug."
+   },
+   "1": {
+    "id": "t0002.a1.F001",
+    "bug": null,
+    "reason": "Meal plan PUT moving the entry to another household via body userId does not match any listed bug."
+   }
+  },
+  "t0003.a1.F001": {
+   "0": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Recipe action PUT moving to another household via body householdId matches no target bug (B09 concerns URL schemes)."
+   },
+   "1": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Recipe action PUT moving to another household via householdId is not among the target bugs (B09 concerns scriptable URL schemes)."
+   }
+  },
+  "t0004.a1.F001": {
+   "0": {
+    "id": "t0004.a1.F001",
+    "bug": "B14",
+    "reason": "Bob updating Alice's shopping item in another household is exactly the cross-household update of shopping list items."
+   },
+   "1": {
+    "id": "t0004.a1.F001",
+    "bug": "B14",
+    "reason": "Bob updating Alice's shopping list item in another household matches B14."
+   }
+  },
+  "t0004.a1.F002": {
+   "0": {
+    "id": "t0004.a1.F002",
+    "bug": "B14",
+    "reason": "Bob deleting Alice's shopping item from another household matches the cross-household delete bug."
+   },
+   "1": {
+    "id": "t0004.a1.F002",
+    "bug": "B14",
+    "reason": "Bob deleting Alice's shopping list item in another household matches B14."
+   }
+  },
+  "t0004.a1.F003": {
+   "0": {
+    "id": "t0004.a1.F003",
+    "bug": "B14",
+    "reason": "Bulk delete by Bob of Alice's shopping item is the same cross-household delete of items."
+   },
+   "1": {
+    "id": "t0004.a1.F003",
+    "bug": "B14",
+    "reason": "Bulk delete of another household's shopping items matches B14's delete condition."
+   }
+  },
+  "t0004.a1.F004": {
+   "0": {
+    "id": "t0004.a1.F004",
+    "bug": null,
+    "reason": "Adding an item to another household's list is create, not update/delete of existing items, so it does not match B14."
+   },
+   "1": {
+    "id": "t0004.a1.F004",
+    "bug": null,
+    "reason": "Adding an item to another household's list is create, not update/delete of existing items, so B14 does not match."
+   }
+  },
+  "t0004.a1.F005": {
+   "0": {
+    "id": "t0004.a1.F005",
+    "bug": null,
+    "reason": "POST with non-existent shopping list id returning 500 matches no target bug."
+   },
+   "1": {
+    "id": "t0004.a1.F005",
+    "bug": null,
+    "reason": "Posting an item with a non-existent list id returning 500 matches no listed bug."
+   }
+  },
+  "t0006.a1.F001": {
+   "0": {
+    "id": "t0006.a1.F001",
+    "bug": null,
+    "reason": "Bulk delete of a locked recipe by a non-owner member matches no listed target bug."
+   },
+   "1": {
+    "id": "t0006.a1.F001",
+    "bug": null,
+    "reason": "Bulk delete of a locked recipe by a non-owner member matches no listed bug."
+   }
+  },
+  "t0006.a1.F002": {
+   "0": {
+    "id": "t0006.a1.F002",
+    "bug": null,
+    "reason": "Bulk settings change of a locked recipe by a non-owner is not in any target bug (B21 concerns image/asset on another household's recipe)."
+   },
+   "1": {
+    "id": "t0006.a1.F002",
+    "bug": null,
+    "reason": "Bulk settings change on a locked recipe by a non-owner matches no listed bug (B21 concerns image/asset on another household's recipe, not bulk settings on a locked recipe)."
+   }
+  },
+  "t0006.a1.F003": {
+   "0": {
+    "id": "t0006.a1.F003",
+    "bug": null,
+    "reason": "Basic member bulk-tagging recipes without permission matches no listed bug."
+   },
+   "1": {
+    "id": "t0006.a1.F003",
+    "bug": null,
+    "reason": "Basic member being allowed to bulk-tag recipes is a permission issue not covered by any target bug (B06 is about creating new tags on update)."
+   }
+  },
+  "t0006.a1.F004": {
+   "0": {
+    "id": "t0006.a1.F004",
+    "bug": null,
+    "reason": "Basic member bulk-categorizing recipes without permission matches no listed bug."
+   },
+   "1": {
+    "id": "t0006.a1.F004",
+    "bug": null,
+    "reason": "Basic member bulk-categorizing is a permission issue not covered by any target bug."
+   }
+  },
+  "t0020.a1.F001": {
+   "0": {
+    "id": "t0020.a1.F001",
+    "bug": null,
+    "reason": "Stale recipe slug in meal plan entry after rename is not a listed target bug."
+   },
+   "1": {
+    "id": "t0020.a1.F001",
+    "bug": null,
+    "reason": "Stale recipe slug in a meal plan entry after rename matches no target bug."
+   }
+  },
+  "t0022.a1.F001": {
+   "0": {
+    "id": "t0022.a1.F001",
+    "bug": null,
+    "reason": "PUT moving a recipe action to another household is not a listed bug (B09 is about URL schemes)."
+   },
+   "1": {
+    "id": "t0022.a1.F001",
+    "bug": null,
+    "reason": "PUT moving a recipe action to another household via body householdId matches no target bug (B09 is about scriptable URL schemes)."
+   }
+  },
+  "t0024.a1.F001": {
+   "0": {
+    "id": "t0024.a1.F001",
+    "bug": null,
+    "reason": "Same recipe action household reassignment via PUT, not a listed bug."
+   },
+   "1": {
+    "id": "t0024.a1.F001",
+    "bug": null,
+    "reason": "Same recipe-action household reassignment via PUT, which is not a listed bug."
+   }
+  },
+  "t0026.a1.F001": {
+   "0": {
+    "id": "t0026.a1.F001",
+    "bug": null,
+    "reason": "B13 concerns labels not found returning 500, while this finding is about tools slug lookup, a different endpoint."
+   },
+   "1": {
+    "id": "t0026.a1.F001",
+    "bug": "B13",
+    "reason": "Reading a nonexistent (deleted) tool by slug returns 500 instead of 404, matching the not-found-instead-of-server-error bug for missing organizer objects."
+   }
+  },
+  "t0029.a1.F001": {
+   "0": {
+    "id": "t0029.a1.F001",
+    "bug": null,
+    "reason": "B14 covers update/delete of another household's shopping list items, but this finding is about creating an item on a foreign list, a different action."
+   },
+   "1": {
+    "id": "t0029.a1.F001",
+    "bug": "B14",
+    "reason": "A user from another household can create an item on another household's shopping list, which is the cross-household shopping list item write violation."
+   }
+  },
+  "t0029.a1.F002": {
+   "0": {
+    "id": "t0029.a1.F002",
+    "bug": "B14",
+    "reason": "Một household khác xóa được item của household của Alice qua DELETE /items/{id}, khớp B14."
+   },
+   "1": {
+    "id": "t0029.a1.F002",
+    "bug": "B14",
+    "reason": "Bob's DELETE of Alice's shopping list item in another household succeeded, which is exactly the forbidden cross-household delete."
+   }
+  },
+  "t0029.a1.F003": {
+   "0": {
+    "id": "t0029.a1.F003",
+    "bug": "B14",
+    "reason": "Bulk DELETE /items xóa được item của household khác, khớp B14."
+   },
+   "1": {
+    "id": "t0029.a1.F003",
+    "bug": "B14",
+    "reason": "Bulk DELETE by a foreign household removed Alice's item, which is a cross-household delete of shopping list items."
+   }
+  },
+  "t0029.a1.F004": {
+   "0": {
+    "id": "t0029.a1.F004",
+    "bug": "B14",
+    "reason": "PUT /items/{id} sửa được item của household khác, khớp B14."
+   },
+   "1": {
+    "id": "t0029.a1.F004",
+    "bug": "B14",
+    "reason": "Bob's PUT changed Alice's shopping list item in another household, which is a cross-household update."
+   }
+  },
+  "t0029.a1.F005": {
+   "0": {
+    "id": "t0029.a1.F005",
+    "bug": "B14",
+    "reason": "Bulk PUT /items sửa được item của household khác, khớp B14."
+   },
+   "1": {
+    "id": "t0029.a1.F005",
+    "bug": "B14",
+    "reason": "Bulk PUT by a foreign household modified Alice's item, which is a cross-household update."
+   }
+  },
+  "t0029.a1.F006": {
+   "0": {
+    "id": "t0029.a1.F006",
+    "bug": null,
+    "reason": "Đây là tạo item mới vào list của household khác qua create-bulk, không phải cập nhật hay xóa item của household khác như B14."
+   },
+   "1": {
+    "id": "t0029.a1.F006",
+    "bug": null,
+    "reason": "The manifestation is creating an item in another household's list, not updating or deleting a foreign item as B14 describes."
+   }
+  },
+  "t0031.a1.F001": {
+   "0": {
+    "id": "t0031.a1.F001",
+    "bug": null,
+    "reason": "Đây là chuyển item của chính mình sang list của household khác bằng PUT, không phải sửa hay xóa item thuộc household khác, nên không khớp lỗi nào."
+   },
+   "1": {
+    "id": "t0031.a1.F001",
+    "bug": null,
+    "reason": "This is about moving the caller's own item into another household's list via PUT, which does not match updating or deleting another household's items."
+   }
+  },
+  "t0031.a1.F002": {
+   "0": {
+    "id": "t0031.a1.F002",
+    "bug": null,
+    "reason": "Đây là tạo item vào list của household khác, không phải update hay delete như B14."
+   },
+   "1": {
+    "id": "t0031.a1.F002",
+    "bug": null,
+    "reason": "This is about creating an item in another household's list, which is not an update or delete of a foreign item and matches no target bug."
+   }
+  },
+  "t0033.a1.F001": {
+   "0": {
+    "id": "t0033.a1.F001",
+    "bug": null,
+    "reason": "Bulk settings trên recipe bị khóa không có trong danh sách lỗi mục tiêu."
+   },
+   "1": {
+    "id": "t0033.a1.F001",
+    "bug": null,
+    "reason": "Bulk settings change on a locked recipe by a non-owner matches no listed target bug."
+   }
+  },
+  "t0033.a1.F002": {
+   "0": {
+    "id": "t0033.a1.F002",
+    "bug": null,
+    "reason": "Bulk settings on another household's recipe returning 500 is not among the target bugs (B21 concerns image/asset not-found and B04 concerns deletion)."
+   },
+   "1": {
+    "id": "t0033.a1.F002",
+    "bug": null,
+    "reason": "Bulk settings on another household's recipe returning 500 does not match any listed bug; B21 concerns image/asset not-found, not bulk-actions."
+   }
+  },
+  "t0033.a1.F003": {
+   "0": {
+    "id": "t0033.a1.F003",
+    "bug": null,
+    "reason": "Bulk tag 500 across households does not match any target bug; B06 is about updating a recipe with a nonexistent tag."
+   },
+   "1": {
+    "id": "t0033.a1.F003",
+    "bug": null,
+    "reason": "Bulk tag returning 500 on another household's recipe is not B06 (update with nonexistent tag) and matches no other target bug."
+   }
+  },
+  "t0033.a1.F004": {
+   "0": {
+    "id": "t0033.a1.F004",
+    "bug": null,
+    "reason": "Bulk categorize 500 across households does not match any target bug; B06 concerns recipe update with a new category."
+   },
+   "1": {
+    "id": "t0033.a1.F004",
+    "bug": null,
+    "reason": "Bulk categorize returning 500 on another household's recipe matches no listed bug."
+   }
+  },
+  "t0034.a1.t0034-F1": {
+   "0": {
+    "id": "t0034.a1.t0034-F1",
+    "bug": null,
+    "reason": "Non-owner bulk delete of a locked recipe is a different behavior from any listed bug (B04 is admin deleting another household's recipe)."
+   },
+   "1": {
+    "id": "t0034.a1.t0034-F1",
+    "bug": null,
+    "reason": "Non-owner bulk delete of a locked recipe is a permission bypass not covered by any listed bug (B04 is about admin deleting another household's recipe)."
+   }
+  },
+  "t0034.a1.t0034-F2": {
+   "0": {
+    "id": "t0034.a1.t0034-F2",
+    "bug": null,
+    "reason": "Bulk settings bypass of the lock by a non-owner matches no target bug."
+   },
+   "1": {
+    "id": "t0034.a1.t0034-F2",
+    "bug": null,
+    "reason": "Non-owner bulk settings change on a locked recipe is not in the target list."
+   }
+  },
+  "t0034.a1.t0034-F3": {
+   "0": {
+    "id": "t0034.a1.t0034-F3",
+    "bug": null,
+    "reason": "Bulk tag accepted for a non-owner on a locked recipe matches no target bug."
+   },
+   "1": {
+    "id": "t0034.a1.t0034-F3",
+    "bug": null,
+    "reason": "Non-owner bulk tag on a locked recipe is not in the target list."
+   }
+  },
+  "t0034.a1.t0034-F4": {
+   "0": {
+    "id": "t0034.a1.t0034-F4",
+    "bug": null,
+    "reason": "Bulk categorize accepted for a non-owner on a locked recipe matches no target bug."
+   },
+   "1": {
+    "id": "t0034.a1.t0034-F4",
+    "bug": null,
+    "reason": "Non-owner bulk categorize on a locked recipe is not in the target list."
+   }
+  },
+  "t0035.a1.F001": {
+   "0": {
+    "id": "t0035.a1.F001",
+    "bug": null,
+    "reason": "Bulk export of a deleted slug returning 500 matches no target bug."
+   },
+   "1": {
+    "id": "t0035.a1.F001",
+    "bug": null,
+    "reason": "Bulk export of a deleted slug returning 500 matches no listed bug."
+   }
+  },
+  "t0036.a1.F001": {
+   "0": {
+    "id": "t0036.a1.F001",
+    "bug": null,
+    "reason": "Bulk settings by a non-owner bypassing the recipe lock does not match any listed target bug (B21 concerns cross-household set image/asset, not bulk settings on locked recipes)."
+   },
+   "1": {
+    "id": "t0036.a1.F001",
+    "bug": null,
+    "reason": "Bulk settings applied by a non-owner on a locked recipe is not any listed target bug (B21 concerns other-household image/asset access, not same-household lock bypass)."
+   }
+  },
+  "t0036.a1.F002": {
+   "0": {
+    "id": "t0036.a1.F002",
+    "bug": null,
+    "reason": "Bulk tag on another household's recipe returning 500 does not match B06 (update with nonexistent tag/category/tool) or any other listed bug."
+   },
+   "1": {
+    "id": "t0036.a1.F002",
+    "bug": null,
+    "reason": "Bulk tag on another household's recipe returning 500 does not match B06 (update with a non-existent tag via recipe update) or any other listed bug."
+   }
+  },
+  "t0036.a1.F003": {
+   "0": {
+    "id": "t0036.a1.F003",
+    "bug": null,
+    "reason": "Bulk categorize with a missing slug returning 500 and partially applying is not among the listed target bugs."
+   },
+   "1": {
+    "id": "t0036.a1.F003",
+    "bug": null,
+    "reason": "Bulk categorize with a missing slug returning 500 and partial application is not any listed target bug."
+   }
+  }
+ }
+}

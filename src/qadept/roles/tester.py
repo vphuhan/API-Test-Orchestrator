@@ -2,7 +2,12 @@
 import json
 from pathlib import Path
 
+from ..planning.boundaries import ORIGIN as BOUNDARY_ORIGIN
+from ..planning.relations import ORIGIN as RELATION_ORIGIN
+
 MAP_CHARS = 8000
+SKILL_DIR = Path(__file__).parent / "skills"
+RELATION_SKILLS = ("reference_integrity", "object_ownership")
 
 
 def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
@@ -11,6 +16,7 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
         raise ValueError(f"không có task {task_id}")
     unit_ids = json.loads(t["units"] or "[]")
     units = []
+    files = {}
     for uid in unit_ids:
         u = ledger.one("SELECT * FROM units WHERE id = ?", (uid,))
         if u is None:
@@ -18,6 +24,24 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
         item = {"id": uid, "subject_kind": u["subject_kind"], "subject": u["subject"], "aspect": u["aspect"]}
         if u["basis"]:
             item["basis"] = json.loads(u["basis"])
+        if u["origin"] == RELATION_ORIGIN:
+            relation = item["basis"]["relation"]
+            skill_paths = []
+            for name in RELATION_SKILLS:
+                if name in relation["defect_classes"]:
+                    path = f"skills/{name}.md"
+                    if path not in files:
+                        files[path] = (SKILL_DIR / f"{name}.md").read_text()
+                    skill_paths.append(f"/work/task/{path}")
+            relation["read_before_testing"] = skill_paths
+        if u["origin"] == BOUNDARY_ORIGIN:  # F53
+            path = "skills/validation_missing.md"
+            files.setdefault(path, (SKILL_DIR / "validation_missing.md").read_text())
+            item["basis"]["boundary"]["read_before_testing"] = [f"/work/task/{path}"]
+        if (item.get("basis") or {}).get("sequence"):  # F55
+            path = "skills/state_transition.md"
+            files.setdefault(path, (SKILL_DIR / "state_transition.md").read_text())
+            item["basis"]["sequence"]["read_before_testing"] = [f"/work/task/{path}"]
         if u["expectation"]:
             ex = ledger.one("SELECT * FROM expectations WHERE id = ?", (u["expectation"],))
             if ex:
@@ -27,12 +51,15 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
         answers = human_answers(ledger, uid)
         if answers:
             item["human_answer"] = answers
+        from .clarify import answers_for  # F46
+        cl = answers_for(ledger, uid)
+        if cl:
+            item["clarification"] = cl
         notes = _previous_notes(ledger, uid)
         if notes:
             item["notes"] = notes
         units.append(item)
     area = units and ledger.one("SELECT area FROM units WHERE id = ?", (unit_ids[0],))["area"]
-    files = {}
     if area_map is None and area:
         row = ledger.one("SELECT map_path FROM areas WHERE id = ?", (area,))
         if row and row["map_path"] and Path(row["map_path"]).exists():  # F13: area map của Analyst
@@ -42,10 +69,24 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
            "budget": json.loads(t["budget"] or "{}"), "area": {"id": area, "map": area_map},
            "units": units, "knowledge": knowledge or [], "data_zone": data_zone or {},
            **({"brief": _brief(ledger, t["campaign"])} if _brief(ledger, t["campaign"]) else {}),
+           **_run_context(ledger, t["campaign"], {u["subject"] for u in units}),
            "outputs": ["task-result.json", "findings.jsonl", "tests/"]}
     if files:
         out["_files"] = files
     return out
+
+
+def _run_context(ledger, campaign, ops):
+    """F45: từ run thứ hai, task có `run`, `run_brief` và `history` theo operation của task."""
+    from .. import runs as runmod
+    from ..report.summary import tester_history
+    from .intake import run_brief
+    run = runmod.current(ledger, campaign)
+    if not run or run["id"] == "r01":
+        return {}
+    rb = run_brief(ledger, campaign)
+    hist = tester_history(ledger, campaign, ops, run["seq"])
+    return {"run": run["id"], **({"run_brief": rb} if rb else {}), **({"history": hist} if hist else {})}
 
 
 def _previous_notes(ledger, uid):

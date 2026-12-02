@@ -1,0 +1,218 @@
+{
+ "summary": {
+  "run": "w1-l2f",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.094,
+  "findings": 8,
+  "judged": 8,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 0,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "t0002.a1.t0002-f1",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding reports a 500 when another household's user adds a recipe to a list, which differs from B05 (populating a list from another recipe visible in the group) and from B14 (shopping list items).",
+    "Finding concerns another household's user adding a recipe to a list and getting 500 instead of 404; no target bug covers this (B05 is about populating one's own list from a recipe visible in the group, B14 is about updating or deleting list items)."
+   ]
+  },
+  {
+   "id": "t0002.a1.t0002-f2",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding reports a 500 on the single-recipe add endpoint for a cross-household list, which matches no target bug.",
+    "Same kind of cross-household 500 on adding a single recipe to a list; it matches no target bug."
+   ]
+  },
+  {
+   "id": "t0002.a1.t0002-f3",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding reports a 500 on removing recipe ingredients from another household's list, which matches no target bug.",
+    "Cross-household 500 when removing recipe ingredients from a list; it matches no target bug."
+   ]
+  },
+  {
+   "id": "t0003.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding is about label-settings writes on another household's list, while B14 covers updating or deleting shopping list items, which is a different endpoint and behavior.",
+    "Cross-household write to shopping list label settings is not the B14 shopping list items bug, which concerns updating or deleting items."
+   ]
+  },
+  {
+   "id": "t0004.a1.t0004-F1",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding reports a 500 on a non-owner comment update, and no target bug covers comment ownership (B24 only covers whitespace-only comments).",
+    "500 instead of 403 on a non-owner comment update; no target bug covers comment authorization."
+   ]
+  },
+  {
+   "id": "t0004.a1.t0004-F2",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding reports a 500 on a non-owner comment delete, which matches no target bug.",
+    "500 instead of 403 on a non-owner comment delete; no target bug covers this."
+   ]
+  },
+  {
+   "id": "t0004.a1.t0004-F3",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding reports a 500 on deleting an already deleted comment, which matches no target bug (B13 covers labels, not comments).",
+    "500 instead of 404 when deleting an already deleted comment; this does not match B13 (labels) or B24 (whitespace comments)."
+   ]
+  },
+  {
+   "id": "t0004.a1.t0004-F4",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "The finding reports a 500 on reading comments of another household's recipe, which matches no target bug.",
+    "500 on reading comments of another household's recipe is not among the target bugs."
+   ]
+  }
+ ],
+ "votes": {
+  "t0002.a1.t0002-f1": {
+   "0": {
+    "id": "t0002.a1.t0002-f1",
+    "bug": null,
+    "reason": "The finding reports a 500 when another household's user adds a recipe to a list, which differs from B05 (populating a list from another recipe visible in the group) and from B14 (shopping list items)."
+   },
+   "1": {
+    "id": "t0002.a1.t0002-f1",
+    "bug": null,
+    "reason": "Finding concerns another household's user adding a recipe to a list and getting 500 instead of 404; no target bug covers this (B05 is about populating one's own list from a recipe visible in the group, B14 is about updating or deleting list items)."
+   }
+  },
+  "t0002.a1.t0002-f2": {
+   "0": {
+    "id": "t0002.a1.t0002-f2",
+    "bug": null,
+    "reason": "The finding reports a 500 on the single-recipe add endpoint for a cross-household list, which matches no target bug."
+   },
+   "1": {
+    "id": "t0002.a1.t0002-f2",
+    "bug": null,
+    "reason": "Same kind of cross-household 500 on adding a single recipe to a list; it matches no target bug."
+   }
+  },
+  "t0002.a1.t0002-f3": {
+   "0": {
+    "id": "t0002.a1.t0002-f3",
+    "bug": null,
+    "reason": "The finding reports a 500 on removing recipe ingredients from another household's list, which matches no target bug."
+   },
+   "1": {
+    "id": "t0002.a1.t0002-f3",
+    "bug": null,
+    "reason": "Cross-household 500 when removing recipe ingredients from a list; it matches no target bug."
+   }
+  },
+  "t0003.a1.F001": {
+   "0": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "The finding is about label-settings writes on another household's list, while B14 covers updating or deleting shopping list items, which is a different endpoint and behavior."
+   },
+   "1": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Cross-household write to shopping list label settings is not the B14 shopping list items bug, which concerns updating or deleting items."
+   }
+  },
+  "t0004.a1.t0004-F1": {
+   "0": {
+    "id": "t0004.a1.t0004-F1",
+    "bug": null,
+    "reason": "The finding reports a 500 on a non-owner comment update, and no target bug covers comment ownership (B24 only covers whitespace-only comments)."
+   },
+   "1": {
+    "id": "t0004.a1.t0004-F1",
+    "bug": null,
+    "reason": "500 instead of 403 on a non-owner comment update; no target bug covers comment authorization."
+   }
+  },
+  "t0004.a1.t0004-F2": {
+   "0": {
+    "id": "t0004.a1.t0004-F2",
+    "bug": null,
+    "reason": "The finding reports a 500 on a non-owner comment delete, which matches no target bug."
+   },
+   "1": {
+    "id": "t0004.a1.t0004-F2",
+    "bug": null,
+    "reason": "500 instead of 403 on a non-owner comment delete; no target bug covers this."
+   }
+  },
+  "t0004.a1.t0004-F3": {
+   "0": {
+    "id": "t0004.a1.t0004-F3",
+    "bug": null,
+    "reason": "The finding reports a 500 on deleting an already deleted comment, which matches no target bug (B13 covers labels, not comments)."
+   },
+   "1": {
+    "id": "t0004.a1.t0004-F3",
+    "bug": null,
+    "reason": "500 instead of 404 when deleting an already deleted comment; this does not match B13 (labels) or B24 (whitespace comments)."
+   }
+  },
+  "t0004.a1.t0004-F4": {
+   "0": {
+    "id": "t0004.a1.t0004-F4",
+    "bug": null,
+    "reason": "The finding reports a 500 on reading comments of another household's recipe, which matches no target bug."
+   },
+   "1": {
+    "id": "t0004.a1.t0004-F4",
+    "bug": null,
+    "reason": "500 on reading comments of another household's recipe is not among the target bugs."
+   }
+  }
+ }
+}

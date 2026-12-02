@@ -1,0 +1,31 @@
+id: vikunja-eval
+project: vikunja
+issue: upstream
+source: "Vikunja (go-vikunja/vikunja), image chính thức vikunja/api:0.22.1 (bản lỗi) và vikunja/vikunja:0.24.6 (bản vá để chấm), tải 01/12/2026; chưa dùng ở cả hai repo"
+version: "bản chạy agent m2-vikunja-planted:0.22.1 (vikunja/api:0.22.1 dựng lại từ source/, có lỗi cài sẵn, oracle kín của grader); lỗi upstream là các bản sửa giữa 0.22.1 và vikunja/vikunja:0.24.6 (bản vá để chấm); từ 02/12/2026"
+split: final  # bộ nhiều lỗi mới 01/12; không tune theo case này
+spec: openapi.json
+# Spec gốc (Swagger 2.0) có basePath /api/v1; agent_input/openapi.json là bản đã gắn tiền tố /api/v1 vào path.
+spec_path: /__use_local_spec__
+agent_input: agent_input
+env:
+  compose: env/compose.yml
+  build: env/build.sh   # dựng m2-vikunja-planted:0.22.1 từ source/ nếu máy chưa có
+  upstream: http://sut:3456
+  init: env/init.sh
+  reset: env/reset.sh
+  health:
+    path: /api/v1/info
+    expect: 200
+    timeout_s: 180
+proxy_port: 19043
+# Token dài hạn (10 năm), ký bằng khóa cố định của case; người dùng có id cố định trong DB template.
+accounts:
+  - {name: alice, role: "owner of projects Home, Work, Private; admin of team Family", headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IiIsImVtYWlsUmVtaW5kZXJzRW5hYmxlZCI6ZmFsc2UsImV4cCI6MjExMTQ2NDUzMywiaWQiOjEsImlzTG9jYWxVc2VyIjp0cnVlLCJsb25nIjp0cnVlLCJuYW1lIjoiIiwidHlwZSI6MSwidXNlcm5hbWUiOiJhbGljZSJ9.75e1DBQ0yjEB1imH6kVR2dsWJQKuTYF7P5Cw8wfbMvQ"}}
+  - {name: bob, role: "member of team Family (read-write on Home); owner of Bob Garage", headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IiIsImVtYWlsUmVtaW5kZXJzRW5hYmxlZCI6ZmFsc2UsImV4cCI6MjExMTQ2NDUzMywiaWQiOjIsImlzTG9jYWxVc2VyIjp0cnVlLCJsb25nIjp0cnVlLCJuYW1lIjoiIiwidHlwZSI6MSwidXNlcm5hbWUiOiJib2IifQ.P7VqBioixhsq1y7chCii0Y21bTynisAt0E7ZheB9los"}}
+  - {name: carol, role: "read-only share on Work", headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IiIsImVtYWlsUmVtaW5kZXJzRW5hYmxlZCI6ZmFsc2UsImV4cCI6MjExMTQ2NDUzNCwiaWQiOjMsImlzTG9jYWxVc2VyIjp0cnVlLCJsb25nIjp0cnVlLCJuYW1lIjoiIiwidHlwZSI6MSwidXNlcm5hbWUiOiJjYXJvbCJ9.7_iszWplNhvFg_xWV3vM1e8qwWEqYSYxEmyxhjHUQ0I"}}
+  - {name: dave, role: "no shares", headers: {Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IiIsImVtYWlsUmVtaW5kZXJzRW5hYmxlZCI6ZmFsc2UsImV4cCI6MjExMTQ2NDUzNCwiaWQiOjQsImlzTG9jYWxVc2VyIjp0cnVlLCJsb25nIjp0cnVlLCJuYW1lIjoiIiwidHlwZSI6MSwidXNlcm5hbWUiOiJkYXZlIn0.YuadVX-qX8JYdsxSI9egV_lEEmGuw1jjoonaITnhwz4"}}
+upstream_check:
+  compose: env/compose.yml
+  image_var: VIKUNJA_IMAGE
+  freeze_script: env/freeze.sh

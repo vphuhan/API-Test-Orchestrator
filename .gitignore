@@ -1,5 +1,9 @@
 __pycache__/
-results/
+**/results/**
+# scorecard mỗi lượt được commit (docs/SCORECARD-TEMPLATE.md)
+!**/results/**/
+!**/results/**/scorecard.md
+!**/results/**/scorecard.json
 runs/
 cases/*/source/.git
 *.pyc
@@ -17,3 +21,9 @@ targets/*/*/ws/
 # môi trường Python do scripts/setup.sh tạo
 .venv/
 *.egg-info/
+
+# bản source mới hơn của case (chỉ grader dùng để dựng catalog lỗi theo bản vá)
+eval/cases/*/source-upstream
+
+# log đầy đủ của grader chạy qua relay (eval/harness/grader_relay.py)
+eval/private/grader-runs/

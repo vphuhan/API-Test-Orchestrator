@@ -87,3 +87,65 @@
 - Session chấm mù: không đọc kết quả lượt hay số đo.
 - 29/11: khi tìm cách chấm, session chỉnh agent đã lỡ đọc `eval/private/mealie-multi-eval/README.md` (thấy tên và cơ chế 10 lỗi đầu). Không dùng cho prompt, kit hay chọn area; review chống overfit nên tính đến điều này.
 - Báo về một đầu mối là session chính.
+
+## 30/11 chiều (phiên chính F41 đến F44, working tree trên branch `feature/F40-analyst-followup`, chưa commit)
+- **Chưa commit:** thay đổi của F41, F42, F43, F44 và dòng F40 trong `notes/PLAN.md` nằm chung working tree. Khi commit: chuyển sang `develop` hoặc branch riêng, tách commit theo mã tính năng, không để lẫn vào branch F40 (đã push 47e8593).
+- **F40:** kiểm; giữ tắt. Anh muốn đo lại, sẽ đo bằng component run `followup` trên ledger của bước hiệu chỉnh F41 (6 area bench v2). `f40-l2-rep` hỏng (chạy chồng), không tính.
+- **F41:** L1 replay `tester`, `followup` đạt sau khi sửa mã task trùng (`last_task_seq`). Việc tiếp: hiệu chỉnh bước 1, 3 lượt full trên 6 area, khoảng 12 USD, **chờ anh duyệt**.
+- **F42:** kiểm; L1 sạch `f42-l1c` đạt (2xx của Scanner 1% lên 56%, 422 46% xuống 17%). Chưa L2. Scanner vẫn mặc định tắt.
+- **F43:** build, L0 đạt, chưa đo bench. Vi phạm mức `DEF` qua Reviewer như finding thường (anh chốt).
+- **F44:** kiểm; tool container theo workspace, `qadept_run.py` khóa theo case (`eval/results/.locks/`). Sự cố gốc: `f42-l1`, `f42-l1b` chạy chồng `f40-l2-rep` (F42 mục 5).
+- Việc để sau: `notes/PLAN.md` mục "Việc để sau".
+- Test L0: `python3 -m pytest -q tests` 157/157.
+
+## 30/11 chiều muộn (session "Kiểm tra toàn project", F46)
+- Anh hỏi các agent có trao đổi để làm rõ yêu cầu không. Hiện chỉ qua ledger, một chiều; `f41-cal-1` có 39/192 unit `ambiguous_expectation` (K3 33), 17 câu chờ người.
+- **F46 clarification** (`docs/features/F46-clarification.md`, anh chốt theo đề xuất, ghi ở `notes/DECISIONS.md`): Tester ghi câu hỏi (`kit unit set --ask --searched`), Analyst trả lời theo lô với câu trích từ docs, test hoặc spec (không nhận code ứng dụng), `lead` cho Tester thử, câu không trả lời được lên human queue F23 với câu hỏi viết lại. Cờ `clarify`, mặc định tắt. Đã sửa `arch/03` mục 5, glossary (Clarification).
+- **Code F46 chưa ở repo:** build trên bản chép dựng từ bản chép F45 (cùng file với F45), vì `f41-cal-3` đang chạy.
+  - Bản build: `/private/tmp/claude-501/-Users-vophuhan--claude-spares-spare-ep5zX0/1ea595df-1a0f-4f00-af90-4ea89ba11dad/scratchpad/f46/`
+  - Patch so với F45: `/private/tmp/claude-501/-Users-vophuhan--claude-spares-spare-ep5zX0/1ea595df-1a0f-4f00-af90-4ea89ba11dad/scratchpad/F46-on-F45.patch` (20 file)
+  - Bản sao lưu F45 lấy lúc 30/11 16:59: `.../scratchpad/f45-backup/` cùng thư mục trên. Scratchpad mất khi khởi động lại máy.
+  - Thứ tự: chép F45 về repo (việc của session chạy hiệu chỉnh), rồi `patch -p1` F46 trong repo, rồi L0.
+- Kiểm: L0 174/174 trên bản build; L1 trên VAmPI với session giả `eval/results/f46-l1`, `f46-l1b` đạt (Mealie đang bị khóa bởi `f41-cal-3`). L2 chưa chạy, khoảng 3 USD, chờ anh.
+
+## 30/11 tối: anh về, việc chờ anh check
+1. **Tách branch** (chưa commit gì): working tree trên branch F40 chứa F41 đến F44; code F45 đã chép về repo (chưa commit). Đề xuất: merge F40 vào `develop` (mặc định tắt) rồi commit `develop` mỗi tính năng một commit; hoặc branch gom `feature/F41-F45`. Cần anh duyệt.
+2. **Số session song song** cho lượt đo sau: 2 hay 3.
+3. **Duyệt chi phí đo:** F45 run 2 (khoảng 4 USD), F40 `followup` (khoảng 3 USD), F43 `tester` có `--standards` (khoảng 3 USD), F42 L2 (khoảng 4 USD).
+4. **Hiệu chỉnh F41 xong** (10,93 USD): bug key mỗi lượt 22, 20, 23 (trung bình 21,7), mọi lượt đủ 15/15 core, tail 5 đến 8; core 43% (đạt), nhiễu ±2,6 bug key (hơi trên ngưỡng 2): so cấu hình cần 3 lượt mỗi bên hoặc so theo tail và area. Chi tiết F41 mục 5.
+5. **F45:** code trong repo, L0 165/165, L1 `f45-l1b` đạt (sửa trần chi phí theo run). Chờ anh duyệt L2 (khoảng 4 USD).
+
+## 30/11 tối (session F47 miss analysis, làm tiếp việc dở theo yêu cầu của anh)
+- **F47 miss analysis** trên worktree `.claude/worktrees/F47`, branch `feature/F47-miss-analysis` tách từ `develop`, chưa commit. Tài liệu ở worktree: `docs/features/F47-miss-analysis.md`; quyết định, TEMPLATE (mục "Đo tác động"), `CLAUDE.md`, glossary (mục Đo) cũng sửa trên worktree.
+  - Công cụ (0 token): `eval/harness/miss_lib.py`, `miss_attrib.py` (`cards-from-pool`, `attrib`, `compare`), `diff_replay.py` (stack `dr-upstream`, `dr-control`, cổng 19041, 19042, không đụng `upstream_check.py`). Script trong worktree tự đọc và ghi dữ liệu ở checkout chính.
+  - Card từ bug pool ở `eval/private/mealie-multi-eval/catalog/pool-cards.json`; chi tiết từng lỗi ở `eval/private/.../miss/<lượt>/`; lớp chung `eval/results/<lượt>/mealie-multi-eval/miss-summary.{json,md}`.
+  - Phát hiện cho F41: bug key tách một gốc lỗi thành nhiều key theo aspect (F41 mục 7).
+- **F46 đã về repo:** áp `F46-on-F45.patch` (bản sao ở `eval/results/F46-on-F45.patch`), L0 175/175, L1 Mealie `f46-l1-mealie` đạt. `src/qadept/dispatch/dispatcher.py.orig` có từ 17:29 (không phải của lần áp này), chưa xóa.
+- Chưa làm vì cần anh: các lượt đo tốn token ở `notes/PLAN.md` mục 3; commit tách theo tính năng (F41 đến F47); grader session điền card và chuyển card lỗi cài sẵn; catalog lỗi upstream chưa ai tìm ra (F47 phần E).
+- F47 đã commit trên `feature/F47-miss-analysis` (`623810c`, `39d3692`, chưa push). Replay đủ 13 lượt của pool: gộp lỗi báo dưới key khác thì các cấu hình trên 3 area cũ gần như ngang nhau (18 đến 19,5 trên 24; skill dài 15); lỗi bỏ sót còn lại nằm ở G7 (kích hoạt mà không thành finding) và G8. Kiểm tay 15 nhãn: khâu 15/15, nhãn phụ 13/15 (đã sửa).
+
+
+## 01/12 đêm (kế hoạch `notes/NIGHT-PLAN-0112.md`, báo cáo `notes/REPORT-0112.md`)
+- **Git:** mọi việc đêm nay trên `develop` (worktree `.claude/worktrees/dev`); F40 đến F47 đã gộp vào `develop`; `main` chưa đổi. Checkout chính (`mode2-explore/`) là bản chạy lượt đo, HEAD detached ở tag `final-freeze`. Các branch `feature/F41-F46-bench`, `feature/F47-miss-analysis` đã vào `develop`, còn giữ. Chưa push.
+- **Tính năng mới (vào `develop`):** F24, F25 phần 2 (basis F13), F20, F22 phần 2 (checkpoint, soft cap, Manager ở mốc 50%/75%), F23 phần 2 (inbox, autonomy), F26, F28, F27, F19, F29 phần 1 và 2 (đồ thị quan hệ, `analyst_cross`), F48 (UI cả pipeline). Mỗi cái có tài liệu ở `docs/features/` và test L0; L0 cả bộ đạt ở commit cuối.
+- **Số đo chính:** F45 run 2 đạt (30 bug key tích lũy so với 26 đến 27); F40 đạt (+5,3, khoảng tin 90% không chứa 0), đề xuất bật mặc định chờ anh; F43 lượt đầu +2,3 (lượt 2 xem báo cáo); F46 L2 không đạt (giữ tắt); M5 Superset độ chính xác 12/12; M2 VAmPI department hơn Scanner một mình (2 đến 3 so với 0 lỗi báo đúng); lượt cuối NetBox 3/3 finding báo đúng, 3 lỗi thật nữa mất vì reset của case (đã sửa case, không chạy lại).
+- **Grader session** `grader-f47` (local_9cf67a9b…): dựng catalog Mealie 117 lỗi (32 cài sẵn, 60 pool, 25 upstream chưa ai tìm), card VAmPI 9, oracle VAmPI, chấm M5, M2, NetBox. Chi tiết ở `eval/private/`; session phát triển chỉ đọc lớp chung và số đếm.
+- **Môi trường:** Docker VM 7,7 GB; stack của repo cũ (AWX, Mealie `bench-*`) vẫn chạy và chiếm khoảng 3,5 GB, làm SUT Mealie bị kill vì hết bộ nhớ một lần (03:06). Không đụng stack của repo cũ; anh cân nhắc dừng chúng trước lượt đo dài.
+- **Còn lại cho anh:** duyệt bật F40 mặc định; duyệt tiêu chí M1 đến M6; merge `develop` vào `main`; L2 của F29 phần 2 và Manager; E1, E2, E3b, M1, M3, M4, M6 chưa đo.
+
+## 01/12 chiều (session báo cáo đêm, F49)
+- Phát hiện: quyết định 30/11 giao K1, K2 cho Scanner nhưng Scanner mặc định tắt, nên cấu hình mặc định (kể cả lượt cuối `vikunja-1`) không ai kiểm K1, K2 có chủ đích. Kết luận "Scanner không thêm lỗi thật" của F42 L2 dùng bench K3 đến K6 nên không chấm phần việc của Scanner (6 finding 500 của Scanner vẫn FAIL trên Mealie v3.31.0).
+- **F49** (`docs/features/F49-k2-scanner-together.md`, anh duyệt chạy): K1 để Scanner, K2 Scanner quét trước rồi Analyst và Tester kiểm theo luật, Scanner bật. Chỉ đổi cấu hình. Lượt `vikunja-2-k2scan` (tag `vikunja-freeze`, như `vikunja-1` thêm `--aspects K2,K3,K4,K5,K6 --scanner`) xong 16:12, 5,43 USD. Chờ phiên "last run" (local_a70869db…) chấm cả hai lượt theo F49 mục 3.
+- Chấm mù: session này lỡ mở `eval/private/vikunja-eval/catalog/` (README, card UP-01), không đọc thêm; ghi ở F49 mục 5.
+- Chưa commit: F49, dòng F49 trong `notes/PLAN.md`, mục này.
+
+## 02/12 đêm (kế hoạch `notes/NIGHT-PLAN-0212.md`, báo cáo `notes/REPORT-0212.md`)
+- **Git:** `develop` (worktree `.claude/worktrees/dev`) nhận F41, F50, độ đo và scorecard, grader qua relay (`ce89f6c`, tag `night0212-base`), F51, holdout Vikunja, case Gitea (`f2eed37`), tài liệu F54 đến F56, report. `main` chưa đổi, chưa push. Checkout chính detached ở develop, dùng chạy lượt. Branch đo: `research/relation-units` (F52, không nhận), `research/boundary-units` (F53), `research/review-passed` (F54), mỗi cái một worktree cùng tên trong `.claude/worktrees/`.
+- **Worktree chạy lượt:** cần chép `eval/cases/<case>/env/secret` và nối `eval/cases/mealie-multi-eval/source` về checkout chính (không nằm trong git), nếu không Mealie sập hoặc agent không có code. Kết quả lượt nằm trong `eval/results/` của worktree; nối symlink về `eval/results/` của checkout chính để chấm (`night-relation` đã làm vậy).
+- **Số chính:** đo chuẩn 44 upstream fixed bug (đối chứng 29,7); vòng hai tích lũy 56 trên 6 area bench (73 tính cả 3 area intake mở thêm); F52 42 (không nhận).
+- **Đang chạy lúc 08:00:** `night-boundary` (F53, stack chính, từ worktree boundary), `night-review-passed` (F54 bước 2, stack B, từ worktree review-passed), chấm `night-vk-base` (`eval/results/grade-night-vk-base.sh`, log cùng tên). Chấm F53, F54 theo mẫu `eval/results/grade-night-relation.sh` (case B: bỏ `--baseline` vì scorecard tìm lượt đối chứng trong thư mục case B).
+- **Grader:** `eval/harness/grader_relay.py` chạy `claude -p` qua relay với config riêng (bỏ mọi biến `CLAUDE*`, `ANTHROPIC*` của app). Tóm tắt grader ở `eval/results/grader/<tên>.md`; chi tiết ở `eval/private/`, session phát triển không đọc.
+- **Gitea:** case `gitea-eval` sẵn sàng, chưa chạy agent. Máy hay hết pool địa chỉ network Docker; chạy `docker network prune -f` trước lượt.
+- **Slide mentor:** https://claude.ai/artifact/3ew1UmSFcuMLgB8ASbhB71 (11 trang, bản 8; nguồn ở `notes/slides-0212/project/`).
+- **Việc tiếp:** mục 8 của `notes/REPORT-0212.md`.
+- **Cập nhật 09:45:** F53 merge develop (`6feee45`, kèm code F52 mặc định tắt), sửa đọc Swagger 2.0 (`e3d5bdb`); checkout chính detached ở `e3d5bdb`. Đang chạy: `night-vk-final` (Vikunja, cấu hình cuối, checkout chính) và `night-review-passed-2` (F54 bước 2 chạy lại, stack B, worktree review-passed). Chấm tự động theo `eval/results/chain-0212-morning.sh` (log `chain-0212-morning.log`, `grade-night-*.log`). Slide đã được một session khác sửa (thêm trang hai repo); bản trong `notes/slides-0212/` lấy theo bản live.

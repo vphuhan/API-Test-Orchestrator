@@ -180,6 +180,38 @@ def campaign_report(led, campaign):
         L += [f"### {q['id']} ({q['aspect']}, `{q['resource']}`, {len(q['units'])} unit)", "", q["question"], ""]
     if not qs:
         L += ["(không có)", ""]
+    from ..human.autonomy import self_decided  # F23: mức B
+    sd = self_decided(led)
+    if sd:
+        L += ["### Department tự quyết (mức B)", ""] + [f"- {d['id']} ({d['kind']}): {d['question'][:200]} → {d['resolution']}"
+                                                        for d in sd] + [""]
+
+    from ..roles.clarify import summary as cl_summary  # F46: chỉ có mục khi campaign có clarification
+    cls = cl_summary(led, campaign)
+    if cls:
+        n = {s: sum(1 for c in cls if c["status"] == s) for s in ("answered", "lead", "escalated", "open")}
+        L += ["## 9. Hỏi đáp nội bộ", "",
+              f"Tester hỏi {len(cls)} câu ({sum(c['n_units'] for c in cls)} unit). Analyst trả lời có nguồn "
+              f"{n['answered']}, gợi ý hướng thử (lead) {n['lead']}, lên người {n['escalated']}, còn mở {n['open']}.",
+              "", "| Mã | Area | Aspect | Unit | Kết quả | Trả lời hoặc lý do |", "| --- | --- | --- | --- | --- | --- |"]
+        for c in cls:
+            a = c["answer"]
+            if c["status"] == "answered":
+                txt = f"{a.get('rule')} (`{a.get('source')}`)"
+            elif c["status"] == "lead":
+                txt = f"{a.get('rule')} (lead: `{(a.get('lead') or {}).get('source')}`)"
+            else:
+                txt = (a.get("reason") or "") + (f"; {c['decision']}" if c.get("decision") else "")
+            L.append(f"| {c['id']} | {c['area']} | {c['aspect']} | {c['n_units']} | {c['status']} | "
+                     f"{txt.replace('|', '/').replace(chr(10), ' ')[:200]} |")
+        L.append("")
+
+    # F24: độ phủ theo operation và cost ledger
+    from .coverage import coverage, default_traffic, format_coverage
+    from .cost import cost as cost_ledger, format_cost
+    ws = Path(led.path).parent
+    L += ["## 10. Độ phủ operation và chi phí", "", format_coverage(coverage(led, campaign, default_traffic(ws)), 20), "",
+          format_cost(cost_ledger(led, campaign)), ""]
 
     return "\n".join(L) + "\n"
 

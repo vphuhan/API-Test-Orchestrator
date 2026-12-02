@@ -1,0 +1,632 @@
+[
+ {
+  "id": "B001",
+  "label": "real_bug",
+  "root": "assignees-readall-500",
+  "evidence": "pkg/models/task_assignees.go:302-337 ReadAll; lỗi lặp lại trên task tồn tại, nguyên nhân chính xác không xác định từ code",
+  "reason": "GET assignees trả 500 trên task tồn tại và request hợp lệ; lỗi lặp lại trên mọi tài khoản và task mẫu."
+ },
+ {
+  "id": "B002",
+  "label": "real_bug",
+  "root": "project-duplicate-parent-write-check",
+  "evidence": "pkg/models/project_duplicate.go:55-56 parent.CanCreate với parent chỉ có ID nên ParentProjectID=0 và luôn true",
+  "reason": "Parent không được kiểm quyền ghi thật; bản copy được tạo dưới project bob không có quyền."
+ },
+ {
+  "id": "B003",
+  "label": "real_bug",
+  "root": "nul-byte-search-500",
+  "evidence": "tham số s chứa %00 được đưa thẳng vào ILIKE; Postgres từ chối byte NUL nên 500 thay vì 4xx",
+  "reason": "Scanner gửi s chứa %00 vào GET /labels, server trả 500; lỗi đầu vào có thể bắt thành 4xx."
+ },
+ {
+  "id": "B004",
+  "label": "doc_deviation",
+  "root": "documented-404-never-returned",
+  "evidence": "swagger/errors.md ghi 404 nhưng code không kiểm tra tồn tại",
+  "reason": "Swagger ghi 404 'Share Link not found' nhưng Delete không kiểm tra tồn tại (link_sharing.go:277-278), trả 200; xóa lại là idempotent."
+ },
+ {
+  "id": "B005",
+  "label": "real_bug",
+  "root": "path-param-overridden-by-body",
+  "evidence": "pkg/models/project_team.go:34 TeamID có cả json:\"team_id\" và param:\"team\"; echo Bind để body ghi đè path",
+  "reason": "team_id trong body ghi đè teamID ở path nên đổi quyền team khác với team nêu trong URL."
+ },
+ {
+  "id": "B006",
+  "label": "real_bug",
+  "root": "label-create-body-id-not-reset",
+  "evidence": "pkg/models/label.go:80 s.Insert(l) giữ id từ body; upstream thêm l.ID = 0",
+  "reason": "PUT /labels kèm id đã tồn tại gây lỗi khóa trùng nên 500; upstream sửa bằng l.ID = 0."
+ },
+ {
+  "id": "B007",
+  "label": "real_bug",
+  "root": "label-read-any-attached-label",
+  "evidence": "pkg/models/label_rights.go:87 'label_tasks.label_id is not null OR ...' làm mọi nhãn đã gắn vào task nào đó đều đọc được",
+  "reason": "GET label trả 200 cho nhãn mà người gọi không có quyền thấy; điều kiện OR làm kiểm quyền vô hiệu."
+ },
+ {
+  "id": "B008",
+  "label": "invalid",
+  "root": null,
+  "evidence": "pkg/models/teams.go:335 Update; test không gửi body (name rỗng)",
+  "reason": "Test thật gọi POST không body nên validate (valid:required) trả 400 trước CanUpdate; với name hợp lệ code trả 404 qua IsAdmin->GetTeamByID."
+ },
+ {
+  "id": "B009",
+  "label": "real_bug",
+  "root": "label-read-any-attached-label",
+  "evidence": "pkg/models/label_rights.go:87 'label_tasks.label_id is not null OR ...' làm mọi nhãn đã gắn vào task nào đó đều đọc được",
+  "reason": "dave đọc được nhãn chỉ gắn vào task Private của alice; cùng gốc lỗi hasAccessToLabel."
+ },
+ {
+  "id": "B010",
+  "label": "real_bug",
+  "root": "no-transaction-partial-write",
+  "evidence": "pkg/web/handler/create.go: s := db.NewSession() không Begin(), Rollback() là no-op nên ghi dở vẫn commit",
+  "reason": "Duplicate lỗi 500 nhưng project copy đã insert (autocommit) và không bị rollback."
+ },
+ {
+  "id": "B011",
+  "label": "real_bug",
+  "root": "bucket-delete-default-dangling",
+  "evidence": "pkg/models/kanban.go:325-337 getDefaultBucketID trả project.DefaultBucketID vừa bị xóa",
+  "reason": "Xóa default bucket không đặt lại default_bucket_id, project trỏ vào bucket không còn."
+ },
+ {
+  "id": "B012",
+  "label": "real_bug",
+  "root": "background-delete-checks-read-only",
+  "evidence": "pkg/modules/background/handler/background.go:248 checkProjectBackgroundRights dùng CanRead cho DELETE",
+  "reason": "Người chỉ đọc xóa được background vì handler chỉ kiểm CanRead; trái 'Read only... cannot be edited'."
+ },
+ {
+  "id": "B013",
+  "label": "real_bug",
+  "root": "project-duplicate-parent-write-check",
+  "evidence": "pkg/models/project_duplicate.go:55-56 parent.CanCreate với parent chỉ có ID nên ParentProjectID=0 và luôn true",
+  "reason": "Duplicate vào parent chỉ có quyền đọc/không quyền vẫn 201; cùng lỗi CanCreate của parent."
+ },
+ {
+  "id": "B014",
+  "label": "real_bug",
+  "root": "background-delete-checks-read-only",
+  "evidence": "pkg/modules/background/handler/background.go:248 checkProjectBackgroundRights dùng CanRead cho DELETE",
+  "reason": "carol (right 0) xóa được background, cùng gốc lỗi kiểm CanRead."
+ },
+ {
+  "id": "B015",
+  "label": "doc_deviation",
+  "root": "label-attach-403-no-code",
+  "evidence": "pkg/models/label_task_rights.go:25-30 CanCreate trả false,nil nên handler trả 403 generic",
+  "reason": "Đơn lẻ trả 403 'Forbidden' không có mã 8003 (bulk có), lệch tài liệu mã lỗi; hành vi chặn đúng."
+ },
+ {
+  "id": "B016",
+  "label": "real_bug",
+  "root": "task-lookup-nil-deref",
+  "evidence": "pkg/models/project.go:312 ErrProjectDoesNotExist{ID: l.ID} với l nil khi task không tồn tại",
+  "reason": "Task đã xóa làm GetProjectSimplByTaskID dereference nil (l.ID) nên 500 thay vì 404 4002."
+ },
+ {
+  "id": "B017",
+  "label": "real_bug",
+  "root": "attachment-list-no-read-check",
+  "evidence": "pkg/models/task_attachment.go:135 ReadAll không gọi CanRead/kiểm quyền task",
+  "reason": "Danh sách attachment trả cho người không có quyền đọc task; rò rỉ metadata."
+ },
+ {
+  "id": "B018",
+  "label": "real_bug",
+  "root": "bulk-task-body-id-override",
+  "evidence": "pkg/models/bulk_task.go:96 mergo.Merge WithOverride ghi đè oldtask.ID bằng id trong body",
+  "reason": "mergo.Merge ghi đè ID của task cũ bằng id body nên task ngoài task_ids bị sửa; trái mô tả swagger."
+ },
+ {
+  "id": "B019",
+  "label": "doc_deviation",
+  "root": "team-name-empty-validation-no-6001",
+  "evidence": "pkg/models/teams.go:34 valid:\"required\" chặn trước Update/ErrTeamNameCannotBeEmpty",
+  "reason": "Tên rỗng bị validator trả 400 'Struct is invalid' nên mã 6001 trong tài liệu không bao giờ đạt được."
+ },
+ {
+  "id": "B020",
+  "label": "real_bug",
+  "root": "assignees-readall-500",
+  "evidence": "pkg/models/task_assignees.go:302-337 ReadAll; lỗi lặp lại trên task tồn tại, nguyên nhân chính xác không xác định từ code",
+  "reason": "GET assignees 500 trên task hợp lệ, mọi tài khoản."
+ },
+ {
+  "id": "B021",
+  "label": "real_bug",
+  "root": "path-param-overridden-by-body",
+  "evidence": "pkg/models/kanban.go:34 ProjectID có json:\"project_id\" và param:\"project\"; body ghi đè path",
+  "reason": "Bucket tạo ở project theo body thay vì URL (quyền vẫn kiểm trên project body nên không leo quyền)."
+ },
+ {
+  "id": "B022",
+  "label": "real_bug",
+  "root": "bucket-path-project-not-validated",
+  "evidence": "pkg/models/kanban.go:261,308,320 và kanban_rights.go: update/delete theo bucket id, không đối chiếu project ở path",
+  "reason": "Quy tắc 'không xóa bucket cuối' đếm theo project ở path, nên xóa được bucket duy nhất của project khác."
+ },
+ {
+  "id": "B023",
+  "label": "real_bug",
+  "root": "linkshare-readone-uses-hash",
+  "evidence": "pkg/models/link_sharing_rights.go:31 CanRead tra theo share.Hash rỗng nên 404",
+  "reason": "Chủ project GET share theo id nhận 404 vì CanRead tra bằng hash rỗng."
+ },
+ {
+  "id": "B024",
+  "label": "real_bug",
+  "root": "pagination-count-mismatch-search",
+  "evidence": "đếm tổng dùng LIKE/cột khác với truy vấn lấy dữ liệu (teams.go:237, link_sharing.go:255)",
+  "reason": "Count chỉ lọc theo hash (không theo name) nên total=0 trong khi danh sách có 1 phần tử."
+ },
+ {
+  "id": "B025",
+  "label": "real_bug",
+  "root": "attachment-delete-leaves-cover-reference",
+  "evidence": "pkg/models/task_attachment.go:200-240 Delete không reset tasks.cover_image_attachment_id",
+  "reason": "Xóa attachment làm cover_image_attachment_id treo; update sau với id cũ còn bị ErrAttachmentDoesNotBelongToTask."
+ },
+ {
+  "id": "B026",
+  "label": "real_bug",
+  "root": "assignees-readall-500",
+  "evidence": "pkg/models/task_assignees.go:302-337 ReadAll; lỗi lặp lại trên task tồn tại, nguyên nhân chính xác không xác định từ code",
+  "reason": "GET assignees 500 trên task tồn tại cho owner và bob."
+ },
+ {
+  "id": "B027",
+  "label": "real_bug",
+  "root": "task-lookup-nil-deref",
+  "evidence": "pkg/models/project.go:312 ErrProjectDoesNotExist{ID: l.ID} với l nil khi task không tồn tại",
+  "reason": "Task id 0 không tồn tại làm canDoTaskAssingee gọi GetProjectSimplByTaskID nil deref nên 500 thay vì 404."
+ },
+ {
+  "id": "B028",
+  "label": "real_bug",
+  "root": "no-transaction-partial-write",
+  "evidence": "pkg/models/tasks.go:786-797 Insert rồi updateTaskAssignees; handler không Begin",
+  "reason": "Task đã Insert trước khi kiểm assignee; 403 không rollback nên task vẫn tồn tại."
+ },
+ {
+  "id": "B029",
+  "label": "real_bug",
+  "root": "team-member-admin-toggle-nonmember",
+  "evidence": "pkg/models/team_members.go:139 toggle trên ttm rỗng, UPDATE 0 dòng nhưng trả admin=true",
+  "reason": "Toggle admin cho non-member trả 200 admin:true nhưng không đổi gì."
+ },
+ {
+  "id": "B030",
+  "label": "real_bug",
+  "root": "attachment-list-no-read-check",
+  "evidence": "pkg/models/task_attachment.go:135 ReadAll không kiểm quyền",
+  "reason": "dave không có quyền vẫn nhận danh sách attachment 200."
+ },
+ {
+  "id": "B031",
+  "label": "real_bug",
+  "root": "label-read-any-attached-label",
+  "evidence": "pkg/models/label_rights.go:87 'label_tasks.label_id is not null OR ...' làm mọi nhãn đã gắn vào task nào đó đều đọc được",
+  "reason": "bob đọc được nhãn gắn vào task trong project riêng của alice."
+ },
+ {
+  "id": "B032",
+  "label": "real_bug",
+  "root": "no-transaction-partial-write",
+  "evidence": "pkg/models/tasks.go:786-797",
+  "reason": "Task được insert rồi mới lỗi 403 ở assignee, không rollback."
+ },
+ {
+  "id": "B033",
+  "label": "real_bug",
+  "root": "team-update-empty-description-ignored",
+  "evidence": "pkg/models/teams.go:347 s.ID(t.ID).Update(t) bỏ qua giá trị zero của xorm",
+  "reason": "POST description rỗng không xóa mô tả (xorm bỏ qua chuỗi rỗng), đọc lại vẫn giá trị cũ."
+ },
+ {
+  "id": "B034",
+  "label": "real_bug",
+  "root": "task-lookup-nil-deref",
+  "evidence": "pkg/models/project.go:312 ErrProjectDoesNotExist{ID: l.ID} với l nil khi task không tồn tại",
+  "reason": "PUT assignee lên task đã xóa gây nil deref nên 500 thay vì 404 4002."
+ },
+ {
+  "id": "B035",
+  "label": "real_bug",
+  "root": "background-delete-checks-read-only",
+  "evidence": "pkg/modules/background/handler/background.go:248 checkProjectBackgroundRights dùng CanRead cho DELETE",
+  "reason": "Read-only xóa được background (cùng gốc)."
+ },
+ {
+  "id": "B036",
+  "label": "real_bug",
+  "root": "empty-list-null",
+  "evidence": "pkg/models/label_task.go:254-256 return nil,0,0,nil khi không có label",
+  "reason": "List rỗng trả null thay vì [], trái schema array."
+ },
+ {
+  "id": "B037",
+  "label": "real_bug",
+  "root": "label-create-body-id-not-reset",
+  "evidence": "pkg/models/label.go:80 thiếu l.ID = 0 (upstream đã thêm)",
+  "reason": "id trùng trong body gây lỗi khóa chính nên 500; upstream sửa."
+ },
+ {
+  "id": "B038",
+  "label": "real_bug",
+  "root": "assignees-readall-500",
+  "evidence": "pkg/models/task_assignees.go:302-337 ReadAll; lỗi lặp lại trên task tồn tại, nguyên nhân chính xác không xác định từ code",
+  "reason": "GET assignees 500 cho owner trên task của mình."
+ },
+ {
+  "id": "B039",
+  "label": "doc_deviation",
+  "root": "documented-404-never-returned",
+  "evidence": "swagger/errors.md ghi 404 nhưng code không kiểm tra tồn tại",
+  "reason": "Xóa share không tồn tại trả 200 trong khi swagger ghi 404; Delete không kiểm tra tồn tại."
+ },
+ {
+  "id": "B040",
+  "label": "real_bug",
+  "root": "assignees-readall-500",
+  "evidence": "pkg/models/task_assignees.go:302-337 ReadAll; lỗi lặp lại trên task tồn tại, nguyên nhân chính xác không xác định từ code",
+  "reason": "GET assignees 500 trên task tồn tại, cả task mẫu."
+ },
+ {
+  "id": "B041",
+  "label": "real_bug",
+  "root": "assignees-readall-500",
+  "evidence": "pkg/models/task_assignees.go:302-337 ReadAll; lỗi lặp lại trên task tồn tại, nguyên nhân chính xác không xác định từ code",
+  "reason": "GET /tasks/1/assignees (task mẫu) trả 500."
+ },
+ {
+  "id": "B042",
+  "label": "real_bug",
+  "root": "project-update-empty-description-ignored",
+  "evidence": "pkg/models/project.go:818 if project.Description != \"\" mới đưa description vào Cols",
+  "reason": "Không thể xóa mô tả project: update bỏ cột khi rỗng, ghi 200 nhưng đọc lại giá trị cũ (upstream vẫn giữ nên có thể là chủ ý, nhưng gây sai lệch ghi-đọc)."
+ },
+ {
+  "id": "B043",
+  "label": "real_bug",
+  "root": "bucket-delete-default-dangling",
+  "evidence": "pkg/models/kanban.go:325-337 task chuyển về project.DefaultBucketID đã xóa",
+  "reason": "Task bị chuyển vào chính bucket vừa xóa, trái 'dissociates all of its task'."
+ },
+ {
+  "id": "B044",
+  "label": "real_bug",
+  "root": "linkshare-readone-uses-hash",
+  "evidence": "pkg/models/link_sharing_rights.go:31 CanRead tra theo share.Hash rỗng nên 404",
+  "reason": "Chủ project nhận 404 khi GET share vừa tạo."
+ },
+ {
+  "id": "B045",
+  "label": "doc_deviation",
+  "root": "empty-list-null",
+  "evidence": "pkg/models/label_task.go:400 LabelTaskBulk.Labels echo input; body {} nên labels null",
+  "reason": "Phản hồi bulk với {} có labels null thay vì mảng; chủ yếu là echo input, mức độ thấp."
+ },
+ {
+  "id": "B046",
+  "label": "real_bug",
+  "root": "bulk-task-done-at-not-persisted",
+  "evidence": "pkg/models/bulk_task.go:106 danh sách Cols không có done_at",
+  "reason": "Bulk done không ghi done_at (Cols thiếu), đọc lại là zero time."
+ },
+ {
+  "id": "B047",
+  "label": "real_bug",
+  "root": "background-upload-archived-bypass",
+  "evidence": "pkg/models/project_rights.go:153-156 CanUpdate nuốt lỗi archived khi p.IsArchived=false (project chỉ có ID)",
+  "reason": "Upload background lên project đã archive được chấp nhận vì CanUpdate bỏ qua ErrProjectIsArchived."
+ },
+ {
+  "id": "B048",
+  "label": "doc_deviation",
+  "root": "documented-404-never-returned",
+  "evidence": "pkg/models/project_team.go:250-262",
+  "reason": "Swagger ghi 404 Team/project does not exist nhưng Update team-project chỉ UPDATE 0 dòng và trả 200."
+ },
+ {
+  "id": "B049",
+  "label": "real_bug",
+  "root": "bucket-path-project-not-validated",
+  "evidence": "pkg/models/kanban.go:261,308,320 và kanban_rights.go: update/delete theo bucket id, không đối chiếu project ở path",
+  "reason": "Xóa bucket của project B qua đường dẫn project A thành công."
+ },
+ {
+  "id": "B050",
+  "label": "real_bug",
+  "root": "nul-byte-search-500",
+  "evidence": "tham số s chứa %00 được đưa thẳng vào ILIKE; Postgres từ chối byte NUL nên 500 thay vì 4xx",
+  "reason": "s chứa %00 trong GET /tasks/{id}/labels gây 500."
+ },
+ {
+  "id": "B051",
+  "label": "real_bug",
+  "root": "pagination-count-mismatch-search",
+  "evidence": "đếm tổng dùng LIKE/cột khác với truy vấn lấy dữ liệu (teams.go:237, link_sharing.go:255)",
+  "reason": "Danh sách dùng ILIKE nhưng đếm dùng LIKE phân biệt hoa thường (teams.go:237) nên total pages = 0."
+ },
+ {
+  "id": "B052",
+  "label": "real_bug",
+  "root": "linkshare-delete-not-scoped-to-project",
+  "evidence": "pkg/models/link_sharing.go:278 Where id = ? không ràng buộc project_id; quyền kiểm trên project ở path",
+  "reason": "Xóa share qua project khác trả 200 và share thực ra bị xóa (hoặc quyền sai); không đối chiếu project của share."
+ },
+ {
+  "id": "B053",
+  "label": "real_bug",
+  "root": "nul-byte-search-500",
+  "evidence": "tham số s chứa %00 được đưa thẳng vào ILIKE; Postgres từ chối byte NUL nên 500 thay vì 4xx",
+  "reason": "s chứa %00 trong GET shares gây 500."
+ },
+ {
+  "id": "B054",
+  "label": "real_bug",
+  "root": "nul-byte-search-500",
+  "evidence": "tham số s chứa %00 được đưa thẳng vào ILIKE; Postgres từ chối byte NUL nên 500 thay vì 4xx",
+  "reason": "s chứa %00 trong GET /projects gây 500."
+ },
+ {
+  "id": "B055",
+  "label": "real_bug",
+  "root": "bulk-task-done-at-not-persisted",
+  "evidence": "pkg/models/bulk_task.go:106 danh sách Cols không có done_at",
+  "reason": "Bulk done không lưu done_at; single update có."
+ },
+ {
+  "id": "B056",
+  "label": "real_bug",
+  "root": "bucket-path-project-not-validated",
+  "evidence": "pkg/models/kanban.go:261,308,320 và kanban_rights.go: update/delete theo bucket id, không đối chiếu project ở path",
+  "reason": "Đổi tên bucket của project B qua đường dẫn project A; Update chỉ where id."
+ },
+ {
+  "id": "B057",
+  "label": "real_bug",
+  "root": "no-transaction-partial-write",
+  "evidence": "pkg/models/label_task.go:337-368",
+  "reason": "UpdateTaskLabels xóa nhãn cũ trước khi kiểm nhãn mới; lỗi 404 không rollback."
+ },
+ {
+  "id": "B058",
+  "label": "real_bug",
+  "root": "team-create-body-id-not-reset",
+  "evidence": "pkg/models/teams.go:268 s.Insert(t) giữ id body; upstream thêm t.ID = 0",
+  "reason": "PUT /teams với id đã tồn tại gây lỗi khóa nên 500; upstream sửa bằng t.ID = 0."
+ },
+ {
+  "id": "B059",
+  "label": "real_bug",
+  "root": "team-create-body-id-not-reset",
+  "evidence": "pkg/models/teams.go:268",
+  "reason": "Cùng lỗi id body không reset khi tạo team."
+ },
+ {
+  "id": "B060",
+  "label": "real_bug",
+  "root": "team-member-admin-toggle-nonmember",
+  "evidence": "pkg/models/team_members.go:139 toggle trên ttm rỗng, UPDATE 0 dòng nhưng trả admin=true",
+  "reason": "Toggle admin non-member trả 200 admin:true, không đổi gì."
+ },
+ {
+  "id": "B061",
+  "label": "real_bug",
+  "root": "savedfilter-tasks-no-read-check",
+  "evidence": "pkg/models/task_collection.go:146-150 không gọi sf.CanRead; upstream task_collection.go:236 thêm kiểm",
+  "reason": "Dùng pseudo project -(id+1) bỏ qua quyền đọc filter; upstream bổ sung kiểm quyền (dữ liệu trả là task của chính bob)."
+ },
+ {
+  "id": "B062",
+  "label": "real_bug",
+  "root": "assignees-readall-500",
+  "evidence": "pkg/models/task_assignees.go:302-337 ReadAll; lỗi lặp lại trên task tồn tại, nguyên nhân chính xác không xác định từ code",
+  "reason": "GET assignees 500 trên task hợp lệ."
+ },
+ {
+  "id": "B063",
+  "label": "real_bug",
+  "root": "team-list-members-keyed-by-user",
+  "evidence": "pkg/models/teams.go:140 map[int64]*TeamUser khóa theo user id",
+  "reason": "Map khóa theo user id làm user thuộc nhiều team chỉ còn ở một team; members null."
+ },
+ {
+  "id": "B064",
+  "label": "real_bug",
+  "root": "duplicate-assignees-before-rights",
+  "evidence": "pkg/models/project_duplicate.go:318-331 copy assignee trước khi copy rights ở dòng ~120-150",
+  "reason": "Assignee copy trước khi quyền được nhân bản nên người không phải owner bị bỏ (ErrUserDoesNotHaveAccessToProject); trái 'Copies ... assignees'."
+ },
+ {
+  "id": "B065",
+  "label": "real_bug",
+  "root": "assignees-readall-500",
+  "evidence": "pkg/models/task_assignees.go:302-337 ReadAll; lỗi lặp lại trên task tồn tại, nguyên nhân chính xác không xác định từ code",
+  "reason": "GET assignees 500 trên task hợp lệ."
+ },
+ {
+  "id": "B066",
+  "label": "real_bug",
+  "root": "project-duplicate-parent-write-check",
+  "evidence": "pkg/models/project_duplicate.go:55-56 parent.CanCreate với parent chỉ có ID nên ParentProjectID=0 và luôn true",
+  "reason": "carol chỉ đọc duplicate vào parent 65 được 201."
+ },
+ {
+  "id": "B067",
+  "label": "real_bug",
+  "root": "project-duplicate-with-background-500",
+  "evidence": "pkg/models/project_duplicate.go:176-225 duplicateProjectBackground; nguyên nhân chính xác không xác định",
+  "reason": "Duplicate project có background trả 500 lặp lại 3 lần với request hợp lệ."
+ },
+ {
+  "id": "B068",
+  "label": "real_bug",
+  "root": "nul-byte-search-500",
+  "evidence": "tham số s chứa %00 được đưa thẳng vào ILIKE; Postgres từ chối byte NUL nên 500 thay vì 4xx",
+  "reason": "s chứa %00 trong GET projectusers gây 500."
+ },
+ {
+  "id": "B069",
+  "label": "real_bug",
+  "root": "filter-by-unvalidated-field-500",
+  "evidence": "pkg/models/task_collection_filter.go:111-146 field không validate khi thiếu filter_value; task_search.go dùng thẳng tên cột",
+  "reason": "filter_by rỗng/không hợp lệ không bị validate, tên cột vào SQL gây lỗi DB nên 500 thay vì 400."
+ },
+ {
+  "id": "B070",
+  "label": "real_bug",
+  "root": "assignees-readall-500",
+  "evidence": "pkg/models/task_assignees.go:302-337 ReadAll; lỗi lặp lại trên task tồn tại, nguyên nhân chính xác không xác định từ code",
+  "reason": "GET assignees 500 task mới và sau PUT."
+ },
+ {
+  "id": "B071",
+  "label": "real_bug",
+  "root": "filter-by-unvalidated-field-500",
+  "evidence": "pkg/models/task_collection_filter.go:111-146",
+  "reason": "filter_by rác đi thẳng vào SQL, 500."
+ },
+ {
+  "id": "B072",
+  "label": "real_bug",
+  "root": "linkshare-delete-not-scoped-to-project",
+  "evidence": "pkg/models/link_sharing.go:278 và link_sharing_rights.go:48 quyền kiểm trên project ở path, xóa theo id",
+  "reason": "bob có quyền ghi project của mình xóa được share của project alice; lỗi phân quyền."
+ },
+ {
+  "id": "B073",
+  "label": "real_bug",
+  "root": "project-delete-leaves-link-shares",
+  "evidence": "pkg/models/project.go:997-1070 Delete không xóa link_sharing; routes/api/v1/link_sharing_auth.go:65 không kiểm project",
+  "reason": "Share vẫn cấp token cho project đã xóa vì project delete không dọn link share."
+ },
+ {
+  "id": "B074",
+  "label": "real_bug",
+  "root": "label-read-any-attached-label",
+  "evidence": "pkg/models/label_rights.go:87 'label_tasks.label_id is not null OR ...' làm mọi nhãn đã gắn vào task nào đó đều đọc được",
+  "reason": "bob đọc được nhãn gắn vào task Work dù không có quyền project."
+ },
+ {
+  "id": "B075",
+  "label": "real_bug",
+  "root": "project-done-bucket-not-validated",
+  "evidence": "pkg/models/project.go:655-700 checkProjectBeforeUpdateOrDelete không kiểm done_bucket_id thuộc project",
+  "reason": "done_bucket_id trỏ sang bucket project khác được chấp nhận, không có kiểm tra."
+ },
+ {
+  "id": "B076",
+  "label": "real_bug",
+  "root": "team-member-admin-toggle-nonmember",
+  "evidence": "pkg/models/team_members.go:139 toggle trên ttm rỗng, UPDATE 0 dòng nhưng trả admin=true",
+  "reason": "Toggle admin cho carol không thuộc team trả 200 admin:true."
+ },
+ {
+  "id": "B077",
+  "label": "doc_deviation",
+  "root": "label-read-nonexistent-403",
+  "evidence": "pkg/models/label_rights.go:72-93 hasAccessToLabel false khi label không tồn tại; label_test.go:203 'Get nonexistant label' wantForbidden",
+  "reason": "Nhãn không tồn tại trả 403 thay vì 404 8002 như tài liệu; unit test của Vikunja có vẻ coi forbidden là hành vi chấp nhận."
+ },
+ {
+  "id": "B078",
+  "label": "real_bug",
+  "root": "linkshare-readone-uses-hash",
+  "evidence": "pkg/models/link_sharing_rights.go:31 CanRead tra theo share.Hash rỗng nên 404",
+  "reason": "Chủ project GET share 404 dù share có trong danh sách."
+ },
+ {
+  "id": "B079",
+  "label": "real_bug",
+  "root": "project-duplicate-parent-write-check",
+  "evidence": "pkg/models/project_duplicate.go:55-56 parent.CanCreate với parent chỉ có ID nên ParentProjectID=0 và luôn true",
+  "reason": "carol duplicate vào parent chỉ-đọc được 201."
+ },
+ {
+  "id": "B080",
+  "label": "real_bug",
+  "root": "linkshare-readone-uses-hash",
+  "evidence": "pkg/models/link_sharing_rights.go:31 CanRead tra theo share.Hash rỗng nên 404",
+  "reason": "GET share theo id 404 cho chủ project."
+ },
+ {
+  "id": "B081",
+  "label": "real_bug",
+  "root": "assignees-readall-500",
+  "evidence": "pkg/models/task_assignees.go:302-337 ReadAll; lỗi lặp lại trên task tồn tại, nguyên nhân chính xác không xác định từ code",
+  "reason": "GET assignees 500 cho owner và carol."
+ },
+ {
+  "id": "B082",
+  "label": "real_bug",
+  "root": "team-update-empty-description-ignored",
+  "evidence": "pkg/models/teams.go:347",
+  "reason": "POST description rỗng không được lưu; GET vẫn giá trị cũ."
+ },
+ {
+  "id": "B083",
+  "label": "doc_deviation",
+  "root": "label-read-nonexistent-403",
+  "evidence": "pkg/models/label_rights.go:72-93",
+  "reason": "Label đã xóa trả 403 thay vì 404 8002 như tài liệu (cùng hành vi B077)."
+ },
+ {
+  "id": "B084",
+  "label": "real_bug",
+  "root": "bulk-task-done-at-not-persisted",
+  "evidence": "pkg/models/bulk_task.go:106 danh sách Cols không có done_at",
+  "reason": "Phản hồi bulk có done_at nhưng DB không lưu, đọc lại zero."
+ },
+ {
+  "id": "B085",
+  "label": "real_bug",
+  "root": "no-transaction-partial-write",
+  "evidence": "pkg/models/task_assignees.go:96-129",
+  "reason": "updateTaskAssignees xóa assignee cũ rồi mới kiểm người mới; 403 không rollback."
+ },
+ {
+  "id": "B086",
+  "label": "real_bug",
+  "root": "nul-byte-search-500",
+  "evidence": "tham số s chứa %00 được đưa thẳng vào ILIKE; Postgres từ chối byte NUL nên 500 thay vì 4xx",
+  "reason": "s chứa %00 trong GET /teams gây 500."
+ },
+ {
+  "id": "B087",
+  "label": "real_bug",
+  "root": "project-duplicate-parent-write-check",
+  "evidence": "pkg/models/project_duplicate.go:55-56 parent.CanCreate với parent chỉ có ID nên ParentProjectID=0 và luôn true",
+  "reason": "carol duplicate vào project dave được 201."
+ },
+ {
+  "id": "B088",
+  "label": "real_bug",
+  "root": "background-delete-checks-read-only",
+  "evidence": "pkg/modules/background/handler/background.go:248 checkProjectBackgroundRights dùng CanRead cho DELETE",
+  "reason": "carol xóa được background."
+ },
+ {
+  "id": "B089",
+  "label": "real_bug",
+  "root": "task-lookup-nil-deref",
+  "evidence": "pkg/models/project.go:312 ErrProjectDoesNotExist{ID: l.ID} với l nil khi task không tồn tại",
+  "reason": "Task 0 không tồn tại làm GetProjectSimplByTaskID nil deref (tasks/0/assignees) nên 500 thay vì 404."
+ },
+ {
+  "id": "B090",
+  "label": "real_bug",
+  "root": "no-transaction-partial-write",
+  "evidence": "pkg/models/tasks.go:786-797",
+  "reason": "Task insert trước khi lỗi 403 assignee, vẫn còn sau lỗi."
+ }
+]

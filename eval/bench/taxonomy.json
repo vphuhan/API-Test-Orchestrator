@@ -1,0 +1,197 @@
+{
+  "_doc": "Danh mục chung cho miss analysis (docs/features/F47-miss-analysis.md mục 2.1, 2.2, 2.5). Không chứa tên trường, path hay giá trị riêng của case.",
+  "stages": {
+    "G0": "Nguồn: tài liệu giao cho department nêu hoặc suy ra được hành vi đúng",
+    "G1": "Phạm vi: operation của lỗi nằm trong area của lượt",
+    "G2": "Nhắm tới: có unit cùng operation (hoặc resource chứa nó) và cùng aspect",
+    "G3": "Luật: expectation của unit nêu đúng hành vi đúng",
+    "G4": "Thực thi: unit được làm tới kết luận",
+    "G5": "Chạm: Tester gọi tới operation và qua được xác thực, kiểm tra dữ liệu",
+    "G6": "Kích hoạt: có test tạo đúng điều kiện lỗi",
+    "G7": "Nhận ra: Tester ghi finding cho lỗi",
+    "G8": "Giữ được: finding qua Verifier và Reviewer, được báo"
+  },
+  "doc_levels": [
+    "explicit",
+    "implicit",
+    "standard",
+    "none"
+  ],
+  "rule_quality": [
+    "exact",
+    "generic",
+    "wrong",
+    "absent"
+  ],
+  "trigger_needs": [
+    "second_account",
+    "other_scope",
+    "prior_state",
+    "multi_step",
+    "specific_value",
+    "relation",
+    "concurrency"
+  ],
+  "sub_labels": {
+    "G4": [
+      "blocked",
+      "dropped",
+      "not_run",
+      "stale"
+    ],
+    "G5": [
+      "not_called",
+      "only_rejected",
+      "scanner_only"
+    ],
+    "G6": [
+      "no_trigger"
+    ],
+    "G7": [
+      "no_assertion",
+      "accepted_behavior",
+      "noticed_not_reported",
+      "blocked_by_doubt",
+      "defect_unmapped"
+    ],
+    "G8": [
+      "not_reproduced",
+      "reviewer_rejected",
+      "returned",
+      "merged_wrongly",
+      "low_confidence"
+    ]
+  },
+  "defect_classes": {
+    "role_check_missing": {
+      "aspects": [
+        "K3"
+      ],
+      "desc": "Vai trò không đủ quyền vẫn làm được",
+      "ref": "OWASP API5:2023"
+    },
+    "object_ownership": {
+      "aspects": [
+        "K4"
+      ],
+      "desc": "Đọc hoặc sửa object của chủ khác khi biết id",
+      "ref": "OWASP API1:2023"
+    },
+    "scope_leak_list": {
+      "aspects": [
+        "K4"
+      ],
+      "desc": "Danh sách, tìm kiếm trả object ngoài phạm vi",
+      "ref": "OWASP API1:2023"
+    },
+    "property_authz": {
+      "aspects": [
+        "K3",
+        "K4"
+      ],
+      "desc": "Ghi hoặc lộ trường không được phép",
+      "ref": "OWASP API3:2023"
+    },
+    "validation_missing": {
+      "aspects": [
+        "K2"
+      ],
+      "desc": "Nhận dữ liệu sai kiểu, thiếu, ngoài biên",
+      "ref": "RESTler invalid dynamic object, RFC 9110 15.5.1"
+    },
+    "uniqueness": {
+      "aspects": [
+        "K2",
+        "K6"
+      ],
+      "desc": "Cho trùng khi không được trùng",
+      "ref": "RFC 9110 15.5.10"
+    },
+    "state_transition": {
+      "aspects": [
+        "K5"
+      ],
+      "desc": "Chuyển trạng thái không hợp lệ",
+      "ref": "RESTler use-after-free"
+    },
+    "read_after_write": {
+      "aspects": [
+        "K5"
+      ],
+      "desc": "Đọc lại không khớp với cái vừa ghi",
+      "ref": "RESTler resource leak, RFC 9110 9.3.4"
+    },
+    "reference_integrity": {
+      "aspects": [
+        "K6"
+      ],
+      "desc": "Tham chiếu tới object không tồn tại, xóa để lại mồ côi",
+      "ref": "RESTler resource hierarchy"
+    },
+    "sibling_inconsistency": {
+      "aspects": [
+        "K6"
+      ],
+      "desc": "Hai operation cùng resource xử lý khác nhau",
+      "ref": "OWASP API5:2023"
+    },
+    "business_rule": {
+      "aspects": [
+        "K7"
+      ],
+      "desc": "Vi phạm luật nghiệp vụ từ docs",
+      "ref": "OWASP API6:2023"
+    },
+    "unhandled_error": {
+      "aspects": [
+        "K1",
+        "K2"
+      ],
+      "desc": "5xx thay vì lỗi 4xx đúng",
+      "ref": "RFC 9110 15.6"
+    },
+    "contract_mismatch": {
+      "aspects": [
+        "K1"
+      ],
+      "desc": "Status, schema, header khác spec",
+      "ref": "OpenAPI 3.1"
+    },
+    "permission_overdeny": {
+      "aspects": [
+        "K3"
+      ],
+      "desc": "Vai trò đủ quyền theo tài liệu vẫn bị từ chối",
+      "ref": "OWASP API5:2023 (chiều ngược)"
+    },
+    "injection": {
+      "aspects": [
+        "K2"
+      ],
+      "desc": "Dữ liệu đầu vào ghép vào truy vấn hoặc lệnh làm đổi ngữ nghĩa",
+      "ref": "OWASP API8:2023, CWE-89"
+    },
+    "account_enumeration": {
+      "aspects": [
+        "K3"
+      ],
+      "desc": "Response khi xác thực thất bại cho biết tài khoản có tồn tại không",
+      "ref": "OWASP API2:2023, CWE-204"
+    },
+    "resource_consumption": {
+      "aspects": [
+        "K2",
+        "K7"
+      ],
+      "desc": "Không giới hạn tần suất hoặc chi phí xử lý, cạn tài nguyên",
+      "ref": "OWASP API4:2023"
+    },
+    "weak_authentication": {
+      "aspects": [
+        "K3"
+      ],
+      "desc": "Cơ chế xác thực yếu, chứng thực giả mạo vẫn được nhận",
+      "ref": "OWASP API2:2023"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+--- a/pkg/models/label_task.go
++++ b/pkg/models/label_task.go
+@@ -85,15 +85,6 @@
+ // @Failure 500 {object} models.Message "Internal error"
+ // @Router /tasks/{task}/labels [put]
+ func (lt *LabelTask) Create(s *xorm.Session, _ web.Auth) (err error) {
+-	// Check if the label is already added
+-	exists, err := s.Exist(&LabelTask{LabelID: lt.LabelID, TaskID: lt.TaskID})
+-	if err != nil {
+-		return err
+-	}
+-	if exists {
+-		return ErrLabelIsAlreadyOnTask{lt.LabelID, lt.TaskID}
+-	}
+-
+ 	// Insert it
+ 	_, err = s.Insert(lt)
+ 	if err != nil {

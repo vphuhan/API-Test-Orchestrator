@@ -1,0 +1,21 @@
+# syntax=docker/dockerfile:1
+# Image m2-gitea-planted:1.24.0: build lại binary từ source/ của case, giữ lớp chạy của image chính thức gitea/gitea:1.24.0.
+# Binary build không có tag bindata: templates, options, public đọc từ /app/gitea (STATIC_ROOT_PATH), không cần build frontend.
+#   docker build -f eval/cases/gitea-eval/env/Dockerfile.planted -t m2-gitea-planted:1.24.0 eval/cases/gitea-eval/source
+FROM golang:1.24-alpine AS builder
+RUN apk add --no-cache gcc musl-dev
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN --mount=type=cache,target=/go/pkg/mod go mod download
+COPY . ./
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=1 go build -tags "timetzdata sqlite sqlite_unlock_notify" -trimpath \
+    -ldflags '-s -w -X "main.Version=1.24.0" -X "main.Tags=timetzdata sqlite sqlite_unlock_notify"' \
+    -o /out/gitea .
+
+FROM gitea/gitea:1.24.0
+COPY --from=builder /out/gitea /app/gitea/gitea
+COPY options /app/gitea/options
+COPY templates /app/gitea/templates
+COPY public /app/gitea/public
+ENV GITEA__server__STATIC_ROOT_PATH=/app/gitea

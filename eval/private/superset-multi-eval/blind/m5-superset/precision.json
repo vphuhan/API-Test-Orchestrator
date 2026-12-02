@@ -1,0 +1,87 @@
+{
+ "summary": {
+  "run": "m5-superset",
+  "accepted": 12,
+  "sampled": 12,
+  "real_or_clear_deviation": 12,
+  "unclear": 0,
+  "not_defect": 0,
+  "distinct_roots": 4,
+  "distinct_real_roots": 4,
+  "method": "đối chiếu docs (agent_input/docs), openapi, source 5.0.0 của case, lịch sử sửa của apache/superset (gh api); 0 token"
+ },
+ "rows": [
+  {
+   "finding": "t0012.a1.F001",
+   "root": "cross_layer",
+   "verdict": "real",
+   "basis": "standard S15 (RESTler ResourceHierarchy): annotation đọc, sửa, xóa được qua layer không chứa nó; source bỏ qua pk của layer (put gán layer=pk, delete và bulk delete find_by_ids không lọc layer)"
+  },
+  {
+   "finding": "t0012.a1.F003",
+   "root": "end_before_start",
+   "verdict": "real",
+   "basis": "sibling: POST từ chối end_dttm < start_dttm; PUT chỉ kiểm khi gửi cả hai (UpdateAnnotationCommand.validate)"
+  },
+  {
+   "finding": "t0013.a1.F001",
+   "root": "cross_layer",
+   "verdict": "real",
+   "basis": "standard S15 (RESTler ResourceHierarchy): annotation đọc, sửa, xóa được qua layer không chứa nó; source bỏ qua pk của layer (put gán layer=pk, delete và bulk delete find_by_ids không lọc layer)"
+  },
+  {
+   "finding": "t0013.a1.F002",
+   "root": "cross_layer",
+   "verdict": "real",
+   "basis": "standard S15 (RESTler ResourceHierarchy): annotation đọc, sửa, xóa được qua layer không chứa nó; source bỏ qua pk của layer (put gán layer=pk, delete và bulk delete find_by_ids không lọc layer)"
+  },
+  {
+   "finding": "t0013.a1.F003",
+   "root": "cross_layer",
+   "verdict": "real",
+   "basis": "standard S15 (RESTler ResourceHierarchy): annotation đọc, sửa, xóa được qua layer không chứa nó; source bỏ qua pk của layer (put gán layer=pk, delete và bulk delete find_by_ids không lọc layer)"
+  },
+  {
+   "finding": "t0013.a1.F004",
+   "root": "cross_layer",
+   "verdict": "real",
+   "basis": "standard S15 (RESTler ResourceHierarchy): annotation đọc, sửa, xóa được qua layer không chứa nó; source bỏ qua pk của layer (put gán layer=pk, delete và bulk delete find_by_ids không lọc layer)"
+  },
+  {
+   "finding": "t0014.a1.F001",
+   "root": "end_before_start",
+   "verdict": "real",
+   "basis": "sibling: POST từ chối end_dttm < start_dttm; PUT chỉ kiểm khi gửi cả hai (UpdateAnnotationCommand.validate)"
+  },
+  {
+   "finding": "t0016.a1.F001",
+   "root": "rls_partial_put",
+   "verdict": "real",
+   "basis": "upstream sửa: apache/superset #41294 fix(rls): preserve tables/roles on partial RLS rule updates; source: properties.get('tables', [])"
+  },
+  {
+   "finding": "t0017.a1.F001",
+   "root": "rls_partial_put",
+   "verdict": "real",
+   "basis": "upstream sửa: apache/superset #41294 fix(rls): preserve tables/roles on partial RLS rule updates; source: properties.get('tables', [])"
+  },
+  {
+   "finding": "t0018.a1.F001",
+   "root": "rls_partial_put",
+   "verdict": "real",
+   "basis": "upstream sửa: apache/superset #41294 fix(rls): preserve tables/roles on partial RLS rule updates; source: properties.get('tables', [])"
+  },
+  {
+   "finding": "t0018.a1.F002",
+   "root": "rls_put_201",
+   "verdict": "real",
+   "basis": "lỗi cài sẵn ss-rls-update-status (judge khớp)"
+  },
+  {
+   "finding": "t0019.a1.F001",
+   "root": "rls_partial_put",
+   "verdict": "real",
+   "basis": "upstream sửa: apache/superset #41294 fix(rls): preserve tables/roles on partial RLS rule updates; source: properties.get('tables', [])"
+  }
+ ]
+}

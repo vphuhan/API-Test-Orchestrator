@@ -46,6 +46,7 @@ Chưa đặt thành vai trò riêng:
 ## 5. Escalation
 - **Tester** gặp việc ngoài gói (cần tiền đề chưa có, thấy area khác có vấn đề): ghi task đề xuất, không tự làm.
   - Bị chặn: ghi lý do có mã (thiếu dữ liệu, thiếu quyền, service lỗi, expectation mơ hồ), không hỏi người trực tiếp.
+  - Expectation mơ hồ: Tester ghi câu hỏi thành clarification trong ledger. Analyst trả lời theo lô, mỗi câu trả lời phải có câu trích từ nguồn ngoài code của chính operation; unit được trả lời quay lại queue. Câu Analyst không trả lời được mới lên Manager hoặc human queue (F46, thêm 30/11).
 - **Dispatcher** xử lý theo luật những gì có luật: giao lại, chia nhỏ, chờ môi trường. Còn lại thì gọi Manager. Ví dụ: hai expectation mâu thuẫn, area tốn gấp đôi dự kiến, nhiều task bị chặn cùng lý do.
 - **Manager** tự quyết hoặc đưa việc vào human queue, theo autonomy level ở bước 4.
 
@@ -73,3 +74,6 @@ Chưa đặt thành vai trò riêng:
 - Số session song song tối đa và cách chia data zone (bước 6, 8).
 - Analyst có nên chạy lại giữa campaign khi tester báo bản đồ sai không (bước 6).
 - **Đã chốt (27/11/2026):** luồng đi qua nhiều service nằm ngoài phạm vi bản đầu. Department ghi phụ thuộc vào service khác như một tiền đề. Nghi vấn ở service khác được ghi thành mục "nghi vấn ở service X" trong báo cáo, department không tự kiểm.
+
+
+**Bổ sung 01/12 (F29 phần 2):** thêm một lượt Analyst cấp campaign (`analyst_cross`), chạy một lần khi mọi area trong phạm vi đã có area map. Lượt này đọc các area map và cạnh nối giữa area, sinh unit cho hành vi trải qua nhiều area; unit gắn vào area sở hữu operation và giao cho Tester như unit thường. Mặc định tắt.

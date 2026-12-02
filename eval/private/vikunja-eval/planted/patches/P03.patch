@@ -1,0 +1,13 @@
+--- a/pkg/models/link_sharing_rights.go
++++ b/pkg/models/link_sharing_rights.go
+@@ -61,10 +61,5 @@
+ 		return false, err
+ 	}
+ 
+-	// Check if the user is admin when the link right is admin
+-	if share.Right == RightAdmin {
+-		return l.IsAdmin(s, a)
+-	}
+-
+ 	return l.CanWrite(s, a)
+ }

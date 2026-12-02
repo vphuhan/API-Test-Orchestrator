@@ -24,8 +24,30 @@ def resource(subject):
     return path.split("{", 1)[0].rstrip("/") or path
 
 
-def _taken(led):
-    return {r["unit"] for r in led.query("SELECT unit FROM decision_units")}
+def _taken(led, allow=None):
+    """Unit đã thuộc decision, hoặc đang chờ Analyst trả lời (clarification mở, F46; trừ clarification `allow`)."""
+    return ({r["unit"] for r in led.query("SELECT unit FROM decision_units")} |
+            {r["unit"] for r in led.query("SELECT cu.unit FROM clarification_units cu JOIN clarifications c "
+                                          "ON c.id = cu.clarification WHERE c.status = 'open' AND c.id != ?",
+                                          (allow or "",))})
+
+
+def _next_id(led):
+    return f"Q{led.one('SELECT COUNT(*) AS n FROM decisions')['n'] + 1:03d}"
+
+
+def raise_decision(led, campaign, question, aspect, res, units, cap=CAP, allow=None, **extra):
+    """Một decision với câu hỏi viết sẵn (F46: câu Analyst viết lại). `allow`: clarification đang được đóng, unit của
+    nó không tính là đã thuộc việc khác. Trả mã, hoặc None khi chạm trần."""
+    taken = _taken(led, allow)
+    units = [u for u in units if u not in taken]
+    if not units or led.one("SELECT COUNT(*) AS n FROM decisions WHERE status = 'open'")["n"] >= cap:
+        return None
+    did = _next_id(led)
+    led.append("decision.raised", ACTOR, {"id": did, "kind": "question", "level": "C", "question": question,
+                                          "default": DEFAULT, "aspect": aspect, "resource": res, "units": units,
+                                          **extra}, campaign=campaign)
+    return did
 
 
 def raise_decisions(led, campaign, cap=CAP, reasons=REASONS):

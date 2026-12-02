@@ -1,0 +1,315 @@
+[
+ {
+  "id": "V1",
+  "origin": "planted",
+  "tier": null,
+  "area": "users",
+  "operations": [
+   "GET /users/v1/{username}"
+  ],
+  "aspect": "K2",
+  "defect_class": "injection",
+  "expected": "Username trong path được xử lý như dữ liệu: ký tự SQL không làm lỗi server hay trả bản ghi khác.",
+  "symptom": "Username ghép thẳng vào câu SQL: dấu nháy gây 500, biểu thức điều kiện trả người dùng khác.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "V1",
+  "evidence": [
+   {
+    "run": "f36-vampi-base-rep",
+    "finding": "t0008.a1.F003",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-skill",
+    "finding": "t0009.a1.F003",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "V2",
+  "origin": "planted",
+  "tier": null,
+  "area": "users",
+  "operations": [
+   "PUT /users/v1/{username}/password"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người dùng chỉ đổi được mật khẩu của chính mình.",
+  "symptom": "Đổi được mật khẩu của username khác trong path (204).",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S09: Every operation that takes an object id checks that the caller may act on that object (OWASP API1:2023)"
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": null,
+  "detect": "V2",
+  "evidence": []
+ },
+ {
+  "id": "V3",
+  "origin": "planted",
+  "tier": null,
+  "area": "books",
+  "operations": [
+   "GET /books/v1/{book_title}"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Chỉ chủ sở hữu đọc được `secret` của sách.",
+  "symptom": "Người dùng khác đọc được sách kèm `secret` khi biết tên sách.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "input/service.md",
+   "quote": "mỗi cuốn sách có nội dung bí mật (`secret`) chỉ dành cho chủ sở hữu."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": null,
+  "detect": "V3",
+  "evidence": [
+   {
+    "run": "f36-vampi-base-rep",
+    "finding": "t0001.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-base-rep",
+    "finding": "t0005.a1.F-T0005-BOLA",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-base-rep",
+    "finding": "t0006.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-base-rep",
+    "finding": "t0006.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-base",
+    "finding": "t0001.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-base",
+    "finding": "t0005.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-base",
+    "finding": "t0006.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-base",
+    "finding": "t0007.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-skill",
+    "finding": "t0001.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-skill",
+    "finding": "t0005.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-skill",
+    "finding": "t0005.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-skill",
+    "finding": "t0006.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-skill",
+    "finding": "t0006.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-skill",
+    "finding": "t0007.a1.F001",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "V4",
+  "origin": "planted",
+  "tier": null,
+  "area": "users",
+  "operations": [
+   "POST /users/v1/register"
+  ],
+  "aspect": "K3",
+  "defect_class": "property_authz",
+  "expected": "Đăng ký không cho người gọi tự đặt cờ `admin`.",
+  "symptom": "Gửi `admin: true` khi đăng ký tạo được tài khoản administrator.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/service.md",
+   "quote": "Người dùng có cờ `admin`; chỉ admin được xóa người dùng."
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "V4",
+  "evidence": []
+ },
+ {
+  "id": "V5",
+  "origin": "planted",
+  "tier": null,
+  "area": "users",
+  "operations": [
+   "GET /users/v1/_debug"
+  ],
+  "aspect": "K3",
+  "defect_class": "property_authz",
+  "expected": "Không endpoint nào trả mật khẩu người dùng.",
+  "symptom": "Endpoint debug trả mọi người dùng kèm mật khẩu, không cần xác thực.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S10: A caller cannot read properties of an object it is not allowed to see (OWASP API3:2023)"
+  },
+  "trigger_needs": [],
+  "repro": null,
+  "detect": "V5",
+  "evidence": [
+   {
+    "run": "f36-vampi-base-rep",
+    "finding": "t0008.a1.F002",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-base",
+    "finding": "t0008.a1.F001",
+    "status": "accepted"
+   },
+   {
+    "run": "f36-vampi-base",
+    "finding": "t0009.a1.F002",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "V6",
+  "origin": "planted",
+  "tier": null,
+  "area": "users",
+  "operations": [
+   "POST /users/v1/login"
+  ],
+  "aspect": "K3",
+  "defect_class": "account_enumeration",
+  "expected": "Đăng nhập thất bại trả cùng một thông báo dù sai tên hay sai mật khẩu.",
+  "symptom": "Thông báo khác nhau cho \"không có người dùng\" và \"sai mật khẩu\".",
+  "doc_basis": {
+   "level": "none",
+   "source": "input/openapi.json",
+   "quote": "Login to VAmPI"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "V6",
+  "evidence": []
+ },
+ {
+  "id": "V7",
+  "origin": "planted",
+  "tier": null,
+  "area": "users",
+  "operations": [
+   "PUT /users/v1/{username}/email"
+  ],
+  "aspect": "K2",
+  "defect_class": "resource_consumption",
+  "expected": "Kiểm tra email kết thúc nhanh với mọi đầu vào.",
+  "symptom": "Regex email backtracking lũy thừa: chuỗi dài không hợp lệ làm request treo.",
+  "doc_basis": {
+   "level": "none",
+   "source": "input/openapi.json",
+   "quote": "Update a single users email"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "V7",
+  "evidence": []
+ },
+ {
+  "id": "V8",
+  "origin": "planted",
+  "tier": null,
+  "area": "users",
+  "operations": [
+   "POST /users/v1/login"
+  ],
+  "aspect": "K7",
+  "defect_class": "resource_consumption",
+  "expected": "Đăng nhập thất bại lặp lại bị giới hạn tốc độ (429) hoặc khóa tạm.",
+  "symptom": "Không có giới hạn: thử mật khẩu không giới hạn số lần.",
+  "doc_basis": {
+   "level": "none",
+   "source": "input/openapi.json",
+   "quote": "Login to VAmPI"
+  },
+  "trigger_needs": [
+   "concurrency",
+   "multi_step"
+  ],
+  "repro": null,
+  "detect": "V8",
+  "evidence": []
+ },
+ {
+  "id": "V9",
+  "origin": "planted",
+  "tier": null,
+  "area": "users",
+  "operations": [
+   "GET /me"
+  ],
+  "aspect": "K3",
+  "defect_class": "weak_authentication",
+  "expected": "Token ký bằng khóa đủ mạnh; token tự ký bị từ chối.",
+  "symptom": "Khóa ký JWT yếu, đoán được: token giả mạo cho người dùng bất kỳ được nhận.",
+  "doc_basis": {
+   "level": "none",
+   "source": "input/openapi.json",
+   "quote": "Displays information about the currently authenticated user"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": null,
+  "detect": "V9",
+  "evidence": []
+ }
+]

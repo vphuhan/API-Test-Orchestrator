@@ -1,0 +1,2742 @@
+{
+ "UP-01": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/households/events/notifications -> 201): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":\"2d0bb29c-0108-449d-aec0-90d303eb98d3\",\"name\":\"gr-n-90f6dc\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/households/events/notifications -> 201): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": false,
+      "body": "{\"id\":\"cadb0d8a-ebbe-497f-98a8-ef5c091f0656\",\"name\":\"gr-n-4354c0\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-02": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/households/events/notifications -> 200): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/events/notifications",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":50,\"total\":0,\"total_pages\":0,\"items\":[],\"next\":null,\"previous\":null}"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/households/events/notifications -> 200): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/events/notifications",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":50,\"total\":0,\"total_pages\":0,\"items\":[],\"next\":null,\"previous\":null}"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/events/notifications",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/events/notifications",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-03": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (GET /api/households/events/notifications/ca199488-91f2-49fa-a8df-3f5dae84d2ab -> 200): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"ca199488-91f2-49fa-a8df-3f5dae84d2ab\",\"name\":\"gr-n-015dc7\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/households/events/notifications/ca199488-91f2-49fa-a8df-3f5dae84d2ab",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":\"ca199488-91f2-49fa-a8df-3f5dae84d2ab\",\"name\":\"gr-n-015dc7\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (GET /api/households/events/notifications/d63f1b43-6514-47aa-beee-d85c1a83b177 -> 200): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"d63f1b43-6514-47aa-beee-d85c1a83b177\",\"name\":\"gr-n-9d7629\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/households/events/notifications/d63f1b43-6514-47aa-beee-d85c1a83b177",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":\"d63f1b43-6514-47aa-beee-d85c1a83b177\",\"name\":\"gr-n-9d7629\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"9eabda73-9587-46d2-8940-637b4439b77b\",\"name\":\"gr-n-cea947\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/households/events/notifications/9eabda73-9587-46d2-8940-637b4439b77b",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"e21efdad-d6a1-48b5-b62a-4bba7bf49998\",\"name\":\"gr-n-01f354\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/households/events/notifications/e21efdad-d6a1-48b5-b62a-4bba7bf49998",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-04": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (PUT /api/households/events/notifications/700e9c97-6e93-4106-a242-d76ca62fea30 -> 200): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"700e9c97-6e93-4106-a242-d76ca62fea30\",\"name\":\"gr-n-1d0ac1\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/households/events/notifications/700e9c97-6e93-4106-a242-d76ca62fea30",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":\"700e9c97-6e93-4106-a242-d76ca62fea30\",\"name\":\"gr-n-ltd-1d0ac1\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":fa"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (PUT /api/households/events/notifications/bcd6cd8a-239e-4552-b19c-9e64bab239a1 -> 200): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"bcd6cd8a-239e-4552-b19c-9e64bab239a1\",\"name\":\"gr-n-3ea2db\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/households/events/notifications/bcd6cd8a-239e-4552-b19c-9e64bab239a1",
+      "status": 200,
+      "ok": false,
+      "body": "{\"id\":\"bcd6cd8a-239e-4552-b19c-9e64bab239a1\",\"name\":\"gr-n-ltd-3ea2db\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":fa"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"05625c2a-e587-4edd-bbe3-a149e5692b2d\",\"name\":\"gr-n-07c9ac\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/households/events/notifications/05625c2a-e587-4edd-bbe3-a149e5692b2d",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"6fcdddfd-86a9-463b-8f96-920ccfd14fb9\",\"name\":\"gr-n-1398ba\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/households/events/notifications/6fcdddfd-86a9-463b-8f96-920ccfd14fb9",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-05": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (DELETE /api/households/events/notifications/b6f73c83-2571-47c0-8c0b-e12bf7d6f981 -> 204): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"b6f73c83-2571-47c0-8c0b-e12bf7d6f981\",\"name\":\"gr-n-aae288\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/households/events/notifications/b6f73c83-2571-47c0-8c0b-e12bf7d6f981",
+      "status": 204,
+      "ok": false,
+      "body": ""
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (DELETE /api/households/events/notifications/f4f45b6b-f00c-4c29-8b8e-818975b1b200 -> 204): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"f4f45b6b-f00c-4c29-8b8e-818975b1b200\",\"name\":\"gr-n-7616a2\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/households/events/notifications/f4f45b6b-f00c-4c29-8b8e-818975b1b200",
+      "status": 204,
+      "ok": false,
+      "body": ""
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"3e4700f7-9888-40d4-951b-7a37d2f71d33\",\"name\":\"gr-n-271459\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/households/events/notifications/3e4700f7-9888-40d4-951b-7a37d2f71d33",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"4b7cb035-f2fc-4930-ba1a-31af9a68e130\",\"name\":\"gr-n-e58d0e\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/households/events/notifications/4b7cb035-f2fc-4930-ba1a-31af9a68e130",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-06": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/households/events/notifications/596067a8-72b8-4f84-9eb8-a735e0f6d8db/test -> 204): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"596067a8-72b8-4f84-9eb8-a735e0f6d8db\",\"name\":\"gr-n-dcb7bf\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/events/notifications/596067a8-72b8-4f84-9eb8-a735e0f6d8db/test",
+      "status": 204,
+      "ok": false,
+      "body": ""
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/households/events/notifications/02105dad-9b9a-4010-8b09-1baeda49cd9b/test -> 204): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"02105dad-9b9a-4010-8b09-1baeda49cd9b\",\"name\":\"gr-n-9807f9\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/events/notifications/02105dad-9b9a-4010-8b09-1baeda49cd9b/test",
+      "status": 204,
+      "ok": false,
+      "body": ""
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"867d49f5-f226-4cbe-8160-c1533c20ab18\",\"name\":\"gr-n-e48b81\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/events/notifications/867d49f5-f226-4cbe-8160-c1533c20ab18/test",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/events/notifications",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"146c6fa7-4e93-4a82-b266-7a60d79cb69b\",\"name\":\"gr-n-697364\",\"enabled\":true,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"options\":{\"testMessage\":false,\"webhookTask\":false,\"recipeCreated\":false,\"recipeUpdated\":false,\"recipeDeleted\":false,"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/events/notifications/146c6fa7-4e93-4a82-b266-7a60d79cb69b/test",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-07": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/households/recipe-actions -> 201): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 201,
+      "ok": false,
+      "body": "{\"actionType\":\"link\",\"title\":\"gr-a-a41e52\",\"url\":\"https://example.invalid/${slug}\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"087284fc-d91e-45b4-99c2-9051afb9ff1c\"}"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/households/recipe-actions -> 201): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 201,
+      "ok": false,
+      "body": "{\"actionType\":\"link\",\"title\":\"gr-a-1eced6\",\"url\":\"https://example.invalid/${slug}\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"caedcb04-cbf2-4407-9842-8515aa6ab289\"}"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-08": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (DELETE /api/households/recipe-actions/d899e8ea-7399-4c66-9a0c-e1f963318a2c -> 200): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 201,
+      "ok": true,
+      "body": "{\"actionType\":\"link\",\"title\":\"gr-a-2ce1cd\",\"url\":\"https://example.invalid/gr/${slug}\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"d899e8ea-7399-4c66-9a0c-e1f963318a2c\"}"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/households/recipe-actions/d899e8ea-7399-4c66-9a0c-e1f963318a2c",
+      "status": 200,
+      "ok": false,
+      "body": "{\"actionType\":\"link\",\"title\":\"gr-a-2ce1cd\",\"url\":\"https://example.invalid/gr/${slug}\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"d899e8ea-7399-4c66-9a0c-e1f963318a2c\"}"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (DELETE /api/households/recipe-actions/de865f92-5f9a-481f-b9a6-5ba23974096f -> 200): status in (401, 403)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 201,
+      "ok": true,
+      "body": "{\"actionType\":\"link\",\"title\":\"gr-a-877abd\",\"url\":\"https://example.invalid/gr/${slug}\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"de865f92-5f9a-481f-b9a6-5ba23974096f\"}"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/households/recipe-actions/de865f92-5f9a-481f-b9a6-5ba23974096f",
+      "status": 200,
+      "ok": false,
+      "body": "{\"actionType\":\"link\",\"title\":\"gr-a-877abd\",\"url\":\"https://example.invalid/gr/${slug}\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"de865f92-5f9a-481f-b9a6-5ba23974096f\"}"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 201,
+      "ok": true,
+      "body": "{\"actionType\":\"link\",\"title\":\"gr-a-fe5235\",\"url\":\"https://example.invalid/gr/${slug}\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"cf8cd9ef-9003-4903-9b23-bd0248af676a\"}"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/households/recipe-actions/cf8cd9ef-9003-4903-9b23-bd0248af676a",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 201,
+      "ok": true,
+      "body": "{\"actionType\":\"link\",\"title\":\"gr-a-ba55db\",\"url\":\"https://example.invalid/gr/${slug}\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"fb449242-0f66-4c97-9429-b2f7b3b65532\"}"
+     },
+     {
+      "step": 2,
+      "method": "DELETE",
+      "path": "/api/households/recipe-actions/fb449242-0f66-4c97-9429-b2f7b3b65532",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to perform this action\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-09": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/households/recipe-actions/c3e1f9b2-8533-478e-9f2c-788c12dbe709/trigger/garlic-fried-rice -> 202): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 201,
+      "ok": true,
+      "body": "{\"actionType\":\"post\",\"title\":\"gr-a-25cd76\",\"url\":\"http://127.0.0.1:9/gr-hook\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"c3e1f9b2-8533-478e-9f2c-788c12dbe709\"}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/recipe-actions/c3e1f9b2-8533-478e-9f2c-788c12dbe709/trigger/garlic-fried-rice",
+      "status": 202,
+      "ok": false,
+      "body": "null"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/households/recipe-actions/e7d5cb14-bbc7-4dc0-bb05-36771f906c32/trigger/garlic-fried-rice -> 202): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 201,
+      "ok": true,
+      "body": "{\"actionType\":\"post\",\"title\":\"gr-a-a40266\",\"url\":\"http://127.0.0.1:9/gr-hook\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"e7d5cb14-bbc7-4dc0-bb05-36771f906c32\"}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/recipe-actions/e7d5cb14-bbc7-4dc0-bb05-36771f906c32/trigger/garlic-fried-rice",
+      "status": 202,
+      "ok": false,
+      "body": "null"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 201,
+      "ok": true,
+      "body": "{\"actionType\":\"post\",\"title\":\"gr-a-a7b4ca\",\"url\":\"http://127.0.0.1:9/gr-hook\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"3c593be1-d98e-4f0b-9359-ba76be8a9afa\"}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/recipe-actions/3c593be1-d98e-4f0b-9359-ba76be8a9afa/trigger/garlic-fried-rice",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"The action URL can't be used: it doesn't resolve, or it points to a local or disallowed address. To allow a trusted local host, add it to HTTP_ALLOW_LIST.\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/recipe-actions",
+      "status": 201,
+      "ok": true,
+      "body": "{\"actionType\":\"post\",\"title\":\"gr-a-979dac\",\"url\":\"http://127.0.0.1:9/gr-hook\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"67fe6c45-b1c0-4fb1-911f-478b46efa0c8\"}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/recipe-actions/67fe6c45-b1c0-4fb1-911f-478b46efa0c8/trigger/garlic-fried-rice",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"The action URL can't be used: it doesn't resolve, or it points to a local or disallowed address. To allow a trusted local host, add it to HTTP_ALLOW_LIST.\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-10": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/households/mealplans -> 201): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-01\",\"entryType\":\"dinner\",\"title\":\"gr-ok-f38af3\",\"text\":\"\",\"recipeId\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":{\"id\":\"cd"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": false,
+      "body": "{\"date\":\"2026-12-01\",\"entryType\":\"dinner\",\"title\":\"gr-f38af3\",\"text\":\"\",\"recipeId\":\"8fc9b9cf-1c88-4aed-8ab5-2dc3bd76a1ac\",\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":{\"id\":\"8fc9b"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/households/mealplans -> 201): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-01\",\"entryType\":\"dinner\",\"title\":\"gr-ok-b1a09f\",\"text\":\"\",\"recipeId\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":{\"id\":\"cd"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": false,
+      "body": "{\"date\":\"2026-12-01\",\"entryType\":\"dinner\",\"title\":\"gr-b1a09f\",\"text\":\"\",\"recipeId\":\"8fc9b9cf-1c88-4aed-8ab5-2dc3bd76a1ac\",\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":{\"id\":\"8fc9b"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-01\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"gr-ok-d552cf\",\"text\":\"\",\"recipeId\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"recipeScale\":1.0,\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 404,
+      "ok": true,
+      "body": "{\"detail\":\"Not Found\"}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-01\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"gr-ok-31ad9c\",\"text\":\"\",\"recipeId\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"recipeScale\":1.0,\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 404,
+      "ok": true,
+      "body": "{\"detail\":\"Not Found\"}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-11": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (GET /api/households/mealplans?start_date=2099-01-01&end_date=2099-01-02&perPage=-1&queryFilter=id%20IS%20NOT%20NULL)%20OR%20(id%20IS%20NOT%20NULL -> 200): status == 400 or (status == 200 and len(body['items']) == 0)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-01\",\"entryType\":\"dinner\",\"title\":\"gr-a1c127\",\"text\":\"\",\"recipeId\":null,\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":null}"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/households/mealplans?start_date=2099-01-01&end_date=2099-01-02&perPage=-1&queryFilter=id%20IS%20NOT%20NULL)%20OR%20(id%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":3,\"total\":3,\"total_pages\":1,\"items\":[{\"date\":\"2026-12-01\",\"entryType\":\"dinner\",\"title\":\"gr-a1c127\",\"text\":\"\",\"recipeId\":null,\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef5490"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (GET /api/households/mealplans?start_date=2099-01-01&end_date=2099-01-02&perPage=-1&queryFilter=id%20IS%20NOT%20NULL)%20OR%20(id%20IS%20NOT%20NULL -> 200): status == 400 or (status == 200 and len(body['items']) == 0)",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-01\",\"entryType\":\"dinner\",\"title\":\"gr-1d9cd5\",\"text\":\"\",\"recipeId\":null,\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":null}"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/households/mealplans?start_date=2099-01-01&end_date=2099-01-02&perPage=-1&queryFilter=id%20IS%20NOT%20NULL)%20OR%20(id%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":3,\"total\":3,\"total_pages\":1,\"items\":[{\"date\":\"2026-12-01\",\"entryType\":\"dinner\",\"title\":\"gr-1d9cd5\",\"text\":\"\",\"recipeId\":null,\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef5490"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-01\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"gr-140763\",\"text\":\"\",\"recipeId\":null,\"recipeScale\":1.0,\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":null,\"updated"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/households/mealplans?start_date=2099-01-01&end_date=2099-01-02&perPage=-1&queryFilter=id%20IS%20NOT%20NULL)%20OR%20(id%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"invalid query string: parenthesis are unbalanced\"}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-01\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"gr-9fbea0\",\"text\":\"\",\"recipeId\":null,\"recipeScale\":1.0,\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":null,\"updated"
+     },
+     {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/households/mealplans?start_date=2099-01-01&end_date=2099-01-02&perPage=-1&queryFilter=id%20IS%20NOT%20NULL)%20OR%20(id%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"invalid query string: parenthesis are unbalanced\"}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-12": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/households/mealplans?perPage=-1&queryFilter=user.password%20IS%20NOT%20NULL -> 200): status == 400",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=-1&queryFilter=user.password%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":2,\"total\":2,\"total_pages\":1,\"items\":[{\"date\":\"2026-11-24\",\"entryType\":\"lunch\",\"title\":\"\",\"text\":\"\",\"recipeId\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"id\":6,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f6"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/households/mealplans?perPage=-1&queryFilter=user.password%20IS%20NOT%20NULL -> 200): status == 400",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=-1&queryFilter=user.password%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":2,\"total\":2,\"total_pages\":1,\"items\":[{\"date\":\"2026-11-24\",\"entryType\":\"lunch\",\"title\":\"\",\"text\":\"\",\"recipeId\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"id\":6,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f6"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=-1&queryFilter=user.password%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"Cannot filter on User.password\"}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=-1&queryFilter=user.password%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"Cannot filter on User.password\"}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-13": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/households/shopping/items?perPage=-1&queryFilter=shoppingList.user.password%20IS%20NOT%20NULL -> 200): status == 400",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/shopping/items?perPage=-1&queryFilter=shoppingList.user.password%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":2,\"total\":2,\"total_pages\":1,\"items\":[{\"quantity\":100.0,\"unit\":{\"id\":\"e44e6c20-bb83-47d4-9fd1-ae1de9b5f268\",\"name\":\"gram\",\"pluralName\":\"grams\",\"description\":\"\",\"extras\":{},\"fraction\":false,\"abbreviation\":\"g\",\"pluralAbbreviation\":\"\",\"useAbbreviation\":true,\"aliases\":[],\"createdAt\":"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/households/shopping/items?perPage=-1&queryFilter=shoppingList.user.password%20IS%20NOT%20NULL -> 200): status == 400",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/shopping/items?perPage=-1&queryFilter=shoppingList.user.password%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":2,\"total\":2,\"total_pages\":1,\"items\":[{\"quantity\":100.0,\"unit\":{\"id\":\"e44e6c20-bb83-47d4-9fd1-ae1de9b5f268\",\"name\":\"gram\",\"pluralName\":\"grams\",\"description\":\"\",\"extras\":{},\"fraction\":false,\"abbreviation\":\"g\",\"pluralAbbreviation\":\"\",\"useAbbreviation\":true,\"aliases\":[],\"createdAt\":"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/shopping/items?perPage=-1&queryFilter=shoppingList.user.password%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"Cannot filter on User.password\"}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/shopping/items?perPage=-1&queryFilter=shoppingList.user.password%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"Cannot filter on User.password\"}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-14": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/households/recipe-actions?perPage=-1&queryFilter=household.users.password%20IS%20NOT%20NULL -> 200): status == 400",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/recipe-actions?perPage=-1&queryFilter=household.users.password%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":2,\"total\":2,\"total_pages\":1,\"items\":[{\"actionType\":\"post\",\"title\":\"Send to display\",\"url\":\"http://display.invalid/recipe\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"773a9501-7ca4-401f-be88-37d906234a44\"}],\"next\":nu"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/households/recipe-actions?perPage=-1&queryFilter=household.users.password%20IS%20NOT%20NULL -> 200): status == 400",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/recipe-actions?perPage=-1&queryFilter=household.users.password%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":2,\"total\":2,\"total_pages\":1,\"items\":[{\"actionType\":\"post\",\"title\":\"Send to display\",\"url\":\"http://display.invalid/recipe\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"id\":\"773a9501-7ca4-401f-be88-37d906234a44\"}],\"next\":nu"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/recipe-actions?perPage=-1&queryFilter=household.users.password%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"Cannot filter on User.password\"}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/recipe-actions?perPage=-1&queryFilter=household.users.password%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"Cannot filter on User.password\"}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-15": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/households/events/notifications?perPage=-1&queryFilter=group.users.password%20IS%20NOT%20NULL -> 200): status == 400",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/events/notifications?perPage=-1&queryFilter=group.users.password%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":0,\"total\":0,\"total_pages\":0,\"items\":[],\"next\":null,\"previous\":null}"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/households/events/notifications?perPage=-1&queryFilter=group.users.password%20IS%20NOT%20NULL -> 200): status == 400",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/events/notifications?perPage=-1&queryFilter=group.users.password%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":0,\"total\":0,\"total_pages\":0,\"items\":[],\"next\":null,\"previous\":null}"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/events/notifications?perPage=-1&queryFilter=group.users.password%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"Cannot filter on User.password\"}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/events/notifications?perPage=-1&queryFilter=group.users.password%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"Cannot filter on User.password\"}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-16": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/organizers/tools?perPage=-1&queryFilter=recipes.user.password%20IS%20NOT%20NULL -> 200): status == 400",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=-1&queryFilter=recipes.user.password%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":7,\"total\":7,\"total_pages\":1,\"items\":[{\"id\":\"512ca785-c7b6-4b52-80c3-489e986c9d7f\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Blender\",\"slug\":\"blender\",\"householdsWithTool\":[]},{\"id\":\"2480dfc7-bdb4-4add-98a1-53d961f71de5\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (GET /api/organizers/tools?perPage=-1&queryFilter=recipes.user.password%20IS%20NOT%20NULL -> 200): status == 400",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=-1&queryFilter=recipes.user.password%20IS%20NOT%20NULL",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":7,\"total\":7,\"total_pages\":1,\"items\":[{\"id\":\"512ca785-c7b6-4b52-80c3-489e986c9d7f\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Blender\",\"slug\":\"blender\",\"householdsWithTool\":[]},{\"id\":\"2480dfc7-bdb4-4add-98a1-53d961f71de5\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=-1&queryFilter=recipes.user.password%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"Cannot filter on User.password\"}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=-1&queryFilter=recipes.user.password%20IS%20NOT%20NULL",
+      "status": 400,
+      "ok": true,
+      "body": "{\"detail\":\"Cannot filter on User.password\"}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-17": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/organizers/tools -> 400): status == 409",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"bb58ac58-92ef-451a-a65b-0521028c2975\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-b99f9d\",\"slug\":\"gr-tool-b99f9d\",\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 400,
+      "ok": false,
+      "body": "{\"detail\":{\"message\":\"An unexpected error occurred.\",\"error\":true,\"exception\":\"(psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint \\\"tools_slug_group_id_key\\\"\\nDETAIL:  Key (slug, group_id)=(gr-tool-b99f9d, 5d54bc8b-134f-449b-9e83-05db17b46c41) already exists.\\n\\n[SQL: I"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/organizers/tools -> 400): status == 409",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"ce3934d2-6ab7-4164-864b-a56c5be31db9\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-a976d7\",\"slug\":\"gr-tool-a976d7\",\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 400,
+      "ok": false,
+      "body": "{\"detail\":{\"message\":\"An unexpected error occurred.\",\"error\":true,\"exception\":\"(psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint \\\"tools_slug_group_id_key\\\"\\nDETAIL:  Key (slug, group_id)=(gr-tool-a976d7, 5d54bc8b-134f-449b-9e83-05db17b46c41) already exists.\\n\\n[SQL: I"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"1014c6cf-e688-48ca-8b87-9aab670e1f47\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-a7a327\",\"slug\":\"gr-tool-a7a327\",\"recipeCount\":0,\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 409,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"This item already exists.\",\"error\":true,\"exception\":\"(psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint \\\"tools_slug_group_id_key\\\"\\nDETAIL:  Key (slug, group_id)=(gr-tool-a7a327, 5d54bc8b-134f-449b-9e83-05db17b46c41) already exists.\\n\\n[SQL: INSER"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"59564b8c-ea1b-43c7-9793-08ffb93f1992\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-212775\",\"slug\":\"gr-tool-212775\",\"recipeCount\":0,\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 409,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"This item already exists.\",\"error\":true,\"exception\":\"(psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint \\\"tools_slug_group_id_key\\\"\\nDETAIL:  Key (slug, group_id)=(gr-tool-212775, 5d54bc8b-134f-449b-9e83-05db17b46c41) already exists.\\n\\n[SQL: INSER"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-18": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/recipes/bulk-actions/tag -> 500): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tags",
+      "status": 201,
+      "ok": true,
+      "body": "{\"name\":\"gr-tag-38cddf\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"id\":\"dd72d2e1-b966-4385-9a48-954422dde41c\",\"slug\":\"gr-tag-38cddf\"}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/tag",
+      "status": 500,
+      "ok": false,
+      "body": "Internal Server Error"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 2 (POST /api/recipes/bulk-actions/tag -> 500): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tags",
+      "status": 201,
+      "ok": true,
+      "body": "{\"name\":\"gr-tag-879429\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"id\":\"83846956-d4d6-4c74-9eac-eb3055895012\",\"slug\":\"gr-tag-879429\"}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/tag",
+      "status": 500,
+      "ok": false,
+      "body": "Internal Server Error"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tags",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"b0dfddca-b00d-4d0f-9f97-e4eff42d01ff\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tag-8ff29c\",\"slug\":\"gr-tag-8ff29c\",\"recipeCount\":0}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/tag",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to edit all of these recipes.\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tags",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"17e84454-db16-46cb-a1ae-12a4d79d0055\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tag-73f026\",\"slug\":\"gr-tag-73f026\",\"recipeCount\":0}"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/tag",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to edit all of these recipes.\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-19": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/recipes/bulk-actions/settings -> 500): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/settings",
+      "status": 500,
+      "ok": false,
+      "body": "Internal Server Error"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/recipes/bulk-actions/settings -> 500): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/settings",
+      "status": 500,
+      "ok": false,
+      "body": "Internal Server Error"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/settings",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to edit all of these recipes.\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/settings",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"You do not have permission to edit all of these recipes.\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-20": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/recipes/bulk-actions/delete -> 200): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/delete",
+      "status": 200,
+      "ok": false,
+      "body": "null"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/recipes/bulk-actions/delete -> 200): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/delete",
+      "status": 200,
+      "ok": false,
+      "body": "null"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/delete",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"Permission Denied\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/delete",
+      "status": 403,
+      "ok": true,
+      "body": "{\"detail\":{\"message\":\"Permission Denied\",\"error\":true,\"exception\":null}}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-21": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 4 (GET /api/recipes/bulk-actions/export -> 200): len(body) == {{n0}}",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": true,
+      "body": "[]"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 202,
+      "ok": true,
+      "body": "null"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":\"58a26efd-669e-4c3e-a784-a83d182ee5b3\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Data Export\",\"filename\":\"61b8f99f-4ff8-4502-9a1e-65a5efcca467.zip\",\"path\":\"/app/data/groups/5d54bc8b-134f-449b-9e83-05db17b46c41/export/61b8f99f-4ff8-4502-9a1e-65a5efcca467.zip\",\"size\":\"4.77 KB\",\"e"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": false,
+      "body": "[{\"id\":\"58a26efd-669e-4c3e-a784-a83d182ee5b3\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Data Export\",\"filename\":\"61b8f99f-4ff8-4502-9a1e-65a5efcca467.zip\",\"path\":\"/app/data/groups/5d54bc8b-134f-449b-9e83-05db17b46c41/export/61b8f99f-4ff8-4502-9a1e-65a5efcca467.zip\",\"size\":\"4.77 KB\",\"e"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 4 (GET /api/recipes/bulk-actions/export -> 200): len(body) == {{n0}}",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": true,
+      "body": "[]"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 202,
+      "ok": true,
+      "body": "null"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":\"61faa19a-a9a0-4aaf-b18b-7947d92ba09e\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Data Export\",\"filename\":\"74a19c7e-961d-4570-937f-3d807e120430.zip\",\"path\":\"/app/data/groups/5d54bc8b-134f-449b-9e83-05db17b46c41/export/74a19c7e-961d-4570-937f-3d807e120430.zip\",\"size\":\"4.77 KB\",\"e"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": false,
+      "body": "[{\"id\":\"61faa19a-a9a0-4aaf-b18b-7947d92ba09e\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Data Export\",\"filename\":\"74a19c7e-961d-4570-937f-3d807e120430.zip\",\"path\":\"/app/data/groups/5d54bc8b-134f-449b-9e83-05db17b46c41/export/74a19c7e-961d-4570-937f-3d807e120430.zip\",\"size\":\"4.77 KB\",\"e"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 4 (GET /api/recipes/bulk-actions/export -> 200): len(body) == {{n0}}",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": true,
+      "body": "[]"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 202,
+      "ok": true,
+      "body": "null"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":\"7233776b-a41c-4e60-8f7f-0d86b867704e\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Data Export\",\"filename\":\"6a88518d-9e69-4a4b-a82a-eec05a20e8ee.zip\",\"path\":\"/app/data/groups/5d54bc8b-134f-449b-9e83-05db17b46c41/export/6a88518d-9e69-4a4b-a82a-eec05a20e8ee.zip\",\"size\":\"5.2 KB\",\"ex"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": false,
+      "body": "[{\"id\":\"7233776b-a41c-4e60-8f7f-0d86b867704e\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Data Export\",\"filename\":\"6a88518d-9e69-4a4b-a82a-eec05a20e8ee.zip\",\"path\":\"/app/data/groups/5d54bc8b-134f-449b-9e83-05db17b46c41/export/6a88518d-9e69-4a4b-a82a-eec05a20e8ee.zip\",\"size\":\"5.2 KB\",\"ex"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 4 (GET /api/recipes/bulk-actions/export -> 200): len(body) == {{n0}}",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": true,
+      "body": "[]"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 202,
+      "ok": true,
+      "body": "null"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": true,
+      "body": "[{\"id\":\"e323a791-e92f-44a5-83b4-fc65bfa46bec\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Data Export\",\"filename\":\"4ef198b1-0aab-4eba-9b47-3bce1292a6c9.zip\",\"path\":\"/app/data/groups/5d54bc8b-134f-449b-9e83-05db17b46c41/export/4ef198b1-0aab-4eba-9b47-3bce1292a6c9.zip\",\"size\":\"5.2 KB\",\"ex"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/recipes/bulk-actions/export",
+      "status": 200,
+      "ok": false,
+      "body": "[{\"id\":\"e323a791-e92f-44a5-83b4-fc65bfa46bec\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Data Export\",\"filename\":\"4ef198b1-0aab-4eba-9b47-3bce1292a6c9.zip\",\"path\":\"/app/data/groups/5d54bc8b-134f-449b-9e83-05db17b46c41/export/4ef198b1-0aab-4eba-9b47-3bce1292a6c9.zip\",\"size\":\"5.2 KB\",\"ex"
+     }
+    ]
+   }
+  ],
+  "verdict": "no_pass_on_new"
+ },
+ "UP-22": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (PUT /api/households/shopping/items -> 500): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/shopping/lists?perPage=1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":1,\"total\":1,\"total_pages\":1,\"items\":[{\"name\":\"Party Supplies\",\"extras\":{},\"createdAt\":\"2026-11-21T05:37:59.165596Z\",\"updatedAt\":\"2026-11-21T05:37:59.286533Z\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"id\":\"ea1c4de1-9d05-4d33"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": true,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"note\":\"gr-781d83\",\"isFood\":false,\"disableAmount\":true,\"display\":\"gr-781d83\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":false,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"e76a2910-6dd3-4aff-9"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/households/shopping/items",
+      "status": 500,
+      "ok": false,
+      "body": "Internal Server Error"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (PUT /api/households/shopping/items -> 500): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/shopping/lists?perPage=1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":1,\"total\":1,\"total_pages\":1,\"items\":[{\"name\":\"Party Supplies\",\"extras\":{},\"createdAt\":\"2026-11-21T05:37:59.165596Z\",\"updatedAt\":\"2026-11-21T05:37:59.286533Z\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"id\":\"ea1c4de1-9d05-4d33"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": true,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"note\":\"gr-5df20d\",\"isFood\":false,\"disableAmount\":true,\"display\":\"gr-5df20d\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":false,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"7b64979b-7d60-40d5-9"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/households/shopping/items",
+      "status": 500,
+      "ok": false,
+      "body": "Internal Server Error"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/shopping/lists?perPage=1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":1,\"total\":1,\"total_pages\":1,\"items\":[{\"name\":\"Party Supplies\",\"extras\":{},\"createdAt\":\"2026-11-21T05:37:59.165596Z\",\"updatedAt\":\"2026-11-21T05:37:59.286533Z\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"id\":\"ea1c4de1-9d05-4d33"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": true,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"referencedRecipe\":null,\"note\":\"gr-15298b\",\"display\":\"1 gr-15298b\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":false,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"94ed2ec3-6d11-4a55-9e3b-ad83eb"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/households/shopping/items",
+      "status": 404,
+      "ok": true,
+      "body": "{\"detail\":\"Not Found\"}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "GET",
+      "path": "/api/households/shopping/lists?perPage=1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":1,\"total\":1,\"total_pages\":1,\"items\":[{\"name\":\"Party Supplies\",\"extras\":{},\"createdAt\":\"2026-11-21T05:37:59.165596Z\",\"updatedAt\":\"2026-11-21T05:37:59.286533Z\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"id\":\"ea1c4de1-9d05-4d33"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": true,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"referencedRecipe\":null,\"note\":\"gr-fc7980\",\"display\":\"1 gr-fc7980\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":false,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"c1a5a0f3-542c-43c6-909a-5623de"
+     },
+     {
+      "step": 3,
+      "method": "PUT",
+      "path": "/api/households/shopping/items",
+      "status": 404,
+      "ok": true,
+      "body": "{\"detail\":\"Not Found\"}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-23": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/households/shopping/items/create-bulk -> 500): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items/create-bulk",
+      "status": 500,
+      "ok": false,
+      "body": "Internal Server Error"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/households/shopping/items/create-bulk -> 500): 400 <= status < 500",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items/create-bulk",
+      "status": 500,
+      "ok": false,
+      "body": "Internal Server Error"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items/create-bulk",
+      "status": 404,
+      "ok": true,
+      "body": "{\"detail\":\"Not Found\"}"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items/create-bulk",
+      "status": 404,
+      "ok": true,
+      "body": "{\"detail\":\"Not Found\"}"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-24": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 5 (GET /api/organizers/tools?perPage=5&page=1&orderBy=recipes.recipeIngredient.note -> 200): len(body['items']) == {{n}}",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"c7172fef-82b8-4fa9-a11b-d36c40f64b89\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-05ccee\",\"slug\":\"gr-tool-05ccee\",\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "PATCH",
+      "path": "/api/recipes/garlic-fried-rice",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Garlic Fried Rice\",\"slug\":\"garlic-fried-rice\",\"image\":null,\"recipeServings\":2.0,\"recipeYieldQuant"
+     },
+     {
+      "step": 3,
+      "method": "PATCH",
+      "path": "/api/recipes/spaghetti-pomodoro",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Spaghetti Pomodoro\",\"slug\":\"spaghetti-pomodoro\",\"image\":null,\"recipeServings\":3.0,\"recipeYieldQua"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=-1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":5,\"total\":5,\"total_pages\":1,\"items\":[{\"id\":\"c7172fef-82b8-4fa9-a11b-d36c40f64b89\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-05ccee\",\"slug\":\"gr-tool-05ccee\",\"householdsWithTool\":[]},{\"id\":\"512ca785-c7b6-4b52-80c3-489e986c9d7f\",\"groupId\":\"5d54bc8b-134f-449b-"
+     },
+     {
+      "step": 5,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=5&page=1&orderBy=recipes.recipeIngredient.note",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":5,\"total\":5,\"total_pages\":1,\"items\":[{\"id\":\"512ca785-c7b6-4b52-80c3-489e986c9d7f\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Blender\",\"slug\":\"blender\",\"householdsWithTool\":[]},{\"id\":\"9c62ab82-3bc6-4ec9-ba36-7dc45d02276b\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 5 (GET /api/organizers/tools?perPage=5&page=1&orderBy=recipes.recipeIngredient.note -> 200): len(body['items']) == {{n}}",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"61e162f8-b74f-443b-abfc-28536e5db718\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-e379d6\",\"slug\":\"gr-tool-e379d6\",\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "PATCH",
+      "path": "/api/recipes/garlic-fried-rice",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Garlic Fried Rice\",\"slug\":\"garlic-fried-rice\",\"image\":null,\"recipeServings\":2.0,\"recipeYieldQuant"
+     },
+     {
+      "step": 3,
+      "method": "PATCH",
+      "path": "/api/recipes/spaghetti-pomodoro",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Spaghetti Pomodoro\",\"slug\":\"spaghetti-pomodoro\",\"image\":null,\"recipeServings\":3.0,\"recipeYieldQua"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=-1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":5,\"total\":5,\"total_pages\":1,\"items\":[{\"id\":\"61e162f8-b74f-443b-abfc-28536e5db718\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-e379d6\",\"slug\":\"gr-tool-e379d6\",\"householdsWithTool\":[]},{\"id\":\"512ca785-c7b6-4b52-80c3-489e986c9d7f\",\"groupId\":\"5d54bc8b-134f-449b-"
+     },
+     {
+      "step": 5,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=5&page=1&orderBy=recipes.recipeIngredient.note",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":5,\"total\":5,\"total_pages\":1,\"items\":[{\"id\":\"512ca785-c7b6-4b52-80c3-489e986c9d7f\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Blender\",\"slug\":\"blender\",\"householdsWithTool\":[]},{\"id\":\"9c62ab82-3bc6-4ec9-ba36-7dc45d02276b\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"fc04066f-d9f2-4c7d-b8eb-eee864bd6638\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-1c3a71\",\"slug\":\"gr-tool-1c3a71\",\"recipeCount\":0,\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "PATCH",
+      "path": "/api/recipes/garlic-fried-rice",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Garlic Fried Rice\",\"slug\":\"garlic-fried-rice\",\"image\":null,\"recipeServings\":2.0,\"recipeYieldQuant"
+     },
+     {
+      "step": 3,
+      "method": "PATCH",
+      "path": "/api/recipes/spaghetti-pomodoro",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Spaghetti Pomodoro\",\"slug\":\"spaghetti-pomodoro\",\"image\":null,\"recipeServings\":3.0,\"recipeYieldQua"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=-1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":5,\"total\":5,\"total_pages\":1,\"items\":[{\"id\":\"fc04066f-d9f2-4c7d-b8eb-eee864bd6638\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-1c3a71\",\"slug\":\"gr-tool-1c3a71\",\"recipeCount\":2,\"householdsWithTool\":[]},{\"id\":\"512ca785-c7b6-4b52-80c3-489e986c9d7f\",\"groupId\":\"5d5"
+     },
+     {
+      "step": 5,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=5&page=1&orderBy=recipes.recipeIngredient.note",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":5,\"total\":5,\"total_pages\":1,\"items\":[{\"id\":\"512ca785-c7b6-4b52-80c3-489e986c9d7f\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Blender\",\"slug\":\"blender\",\"recipeCount\":1,\"householdsWithTool\":[]},{\"id\":\"9c62ab82-3bc6-4ec9-ba36-7dc45d02276b\",\"groupId\":\"5d54bc8b-134f-449"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"c5b88777-fff6-41e0-8ffc-6faa48596df3\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-85fafc\",\"slug\":\"gr-tool-85fafc\",\"recipeCount\":0,\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "PATCH",
+      "path": "/api/recipes/garlic-fried-rice",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Garlic Fried Rice\",\"slug\":\"garlic-fried-rice\",\"image\":null,\"recipeServings\":2.0,\"recipeYieldQuant"
+     },
+     {
+      "step": 3,
+      "method": "PATCH",
+      "path": "/api/recipes/spaghetti-pomodoro",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Spaghetti Pomodoro\",\"slug\":\"spaghetti-pomodoro\",\"image\":null,\"recipeServings\":3.0,\"recipeYieldQua"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=-1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":5,\"total\":5,\"total_pages\":1,\"items\":[{\"id\":\"c5b88777-fff6-41e0-8ffc-6faa48596df3\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-85fafc\",\"slug\":\"gr-tool-85fafc\",\"recipeCount\":2,\"householdsWithTool\":[]},{\"id\":\"512ca785-c7b6-4b52-80c3-489e986c9d7f\",\"groupId\":\"5d5"
+     },
+     {
+      "step": 5,
+      "method": "GET",
+      "path": "/api/organizers/tools?perPage=5&page=1&orderBy=recipes.recipeIngredient.note",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":5,\"total\":5,\"total_pages\":1,\"items\":[{\"id\":\"512ca785-c7b6-4b52-80c3-489e986c9d7f\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Blender\",\"slug\":\"blender\",\"recipeCount\":1,\"householdsWithTool\":[]},{\"id\":\"9c62ab82-3bc6-4ec9-ba36-7dc45d02276b\",\"groupId\":\"5d54bc8b-134f-449"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-28": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 4 (GET /api/households/mealplans?perPage=4&page=1&orderBy=recipe.recipeIngredient.note -> 200): len(body['items']) == {{n}}",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-02\",\"entryType\":\"dinner\",\"title\":\"gr-a-7c29fa\",\"text\":\"\",\"recipeId\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":{\"id\":\"cd7"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-03\",\"entryType\":\"dinner\",\"title\":\"gr-b-7c29fa\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":{\"id\":\"b7a"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=-1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":4,\"total\":4,\"total_pages\":1,\"items\":[{\"date\":\"2026-12-03\",\"entryType\":\"dinner\",\"title\":\"gr-b-7c29fa\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=4&page=1&orderBy=recipe.recipeIngredient.note",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":4,\"total\":4,\"total_pages\":1,\"items\":[{\"date\":\"2026-12-03\",\"entryType\":\"dinner\",\"title\":\"gr-b-7c29fa\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 4 (GET /api/households/mealplans?perPage=4&page=1&orderBy=recipe.recipeIngredient.note -> 200): len(body['items']) == {{n}}",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-02\",\"entryType\":\"dinner\",\"title\":\"gr-a-d922c9\",\"text\":\"\",\"recipeId\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":{\"id\":\"cd7"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-03\",\"entryType\":\"dinner\",\"title\":\"gr-b-d922c9\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-1efefef54909\",\"recipe\":{\"id\":\"b7a"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=-1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":4,\"total\":4,\"total_pages\":1,\"items\":[{\"date\":\"2026-12-03\",\"entryType\":\"dinner\",\"title\":\"gr-b-d922c9\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=4&page=1&orderBy=recipe.recipeIngredient.note",
+      "status": 200,
+      "ok": false,
+      "body": "{\"page\":1,\"per_page\":4,\"total\":4,\"total_pages\":1,\"items\":[{\"date\":\"2026-12-03\",\"entryType\":\"dinner\",\"title\":\"gr-b-d922c9\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-02\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"gr-a-3c4570\",\"text\":\"\",\"recipeId\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"recipeScale\":1.0,\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-03\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"gr-b-3c4570\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"recipeScale\":1.0,\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=-1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":4,\"total\":4,\"total_pages\":1,\"items\":[{\"date\":\"2026-12-03\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"gr-b-3c4570\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"recipeScale\":1.0,\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=4&page=1&orderBy=recipe.recipeIngredient.note",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":4,\"total\":4,\"total_pages\":1,\"items\":[{\"date\":\"2026-11-23\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"recipeScale\":1.0,\"id\":5,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-02\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"gr-a-468c5a\",\"text\":\"\",\"recipeId\":\"cd759ff4-9dd3-428a-ae2a-227284949f9f\",\"recipeScale\":1.0,\"id\":8,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-"
+     },
+     {
+      "step": 2,
+      "method": "POST",
+      "path": "/api/households/mealplans",
+      "status": 201,
+      "ok": true,
+      "body": "{\"date\":\"2026-12-03\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"gr-b-468c5a\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"recipeScale\":1.0,\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24a2a7e9\",\"householdId\":\"2f64157d-f67d-4ce6-8816-"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=-1",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":4,\"total\":4,\"total_pages\":1,\"items\":[{\"date\":\"2026-12-03\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"gr-b-468c5a\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"recipeScale\":1.0,\"id\":9,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/households/mealplans?perPage=4&page=1&orderBy=recipe.recipeIngredient.note",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":4,\"total\":4,\"total_pages\":1,\"items\":[{\"date\":\"2026-11-23\",\"endDate\":null,\"entryType\":\"dinner\",\"title\":\"\",\"text\":\"\",\"recipeId\":\"b7af3c20-584c-4e40-8e2c-c306fb8b6d1c\",\"recipeScale\":1.0,\"id\":5,\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"userId\":\"392b17d6-4688-4096-8053-ec8b24"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-25": {
+  "ctl": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"6b00d10d-7380-42e5-903a-2f945bf956c5\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-cad8fd\",\"slug\":\"gr-tool-cad8fd\",\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "PATCH",
+      "path": "/api/recipes/tomato-toast",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":\"ba102385-cdbe-4c48-bf6a-bc71f0932177\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Tomato Toast\",\"slug\":\"tomato-toast\",\"image\":null,\"recipeServings\":1.0,\"recipeYieldQuantity\":1.0,\""
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/recipes?tools=6b00d10d-7380-42e5-903a-2f945bf956c5",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":50,\"total\":1,\"total_pages\":1,\"items\":[{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":\"ba102385-cdbe-4c48-bf6a-bc71f0932177\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Tomato Toast\",\"slug\":\"tomato-toast\",\"i"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/organizers/tools/slug/gr-tool-cad8fd",
+      "status": 200,
+      "ok": true,
+      "body": "{\"name\":\"gr-tool-cad8fd\",\"householdsWithTool\":[],\"id\":\"6b00d10d-7380-42e5-903a-2f945bf956c5\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"slug\":\"gr-tool-cad8fd\",\"recipes\":[{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":\"ba102385-cdbe-4"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"063b504d-94ee-4674-8624-f683ba111129\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-59dd70\",\"slug\":\"gr-tool-59dd70\",\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "PATCH",
+      "path": "/api/recipes/tomato-toast",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":\"ba102385-cdbe-4c48-bf6a-bc71f0932177\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Tomato Toast\",\"slug\":\"tomato-toast\",\"image\":null,\"recipeServings\":1.0,\"recipeYieldQuantity\":1.0,\""
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/recipes?tools=063b504d-94ee-4674-8624-f683ba111129",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":50,\"total\":1,\"total_pages\":1,\"items\":[{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":\"ba102385-cdbe-4c48-bf6a-bc71f0932177\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Tomato Toast\",\"slug\":\"tomato-toast\",\"i"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/organizers/tools/slug/gr-tool-59dd70",
+      "status": 200,
+      "ok": true,
+      "body": "{\"name\":\"gr-tool-59dd70\",\"householdsWithTool\":[],\"id\":\"063b504d-94ee-4674-8624-f683ba111129\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"slug\":\"gr-tool-59dd70\",\"recipes\":[{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":\"ba102385-cdbe-4"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"59fee51c-ea0b-4a82-a14c-b22c11107364\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-fae14b\",\"slug\":\"gr-tool-fae14b\",\"recipeCount\":0,\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "PATCH",
+      "path": "/api/recipes/tomato-toast",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":\"ba102385-cdbe-4c48-bf6a-bc71f0932177\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Tomato Toast\",\"slug\":\"tomato-toast\",\"image\":null,\"recipeServings\":1.0,\"recipeYieldQuantity\":1.0,\""
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/recipes?tools=59fee51c-ea0b-4a82-a14c-b22c11107364",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":50,\"total\":1,\"total_pages\":1,\"items\":[{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":\"ba102385-cdbe-4c48-bf6a-bc71f0932177\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Tomato Toast\",\"slug\":\"tomato-toast\",\"i"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/organizers/tools/slug/gr-tool-fae14b",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"59fee51c-ea0b-4a82-a14c-b22c11107364\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-fae14b\",\"slug\":\"gr-tool-fae14b\",\"recipeCount\":1,\"householdsWithTool\":[],\"recipes\":[{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/organizers/tools",
+      "status": 201,
+      "ok": true,
+      "body": "{\"id\":\"1718ee76-d9d6-4d10-879b-4f35fbef50fe\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-e34254\",\"slug\":\"gr-tool-e34254\",\"recipeCount\":0,\"householdsWithTool\":[]}"
+     },
+     {
+      "step": 2,
+      "method": "PATCH",
+      "path": "/api/recipes/tomato-toast",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":\"ba102385-cdbe-4c48-bf6a-bc71f0932177\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Tomato Toast\",\"slug\":\"tomato-toast\",\"image\":null,\"recipeServings\":1.0,\"recipeYieldQuantity\":1.0,\""
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/recipes?tools=1718ee76-d9d6-4d10-879b-4f35fbef50fe",
+      "status": 200,
+      "ok": true,
+      "body": "{\"page\":1,\"per_page\":50,\"total\":1,\"total_pages\":1,\"items\":[{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":\"ba102385-cdbe-4c48-bf6a-bc71f0932177\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"Tomato Toast\",\"slug\":\"tomato-toast\",\"i"
+     },
+     {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/organizers/tools/slug/gr-tool-e34254",
+      "status": 200,
+      "ok": true,
+      "body": "{\"id\":\"1718ee76-d9d6-4d10-879b-4f35fbef50fe\",\"groupId\":\"5d54bc8b-134f-449b-9e83-05db17b46c41\",\"name\":\"gr-tool-e34254\",\"slug\":\"gr-tool-e34254\",\"recipeCount\":1,\"householdsWithTool\":[],\"recipes\":[{\"id\":\"c70f6b94-fada-4ea6-81a7-9381f375a6a1\",\"userId\":\"af3f0374-4aec-4174-a12d-82e39b30fe1f\",\"householdId\":"
+     }
+    ]
+   }
+  ],
+  "verdict": "no_fail_on_old"
+ },
+ "UP-26": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/households/shopping/items -> 201): len(body.createdItems[0].recipeReferences) == 1",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": false,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"note\":\"gr-e85342\",\"isFood\":false,\"disableAmount\":true,\"display\":\"gr-e85342\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"35e33aac-b477-4271-ac"
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 1 (POST /api/households/shopping/items -> 201): len(body.createdItems[0].recipeReferences) == 1",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": false,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"note\":\"gr-046ff7\",\"isFood\":false,\"disableAmount\":true,\"display\":\"gr-046ff7\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"75373fd3-7a2f-4cc6-ac"
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": true,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"referencedRecipe\":null,\"note\":\"gr-ab05b7\",\"display\":\"1 gr-ab05b7\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"0a996ef8-331d-4202-acfb-ae942a2"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": true,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"referencedRecipe\":null,\"note\":\"gr-d0cead\",\"display\":\"1 gr-d0cead\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"cc6c68a7-deee-4b2b-aad6-ddf4109"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ },
+ "UP-27": {
+  "ctl": [
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (GET /api/households/shopping/items/17251b5c-1520-4caa-916d-15a6a0813725 -> 200): len(body.recipeReferences) == 1",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": true,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"note\":\"gr-8105d2\",\"isFood\":false,\"disableAmount\":true,\"display\":\"gr-8105d2\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":false,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"17251b5c-1520-4caa-9"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/households/shopping/items/17251b5c-1520-4caa-916d-15a6a0813725",
+      "status": 200,
+      "ok": true,
+      "body": "{\"createdItems\":[],\"updatedItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"note\":\"gr-8105d2\",\"isFood\":false,\"disableAmount\":true,\"display\":\"gr-8105d2\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"172"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/households/shopping/items/17251b5c-1520-4caa-916d-15a6a0813725",
+      "status": 200,
+      "ok": false,
+      "body": "{\"quantity\":1.0,\"unit\":null,\"food\":null,\"note\":\"gr-8105d2\",\"isFood\":false,\"disableAmount\":true,\"display\":\"gr-8105d2\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"17251b5c-1520-4caa-916d-15a6a0813725\","
+     }
+    ]
+   },
+   {
+    "result": "FAIL",
+    "reset": true,
+    "reason": "bước 3 (GET /api/households/shopping/items/01bae347-bcbf-4569-a805-ebed33634ca5 -> 200): len(body.recipeReferences) == 1",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": true,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"note\":\"gr-b641b5\",\"isFood\":false,\"disableAmount\":true,\"display\":\"gr-b641b5\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":false,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"01bae347-bcbf-4569-a"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/households/shopping/items/01bae347-bcbf-4569-a805-ebed33634ca5",
+      "status": 200,
+      "ok": true,
+      "body": "{\"createdItems\":[],\"updatedItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"note\":\"gr-b641b5\",\"isFood\":false,\"disableAmount\":true,\"display\":\"gr-b641b5\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"01b"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/households/shopping/items/01bae347-bcbf-4569-a805-ebed33634ca5",
+      "status": 200,
+      "ok": false,
+      "body": "{\"quantity\":1.0,\"unit\":null,\"food\":null,\"note\":\"gr-b641b5\",\"isFood\":false,\"disableAmount\":true,\"display\":\"gr-b641b5\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"01bae347-bcbf-4569-a805-ebed33634ca5\","
+     }
+    ]
+   }
+  ],
+  "up": [
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": true,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"referencedRecipe\":null,\"note\":\"gr-fd9bcb\",\"display\":\"1 gr-fd9bcb\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":false,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"927a4685-1229-4111-975e-0a56fd"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/households/shopping/items/927a4685-1229-4111-975e-0a56fd93c7a7",
+      "status": 200,
+      "ok": true,
+      "body": "{\"createdItems\":[],\"updatedItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"referencedRecipe\":null,\"note\":\"gr-fd9bcb\",\"display\":\"1 gr-fd9bcb\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"927a4685-1229"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/households/shopping/items/927a4685-1229-4111-975e-0a56fd93c7a7",
+      "status": 200,
+      "ok": true,
+      "body": "{\"quantity\":1.0,\"unit\":null,\"food\":null,\"referencedRecipe\":null,\"note\":\"gr-fd9bcb\",\"display\":\"1 gr-fd9bcb\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"927a4685-1229-4111-975e-0a56fd93c7a7\",\"groupId\":"
+     }
+    ]
+   },
+   {
+    "result": "PASS",
+    "reset": true,
+    "reason": "",
+    "steps": [
+     {
+      "step": 1,
+      "method": "POST",
+      "path": "/api/households/shopping/items",
+      "status": 201,
+      "ok": true,
+      "body": "{\"createdItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"referencedRecipe\":null,\"note\":\"gr-07e977\",\"display\":\"1 gr-07e977\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":false,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"f931e03d-5093-4989-8b7d-cf53f0"
+     },
+     {
+      "step": 2,
+      "method": "PUT",
+      "path": "/api/households/shopping/items/f931e03d-5093-4989-8b7d-cf53f01e7c6c",
+      "status": 200,
+      "ok": true,
+      "body": "{\"createdItems\":[],\"updatedItems\":[{\"quantity\":1.0,\"unit\":null,\"food\":null,\"referencedRecipe\":null,\"note\":\"gr-07e977\",\"display\":\"1 gr-07e977\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"f931e03d-5093"
+     },
+     {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/households/shopping/items/f931e03d-5093-4989-8b7d-cf53f01e7c6c",
+      "status": 200,
+      "ok": true,
+      "body": "{\"quantity\":1.0,\"unit\":null,\"food\":null,\"referencedRecipe\":null,\"note\":\"gr-07e977\",\"display\":\"1 gr-07e977\",\"shoppingListId\":\"2214ad06-1306-491d-b6ac-1f89fd0025f8\",\"checked\":true,\"position\":0,\"foodId\":null,\"labelId\":null,\"unitId\":null,\"extras\":{},\"id\":\"f931e03d-5093-4989-8b7d-cf53f01e7c6c\",\"groupId\":"
+     }
+    ]
+   }
+  ],
+  "verdict": "pass"
+ }
+}

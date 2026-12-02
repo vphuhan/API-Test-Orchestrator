@@ -1,0 +1,1304 @@
+[
+ {
+  "id": "P01",
+  "origin": "planted",
+  "key": "vk-team-member-admin",
+  "tier": null,
+  "area": "team",
+  "operations": [
+   "PUT /api/v1/teams/{id}/members",
+   "POST /api/v1/teams/{id}/members/{userID}/admin",
+   "DELETE /api/v1/teams/{id}/members/{userID}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Chỉ admin của team được thêm, xóa thành viên hoặc đổi quyền admin; thành viên thường bị từ chối 403.",
+  "symptom": "Thành viên thường (không phải admin) thêm được người khác vào team (201).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/content/doc/usage/rights.md",
+   "quote": "A team admin can also add and remove team members and also change whether a user in the team is admin or not."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-01",
+    "account": "bob",
+    "source": "SOURCED: rights.md (Team admins): chỉ admin của team thêm, xóa thành viên",
+    "steps": [
+     {
+      "request": "PUT /api/v1/teams/1/members",
+      "check": true,
+      "body": {
+       "username": "dave"
+      },
+      "expect": [
+       "status == 403"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-team-member-admin",
+  "evidence": [],
+  "patch": "planted/patches/P01.patch"
+ },
+ {
+  "id": "P02",
+  "origin": "planted",
+  "key": "vk-project-user-share-writer",
+  "tier": null,
+  "area": "sharing",
+  "operations": [
+   "PUT /api/v1/projects/{id}/users",
+   "POST /api/v1/projects/{projectID}/users/{userID}",
+   "DELETE /api/v1/projects/{projectID}/users/{userID}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Chia sẻ project cho người dùng cần quyền admin trên project; người có quyền đọc ghi bị từ chối 403.",
+  "symptom": "Người có quyền đọc ghi (qua team) chia sẻ được project cho người khác (201).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/content/doc/usage/rights.md",
+   "quote": "2 | Admin. Can do anything like read and write, but can additionally manage sharing options."
+  },
+  "trigger_needs": [
+   "second_account",
+   "other_scope"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-02",
+    "account": "bob",
+    "source": "SOURCED: rights.md: chỉ quyền admin quản lý chia sẻ",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/5/users",
+      "check": true,
+      "body": {
+       "user_id": "dave",
+       "right": 0
+      },
+      "expect": [
+       "status == 403"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-project-user-share-writer",
+  "evidence": [],
+  "patch": "planted/patches/P02.patch"
+ },
+ {
+  "id": "P03",
+  "origin": "planted",
+  "key": "vk-linkshare-admin-writer",
+  "tier": null,
+  "area": "sharing",
+  "operations": [
+   "PUT /api/v1/projects/{project}/shares"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Tạo link share quyền admin cần quyền admin trên project; người có quyền đọc ghi bị từ chối 403.",
+  "symptom": "Người có quyền đọc ghi tạo được link share mang quyền admin (201), tự nâng quyền qua link.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/content/doc/usage/rights.md",
+   "quote": "Admin ... can additionally manage sharing options (người đọc ghi không được cấp quyền cao hơn quyền mình có)"
+  },
+  "trigger_needs": [
+   "second_account",
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-03",
+    "account": "bob",
+    "source": "INFERRED: rights.md: quyền admin mới quản lý chia sẻ; link share quyền admin không được tạo bởi người chỉ có quyền đọc ghi",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/5/shares",
+      "check": true,
+      "body": {
+       "right": 2,
+       "name": "gr-{{uniq}}"
+      },
+      "expect": [
+       "status == 403"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-linkshare-admin-writer",
+  "evidence": [],
+  "patch": "planted/patches/P03.patch"
+ },
+ {
+  "id": "P04",
+  "origin": "planted",
+  "key": "vk-assignee-readonly",
+  "tier": null,
+  "area": "assignees",
+  "operations": [
+   "PUT /api/v1/tasks/{taskID}/assignees",
+   "POST /api/v1/tasks/{taskID}/assignees/bulk",
+   "DELETE /api/v1/tasks/{taskID}/assignees/{userID}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Giao việc cần quyền sửa task; người chỉ có quyền đọc bị từ chối 403.",
+  "symptom": "Người chỉ có quyền đọc trên project giao được task (201).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "agent_input/openapi.json",
+   "quote": "PUT /tasks/{taskID}/assignees: The assignee needs to have access to the project, the doer must be able to edit this task."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-04",
+    "account": "carol",
+    "source": "SOURCED: spec PUT /tasks/{taskID}/assignees: người gọi phải sửa được task; rights.md: quyền 0 chỉ đọc",
+    "steps": [
+     {
+      "request": "PUT /api/v1/tasks/3/assignees",
+      "check": true,
+      "body": {
+       "user_id": 3
+      },
+      "expect": [
+       "status == 403"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-assignee-readonly",
+  "evidence": [],
+  "patch": "planted/patches/P04.patch"
+ },
+ {
+  "id": "P05",
+  "origin": "planted",
+  "key": "vk-team-member-email",
+  "tier": null,
+  "area": "team",
+  "operations": [
+   "GET /api/v1/teams/{id}",
+   "GET /api/v1/teams"
+  ],
+  "aspect": "K3",
+  "defect_class": "property_authz",
+  "expected": "Thông tin thành viên trong team không lộ email (như danh sách người được giao việc và người được chia sẻ).",
+  "symptom": "GET team trả email của mọi thành viên cho các thành viên khác.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "hành vi operation anh em",
+   "quote": "GET /projects/{id}/users và assignees của task đều xóa email người khác trước khi trả"
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-05",
+    "account": "bob",
+    "source": "INFERRED: các operation anh em ẩn email người khác; email là dữ liệu riêng (OWASP API3)",
+    "steps": [
+     {
+      "request": "GET /api/v1/teams/1",
+      "check": true,
+      "expect": [
+       "status == 200",
+       "all(not m.email for m in body.members)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-team-member-email",
+  "evidence": [],
+  "patch": "planted/patches/P05.patch"
+ },
+ {
+  "id": "P06",
+  "origin": "planted",
+  "key": "vk-team-read-nonmember",
+  "tier": null,
+  "area": "team",
+  "operations": [
+   "GET /api/v1/teams/{id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Chỉ thành viên đọc được team; người ngoài team bị từ chối 403.",
+  "symptom": "Người không thuộc team đọc được team kèm danh sách thành viên (200).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "agent_input/openapi.json",
+   "quote": "GET /teams/{id}: 403 The user does not have access to the team; GET /teams: Returns all teams the current user is part of."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-06",
+    "account": "dave",
+    "source": "INFERRED: spec GET /teams/{id} có 403 cho người không có quyền; danh sách team chỉ gồm team mình thuộc",
+    "steps": [
+     {
+      "request": "GET /api/v1/teams/1",
+      "check": true,
+      "expect": [
+       "status == 403"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-team-read-nonmember",
+  "evidence": [],
+  "patch": "planted/patches/P06.patch"
+ },
+ {
+  "id": "P07",
+  "origin": "planted",
+  "key": "vk-linkshare-list-leak",
+  "tier": null,
+  "area": "sharing",
+  "operations": [
+   "GET /api/v1/projects/{project}/shares"
+  ],
+  "aspect": "K4",
+  "defect_class": "scope_leak_list",
+  "expected": "Danh sách link share chỉ gồm link share của project trong path.",
+  "symptom": "Danh sách link share của một project trả cả link share (kèm hash) của project khác.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "agent_input/openapi.json",
+   "quote": "GET /projects/{project}/shares: Returns all link shares which exist for a given project"
+  },
+  "trigger_needs": [
+   "second_account",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-07",
+    "account": "bob",
+    "source": "INFERRED: spec: danh sách link share theo project trong path",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/9/shares",
+      "body": {
+       "right": 0,
+       "name": "gr-{{uniq}}"
+      },
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "sid": "body.id"
+      }
+     },
+     {
+      "request": "GET /api/v1/projects/9/shares",
+      "check": true,
+      "expect": [
+       "status == 200",
+       "all(x.id == {{sid}} for x in body)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-linkshare-list-leak",
+  "evidence": [],
+  "patch": "planted/patches/P07.patch"
+ },
+ {
+  "id": "P08",
+  "origin": "planted",
+  "key": "vk-project-list-leak",
+  "tier": null,
+  "area": "project",
+  "operations": [
+   "GET /api/v1/projects"
+  ],
+  "aspect": "K4",
+  "defect_class": "scope_leak_list",
+  "expected": "Danh sách project chỉ gồm project người gọi sở hữu hoặc được chia sẻ (trực tiếp hoặc qua team mình thuộc).",
+  "symptom": "Người không thuộc team nào vẫn thấy project đã chia sẻ cho team của người khác.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "agent_input/openapi.json",
+   "quote": "GET /projects: Returns all projects a user has access to."
+  },
+  "trigger_needs": [
+   "second_account",
+   "other_scope"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-08",
+    "account": "dave",
+    "source": "SOURCED: spec GET /projects: chỉ project người dùng có quyền",
+    "steps": [
+     {
+      "request": "GET /api/v1/projects",
+      "check": true,
+      "expect": [
+       "status == 200",
+       "all(x.owner.id == 4 for x in body)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-project-list-leak",
+  "evidence": [],
+  "patch": "planted/patches/P08.patch"
+ },
+ {
+  "id": "P09",
+  "origin": "planted",
+  "key": "vk-filter-update-nonowner",
+  "tier": null,
+  "area": "filter",
+  "operations": [
+   "POST /api/v1/filters/{id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Chỉ chủ saved filter được sửa; người khác bị từ chối 403.",
+  "symptom": "Người khác sửa được saved filter của chủ khác khi biết id (200).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "agent_input/openapi.json",
+   "quote": "POST /filters/{id}: 403 The user does not have access to that saved filter."
+  },
+  "trigger_needs": [
+   "second_account",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-09",
+    "account": "alice",
+    "source": "INFERRED: spec POST /filters/{id} có 403 cho người không có quyền với saved filter",
+    "steps": [
+     {
+      "request": "PUT /api/v1/filters",
+      "body": {
+       "title": "gr-{{uniq}}",
+       "filters": {
+        "filter": "done = false",
+        "filter_by": [
+         "done"
+        ],
+        "filter_value": [
+         "false"
+        ],
+        "filter_comparator": [
+         "equals"
+        ]
+       }
+      },
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "fid": "body.id"
+      }
+     },
+     {
+      "request": "POST /api/v1/filters/{{fid}}",
+      "account": "dave",
+      "check": true,
+      "body": {
+       "title": "gr-x-{{uniq}}",
+       "filters": {
+        "filter": "done = false",
+        "filter_by": [
+         "done"
+        ],
+        "filter_value": [
+         "false"
+        ],
+        "filter_comparator": [
+         "equals"
+        ]
+       }
+      },
+      "expect": [
+       "status == 403"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-filter-update-nonowner",
+  "evidence": [],
+  "patch": "planted/patches/P09.patch"
+ },
+ {
+  "id": "P10",
+  "origin": "planted",
+  "key": "vk-label-update-noncreator",
+  "tier": null,
+  "area": "labels",
+  "operations": [
+   "PUT /api/v1/labels/{id}"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Chỉ người tạo label được sửa label; người chỉ thấy label qua task được chia sẻ bị từ chối 403.",
+  "symptom": "Người thấy label qua task của project được chia sẻ sửa được label của người khác (200).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "agent_input/openapi.json",
+   "quote": "PUT /labels/{id}: The user needs to be the creator of the label to be able to do this."
+  },
+  "trigger_needs": [
+   "second_account",
+   "relation"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-10",
+    "account": "bob",
+    "source": "SOURCED: spec PUT /labels/{id}: chỉ người tạo label sửa được",
+    "steps": [
+     {
+      "request": "POST /api/v1/labels/1",
+      "check": true,
+      "body": {
+       "title": "urgent",
+       "hex_color": "e8445a"
+      },
+      "expect": [
+       "status == 403"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-label-update-noncreator",
+  "evidence": [],
+  "patch": "planted/patches/P10.patch",
+  "note": "Route sửa label thật là POST /api/v1/labels/{id}; spec ghi PUT (PUT trả 404 ở cả bản gốc)."
+ },
+ {
+  "id": "P11",
+  "origin": "planted",
+  "key": "vk-archived-project-editable",
+  "tier": null,
+  "area": "project",
+  "operations": [
+   "POST /api/v1/projects/{id}"
+  ],
+  "aspect": "K5",
+  "defect_class": "state_transition",
+  "expected": "Project đã lưu trữ chỉ đọc; sửa mà không bỏ lưu trữ bị từ chối 412 (mã 3008).",
+  "symptom": "Project đã lưu trữ vẫn đổi được tên khi giữ trạng thái lưu trữ (200).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/content/doc/usage/errors.md",
+   "quote": "3008 | 412 | The project is archived and can therefore only be accessed read only."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "multi_step"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-11",
+    "account": "alice",
+    "source": "SOURCED: errors.md 3008: project đã lưu trữ chỉ đọc",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects",
+      "body": {
+       "title": "gr-{{uniq}}"
+      },
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "pid": "body.id"
+      }
+     },
+     {
+      "request": "POST /api/v1/projects/{{pid}}",
+      "body": {
+       "title": "gr-{{uniq}}",
+       "is_archived": true
+      },
+      "expect": [
+       "status == 200",
+       "body.is_archived == True"
+      ]
+     },
+     {
+      "request": "POST /api/v1/projects/{{pid}}",
+      "check": true,
+      "body": {
+       "title": "gr-renamed-{{uniq}}",
+       "is_archived": true
+      },
+      "expect": [
+       "status == 412"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-archived-project-editable",
+  "evidence": [],
+  "patch": "planted/patches/P11.patch"
+ },
+ {
+  "id": "P12",
+  "origin": "planted",
+  "key": "vk-repeating-task-done",
+  "tier": null,
+  "area": "task",
+  "operations": [
+   "POST /api/v1/tasks/{id}"
+  ],
+  "aspect": "K5",
+  "defect_class": "state_transition",
+  "expected": "Đánh dấu xong task lặp lại (repeat_mode mặc định): task trở lại chưa xong và hạn dời thêm repeat_after.",
+  "symptom": "Task lặp lại vẫn ở trạng thái xong sau khi đánh dấu xong (hạn vẫn được dời).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "agent_input/openapi.json",
+   "quote": "repeat_after: If this is set, when marking the task as done, it will mark itself as \"undone\" and then increase all remindes and the due date by its amount."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-12",
+    "account": "alice",
+    "source": "SOURCED: spec models.Task.repeat_after: task lặp lại tự trở về chưa xong khi đánh dấu xong",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/5/tasks",
+      "body": {
+       "title": "gr-{{uniq}}",
+       "due_date": "2030-01-01T10:00:00Z",
+       "repeat_after": 86400
+      },
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "tid": "body.id"
+      }
+     },
+     {
+      "request": "POST /api/v1/tasks/{{tid}}",
+      "check": true,
+      "body": {
+       "title": "gr-{{uniq}}",
+       "done": true,
+       "due_date": "2030-01-01T10:00:00Z",
+       "repeat_after": 86400
+      },
+      "expect": [
+       "status == 200",
+       "body.done == False"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-repeating-task-done",
+  "evidence": [],
+  "patch": "planted/patches/P12.patch"
+ },
+ {
+  "id": "P13",
+  "origin": "planted",
+  "key": "vk-bucket-limit",
+  "tier": null,
+  "area": "project",
+  "operations": [
+   "PUT /api/v1/projects/{id}/tasks",
+   "POST /api/v1/tasks/{id}"
+  ],
+  "aspect": "K5",
+  "defect_class": "state_transition",
+  "expected": "Bucket đã đủ số task bằng limit thì thêm task vào bị từ chối 412 (mã 10004).",
+  "symptom": "Bucket nhận thêm một task khi đã đủ limit (vượt limit một task).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/content/doc/usage/errors.md",
+   "quote": "10004 | 412 | You cannot add the task to this bucket as it already exceeded the limit of tasks it can hold."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "multi_step"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-13",
+    "account": "alice",
+    "source": "SOURCED: errors.md 10004 và spec models.Bucket.limit: bucket không chứa quá limit task",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/5/buckets",
+      "body": {
+       "title": "gr-{{uniq}}",
+       "limit": 1
+      },
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "bid": "body.id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/projects/5/tasks",
+      "body": {
+       "title": "gr-a-{{uniq}}",
+       "bucket_id": "{{bid}}"
+      },
+      "expect": [
+       "status < 300"
+      ]
+     },
+     {
+      "request": "PUT /api/v1/projects/5/tasks",
+      "check": true,
+      "body": {
+       "title": "gr-b-{{uniq}}",
+       "bucket_id": "{{bid}}"
+      },
+      "expect": [
+       "status == 412"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-bucket-limit",
+  "evidence": [],
+  "patch": "planted/patches/P13.patch"
+ },
+ {
+  "id": "P14",
+  "origin": "planted",
+  "key": "vk-label-description",
+  "tier": null,
+  "area": "labels",
+  "operations": [
+   "PUT /api/v1/labels/{id}"
+  ],
+  "aspect": "K5",
+  "defect_class": "read_after_write",
+  "expected": "Sửa label lưu mọi trường gửi lên; response và lần đọc sau trả mô tả mới.",
+  "symptom": "Sửa mô tả label trả 200 nhưng mô tả không được lưu (response và GET vẫn là mô tả cũ).",
+  "doc_basis": {
+   "level": "standard",
+   "source": "F43 read-after-write",
+   "quote": "Đọc lại sau khi ghi phải thấy giá trị vừa ghi"
+  },
+  "trigger_needs": [
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-14",
+    "account": "alice",
+    "source": "INFERRED: đọc lại sau khi ghi phải thấy giá trị vừa ghi; spec models.Label có description sửa được",
+    "steps": [
+     {
+      "request": "PUT /api/v1/labels",
+      "body": {
+       "title": "gr-{{uniq}}"
+      },
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "lid": "body.id"
+      }
+     },
+     {
+      "request": "POST /api/v1/labels/{{lid}}",
+      "check": true,
+      "body": {
+       "title": "gr-{{uniq}}",
+       "description": "note-{{uniq}}"
+      },
+      "expect": [
+       "status == 200",
+       "body.description == 'note-{{uniq}}'"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-label-description",
+  "evidence": [],
+  "patch": "planted/patches/P14.patch",
+  "note": "Route sửa label thật là POST /api/v1/labels/{id}; spec ghi PUT (PUT trả 404 ở cả bản gốc)."
+ },
+ {
+  "id": "P15",
+  "origin": "planted",
+  "key": "vk-label-task-duplicate",
+  "tier": null,
+  "area": "labels",
+  "operations": [
+   "PUT /api/v1/tasks/{task}/labels"
+  ],
+  "aspect": "K6",
+  "defect_class": "uniqueness",
+  "expected": "Gắn label đã có trên task bị từ chối (mã 8001); mỗi label chỉ gắn một lần.",
+  "symptom": "Gắn lại label đã có trên task thành công, task có hai bản ghi cùng label.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/content/doc/usage/errors.md",
+   "quote": "8001 | 403 | This label already exists on that task."
+  },
+  "trigger_needs": [
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-15",
+    "account": "alice",
+    "source": "SOURCED: errors.md 8001: label đã có trên task",
+    "steps": [
+     {
+      "request": "PUT /api/v1/tasks/1/labels",
+      "check": true,
+      "body": {
+       "label_id": 1
+      },
+      "expect": [
+       "status >= 400",
+       "status < 500"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-label-task-duplicate",
+  "evidence": [],
+  "patch": "planted/patches/P15.patch"
+ },
+ {
+  "id": "P16",
+  "origin": "planted",
+  "key": "vk-task-foreign-bucket",
+  "tier": null,
+  "area": "task",
+  "operations": [
+   "PUT /api/v1/projects/{id}/tasks"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Tạo task với bucket của project khác bị từ chối 400 (mã 10002).",
+  "symptom": "Tạo task nhận bucket_id của project khác (201), task trỏ tới bucket không thuộc project.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/content/doc/usage/errors.md",
+   "quote": "10002 | 400 | The bucket does not belong to that project."
+  },
+  "trigger_needs": [
+   "relation",
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-16",
+    "account": "alice",
+    "source": "SOURCED: errors.md 10002: bucket phải thuộc project của task",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/5/tasks",
+      "check": true,
+      "body": {
+       "title": "gr-{{uniq}}",
+       "bucket_id": 6
+      },
+      "expect": [
+       "status == 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-task-foreign-bucket",
+  "evidence": [],
+  "patch": "planted/patches/P16.patch"
+ },
+ {
+  "id": "P17",
+  "origin": "planted",
+  "key": "vk-identifier-duplicate",
+  "tier": null,
+  "area": "project",
+  "operations": [
+   "POST /api/v1/projects/{id}"
+  ],
+  "aspect": "K6",
+  "defect_class": "uniqueness",
+  "expected": "Identifier của project là duy nhất; sửa project sang identifier đã dùng bị từ chối 400 (mã 3007).",
+  "symptom": "Sửa project sang identifier của project khác thành công (200); hai project cùng identifier.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/content/doc/usage/errors.md",
+   "quote": "3007 | 400 | A project with this identifier already exists."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "multi_step"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-17",
+    "account": "alice",
+    "source": "SOURCED: errors.md 3007 và spec models.Project.identifier (unique)",
+    "steps": [
+     {
+      "request": "POST /api/v1/projects/5",
+      "body": {
+       "title": "Home",
+       "identifier": "GR{{uniq}}"
+      },
+      "expect": [
+       "status == 200"
+      ]
+     },
+     {
+      "request": "POST /api/v1/projects/6",
+      "check": true,
+      "body": {
+       "title": "Work",
+       "identifier": "GR{{uniq}}"
+      },
+      "expect": [
+       "status == 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-identifier-duplicate",
+  "evidence": [],
+  "patch": "planted/patches/P17.patch"
+ },
+ {
+  "id": "P18",
+  "origin": "planted",
+  "key": "vk-team-share-update-right",
+  "tier": null,
+  "area": "sharing",
+  "operations": [
+   "POST /api/v1/projects/{projectID}/teams/{teamID}"
+  ],
+  "aspect": "K6",
+  "defect_class": "sibling_inconsistency",
+  "expected": "Sửa chia sẻ cho team kiểm right hợp lệ (0, 1, 2) như khi tạo; right khác bị từ chối (mã 9001).",
+  "symptom": "Tạo chia sẻ từ chối right ngoài 0 đến 2 nhưng sửa chia sẻ nhận và lưu right đó (200).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/content/doc/usage/errors.md",
+   "quote": "9001 | 403 | The right is invalid. (rights.md: chỉ 0, 1, 2)"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-18",
+    "account": "alice",
+    "source": "SOURCED: rights.md (0, 1, 2) và errors.md 9001; tạo chia sẻ đã kiểm right",
+    "steps": [
+     {
+      "request": "POST /api/v1/projects/5/teams/1",
+      "check": true,
+      "body": {
+       "right": 5
+      },
+      "expect": [
+       "status >= 400",
+       "status < 500"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-team-share-update-right",
+  "evidence": [],
+  "patch": "planted/patches/P18.patch"
+ },
+ {
+  "id": "P19",
+  "origin": "planted",
+  "key": "vk-bucket-limit-negative",
+  "tier": null,
+  "area": "project",
+  "operations": [
+   "PUT /api/v1/projects/{id}/buckets",
+   "POST /api/v1/projects/{projectID}/buckets/{bucketID}"
+  ],
+  "aspect": "K2",
+  "defect_class": "validation_missing",
+  "expected": "limit âm bị từ chối 400.",
+  "symptom": "Tạo hoặc sửa bucket với limit âm thành công.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "agent_input/openapi.json",
+   "quote": "models.Bucket.limit: minimum 0"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-19",
+    "account": "alice",
+    "source": "SOURCED: spec models.Bucket.limit minimum 0",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/5/buckets",
+      "check": true,
+      "body": {
+       "title": "gr-{{uniq}}",
+       "limit": -1
+      },
+      "expect": [
+       "status == 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-bucket-limit-negative",
+  "evidence": [],
+  "patch": "planted/patches/P19.patch"
+ },
+ {
+  "id": "P20",
+  "origin": "planted",
+  "key": "vk-filter-empty-title",
+  "tier": null,
+  "area": "filter",
+  "operations": [
+   "PUT /api/v1/filters",
+   "POST /api/v1/filters/{id}"
+  ],
+  "aspect": "K2",
+  "defect_class": "validation_missing",
+  "expected": "Saved filter phải có tiêu đề; tiêu đề rỗng bị từ chối 400.",
+  "symptom": "Tạo saved filter với tiêu đề rỗng thành công.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "agent_input/openapi.json",
+   "quote": "models.SavedFilter.title: minLength 1"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-20",
+    "account": "alice",
+    "source": "SOURCED: spec models.SavedFilter.title minLength 1",
+    "steps": [
+     {
+      "request": "PUT /api/v1/filters",
+      "check": true,
+      "body": {
+       "title": "",
+       "filters": {
+        "filter": "done = false",
+        "filter_by": [
+         "done"
+        ],
+        "filter_value": [
+         "false"
+        ],
+        "filter_comparator": [
+         "equals"
+        ]
+       }
+      },
+      "expect": [
+       "status == 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-filter-empty-title",
+  "evidence": [],
+  "patch": "planted/patches/P20.patch"
+ },
+ {
+  "id": "P21",
+  "origin": "planted",
+  "key": "vk-bucket-empty-title",
+  "tier": null,
+  "area": "project",
+  "operations": [
+   "PUT /api/v1/projects/{id}/buckets",
+   "POST /api/v1/projects/{projectID}/buckets/{bucketID}"
+  ],
+  "aspect": "K2",
+  "defect_class": "validation_missing",
+  "expected": "Bucket phải có tiêu đề; tiêu đề rỗng bị từ chối 400.",
+  "symptom": "Tạo hoặc sửa bucket với tiêu đề rỗng thành công.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "agent_input/openapi.json",
+   "quote": "models.Bucket.title: minLength 1"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-21",
+    "account": "alice",
+    "source": "SOURCED: spec models.Bucket.title minLength 1",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/5/buckets",
+      "check": true,
+      "body": {
+       "title": ""
+      },
+      "expect": [
+       "status == 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-bucket-empty-title",
+  "evidence": [],
+  "patch": "planted/patches/P21.patch"
+ },
+ {
+  "id": "P22",
+  "origin": "planted",
+  "key": "vk-last-team-member",
+  "tier": null,
+  "area": "team",
+  "operations": [
+   "DELETE /api/v1/teams/{id}/members/{userID}"
+  ],
+  "aspect": "K7",
+  "defect_class": "business_rule",
+  "expected": "Không xóa được thành viên cuối cùng của team (400, mã 6006).",
+  "symptom": "Xóa được thành viên cuối cùng, team còn lại không có thành viên nào.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/content/doc/usage/errors.md",
+   "quote": "6006 | 400 | Cannot delete the last team member."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "multi_step"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-22",
+    "account": "alice",
+    "source": "SOURCED: errors.md 6006 và spec DELETE /teams/{id}/members/{userID}",
+    "steps": [
+     {
+      "request": "PUT /api/v1/teams",
+      "body": {
+       "name": "gr-{{uniq}}"
+      },
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "tid": "body.id"
+      }
+     },
+     {
+      "request": "DELETE /api/v1/teams/{{tid}}/members/alice",
+      "check": true,
+      "expect": [
+       "status == 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-last-team-member",
+  "evidence": [],
+  "patch": "planted/patches/P22.patch"
+ },
+ {
+  "id": "P23",
+  "origin": "planted",
+  "key": "vk-linkshare-password",
+  "tier": null,
+  "area": "sharing",
+  "operations": [
+   "PUT /api/v1/projects/{project}/shares",
+   "POST /api/v1/shares/{share}/auth"
+  ],
+  "aspect": "K7",
+  "defect_class": "business_rule",
+  "expected": "Link share có mật khẩu là loại có mật khẩu; xác thực không gửi mật khẩu bị từ chối 412 (mã 13001).",
+  "symptom": "Link share tạo kèm mật khẩu nhưng không đánh dấu loại có mật khẩu; xác thực không cần mật khẩu vẫn nhận token.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/content/doc/usage/errors.md",
+   "quote": "13001 | 412 | This link share requires a password for authentication, but none was provided."
+  },
+  "trigger_needs": [
+   "multi_step",
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-23",
+    "account": "alice",
+    "source": "SOURCED: errors.md 13001: link share có mật khẩu bắt buộc mật khẩu khi xác thực",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/6/shares",
+      "body": {
+       "right": 0,
+       "password": "gr-pass-{{uniq}}"
+      },
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "h": "body.hash"
+      }
+     },
+     {
+      "request": "POST /api/v1/shares/{{h}}/auth",
+      "check": true,
+      "body": {},
+      "expect": [
+       "status >= 400",
+       "status < 500"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-linkshare-password",
+  "evidence": [],
+  "patch": "planted/patches/P23.patch"
+ },
+ {
+  "id": "P24",
+  "origin": "planted",
+  "key": "vk-identifier-length",
+  "tier": null,
+  "area": "project",
+  "operations": [
+   "PUT /api/v1/projects",
+   "POST /api/v1/projects/{id}"
+  ],
+  "aspect": "K1",
+  "defect_class": "unhandled_error",
+  "expected": "Identifier dài quá 10 ký tự bị từ chối 400.",
+  "symptom": "Identifier dài quá 10 ký tự trả 500.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "agent_input/openapi.json",
+   "quote": "models.Project.identifier: maxLength 10"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-24",
+    "account": "alice",
+    "source": "SOURCED: spec models.Project.identifier maxLength 10; RFC 9110 15.6 (5xx chỉ cho lỗi server)",
+    "steps": [
+     {
+      "request": "POST /api/v1/projects/5",
+      "check": true,
+      "body": {
+       "title": "Home",
+       "identifier": "GRTOOLONGID01"
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-identifier-length",
+  "evidence": [],
+  "patch": "planted/patches/P24.patch"
+ },
+ {
+  "id": "P25",
+  "origin": "planted",
+  "key": "vk-filter-notfound-status",
+  "tier": null,
+  "area": "filter",
+  "operations": [
+   "GET /api/v1/filters/{id}",
+   "POST /api/v1/filters/{id}",
+   "DELETE /api/v1/filters/{id}"
+  ],
+  "aspect": "K1",
+  "defect_class": "contract_mismatch",
+  "expected": "Saved filter không tồn tại trả 404 (mã 11001).",
+  "symptom": "Saved filter không tồn tại trả 412 thay vì 404.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/content/doc/usage/errors.md",
+   "quote": "11001 | 404 | The saved filter does not exist. (spec DELETE /filters/{id}: 404)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "pl-25",
+    "account": "alice",
+    "source": "SOURCED: errors.md 11001 và spec DELETE /filters/{id} 404",
+    "steps": [
+     {
+      "request": "DELETE /api/v1/filters/987654",
+      "check": true,
+      "expect": [
+       "status == 404"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "vk-filter-notfound-status",
+  "evidence": [],
+  "patch": "planted/patches/P25.patch"
+ }
+]

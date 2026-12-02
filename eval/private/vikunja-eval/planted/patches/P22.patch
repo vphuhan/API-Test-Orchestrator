@@ -1,0 +1,16 @@
+--- a/pkg/models/team_members.go
++++ b/pkg/models/team_members.go
+@@ -90,11 +90,11 @@
+ // @Router /teams/{id}/members/{userID} [delete]
+ func (tm *TeamMember) Delete(s *xorm.Session, _ web.Auth) (err error) {
+ 
+-	total, err := s.Where("team_id = ?", tm.TeamID).Count(&TeamMember{})
++	total, err := s.Where("team_id = ? AND user_id != ?", tm.TeamID, tm.UserID).Count(&TeamMember{})
+ 	if err != nil {
+ 		return
+ 	}
+-	if total == 1 {
++	if total == 0 {
+ 		return ErrCannotDeleteLastTeamMember{tm.TeamID, tm.UserID}
+ 	}
+ 

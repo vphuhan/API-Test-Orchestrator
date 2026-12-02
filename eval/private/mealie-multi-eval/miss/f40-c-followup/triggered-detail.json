@@ -1,0 +1,14 @@
+{
+ "ml-asset-disposition": {
+  "agent": 9
+ },
+ "ml-bulk-item-scope": {
+  "agent": 14
+ },
+ "ml-cross-household-shopping": {
+  "agent": 1
+ },
+ "ml-download-path": {
+  "agent": 3
+ }
+}

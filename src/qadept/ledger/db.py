@@ -54,6 +54,11 @@ STATE = {
         actor TEXT, last_seq INTEGER)""",
     "decision_units": """CREATE TABLE IF NOT EXISTS decision_units (
         decision TEXT, unit TEXT, PRIMARY KEY (decision, unit))""",
+    "clarifications": """CREATE TABLE IF NOT EXISTS clarifications (
+        id TEXT PRIMARY KEY, campaign TEXT, area TEXT, aspect TEXT, resource TEXT, question TEXT, status TEXT,
+        answer TEXT, decision TEXT, raised_seq INTEGER, last_seq INTEGER)""",
+    "clarification_units": """CREATE TABLE IF NOT EXISTS clarification_units (
+        clarification TEXT, unit TEXT, PRIMARY KEY (clarification, unit))""",
     "objects": """CREATE TABLE IF NOT EXISTS objects (
         id TEXT PRIMARY KEY, kind TEXT, url TEXT, session TEXT, zone TEXT, created_seq INTEGER, deleted INTEGER,
         last_seq INTEGER)""",

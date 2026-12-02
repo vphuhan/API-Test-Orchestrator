@@ -1,0 +1,71 @@
+<section id="arch">
+<p class="eyebrow">KIẾN TRÚC</p>
+<h2>Một department, nhiều role, một ledger chung</h2>
+<svg aria-label="Sơ đồ luồng: Manager lập kế hoạch và chia ngân sách cho Analyst; Analyst tạo unit cho Tester; Scanner chạy nền đẩy tín hiệu thành unit cho Tester; Tester gửi draft finding cho Verifier; Verifier chuyển finding đã xác minh cho Reviewer; Reviewer chấp nhận vào report, trả về Tester hoặc đẩy câu hỏi lên human queue; Analyst vòng hai đọc kết quả Tester để thêm unit; mọi role đọc và ghi qua ledger chung" width="1664" height="590" viewBox="0 0 1664 590" font-family="Be Vietnam Pro, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4A5568"/></marker></defs>
+<g class="in" style="--i:0">
+<rect x="0" y="0" width="232" height="100" rx="14" fill="#14213D"/>
+<text x="116" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#F7F6F2">Manager</text>
+<text x="116" y="82" text-anchor="middle" font-size="24" fill="#C9D3E3">lập kế hoạch</text>
+<rect x="358" y="0" width="232" height="100" rx="14" fill="#2E6FBF"/>
+<text x="474" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">Scanner</text>
+<text x="474" y="82" text-anchor="middle" font-size="24" fill="#E6EEF8">chạy nền</text>
+<rect x="1432" y="0" width="232" height="100" rx="14" fill="#ECEAE3" stroke="#4A5568" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1548" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#14213D">Human queue</text>
+<text x="1548" y="82" text-anchor="middle" font-size="24" fill="#4A5568">người trả lời</text>
+</g>
+<g class="in" style="--i:1">
+<rect x="0" y="170" width="232" height="130" rx="14" fill="#14213D"/>
+<text x="116" y="229" text-anchor="middle" font-size="32" font-weight="700" fill="#F7F6F2">Analyst</text>
+<text x="116" y="267" text-anchor="middle" font-size="24" fill="#C9D3E3">area map, rule unit</text>
+</g>
+<g class="in" style="--i:2">
+<rect x="358" y="170" width="232" height="130" rx="14" fill="#14213D"/>
+<text x="474" y="229" text-anchor="middle" font-size="32" font-weight="700" fill="#F7F6F2">Tester</text>
+<text x="474" y="267" text-anchor="middle" font-size="24" fill="#C9D3E3">viết test, kết luận</text>
+</g>
+<g class="in" style="--i:3">
+<rect x="716" y="170" width="232" height="130" rx="14" fill="#D9692A"/>
+<text x="832" y="229" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF">Verifier</text>
+<text x="832" y="267" text-anchor="middle" font-size="24" fill="#FFF4EA">chạy lại 2 lần</text>
+</g>
+<g class="in" style="--i:4">
+<rect x="1074" y="170" width="232" height="130" rx="14" fill="#14213D"/>
+<text x="1190" y="229" text-anchor="middle" font-size="32" font-weight="700" fill="#F7F6F2">Reviewer</text>
+<text x="1190" y="267" text-anchor="middle" font-size="24" fill="#C9D3E3">context sạch</text>
+</g>
+<g class="in" style="--i:5">
+<rect x="1432" y="170" width="232" height="130" rx="14" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/>
+<text x="1548" y="229" text-anchor="middle" font-size="32" font-weight="700" fill="#14213D">Report</text>
+<text x="1548" y="267" text-anchor="middle" font-size="24" fill="#4A5568">finding, độ phủ</text>
+</g>
+<g class="in" style="--i:7" fill="none" stroke="#4A5568" stroke-width="3">
+<path d="M232 235 L354 235" marker-end="url(#ah)"/>
+<path d="M590 235 L712 235" marker-end="url(#ah)"/>
+<path d="M948 235 L1070 235" marker-end="url(#ah)"/>
+<path d="M1306 235 L1428 235" marker-end="url(#ah)"/>
+<path d="M116 100 L116 166" marker-end="url(#ah)"/>
+<path d="M474 100 L474 166" marker-end="url(#ah)"/>
+<path d="M1270 170 L1436 104" marker-end="url(#ah)"/>
+<path d="M420 300 C420 370, 116 370, 116 304" marker-end="url(#ah)"/>
+<path d="M1190 300 C1190 400, 530 400, 530 304" marker-end="url(#ah)"/>
+</g>
+<g class="in" style="--i:7" font-size="24" fill="#4A5568" text-anchor="middle">
+<text x="295" y="220">unit</text>
+<text x="653" y="220">draft</text>
+<text x="1011" y="220">verified</text>
+<text x="1369" y="220">accepted</text>
+<text x="130" y="142" text-anchor="start">phạm vi, ưu tiên</text>
+<text x="488" y="142" text-anchor="start">tín hiệu thành unit</text>
+<text x="1250" y="128" text-anchor="end">câu hỏi mơ hồ</text>
+<text x="268" y="390">vòng hai: giả thuyết mới</text>
+<text x="860" y="410">trả về Tester</text>
+</g>
+<g class="in" style="--i:8">
+<rect x="0" y="470" width="1664" height="120" rx="14" fill="#ECEAE3"/>
+<text x="32" y="520" font-size="28" font-weight="700" fill="#14213D">Ledger chung <tspan font-weight="400" fill="#4A5568">(SQLite, event log): area, work unit, test, finding, chi phí. Mọi role đọc và ghi qua đây.</tspan></text>
+<text x="32" y="564" font-size="24" fill="#4A5568">Dispatcher (code) giao task theo ngân sách, chạy song song N session, gọi Manager khi cần phán đoán · Proxy ghi mọi traffic</text>
+</g>
+</svg>
+<aside>Manager nhận yêu cầu của người, lập kế hoạch campaign (phạm vi, ưu tiên, chia ngân sách theo area), chia lại ngân sách ở mốc 50%, 75%, xử lý escalation và viết tóm tắt. Luồng chính của một work unit đi từ trái sang phải. Analyst đọc docs và code, lập area map, viết luật kiểm có nguồn trích. Tester nhận gói unit, viết test bằng kit, kết luận từng unit. Verifier là code, không LLM: reset môi trường, chạy lại test hai lần, kiểm câu trích. Reviewer có context sạch: chấp nhận, gộp finding cùng gốc, hoặc trả về. Analyst vòng hai đọc kết quả Tester rồi đặt giả thuyết mới. Scanner (Schemathesis với id thật) chạy nền, đẩy tín hiệu thành unit. Mỗi session agent chạy trong container riêng, chỉ thấy task của mình; mọi kết quả đi qua ledger nên dừng giữa chừng vẫn chạy tiếp được. Campaign chạy nhiều vòng, vòng sau biết vòng trước đã làm gì.</aside>
+</section>

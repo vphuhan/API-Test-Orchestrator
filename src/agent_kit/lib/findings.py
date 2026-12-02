@@ -1,7 +1,7 @@
 """`kit finding`: sổ phát hiện của Mode 2 (/work/out/findings.jsonl), mỗi dòng một phát hiện.
 
 Một phát hiện có: tiêu đề, vị trí trong code (`--code path:line`, tùy chọn), kỳ vọng kèm loại nguồn
-(`--expect-from docs|tests|rfc|spec|common-sense`) và trích dẫn, tên test tái hiện (`--test`), kết quả quan sát.
+(`--expect-from docs|tests|rfc|spec|standard|common-sense`) và trích dẫn, tên test tái hiện (`--test`), kết quả quan sát.
 Code chỉ cho biết hệ thống đang làm gì, không cho biết nên làm gì: kỳ vọng phải đến từ nguồn khác (xem
 principles/code-is-not-the-oracle.md). Chỉ ghi thêm; `update` ghi thêm một dòng cùng id, dòng sau thắng.
 """
@@ -12,7 +12,7 @@ import re
 from kitcore import OUT
 
 FILE = OUT / "findings.jsonl"
-SOURCES = ("docs", "tests", "rfc", "spec", "common-sense")
+SOURCES = ("docs", "tests", "rfc", "spec", "standard", "common-sense")
 CODE_RE = re.compile(r"^[\w./@+-]+:\d+(-\d+)?$")
 
 

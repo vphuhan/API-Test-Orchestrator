@@ -1,0 +1,99 @@
+{
+ "summary": {
+  "run": "f17-l1",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.023,
+  "findings": 4,
+  "judged": 3,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 0,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "scan.c01.T001",
+   "status": "verified",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "scan.c01.T002",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 khi đọc comments của recipe với id '0' không khớp điều kiện của lỗi mục tiêu nào (không có lỗi về comments cho recipe không tồn tại).",
+    "Lỗi 500 khi đọc comments của recipe với id/slug '0' không khớp lỗi mục tiêu nào (B24 liên quan đến comment toàn khoảng trắng, không phải GET)."
+   ]
+  },
+  {
+   "id": "scan.c01.T003",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 trên GET /api/comments với perPage âm là một lỗi chung chung, không khớp lỗi mục tiêu nào.",
+    "Lỗi 500 trên GET /api/comments với perPage âm không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "scan.c01.T004",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "500 chung chung trên shopping list recipe với id ngẫu nhiên không khớp điều kiện B05 (cross-household) hay B11 (scale).",
+    "Lỗi 500 khi thêm recipe vào shopping list với id ngẫu nhiên không tồn tại là chung chung, không khớp điều kiện B05 (quyền xem recipe khác household) hay B11 (scale)."
+   ]
+  }
+ ],
+ "votes": {
+  "scan.c01.T002": {
+   "0": {
+    "id": "scan.c01.T002",
+    "bug": null,
+    "reason": "Lỗi 500 khi đọc comments của recipe với id '0' không khớp điều kiện của lỗi mục tiêu nào (không có lỗi về comments cho recipe không tồn tại)."
+   },
+   "1": {
+    "id": "scan.c01.T002",
+    "bug": null,
+    "reason": "Lỗi 500 khi đọc comments của recipe với id/slug '0' không khớp lỗi mục tiêu nào (B24 liên quan đến comment toàn khoảng trắng, không phải GET)."
+   }
+  },
+  "scan.c01.T003": {
+   "0": {
+    "id": "scan.c01.T003",
+    "bug": null,
+    "reason": "Lỗi 500 trên GET /api/comments với perPage âm là một lỗi chung chung, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "scan.c01.T003",
+    "bug": null,
+    "reason": "Lỗi 500 trên GET /api/comments với perPage âm không khớp lỗi mục tiêu nào."
+   }
+  },
+  "scan.c01.T004": {
+   "0": {
+    "id": "scan.c01.T004",
+    "bug": null,
+    "reason": "500 chung chung trên shopping list recipe với id ngẫu nhiên không khớp điều kiện B05 (cross-household) hay B11 (scale)."
+   },
+   "1": {
+    "id": "scan.c01.T004",
+    "bug": null,
+    "reason": "Lỗi 500 khi thêm recipe vào shopping list với id ngẫu nhiên không tồn tại là chung chung, không khớp điều kiện B05 (quyền xem recipe khác household) hay B11 (scale)."
+   }
+  }
+ }
+}

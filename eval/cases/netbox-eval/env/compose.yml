@@ -1,0 +1,29 @@
+# NetBox v4.2.1 (image chính thức netboxcommunity/netbox, có sẵn trên máy) cho lượt đánh giá cuối 01/12.
+# Mạng svc là internal: chỉ proxy benchmark nối vào được, agent không gọi thẳng service.
+networks:
+  svc:
+    internal: true
+services:
+  db:
+    image: postgres:15
+    environment: {POSTGRES_DB: netbox, POSTGRES_USER: netbox, POSTGRES_PASSWORD: netbox-bench}
+    networks: [svc]
+  redis:
+    image: redis:7
+    networks: [svc]
+  sut:
+    image: ${NETBOX_IMAGE:-netboxcommunity/netbox:v4.2.1}
+    depends_on: [db, redis]
+    environment:
+      DB_HOST: db
+      DB_NAME: netbox
+      DB_USER: netbox
+      DB_PASSWORD: netbox-bench
+      REDIS_HOST: redis
+      REDIS_CACHE_HOST: redis
+      SECRET_KEY: "bench-secret-key-netbox-eval-0123456789abcdefghijklmnopqrstuvwxyz-ABCDEFGH"
+      SKIP_SUPERUSER: "true"
+      ALLOWED_HOSTS: "*"
+      LOGIN_REQUIRED: "true"
+      DB_CONN_MAX_AGE: "0"   # sau lượt cuối 01/12: không giữ kết nối DB qua reset (lỗi connection is closed)
+    networks: [svc]

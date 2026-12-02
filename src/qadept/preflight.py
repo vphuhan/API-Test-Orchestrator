@@ -56,6 +56,27 @@ def check(cfg, out=print):
     else:
         add("fail", "auth", "không có bộ biến nào: relay (ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN), "
                             "ANTHROPIC_API_KEY, hoặc CLAUDE_CODE_OAUTH_TOKEN; và tên biến phải có trong auth.vars")
+    # F26: workspace ghi được, biến môi trường của target có, cấu hình mức và health
+    ws = Path(cfg.get("workspace") or ".")
+    try:
+        ws.mkdir(parents=True, exist_ok=True)
+        probe = ws / ".preflight-write"
+        probe.write_text("x")
+        probe.unlink()
+        add("ok", "workspace", f"ghi được {ws}")
+    except OSError as e:
+        add("fail", "workspace", f"không ghi được {ws}: {e}")
+    try:
+        from .human.autonomy import levels
+        lv = levels(cfg)
+        add("ok", "autonomy", ", ".join(f"{k} {v}" for k, v in sorted(lv.items())))
+    except ValueError as e:
+        add("fail", "autonomy", str(e))
+    hurl = (cfg.get("health") or {}).get("url")
+    if hurl:
+        from .env.health import http_probe
+        ok, lat, note = http_probe(hurl, 5)()
+        add("ok" if ok else "warn", "health", f"{hurl}: {note}, {lat:.2f} giây")
     # kit
     kit = Path(sb.get("kit_dir") or "")
     add("ok" if (kit / "bin" / "kit").exists() else "fail", "kit", str(kit))

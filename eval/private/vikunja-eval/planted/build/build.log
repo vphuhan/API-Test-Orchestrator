@@ -1,0 +1,72 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 971B done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/vikunja/api:0.22.1
+#4 DONE 1.4s
+
+#5 [internal] load metadata for docker.io/library/golang:1.21-alpine
+#5 DONE 1.4s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 133B done
+#6 DONE 0.0s
+
+#7 [builder 1/7] FROM docker.io/library/golang:1.21-alpine@sha256:2414035b086e3c42b99654c8b26e6f5b1b1598080d65fd03c7f499552ff4dc94
+#7 resolve docker.io/library/golang:1.21-alpine@sha256:2414035b086e3c42b99654c8b26e6f5b1b1598080d65fd03c7f499552ff4dc94 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-1 1/2] FROM docker.io/vikunja/api:0.22.1@sha256:c9415431e6235229302bb8f9ee6660b74c24859d1e8adbc4a3e25bd418604b57
+#8 resolve docker.io/vikunja/api:0.22.1@sha256:c9415431e6235229302bb8f9ee6660b74c24859d1e8adbc4a3e25bd418604b57 done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 266.99kB 0.0s done
+#9 DONE 0.0s
+
+#10 [builder 3/7] WORKDIR /src
+#10 CACHED
+
+#11 [builder 4/7] COPY go.mod go.sum ./
+#11 CACHED
+
+#12 [builder 2/7] RUN apk add --no-cache gcc musl-dev
+#12 CACHED
+
+#13 [builder 5/7] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#13 CACHED
+
+#14 [builder 6/7] COPY . ./
+#14 DONE 0.1s
+
+#15 [builder 7/7] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     CGO_ENABLED=1 go build -tags "" -trimpath     -ldflags '-s -w -X "code.vikunja.io/api/pkg/version.Version=v0.22.1" -X "main.Tags="'     -o /out/vikunja .
+#15 DONE 2.8s
+
+#8 [stage-1 1/2] FROM docker.io/vikunja/api:0.22.1@sha256:c9415431e6235229302bb8f9ee6660b74c24859d1e8adbc4a3e25bd418604b57
+#8 CACHED
+
+#16 [stage-1 2/2] COPY --from=builder /out/vikunja /app/vikunja/vikunja
+#16 DONE 0.1s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 1.6s done
+#17 exporting manifest sha256:27bd88140cdc4f5ed53371ae024ec34720b426d91f7c7562342c9f9be9f36fe9 0.0s done
+#17 exporting config sha256:63bb7a599e8879c5a5d5f04d3c60e8fd92e9cee096e9c3974a31ad6a00eb456b 0.0s done
+#17 exporting attestation manifest sha256:faa0ce6bb7b18b6dcd46c0a10941313810d750a86e676c8a5c6566406f94e2d3 0.0s done
+#17 exporting manifest list sha256:3364cdc34ca51384bc0ff5e8428f381ec169f45194584146676da2c22a27a7b5 0.0s done
+#17 naming to docker.io/library/m2-vikunja-planted:0.22.1
+#17 naming to docker.io/library/m2-vikunja-planted:0.22.1 done
+#17 unpacking to docker.io/library/m2-vikunja-planted:0.22.1 0.1s done
+#17 DONE 1.8s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/6noi1wkug072t5i9muvrqcjre

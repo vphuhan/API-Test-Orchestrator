@@ -1,0 +1,1 @@
+{"name": "gr-p01", "account": "bob", "source": "SOURCED: rights.md (Team admins): chỉ admin của team thêm, xóa thành viên", "steps": [{"request": "PUT /api/v1/teams/1/members", "check": true, "body": {"username": "dave"}, "expect": ["status == 403"]}]}

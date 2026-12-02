@@ -27,6 +27,9 @@ _print_lock = threading.Lock()
 def load_case(cid):
     d = CASES / cid
     c = yaml.safe_load((d / "case.yaml").read_text())
+    if parent := c.get("extends"):
+        base = yaml.safe_load((CASES / parent / "case.yaml").read_text())
+        c = {**base, **c}
     c["dir"] = d
     c.setdefault("accounts", [])
     c.setdefault("proxy_port", DEFAULT_PROXY_PORT)
@@ -36,6 +39,29 @@ def load_case(cid):
     c["edge_net"] = f"m2-{cid}-edge"
     c["proxy_name"] = f"m2-{cid}-proxy"
     return c
+
+
+def grade_case(cid):
+    """ID dữ liệu chấm dùng chung. Case cũ hoặc lượt lưu chỉ có ledger giữ ID ban đầu."""
+    path = CASES / cid / "case.yaml"
+    if path.is_file():
+        return yaml.safe_load(path.read_text()).get("grade_as", cid)
+    return cid
+
+
+def evidence_dir(results, name, cid):
+    """Kết quả upstream/replay của case dùng chung dữ liệu có thêm thư mục riêng theo ID thực thi."""
+    dest = results / name
+    return dest / cid if grade_case(cid) != cid else dest
+
+
+def main_checkout(root):
+    """Tìm checkout chính để dùng dữ liệu cục bộ của repo trong Git worktree."""
+    try:
+        common = sh(["git", "-C", str(root), "rev-parse", "--git-common-dir"], capture=True, check=False)
+    except OSError:
+        return root
+    return (root / common.stdout.strip()).resolve().parent if common.returncode == 0 else root
 
 
 def spec_url_path(c):
@@ -85,6 +111,8 @@ def case_env(c):
     e = dict(os.environ)
     e.update(BENCH_PROJECT=c["project"], BENCH_CASE_DIR=str(c["dir"]),
              BENCH_PROXY=f"http://127.0.0.1:{c['proxy_port']}")
+    if c.get("extends"):
+        e["BENCH_COMPOSE"] = str(c["dir"] / c["env"]["compose"])
     return e
 
 def run_hook(c, key):
@@ -92,6 +120,31 @@ def run_hook(c, key):
     if script:
         log(f"{c['id']}: {key} ({script})")
         sh(["bash", str(c["dir"] / script)], env=case_env(c), cwd=c["dir"])
+
+class CaseBusy(SystemExit):
+    pass
+
+
+def case_lock(c, run_id):
+    """F44: khóa theo case (flock không chờ) cho lượt dùng SUT, DB và proxy log chung. Giữ khi file còn mở;
+    tự nhả khi tiến trình kết thúc. Trả file handle (caller giữ tới khi xong)."""
+    import fcntl
+    d = RESULTS / ".locks"
+    d.mkdir(parents=True, exist_ok=True)
+    fh = open(d / f"{c['id']}.lock", "a+")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        fh.seek(0)
+        holder = fh.read().strip() or "không rõ"
+        fh.close()
+        raise CaseBusy(f"case {c['id']} đang có lượt khác chạy ({holder}); chờ lượt đó xong, không chạy chồng (F44)")
+    fh.seek(0)
+    fh.truncate()
+    fh.write(f"run {run_id}, pid {os.getpid()}, bắt đầu {dt.datetime.now().isoformat(timespec='seconds')}\n")
+    fh.flush()
+    return fh
+
 
 def proxy_admin_logfile(c, rel):
     req = urllib.request.Request(f"http://127.0.0.1:{c['proxy_port']}/__bench__/logfile",

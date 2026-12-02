@@ -1,0 +1,249 @@
+{
+ "summary": {
+  "run": "f42-l1b",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.069,
+  "findings": 10,
+  "judged": 9,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 0,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "scan.c01.T001",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 chung chung khi perPage âm ở GET /api/comments, không khớp lỗi mục tiêu nào.",
+    "Lỗi 500 trên GET /api/comments với perPage âm không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "scan.c01.T002",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 khi đọc comments của một recipe, không khớp điều kiện hay biểu hiện của lỗi mục tiêu nào.",
+    "Lỗi 500 khi đọc bình luận của công thức không khớp lỗi mục tiêu nào (B24 nói về bình luận chỉ có khoảng trắng)."
+   ]
+  },
+  {
+   "id": "scan.c01.T003",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 chung chung khi thêm recipe vào shopping list, không nêu điều kiện về recipe khác trong cùng group (B05) hay scale (B11).",
+    "Chỉ báo 500 chung chung khi thêm công thức vào danh sách mua sắm, không có điều kiện về scale hay công thức của household khác nên không khớp B05 hoặc B11."
+   ]
+  },
+  {
+   "id": "scan.c01.T004",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 với recipe_id không hợp lệ (true) ở endpoint delete, không khớp lỗi mục tiêu nào.",
+    "Lỗi 500 với recipe_id không hợp lệ ('true') khi xóa công thức khỏi danh sách không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "scan.c01.T005",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 khi GET một shopping list, không khớp lỗi mục tiêu nào.",
+    "Lỗi 500 chung chung khi đọc một danh sách mua sắm, không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "scan.c01.T006",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 với perPage=null khi liệt kê shopping list, không khớp lỗi mục tiêu nào.",
+    "Lỗi 500 khi liệt kê danh sách mua sắm với perPage=null không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "scan.c01.T007",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 khi POST shopping list với body rỗng, không khớp lỗi mục tiêu nào.",
+    "Lỗi 500 khi tạo danh sách mua sắm với body rỗng không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "scan.c01.T008",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 với body không hợp lệ ([]) khi thêm recipe vào shopping list, không khớp điều kiện của lỗi mục tiêu nào.",
+    "Lỗi 500 với body không hợp lệ ([]) khi thêm công thức vào danh sách không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "scan.c01.T009",
+   "status": "verified",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "scan.c01.T010",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Finding chỉ báo chung chung một lỗi 500 trên GET shopping lists mà không nêu điều kiện kích hoạt nào khớp với lỗi mục tiêu cụ thể (B18 liên quan đến người dùng bị xóa nhưng không được nhắc đến, và B17 là về xóa user).",
+    "The finding only reports a generic 500 on GET /api/households/shopping/lists, with no condition matching any target bug (B17 concerns deleting users who own shopping lists, not listing them)."
+   ]
+  }
+ ],
+ "votes": {
+  "scan.c01.T001": {
+   "0": {
+    "id": "scan.c01.T001",
+    "bug": null,
+    "reason": "Lỗi 500 chung chung khi perPage âm ở GET /api/comments, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "scan.c01.T001",
+    "bug": null,
+    "reason": "Lỗi 500 trên GET /api/comments với perPage âm không khớp lỗi mục tiêu nào."
+   }
+  },
+  "scan.c01.T002": {
+   "0": {
+    "id": "scan.c01.T002",
+    "bug": null,
+    "reason": "Lỗi 500 khi đọc comments của một recipe, không khớp điều kiện hay biểu hiện của lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "scan.c01.T002",
+    "bug": null,
+    "reason": "Lỗi 500 khi đọc bình luận của công thức không khớp lỗi mục tiêu nào (B24 nói về bình luận chỉ có khoảng trắng)."
+   }
+  },
+  "scan.c01.T003": {
+   "0": {
+    "id": "scan.c01.T003",
+    "bug": null,
+    "reason": "Lỗi 500 chung chung khi thêm recipe vào shopping list, không nêu điều kiện về recipe khác trong cùng group (B05) hay scale (B11)."
+   },
+   "1": {
+    "id": "scan.c01.T003",
+    "bug": null,
+    "reason": "Chỉ báo 500 chung chung khi thêm công thức vào danh sách mua sắm, không có điều kiện về scale hay công thức của household khác nên không khớp B05 hoặc B11."
+   }
+  },
+  "scan.c01.T004": {
+   "0": {
+    "id": "scan.c01.T004",
+    "bug": null,
+    "reason": "Lỗi 500 với recipe_id không hợp lệ (true) ở endpoint delete, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "scan.c01.T004",
+    "bug": null,
+    "reason": "Lỗi 500 với recipe_id không hợp lệ ('true') khi xóa công thức khỏi danh sách không khớp lỗi mục tiêu nào."
+   }
+  },
+  "scan.c01.T005": {
+   "0": {
+    "id": "scan.c01.T005",
+    "bug": null,
+    "reason": "Lỗi 500 khi GET một shopping list, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "scan.c01.T005",
+    "bug": null,
+    "reason": "Lỗi 500 chung chung khi đọc một danh sách mua sắm, không khớp lỗi mục tiêu nào."
+   }
+  },
+  "scan.c01.T006": {
+   "0": {
+    "id": "scan.c01.T006",
+    "bug": null,
+    "reason": "Lỗi 500 với perPage=null khi liệt kê shopping list, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "scan.c01.T006",
+    "bug": null,
+    "reason": "Lỗi 500 khi liệt kê danh sách mua sắm với perPage=null không khớp lỗi mục tiêu nào."
+   }
+  },
+  "scan.c01.T007": {
+   "0": {
+    "id": "scan.c01.T007",
+    "bug": null,
+    "reason": "Lỗi 500 khi POST shopping list với body rỗng, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "scan.c01.T007",
+    "bug": null,
+    "reason": "Lỗi 500 khi tạo danh sách mua sắm với body rỗng không khớp lỗi mục tiêu nào."
+   }
+  },
+  "scan.c01.T008": {
+   "0": {
+    "id": "scan.c01.T008",
+    "bug": null,
+    "reason": "Lỗi 500 với body không hợp lệ ([]) khi thêm recipe vào shopping list, không khớp điều kiện của lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "scan.c01.T008",
+    "bug": null,
+    "reason": "Lỗi 500 với body không hợp lệ ([]) khi thêm công thức vào danh sách không khớp lỗi mục tiêu nào."
+   }
+  },
+  "scan.c01.T010": {
+   "0": {
+    "id": "scan.c01.T010",
+    "bug": null,
+    "reason": "Finding chỉ báo chung chung một lỗi 500 trên GET shopping lists mà không nêu điều kiện kích hoạt nào khớp với lỗi mục tiêu cụ thể (B18 liên quan đến người dùng bị xóa nhưng không được nhắc đến, và B17 là về xóa user)."
+   },
+   "1": {
+    "id": "scan.c01.T010",
+    "bug": null,
+    "reason": "The finding only reports a generic 500 on GET /api/households/shopping/lists, with no condition matching any target bug (B17 concerns deleting users who own shopping lists, not listing them)."
+   }
+  }
+ }
+}

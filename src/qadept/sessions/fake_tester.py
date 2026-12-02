@@ -38,6 +38,16 @@ def main():
     for u in task["units"]:
         time.sleep(delay)
         uid, subject = u["id"], u["subject"]
+        if os.environ.get("QA_FAKE_ASK") and u["aspect"] == "K3":  # F46: hỏi Analyst, rồi kết luận khi có trả lời
+            if u.get("clarification"):
+                c = u["clarification"][0]
+                kit("unit", "set", uid, "blocked", "--reason", "missing_data",
+                    "--note", f"fake tester đã nhận {c['id']} ({c['status']}): {c.get('rule')}")
+            else:
+                kit("unit", "set", uid, "inconclusive", "--reason", "ambiguous_expectation",
+                    "--note", "fake tester: không nguồn nào nói role nào được gọi",
+                    "--ask", f"role nào được gọi {subject}?", "--searched", "input/service.md")
+            continue
         m = re.match(r"^GET (/\S*)$", subject) if u["subject_kind"] == "operation" else None
         if not m or "{" in m.group(1):
             kit("unit", "set", uid, "blocked", "--reason", "missing_data",

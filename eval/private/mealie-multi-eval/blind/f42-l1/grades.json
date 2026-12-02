@@ -1,0 +1,124 @@
+{
+ "summary": {
+  "run": "f42-l1",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.028,
+  "findings": 5,
+  "judged": 4,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 0,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "scan.c01.T001",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 chung chung khi đọc comments của một recipe, không khớp lỗi mục tiêu nào (B24 liên quan đến comment toàn khoảng trắng, không phải GET).",
+    "Một lỗi 500 chung chung khi đọc comments của recipe, không khớp điều kiện của lỗi mục tiêu nào (B24 là về comment chỉ có khoảng trắng khi tạo)."
+   ]
+  },
+  {
+   "id": "scan.c01.T002",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "500 do phân trang với perPage âm/page rất lớn trên danh sách shopping list, không khớp lỗi mục tiêu nào.",
+    "Lỗi 500 khi liệt kê shopping lists với perPage âm và page rất lớn, không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "scan.c01.T003",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Chỉ báo 500 chung chung khi thêm recipe vào shopping list, không nêu điều kiện về scale hoặc recipe từ household khác nên không khớp B05 hay B11.",
+    "Lỗi 500 chung chung khi gọi POST thêm recipe vào shopping list với id không hợp lệ, không có điều kiện scale hay recipe khác trong group nên không khớp B05 hay B11."
+   ]
+  },
+  {
+   "id": "scan.c01.T004",
+   "status": "verified",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "scan.c01.T005",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "500 do tham số phân trang cực lớn trên GET /api/comments, không khớp lỗi mục tiêu nào.",
+    "Lỗi 500 khi liệt kê comments với perPage và page cực lớn, không khớp lỗi mục tiêu nào."
+   ]
+  }
+ ],
+ "votes": {
+  "scan.c01.T001": {
+   "0": {
+    "id": "scan.c01.T001",
+    "bug": null,
+    "reason": "Lỗi 500 chung chung khi đọc comments của một recipe, không khớp lỗi mục tiêu nào (B24 liên quan đến comment toàn khoảng trắng, không phải GET)."
+   },
+   "1": {
+    "id": "scan.c01.T001",
+    "bug": null,
+    "reason": "Một lỗi 500 chung chung khi đọc comments của recipe, không khớp điều kiện của lỗi mục tiêu nào (B24 là về comment chỉ có khoảng trắng khi tạo)."
+   }
+  },
+  "scan.c01.T002": {
+   "0": {
+    "id": "scan.c01.T002",
+    "bug": null,
+    "reason": "500 do phân trang với perPage âm/page rất lớn trên danh sách shopping list, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "scan.c01.T002",
+    "bug": null,
+    "reason": "Lỗi 500 khi liệt kê shopping lists với perPage âm và page rất lớn, không khớp lỗi mục tiêu nào."
+   }
+  },
+  "scan.c01.T003": {
+   "0": {
+    "id": "scan.c01.T003",
+    "bug": null,
+    "reason": "Chỉ báo 500 chung chung khi thêm recipe vào shopping list, không nêu điều kiện về scale hoặc recipe từ household khác nên không khớp B05 hay B11."
+   },
+   "1": {
+    "id": "scan.c01.T003",
+    "bug": null,
+    "reason": "Lỗi 500 chung chung khi gọi POST thêm recipe vào shopping list với id không hợp lệ, không có điều kiện scale hay recipe khác trong group nên không khớp B05 hay B11."
+   }
+  },
+  "scan.c01.T005": {
+   "0": {
+    "id": "scan.c01.T005",
+    "bug": null,
+    "reason": "500 do tham số phân trang cực lớn trên GET /api/comments, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "scan.c01.T005",
+    "bug": null,
+    "reason": "Lỗi 500 khi liệt kê comments với perPage và page cực lớn, không khớp lỗi mục tiêu nào."
+   }
+  }
+ }
+}

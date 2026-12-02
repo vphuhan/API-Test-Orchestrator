@@ -7,12 +7,14 @@ from pathlib import Path
 
 from ..ledger import Ledger
 from . import api
+from .ops import Ops
 
 STATIC = Path(__file__).parent / "static"
 
 
-def make_handler(workspace, input_dir):
+def make_handler(workspace, input_dir, cfg_path=None):
     db = Path(workspace) / "ledger.db"
+    ops = Ops(cfg_path) if cfg_path else None
 
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a):
@@ -44,6 +46,19 @@ def make_handler(workspace, input_dir):
                         return self._send(200, api.queue(led))
                     if path == "/api/briefs":
                         return self._send(200, api.briefs(led))
+                    if ops is not None:   # F48: thao tác cả pipeline
+                        q = dict(x.split("=", 1) for x in (self.path.split("?", 1)[1].split("&")
+                                                           if "?" in self.path else []) if "=" in x)
+                        if path == "/api/config":
+                            return self._send(200, ops.config())
+                        if path == "/api/progress":
+                            return self._send(200, ops.progress(q.get("campaign")))
+                        if path == "/api/inbox":
+                            return self._send(200, ops.inbox())
+                        if path == "/api/run":
+                            return self._send(200, ops.job("run"))
+                        if path == "/api/chat":
+                            return self._send(200, ops.chat())
                     return self._send(404, {"error": "không có"})
                 except ValueError as e:
                     return self._send(404, {"error": str(e)})
@@ -67,6 +82,19 @@ def make_handler(workspace, input_dir):
                     return self._send(200, api.decide(led, input_dir, body))
                 if self.path == "/api/brief/approve":
                     return self._send(200, api.approve_brief(led, body))
+                if ops is not None:
+                    if self.path == "/api/config":
+                        return self._send(200, ops.save_config(body.get("text") or ""))
+                    if self.path == "/api/preflight":
+                        return self._send(200, ops.preflight())
+                    if self.path == "/api/inbox":
+                        return self._send(200, ops.inbox_add(body.get("text"), body.get("by") or "ui"))
+                    if self.path == "/api/run":
+                        return self._send(200, ops.run(body))
+                    if self.path == "/api/run/stop":
+                        return self._send(200, ops.stop())
+                    if self.path == "/api/chat":
+                        return self._send(200, ops.chat_send(body.get("text")))
                 return self._send(404, {"error": "không có"})
             except ValueError as e:
                 return self._send(400, {"error": str(e)})
@@ -75,8 +103,8 @@ def make_handler(workspace, input_dir):
     return H
 
 
-def serve(workspace, input_dir, port=8780):
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), make_handler(workspace, input_dir))
+def serve(workspace, input_dir, port=8780, cfg_path=None):
+    httpd = ThreadingHTTPServer(("127.0.0.1", port), make_handler(workspace, input_dir, cfg_path))
     print(f"qadept UI: http://127.0.0.1:{port}  (Ctrl+C để dừng)", flush=True)
     try:
         httpd.serve_forever()

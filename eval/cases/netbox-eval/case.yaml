@@ -1,0 +1,27 @@
+id: netbox-eval
+project: netbox
+issue: final
+source: "NetBox (netbox-community/netbox), image chính thức netboxcommunity/netbox:v4.2.1 có sẵn trên máy; chưa dùng trong dự án này"
+version: "image netboxcommunity/netbox:v4.2.1, không overlay, không lỗi cài sẵn"
+split: final  # lượt đánh giá cuối 01/12, code đóng băng; không tune theo case này
+spec: openapi.json
+spec_path: /api/schema/?format=json
+agent_input: agent_input
+env:
+  compose: env/compose.yml
+  upstream: http://sut:8080
+  init: env/init.sh
+  reset: env/reset.sh
+  health:
+    path: /api/status/
+    headers: {Authorization: "Token aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+    expect: 200
+    timeout_s: 300
+proxy_port: 19037  # 19031, 19032 dành cho upstream_check
+
+# Token cố định nằm trong DB template, còn hiệu lực sau mỗi lần reset.
+accounts:
+  - {name: admin, role: superuser, headers: {Authorization: "Token aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}
+  - {name: alice, role: "tenant north editor", headers: {Authorization: "Token 111111111111111111111111111111111111111a"}}
+  - {name: bob, role: "tenant south editor", headers: {Authorization: "Token 222222222222222222222222222222222222222b"}}
+  - {name: viewer, role: "read-only", headers: {Authorization: "Token 333333333333333333333333333333333333333c"}}

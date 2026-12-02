@@ -1,0 +1,11 @@
+--- a/pkg/models/project.go
++++ b/pkg/models/project.go
+@@ -696,7 +696,7 @@
+ 	}
+ 
+ 	// Check if the identifier is unique and not empty
+-	if project.Identifier != "" {
++	if project.Identifier != "" && project.ID == 0 {
+ 		exists, err := s.
+ 			Where("identifier = ?", project.Identifier).
+ 			And("id != ?", project.ID).

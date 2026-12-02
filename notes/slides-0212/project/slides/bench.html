@@ -1,0 +1,10 @@
+<section id="bench" class="paper">
+<p class="eyebrow">CÁCH BENCHMARK</p>
+<h2>Hai loại lỗi đã biết, hai độ đo chính</h2>
+<div class="grid2">
+<div class="card in" style="--i:0"><h3>Upstream fixed bug</h3><p class="txt">Chạy agent trên bản cũ của service. Test của mỗi finding được chạy lại trên bản cũ và bản mới hơn: FAIL ở bản cũ, PASS ở bản mới nghĩa là upstream đã sửa đúng hành vi đó, tức là lỗi thật. Các finding cùng gốc được gộp thành một gốc lỗi (bug key).</p></div>
+<div class="card in" style="--i:1"><h3>Lỗi cài sẵn</h3><p class="txt">Bộ lỗi có đáp án kín: cài bằng patch nhỏ (Vikunja) hoặc lỗi có sẵn được chọn trước (Mealie). Oracle trên traffic cho biết test đã kích hoạt lỗi chưa; judge mù khớp finding với lỗi để biết đã báo đúng chưa.</p></div>
+</div>
+<p class="lead">Hai độ đo bổ sung nhau: upstream fixed bug đo lỗi thật nhưng chỉ là cận dưới; lỗi cài sẵn có đáp án đầy đủ nhưng là lỗi nhân tạo.</p>
+<aside>Upstream fixed bug là cận dưới: lỗi thật mà bản mới chưa sửa không được tính. Chấm mù trên Vikunja cho thấy phần lớn finding còn FAIL ở bản mới cũng là lỗi thật (89/90 finding là lỗi thật hoặc lệch tài liệu).</aside>
+</section>

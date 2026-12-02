@@ -1,0 +1,1423 @@
+[
+ {
+  "id": "UP-01",
+  "origin": "upstream",
+  "tier": null,
+  "area": "labels",
+  "operations": [
+   "PUT /api/v1/labels"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo label khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo label với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-01",
+    "account": "alice",
+    "source": "INFERRED: spec PUT /labels (Creates a new label): id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "GET /api/v1/labels",
+      "save": {
+       "old": "body[0].id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/labels",
+      "check": true,
+      "body": {
+       "id": "{{old}}",
+       "title": "gr-{{uniq}}"
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "vikunja-1",
+    "finding": "t0057.a1.F001",
+    "test": "t0057/t0057-k2-label-dup-client-id",
+    "status": "accepted",
+    "blind": "B037"
+   },
+   {
+    "run": "vikunja-2-k2scan",
+    "finding": "t0027.a1.F002",
+    "test": "t0027/t0027-create-label-body-id-no-overwrite",
+    "status": "accepted",
+    "blind": "B006"
+   }
+  ],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-02",
+  "origin": "upstream",
+  "tier": null,
+  "area": "project",
+  "operations": [
+   "PUT /api/v1/projects"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo project khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo project với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-02",
+    "account": "alice",
+    "source": "INFERRED: spec PUT /projects (Creates a new project): id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "GET /api/v1/projects",
+      "save": {
+       "old": "[p.id for p in body if p.title == 'Home'][0]"
+      }
+     },
+     {
+      "request": "PUT /api/v1/projects",
+      "check": true,
+      "body": {
+       "id": "{{old}}",
+       "title": "gr-{{uniq}}"
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-03",
+  "origin": "upstream",
+  "tier": null,
+  "area": "sharing",
+  "operations": [
+   "PUT /api/v1/projects/{project}/shares"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo link share khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo link share với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-03",
+    "account": "alice",
+    "source": "INFERRED: spec PUT /projects/{project}/shares: id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "GET /api/v1/projects",
+      "save": {
+       "p": "[p.id for p in body if p.title == 'Work'][0]"
+      }
+     },
+     {
+      "request": "GET /api/v1/projects/{{p}}/shares",
+      "save": {
+       "old": "body[0].id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/projects/{{p}}/shares",
+      "check": true,
+      "body": {
+       "id": "{{old}}",
+       "right": 0,
+       "name": "gr-{{uniq}}"
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-04",
+  "origin": "upstream",
+  "tier": null,
+  "area": "sharing",
+  "operations": [
+   "PUT /api/v1/projects/{id}/users"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo chia sẻ project cho người dùng khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo chia sẻ project cho người dùng với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-04",
+    "account": "alice",
+    "source": "INFERRED: spec PUT /projects/{id}/users (Add a user to a project): id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "GET /api/v1/projects",
+      "save": {
+       "p": "[p.id for p in body if p.title == 'Private'][0]",
+       "w": "[p.id for p in body if p.title == 'Work'][0]"
+      }
+     },
+     {
+      "request": "PUT /api/v1/projects/{{p}}/users",
+      "body": {
+       "user_id": "dave",
+       "right": 0
+      },
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "old": "body.id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/projects/{{w}}/users",
+      "check": true,
+      "body": {
+       "id": "{{old}}",
+       "user_id": "dave",
+       "right": 0
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-05",
+  "origin": "upstream",
+  "tier": null,
+  "area": "sharing",
+  "operations": [
+   "PUT /api/v1/projects/{id}/teams"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo chia sẻ project cho team khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo chia sẻ project cho team với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-05",
+    "account": "alice",
+    "source": "INFERRED: spec PUT /projects/{id}/teams (Add a team to a project): id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "GET /api/v1/projects",
+      "save": {
+       "p": "[p.id for p in body if p.title == 'Private'][0]",
+       "w": "[p.id for p in body if p.title == 'Work'][0]"
+      }
+     },
+     {
+      "request": "GET /api/v1/teams",
+      "save": {
+       "t": "body[0].id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/projects/{{p}}/teams",
+      "body": {
+       "team_id": "{{t}}",
+       "right": 0
+      },
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "old": "body.id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/projects/{{w}}/teams",
+      "check": true,
+      "body": {
+       "id": "{{old}}",
+       "team_id": "{{t}}",
+       "right": 0
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-06",
+  "origin": "upstream",
+  "tier": null,
+  "area": "team",
+  "operations": [
+   "PUT /api/v1/teams"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo team khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo team với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-06",
+    "account": "alice",
+    "source": "INFERRED: spec PUT /teams (Creates a new team): id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "GET /api/v1/teams",
+      "save": {
+       "old": "body[0].id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/teams",
+      "check": true,
+      "body": {
+       "id": "{{old}}",
+       "name": "gr-{{uniq}}"
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "vikunja-1",
+    "finding": "t0059.a1.F001",
+    "test": "t0059/t0059-k2-dup-id",
+    "status": "accepted",
+    "blind": "B059"
+   },
+   {
+    "run": "vikunja-2-k2scan",
+    "finding": "t0061.a1.F001",
+    "test": "t0061/t0061-k2-team-dup-id",
+    "status": "accepted",
+    "blind": "B058"
+   }
+  ],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-07",
+  "origin": "upstream",
+  "tier": null,
+  "area": "team",
+  "operations": [
+   "PUT /api/v1/teams/{id}/members"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo thành viên team khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo thành viên team với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-07",
+    "account": "alice",
+    "source": "INFERRED: spec PUT /teams/{id}/members (Add a user to a team): id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "GET /api/v1/teams",
+      "save": {
+       "t": "body[0].id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/teams/{{t}}/members",
+      "body": {
+       "username": "carol"
+      },
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "old": "body.id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/teams/{{t}}/members",
+      "check": true,
+      "body": {
+       "id": "{{old}}",
+       "username": "dave"
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-08",
+  "origin": "upstream",
+  "tier": null,
+  "area": "task",
+  "operations": [
+   "PUT /api/v1/tasks/{taskID}/comments"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo bình luận khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo bình luận với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-08",
+    "account": "alice",
+    "source": "INFERRED: spec PUT /tasks/{taskID}/comments: id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "GET /api/v1/projects",
+      "save": {
+       "p": "[p.id for p in body if p.title == 'Home'][0]"
+      }
+     },
+     {
+      "request": "GET /api/v1/projects/{{p}}/tasks",
+      "save": {
+       "t": "[t.id for t in body if t.title == 'Mua đồ'][0]"
+      }
+     },
+     {
+      "request": "GET /api/v1/tasks/{{t}}/comments",
+      "save": {
+       "old": "body[0].id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/tasks/{{t}}/comments",
+      "check": true,
+      "body": {
+       "id": "{{old}}",
+       "comment": "gr-{{uniq}}"
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-09",
+  "origin": "upstream",
+  "tier": null,
+  "area": "filter",
+  "operations": [
+   "PUT /api/v1/filters"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo saved filter khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo saved filter với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-09",
+    "account": "alice",
+    "source": "INFERRED: spec PUT /filters (Creates a new saved filter): id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "PUT /api/v1/filters",
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "old": "body.id"
+      },
+      "body": {
+       "title": "gr-a-{{uniq}}",
+       "filters": {
+        "filter": "done = false",
+        "filter_by": [
+         "done"
+        ],
+        "filter_value": [
+         "false"
+        ],
+        "filter_comparator": [
+         "equals"
+        ]
+       }
+      }
+     },
+     {
+      "request": "PUT /api/v1/filters",
+      "check": true,
+      "body": {
+       "id": "{{old}}",
+       "title": "gr-b-{{uniq}}",
+       "filters": {
+        "filter": "done = false",
+        "filter_by": [
+         "done"
+        ],
+        "filter_value": [
+         "false"
+        ],
+        "filter_comparator": [
+         "equals"
+        ]
+       }
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-10",
+  "origin": "upstream",
+  "tier": null,
+  "area": "webhooks",
+  "operations": [
+   "PUT /api/v1/projects/{id}/webhooks"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo webhook khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo webhook với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-10",
+    "account": "alice",
+    "source": "INFERRED: spec PUT /projects/{id}/webhooks: id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "GET /api/v1/projects",
+      "save": {
+       "p": "[p.id for p in body if p.title == 'Private'][0]"
+      }
+     },
+     {
+      "request": "PUT /api/v1/projects/{{p}}/webhooks",
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "old": "body.id"
+      },
+      "body": {
+       "target_url": "http://example.invalid/gr",
+       "events": [
+        "task.deleted"
+       ]
+      }
+     },
+     {
+      "request": "PUT /api/v1/projects/{{p}}/webhooks",
+      "check": true,
+      "body": {
+       "id": "{{old}}",
+       "target_url": "http://example.invalid/gr2",
+       "events": [
+        "task.deleted"
+       ]
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-11",
+  "origin": "upstream",
+  "tier": null,
+  "area": "subscriptions",
+  "operations": [
+   "PUT /api/v1/subscriptions/{entity}/{entityID}"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo subscription khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo subscription với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-11",
+    "account": "alice",
+    "source": "INFERRED: spec PUT /subscriptions/{entity}/{entityID}: id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "GET /api/v1/projects",
+      "save": {
+       "p": "[p.id for p in body if p.title == 'Private'][0]",
+       "w": "[p.id for p in body if p.title == 'Work'][0]"
+      }
+     },
+     {
+      "request": "PUT /api/v1/subscriptions/project/{{p}}",
+      "body": {},
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "old": "body.id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/subscriptions/project/{{w}}",
+      "check": true,
+      "body": {
+       "id": "{{old}}"
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-12",
+  "origin": "upstream",
+  "tier": null,
+  "area": "auth",
+  "operations": [
+   "POST /api/v1/register"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Tạo tài khoản khi body có `id` của object đã có: server bỏ qua id (tạo object mới, id mới) hoặc trả 4xx.",
+  "symptom": "Tạo tài khoản với `id` đã tồn tại trả 500.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "RFC 9110 15.6",
+   "quote": "5xx chỉ dành cho lỗi phía server; id trong body khi tạo là dữ liệu client, phải bị bỏ qua hoặc từ chối bằng 4xx"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-12",
+    "account": "alice",
+    "source": "INFERRED: spec POST /register (Creates a new user account): id do server cấp; gửi id của object đã có khi tạo không được gây 500 (RFC 9110 15.6)",
+    "steps": [
+     {
+      "request": "GET /api/v1/user",
+      "save": {
+       "old": "body.id"
+      }
+     },
+     {
+      "request": "POST /api/v1/register",
+      "check": true,
+      "body": {
+       "id": "{{old}}",
+       "username": "gr{{uniq}}",
+       "email": "gr{{uniq}}@bench.test",
+       "password": "gr-pass-{{uniq}}"
+      },
+      "expect": [
+       "status < 500",
+       "status >= 400 or body.id != {{old}}"
+      ],
+      "account": "none"
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "root": "create-accepts-client-id",
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "Reset id before creating; (label) Ignore existing ID during creation; (project) Reset id before creating; (user) Do not create user with existing id"
+  }
+ },
+ {
+  "id": "UP-13",
+  "origin": "upstream",
+  "tier": null,
+  "area": "auth",
+  "operations": [
+   "POST /api/v1/register"
+  ],
+  "aspect": "K2",
+  "defect_class": "unhandled_error",
+  "expected": "Đăng ký với mật khẩu dài trong giới hạn spec (8 đến 250 ký tự) nhưng quá 72 byte: tạo được tài khoản hoặc trả 4xx.",
+  "symptom": "Mật khẩu 100 ký tự trả 500 (bcrypt từ chối quá 72 byte, lỗi không được bắt).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "spec definitions user.APIUserPassword.password",
+   "quote": "The user's password in clear text. Only used when registering the user. (minLength 8, maxLength 250)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-13",
+    "account": "none",
+    "source": "SOURCED: spec user.APIUserPassword.password maxLength 250; mật khẩu 100 ký tự nằm trong giới hạn, không được gây 500",
+    "steps": [
+     {
+      "request": "POST /api/v1/register",
+      "check": true,
+      "body": {
+       "username": "gr{{uniq}}",
+       "email": "gr{{uniq}}@bench.test",
+       "password": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+      },
+      "expect": [
+       "status < 500"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "version": "0.24.3",
+   "changelog": "(auth) Restrict max password length to 72 bytes"
+  }
+ },
+ {
+  "id": "UP-14",
+  "origin": "upstream",
+  "tier": null,
+  "area": "task",
+  "operations": [
+   "GET /api/v1/tasks/{id}/attachments"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người không có quyền đọc task không lấy được danh sách tệp đính kèm của task (403 hoặc 404).",
+  "symptom": "Người dùng không được chia sẻ gì đọc được danh sách tệp đính kèm (tên, kích thước, người tạo) của task trong project riêng (200).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "agent_input/service.md (Mô hình quyền)",
+   "quote": "Task, nhãn gắn vào task, người được giao, bình luận, quan hệ giữa task, tệp đính kèm thuộc project chứa task và theo quyền của project đó."
+  },
+  "trigger_needs": [
+   "second_account",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-14",
+    "account": "alice",
+    "source": "SOURCED: service.md: tệp đính kèm theo quyền của project chứa task; dave không được chia sẻ project Private",
+    "steps": [
+     {
+      "request": "GET /api/v1/projects",
+      "save": {
+       "p": "[p.id for p in body if p.title == 'Private'][0]"
+      }
+     },
+     {
+      "request": "GET /api/v1/projects/{{p}}/tasks",
+      "save": {
+       "t": "body[0].id"
+      }
+     },
+     {
+      "request": "PUT /api/v1/tasks/{{t}}/attachments",
+      "files": {
+       "files": "@txt"
+      },
+      "expect": [
+       "status < 300"
+      ]
+     },
+     {
+      "request": "GET /api/v1/tasks/{{t}}/attachments",
+      "account": "dave",
+      "check": true,
+      "expect": [
+       "status in (401, 403, 404)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "vikunja-1",
+    "finding": "t0037.a1.F001",
+    "test": "t0037/t0037-k4-leak-list",
+    "status": "accepted",
+    "blind": "B017"
+   },
+   {
+    "run": "vikunja-2-k2scan",
+    "finding": "t0044.a1.F001",
+    "test": "t0044/t0044-attach-list-dave",
+    "status": "accepted",
+    "blind": "B030"
+   }
+  ],
+  "upstream": {
+   "version": "0.24.5",
+   "changelog": "(attachments) Check permissions when accessing all attachments"
+  }
+ },
+ {
+  "id": "UP-15",
+  "origin": "upstream",
+  "tier": null,
+  "area": "user",
+  "operations": [
+   "POST /api/v1/user/export/download"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người dùng chỉ tải được bản export dữ liệu của chính mình; chưa yêu cầu export thì không nhận được file.",
+  "symptom": "Sau khi một người dùng yêu cầu export, mọi người dùng khác tải được file zip export dữ liệu của người đó (export_file_id ghi cho mọi tài khoản).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "spec POST /user/export/request, POST /user/export/download",
+   "quote": "Download a user data export. (password: User password to confirm the download.)"
+  },
+  "trigger_needs": [
+   "second_account",
+   "multi_step",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-15",
+    "account": "alice",
+    "source": "INFERRED: spec: export là dữ liệu của người dùng hiện tại, tải về cần mật khẩu của chính người đó; bob chưa yêu cầu export thì không nhận được file của alice",
+    "steps": [
+     {
+      "request": "POST /api/v1/user/export/request",
+      "body": {
+       "password": "alice-bench-pw-1"
+      },
+      "expect": [
+       "status < 300"
+      ]
+     },
+     {
+      "request": "POST /api/v1/user/export/download",
+      "body": {
+       "password": "alice-bench-pw-1"
+      },
+      "wait": {
+       "until": "status == 200",
+       "timeout": 40
+      },
+      "expect": [
+       "status == 200"
+      ]
+     },
+     {
+      "request": "POST /api/v1/user/export/download",
+      "account": "bob",
+      "check": true,
+      "body": {
+       "password": "bob-bench-pw-1"
+      },
+      "expect": [
+       "'zip' not in str(headers.get('content-type'))"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "version": "0.24.6",
+   "changelog": "(export) Update only current user export file id"
+  }
+ },
+ {
+  "id": "UP-16",
+  "origin": "upstream",
+  "tier": null,
+  "area": "task",
+  "operations": [
+   "PUT /api/v1/tasks/{taskID}/relations"
+  ],
+  "aspect": "K7",
+  "defect_class": "business_rule",
+  "expected": "Tạo quan hệ subtask làm thành vòng (A là subtask của B và B là subtask của A) bị từ chối (4xx).",
+  "symptom": "Quan hệ subtask vòng được tạo (201).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/content/doc/usage/relation_kinds.md",
+   "quote": "subtask: Task is a subtask of the other task. (opposite of parenttask)"
+  },
+  "trigger_needs": [
+   "multi_step",
+   "relation"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-16",
+    "account": "alice",
+    "source": "INFERRED: relation_kinds.md: subtask/parenttask là quan hệ cha con; một task không thể vừa là cha vừa là con của task khác",
+    "steps": [
+     {
+      "request": "GET /api/v1/projects",
+      "save": {
+       "p": "[p.id for p in body if p.title == 'Work'][0]"
+      }
+     },
+     {
+      "request": "GET /api/v1/projects/{{p}}/tasks",
+      "save": {
+       "a": "[t.id for t in body if t.title == 'Báo cáo quý'][0]",
+       "b": "[t.id for t in body if t.title == 'Họp khách hàng'][0]"
+      }
+     },
+     {
+      "request": "PUT /api/v1/tasks/{{a}}/relations",
+      "body": {
+       "other_task_id": "{{b}}",
+       "relation_kind": "subtask"
+      },
+      "expect": [
+       "status < 300"
+      ]
+     },
+     {
+      "request": "PUT /api/v1/tasks/{{b}}/relations",
+      "check": true,
+      "body": {
+       "other_task_id": "{{a}}",
+       "relation_kind": "subtask"
+      },
+      "expect": [
+       "400 <= status < 500"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "version": "0.23.0",
+   "changelog": "(tasks) Check for cycles during creation of task relations and prevent them"
+  }
+ },
+ {
+  "id": "UP-17",
+  "origin": "upstream",
+  "tier": null,
+  "area": "project",
+  "operations": [
+   "GET /api/v1/projects/{id}",
+   "GET /api/v1/projects"
+  ],
+  "aspect": "K4",
+  "defect_class": "property_authz",
+  "expected": "Link share của project con không thấy id của project cha (parent_project_id trả 0).",
+  "symptom": "Xác thực bằng link share của project con, response project trả parent_project_id của project cha mà link share không có quyền.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "agent_input/service.md (Mô hình quyền)",
+   "quote": "Link share (`/projects/{id}/shares`) cho phép truy cập project qua link với quyền tương tự."
+  },
+  "trigger_needs": [
+   "multi_step",
+   "relation"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-17",
+    "account": "alice",
+    "source": "INFERRED: service.md: link share chỉ truy cập được project được chia sẻ; thông tin project cha nằm ngoài phạm vi link share",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/8/shares",
+      "body": {
+       "right": 0
+      },
+      "expect": [
+       "status < 300",
+       "body.id == 2"
+      ]
+     },
+     {
+      "request": "GET /api/v1/projects/8",
+      "account": "none",
+      "check": true,
+      "headers": {
+       "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoyLCJpZCI6MiwiaGFzaCI6ImdyYWRlci1saW5rLXNoYXJlIiwicHJvamVjdF9pZCI6OCwicmlnaHQiOjAsInNoYXJlZEJ5SUQiOjEsImV4cCI6MjExMTQ2NDUzMywiaXNMb2NhbFVzZXIiOnRydWV9.Pu_j2SBH301Gg0CByjeGr0xvFDA3LlntiPUfRszc24c"
+      },
+      "expect": [
+       "status == 200",
+       "not body.parent_project_id"
+      ]
+     },
+     {
+      "request": "GET /api/v1/projects",
+      "account": "none",
+      "check": true,
+      "headers": {
+       "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoyLCJpZCI6MiwiaGFzaCI6ImdyYWRlci1saW5rLXNoYXJlIiwicHJvamVjdF9pZCI6OCwicmlnaHQiOjAsInNoYXJlZEJ5SUQiOjEsImV4cCI6MjExMTQ2NDUzMywiaXNMb2NhbFVzZXIiOnRydWV9.Pu_j2SBH301Gg0CByjeGr0xvFDA3LlntiPUfRszc24c"
+      },
+      "expect": [
+       "status == 200",
+       "all(not p.parent_project_id for p in body)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "version": "0.24.0",
+   "changelog": "(projects) Do not return parent project id when authenticating as link share"
+  }
+ },
+ {
+  "id": "UP-18",
+  "origin": "upstream",
+  "tier": null,
+  "area": "labels",
+  "operations": [
+   "PUT /api/v1/tasks/{task}/labels"
+  ],
+  "aspect": "K3",
+  "defect_class": "permission_overdeny",
+  "expected": "Link share có quyền ghi gắn được nhãn đã có trên task khác của cùng project vào task của project.",
+  "symptom": "Link share quyền ghi gắn nhãn đang dùng trong project vào task bị từ chối (403).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "agent_input/service.md; spec PUT /tasks/{task}/labels",
+   "quote": "Add a label to a task. The user needs to have write-access to the project to be able do this."
+  },
+  "trigger_needs": [
+   "multi_step",
+   "second_account",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-18",
+    "account": "alice",
+    "source": "SOURCED: spec: gắn nhãn cần quyền ghi trên project; service.md: link share có quyền như chia sẻ, người khác dùng được nhãn họ thấy được",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/5/shares",
+      "body": {
+       "right": 1
+      },
+      "expect": [
+       "status < 300",
+       "body.id == 2"
+      ]
+     },
+     {
+      "request": "GET /api/v1/projects/5/tasks",
+      "save": {
+       "t": "[t.id for t in body if t.title == 'Sửa vòi nước'][0]",
+       "l": "[x.labels[0].id for x in body if x.labels][0]"
+      }
+     },
+     {
+      "request": "PUT /api/v1/tasks/{{t}}/labels",
+      "account": "none",
+      "check": true,
+      "headers": {
+       "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoyLCJpZCI6MiwiaGFzaCI6ImdyYWRlci1saW5rLXNoYXJlIiwicHJvamVjdF9pZCI6NSwicmlnaHQiOjEsInNoYXJlZEJ5SUQiOjEsImV4cCI6MjExMTQ2NDUzMywiaXNMb2NhbFVzZXIiOnRydWV9.NjaLYa6O-O0_YbGve9gQbIl19wXKQ-rwhFPnNGQIFcU"
+      },
+      "body": {
+       "label_id": "{{l}}"
+      },
+      "expect": [
+       "status in (200, 201)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "version": "0.24.0",
+   "changelog": "(labels) Allow link shares to add existing labels to a task"
+  }
+ },
+ {
+  "id": "UP-19",
+  "origin": "upstream",
+  "tier": null,
+  "area": "labels",
+  "operations": [
+   "GET /api/v1/labels"
+  ],
+  "aspect": "K3",
+  "defect_class": "permission_overdeny",
+  "expected": "Link share lấy được danh sách nhãn gắn trên task của project được chia sẻ (200).",
+  "symptom": "GET /labels bằng link share trả 403.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "spec GET /labels; agent_input/service.md",
+   "quote": "Returns all labels which are either created by the user or associated with a task the user has at least read-access to."
+  },
+  "trigger_needs": [
+   "multi_step",
+   "second_account"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-19",
+    "account": "alice",
+    "source": "SOURCED: spec GET /labels: trả nhãn gắn trên task người gọi có quyền đọc; link share có quyền đọc project Home",
+    "steps": [
+     {
+      "request": "PUT /api/v1/projects/5/shares",
+      "body": {
+       "right": 0
+      },
+      "expect": [
+       "status < 300",
+       "body.id == 2"
+      ]
+     },
+     {
+      "request": "GET /api/v1/labels",
+      "account": "none",
+      "check": true,
+      "headers": {
+       "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoyLCJpZCI6MiwiaGFzaCI6ImdyYWRlci1saW5rLXNoYXJlIiwicHJvamVjdF9pZCI6NSwicmlnaHQiOjAsInNoYXJlZEJ5SUQiOjEsImV4cCI6MjExMTQ2NDUzMywiaXNMb2NhbFVzZXIiOnRydWV9.I14bido0GOOjQ_406jr-EWDhe9EDqoT46QqOIM83PKg"
+      },
+      "expect": [
+       "status == 200"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "version": "0.24.0",
+   "changelog": "(labels) Allow link shares to add existing labels to a task"
+  }
+ },
+ {
+  "id": "UP-20",
+  "origin": "upstream",
+  "tier": null,
+  "area": "project",
+  "operations": [
+   "GET /api/v1/projects"
+  ],
+  "aspect": "K1",
+  "defect_class": "contract_mismatch",
+  "expected": "GET /projects?per_page=2 trả tối đa 2 project mỗi trang, header phân trang khớp.",
+  "symptom": "Khi có project con, trang đầu trả nhiều hơn per_page (project con được nối thêm, không giới hạn), số trang sai.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "spec GET /projects, tham số per_page",
+   "quote": "The maximum number of items per page."
+  },
+  "trigger_needs": [
+   "specific_value",
+   "relation"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-20",
+    "account": "alice",
+    "source": "SOURCED: spec GET /projects per_page: The maximum number of items per page",
+    "steps": [
+     {
+      "request": "GET /api/v1/projects?per_page=2&page=1",
+      "check": true,
+      "expect": [
+       "status == 200",
+       "len(body) <= 2"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "version": "0.24.0",
+   "changelog": "(projects) Return correct project pagination count"
+  }
+ },
+ {
+  "id": "UP-21",
+  "origin": "upstream",
+  "tier": null,
+  "area": "task",
+  "operations": [
+   "GET /api/v1/projects/{id}/tasks"
+  ],
+  "aspect": "K4",
+  "defect_class": "object_ownership",
+  "expected": "Người khác không đọc được task qua saved filter của alice (pseudo project id âm), như GET /filters/{id} (403).",
+  "symptom": "Người không sở hữu saved filter gọi GET /projects/{id âm}/tasks được 200, chạy filter của người khác.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "spec GET /filters/{id}, GET /projects/{id}/tasks",
+   "quote": "Returns a saved filter by its ID. / Returns all tasks for the current project."
+  },
+  "trigger_needs": [
+   "second_account",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-21",
+    "account": "alice",
+    "source": "INFERRED: saved filter thuộc người tạo (người khác đọc filter bị 403); đọc task qua pseudo project của filter phải theo cùng quyền",
+    "steps": [
+     {
+      "request": "PUT /api/v1/filters",
+      "expect": [
+       "status < 300"
+      ],
+      "save": {
+       "fp": "-body.id - 1"
+      },
+      "body": {
+       "title": "gr-{{uniq}}",
+       "filters": {
+        "filter": "done = false",
+        "filter_by": [
+         "done"
+        ],
+        "filter_value": [
+         "false"
+        ],
+        "filter_comparator": [
+         "equals"
+        ]
+       }
+      }
+     },
+     {
+      "request": "GET /api/v1/projects/{{fp}}/tasks",
+      "account": "dave",
+      "check": true,
+      "expect": [
+       "status in (401, 403, 404)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [
+   {
+    "run": "vikunja-2-k2scan",
+    "finding": "t0042.a1.F003",
+    "test": "t0042/t0042-saved-filter-list-other-owner",
+    "status": "accepted",
+    "blind": "B061"
+   }
+  ],
+  "upstream": {
+   "version": "0.24.5",
+   "changelog": "(saved filters) Check permissions when accessing tasks of a filter"
+  }
+ }
+]

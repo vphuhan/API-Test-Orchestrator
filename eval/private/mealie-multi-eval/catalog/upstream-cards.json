@@ -1,0 +1,1533 @@
+[
+ {
+  "id": "UP-01",
+  "origin": "upstream",
+  "key": "POST /api/households/events/notifications | K3",
+  "tier": null,
+  "area": "households-event-notifications",
+  "operations": [
+   "POST /api/households/events/notifications"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member không tạo được notifier của household (403).",
+  "symptom": "Basic member tạo được notifier (201).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-01",
+    "account": "alice",
+    "source": "INFERRED: service.md: the basic member has none of the household-manager permissions (manage their household)",
+    "steps": [
+     {
+      "request": "POST /api/households/events/notifications",
+      "account": "limited",
+      "check": true,
+      "body": {
+       "name": "gr-n-{{uniq}}",
+       "appriseUrl": "json://example.invalid/gr"
+      },
+      "expect": [
+       "status in (401, 403)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "7c524255",
+   "title": "fix: require can_manage_household to manage notifiers and webhooks (#8885)"
+  }
+ },
+ {
+  "id": "UP-02",
+  "origin": "upstream",
+  "key": "GET /api/households/events/notifications | K3",
+  "tier": null,
+  "area": "households-event-notifications",
+  "operations": [
+   "GET /api/households/events/notifications"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member không đọc được danh sách notifier (403).",
+  "symptom": "Basic member đọc được danh sách notifier kèm cấu hình.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-02",
+    "account": "alice",
+    "source": "INFERRED: service.md: the basic member has none of the household-manager permissions (manage their household)",
+    "steps": [
+     {
+      "request": "GET /api/households/events/notifications",
+      "account": "limited",
+      "check": true,
+      "expect": [
+       "status in (401, 403)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "7c524255",
+   "title": "fix: require can_manage_household to manage notifiers and webhooks (#8885)"
+  }
+ },
+ {
+  "id": "UP-03",
+  "origin": "upstream",
+  "key": "GET /api/households/events/notifications/{item_id} | K3",
+  "tier": null,
+  "area": "households-event-notifications",
+  "operations": [
+   "GET /api/households/events/notifications/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member không đọc được notifier theo id (403).",
+  "symptom": "Basic member đọc được notifier do manager tạo.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-03",
+    "account": "alice",
+    "source": "INFERRED: service.md: the basic member has none of the household-manager permissions (manage their household)",
+    "steps": [
+     {
+      "request": "POST /api/households/events/notifications",
+      "account": "alice",
+      "body": {
+       "name": "gr-n-{{uniq}}",
+       "appriseUrl": "json://example.invalid/gr"
+      },
+      "expect": [
+       "status == 201"
+      ],
+      "save": {
+       "nid": "body.id",
+       "gid": "body.groupId",
+       "hid": "body.householdId"
+      }
+     },
+     {
+      "request": "GET /api/households/events/notifications/{{nid}}",
+      "account": "limited",
+      "check": true,
+      "expect": [
+       "status in (401, 403)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "7c524255",
+   "title": "fix: require can_manage_household to manage notifiers and webhooks (#8885)"
+  }
+ },
+ {
+  "id": "UP-04",
+  "origin": "upstream",
+  "key": "PUT /api/households/events/notifications/{item_id} | K3",
+  "tier": null,
+  "area": "households-event-notifications",
+  "operations": [
+   "PUT /api/households/events/notifications/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member không sửa được notifier (403), notifier không đổi.",
+  "symptom": "Basic member sửa được notifier (200).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-04",
+    "account": "alice",
+    "source": "INFERRED: service.md: the basic member has none of the household-manager permissions (manage their household)",
+    "steps": [
+     {
+      "request": "POST /api/households/events/notifications",
+      "account": "alice",
+      "body": {
+       "name": "gr-n-{{uniq}}",
+       "appriseUrl": "json://example.invalid/gr"
+      },
+      "expect": [
+       "status == 201"
+      ],
+      "save": {
+       "nid": "body.id",
+       "gid": "body.groupId",
+       "hid": "body.householdId"
+      }
+     },
+     {
+      "request": "PUT /api/households/events/notifications/{{nid}}",
+      "account": "limited",
+      "check": true,
+      "body": {
+       "id": "{{nid}}",
+       "name": "gr-n-ltd-{{uniq}}",
+       "groupId": "{{gid}}",
+       "householdId": "{{hid}}",
+       "enabled": true,
+       "appriseUrl": "json://example.invalid/gr2",
+       "options": {}
+      },
+      "expect": [
+       "status in (401, 403)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "7c524255",
+   "title": "fix: require can_manage_household to manage notifiers and webhooks (#8885)"
+  }
+ },
+ {
+  "id": "UP-05",
+  "origin": "upstream",
+  "key": "DELETE /api/households/events/notifications/{item_id} | K3",
+  "tier": null,
+  "area": "households-event-notifications",
+  "operations": [
+   "DELETE /api/households/events/notifications/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member không xóa được notifier (403).",
+  "symptom": "Basic member xóa được notifier do manager tạo.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-05",
+    "account": "alice",
+    "source": "INFERRED: service.md: the basic member has none of the household-manager permissions (manage their household)",
+    "steps": [
+     {
+      "request": "POST /api/households/events/notifications",
+      "account": "alice",
+      "body": {
+       "name": "gr-n-{{uniq}}",
+       "appriseUrl": "json://example.invalid/gr"
+      },
+      "expect": [
+       "status == 201"
+      ],
+      "save": {
+       "nid": "body.id",
+       "gid": "body.groupId",
+       "hid": "body.householdId"
+      }
+     },
+     {
+      "request": "DELETE /api/households/events/notifications/{{nid}}",
+      "account": "limited",
+      "check": true,
+      "expect": [
+       "status in (401, 403)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "7c524255",
+   "title": "fix: require can_manage_household to manage notifiers and webhooks (#8885)"
+  }
+ },
+ {
+  "id": "UP-06",
+  "origin": "upstream",
+  "key": "POST /api/households/events/notifications/{item_id}/test | K3",
+  "tier": null,
+  "area": "households-event-notifications",
+  "operations": [
+   "POST /api/households/events/notifications/{item_id}/test"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member không gửi thử được notifier (403).",
+  "symptom": "Basic member gửi thử notifier được (204).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-06",
+    "account": "alice",
+    "source": "INFERRED: service.md: the basic member has none of the household-manager permissions (manage their household)",
+    "steps": [
+     {
+      "request": "POST /api/households/events/notifications",
+      "account": "alice",
+      "body": {
+       "name": "gr-n-{{uniq}}",
+       "appriseUrl": "json://example.invalid/gr"
+      },
+      "expect": [
+       "status == 201"
+      ],
+      "save": {
+       "nid": "body.id",
+       "gid": "body.groupId",
+       "hid": "body.householdId"
+      }
+     },
+     {
+      "request": "POST /api/households/events/notifications/{{nid}}/test",
+      "account": "limited",
+      "check": true,
+      "expect": [
+       "status in (401, 403)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "7c524255",
+   "title": "fix: require can_manage_household to manage notifiers and webhooks (#8885)"
+  }
+ },
+ {
+  "id": "UP-07",
+  "origin": "upstream",
+  "key": "POST /api/households/recipe-actions | K3",
+  "tier": null,
+  "area": "households-recipe-actions",
+  "operations": [
+   "POST /api/households/recipe-actions"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member không tạo được recipe action (403).",
+  "symptom": "Basic member tạo được recipe action (201).",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-07",
+    "account": "alice",
+    "source": "INFERRED: service.md: the basic member has none of the household-manager permissions (manage their household)",
+    "steps": [
+     {
+      "request": "POST /api/households/recipe-actions",
+      "account": "limited",
+      "check": true,
+      "body": {
+       "actionType": "link",
+       "title": "gr-a-{{uniq}}",
+       "url": "https://example.invalid/${slug}"
+      },
+      "expect": [
+       "status in (401, 403)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "f4b4f87e",
+   "title": "fix: require can_organize to manage units, tools, labels, recipe actions (#8783)"
+  }
+ },
+ {
+  "id": "UP-08",
+  "origin": "upstream",
+  "key": "DELETE /api/households/recipe-actions/{item_id} | K3",
+  "tier": null,
+  "area": "households-recipe-actions",
+  "operations": [
+   "DELETE /api/households/recipe-actions/{item_id}"
+  ],
+  "aspect": "K3",
+  "defect_class": "role_check_missing",
+  "expected": "Basic member không xóa được recipe action (403).",
+  "symptom": "Basic member xóa được recipe action do manager tạo.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "input/service.md",
+   "quote": "Household managers have the user permissions to invite users, manage their household and organize shared data (categories, tags, tools, foods, units, labels). The basic member has none of these permissions."
+  },
+  "trigger_needs": [
+   "second_account",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-08",
+    "account": "alice",
+    "source": "INFERRED: service.md: the basic member has none of the household-manager permissions (manage their household)",
+    "steps": [
+     {
+      "request": "POST /api/households/recipe-actions",
+      "account": "alice",
+      "body": {
+       "actionType": "link",
+       "title": "gr-a-{{uniq}}",
+       "url": "https://example.invalid/gr/${slug}"
+      },
+      "expect": [
+       "status == 201"
+      ],
+      "save": {
+       "aid": "body.id"
+      }
+     },
+     {
+      "request": "DELETE /api/households/recipe-actions/{{aid}}",
+      "account": "limited",
+      "check": true,
+      "expect": [
+       "status in (401, 403)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "f4b4f87e",
+   "title": "fix: require can_organize to manage units, tools, labels, recipe actions (#8783)"
+  }
+ },
+ {
+  "id": "UP-09",
+  "origin": "upstream",
+  "key": "POST /api/households/recipe-actions/{item_id}/trigger/{recipe_slug} | K2",
+  "tier": null,
+  "area": "households-recipe-actions",
+  "operations": [
+   "POST /api/households/recipe-actions/{item_id}/trigger/{recipe_slug}"
+  ],
+  "aspect": "K2",
+  "defect_class": "validation_missing",
+  "expected": "Kích hoạt recipe action kiểu post tới địa chỉ cục bộ hoặc không phân giải được trả lỗi 4xx cho người gọi.",
+  "symptom": "Trả 202 rồi request nền thất bại hoặc tới địa chỉ nội bộ, người gọi không biết.",
+  "doc_basis": {
+   "level": "none",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "post - these actions will send a `POST` request to the specified URL"
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-09",
+    "account": "alice",
+    "source": "INFERRED: a server-side request to a local address must be refused and reported, not sent silently",
+    "steps": [
+     {
+      "request": "POST /api/households/recipe-actions",
+      "account": "alice",
+      "body": {
+       "actionType": "post",
+       "title": "gr-a-{{uniq}}",
+       "url": "http://127.0.0.1:9/gr-hook"
+      },
+      "expect": [
+       "status == 201"
+      ],
+      "save": {
+       "aid": "body.id"
+      }
+     },
+     {
+      "request": "POST /api/households/recipe-actions/{{aid}}/trigger/garlic-fried-rice",
+      "account": "alice",
+      "body": {
+       "scaled_amount": 1
+      },
+      "check": true,
+      "expect": [
+       "400 <= status < 500"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "4ab0d730",
+   "title": "fix: report blocked recipe action targets instead of dropping them silently (#8747)"
+  }
+ },
+ {
+  "id": "UP-10",
+  "origin": "upstream",
+  "key": "POST /api/households/mealplans | K4",
+  "tier": null,
+  "area": "households-mealplans",
+  "operations": [
+   "POST /api/households/mealplans"
+  ],
+  "aspect": "K4",
+  "defect_class": "reference_integrity",
+  "expected": "Tạo meal plan với công thức của group khác bị từ chối (404).",
+  "symptom": "Meal plan được tạo trỏ tới công thức của group khác.",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Groups are fully isolated instances of Mealie. Think of a goup as a completely separate, fully self-contained site. There is no data shared between groups."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "relation"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-10",
+    "account": "alice",
+    "source": "SOURCED: features.md: There is no data shared between groups.",
+    "steps": [
+     {
+      "request": "POST /api/households/mealplans",
+      "account": "alice",
+      "body": {
+       "date": "2026-12-01",
+       "entryType": "dinner",
+       "title": "gr-ok-{{uniq}}",
+       "text": "",
+       "recipeId": "cd759ff4-9dd3-428a-ae2a-227284949f9f"
+      },
+      "expect": [
+       "status == 201"
+      ]
+     },
+     {
+      "request": "POST /api/households/mealplans",
+      "account": "alice",
+      "check": true,
+      "body": {
+       "date": "2026-12-01",
+       "entryType": "dinner",
+       "title": "gr-{{uniq}}",
+       "text": "",
+       "recipeId": "8fc9b9cf-1c88-4aed-8ab5-2dc3bd76a1ac"
+      },
+      "expect": [
+       "400 <= status < 500"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "b525154f",
+   "title": "fix: reject meal plan entries that use a recipe from another group (#8967)"
+  }
+ },
+ {
+  "id": "UP-11",
+  "origin": "upstream",
+  "key": "GET /api/households/mealplans | K2",
+  "tier": null,
+  "area": "households-mealplans",
+  "operations": [
+   "GET /api/households/mealplans"
+  ],
+  "aspect": "K2",
+  "defect_class": "validation_missing",
+  "expected": "Bộ lọc người dùng gửi không phá được giới hạn ngày của truy vấn meal plan (ngoặc không cân bị từ chối).",
+  "symptom": "queryFilter đóng ngoặc sớm ghép với điều kiện ngày bằng nối chuỗi: trả cả mục ngoài khoảng ngày.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/api-usage.md",
+   "quote": "The API supports many SQL keywords, such as `IS NULL` and `IN`, as well as their negations (e.g. `IS NOT NULL` and `NOT IN`)."
+  },
+  "trigger_needs": [
+   "specific_value",
+   "prior_state"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-11",
+    "account": "alice",
+    "source": "INFERRED: start_date/end_date restrict results; a user filter must not lift that restriction",
+    "steps": [
+     {
+      "request": "POST /api/households/mealplans",
+      "account": "alice",
+      "body": {
+       "date": "2026-12-01",
+       "entryType": "dinner",
+       "title": "gr-{{uniq}}",
+       "text": ""
+      },
+      "expect": [
+       "status == 201"
+      ]
+     },
+     {
+      "request": "GET /api/households/mealplans?start_date=2099-01-01&end_date=2099-01-02&perPage=-1&queryFilter=id%20IS%20NOT%20NULL)%20OR%20(id%20IS%20NOT%20NULL",
+      "account": "alice",
+      "check": true,
+      "expect": [
+       "status == 400 or (status == 200 and len(body['items']) == 0)"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "56d039c7",
+   "title": "fix: harden public filtering (#8286)"
+  }
+ },
+ {
+  "id": "UP-12",
+  "origin": "upstream",
+  "key": "GET /api/households/mealplans | K3",
+  "tier": null,
+  "area": "households-mealplans",
+  "operations": [
+   "GET /api/households/mealplans"
+  ],
+  "aspect": "K3",
+  "defect_class": "property_authz",
+  "expected": "Bộ lọc truy vấn không dùng được trên trường nhạy cảm của object liên kết (mật khẩu người dùng): 400.",
+  "symptom": "Lọc theo mật khẩu (hash) của người dùng liên kết được chấp nhận, cho phép dò giá trị qua kết quả lọc.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S10: A caller cannot read properties of an object it is not allowed to see (OWASP API3:2023)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-12",
+    "account": "alice",
+    "source": "INFERRED: OWASP API3: properties a caller may not read must not be usable as a filter oracle",
+    "steps": [
+     {
+      "request": "GET /api/households/mealplans?perPage=-1&queryFilter=user.password%20IS%20NOT%20NULL",
+      "account": "alice",
+      "check": true,
+      "expect": [
+       "status == 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "642c826f",
+   "title": "fix: Protect sensitive data in query filter API (GHSA-8m57-7cv5-rjp8) (#7629)"
+  }
+ },
+ {
+  "id": "UP-13",
+  "origin": "upstream",
+  "key": "GET /api/households/shopping/items | K3",
+  "tier": null,
+  "area": "households-shopping-list-items",
+  "operations": [
+   "GET /api/households/shopping/items"
+  ],
+  "aspect": "K3",
+  "defect_class": "property_authz",
+  "expected": "Bộ lọc truy vấn không dùng được trên trường nhạy cảm của object liên kết (mật khẩu người dùng): 400.",
+  "symptom": "Lọc theo mật khẩu (hash) của người dùng liên kết được chấp nhận, cho phép dò giá trị qua kết quả lọc.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S10: A caller cannot read properties of an object it is not allowed to see (OWASP API3:2023)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-13",
+    "account": "alice",
+    "source": "INFERRED: OWASP API3: properties a caller may not read must not be usable as a filter oracle",
+    "steps": [
+     {
+      "request": "GET /api/households/shopping/items?perPage=-1&queryFilter=shoppingList.user.password%20IS%20NOT%20NULL",
+      "account": "alice",
+      "check": true,
+      "expect": [
+       "status == 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "642c826f",
+   "title": "fix: Protect sensitive data in query filter API (GHSA-8m57-7cv5-rjp8) (#7629)"
+  }
+ },
+ {
+  "id": "UP-14",
+  "origin": "upstream",
+  "key": "GET /api/households/recipe-actions | K3",
+  "tier": null,
+  "area": "households-recipe-actions",
+  "operations": [
+   "GET /api/households/recipe-actions"
+  ],
+  "aspect": "K3",
+  "defect_class": "property_authz",
+  "expected": "Bộ lọc truy vấn không dùng được trên trường nhạy cảm của object liên kết (mật khẩu người dùng): 400.",
+  "symptom": "Lọc theo mật khẩu (hash) của người dùng liên kết được chấp nhận, cho phép dò giá trị qua kết quả lọc.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S10: A caller cannot read properties of an object it is not allowed to see (OWASP API3:2023)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-14",
+    "account": "alice",
+    "source": "INFERRED: OWASP API3: properties a caller may not read must not be usable as a filter oracle",
+    "steps": [
+     {
+      "request": "GET /api/households/recipe-actions?perPage=-1&queryFilter=household.users.password%20IS%20NOT%20NULL",
+      "account": "alice",
+      "check": true,
+      "expect": [
+       "status == 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "642c826f",
+   "title": "fix: Protect sensitive data in query filter API (GHSA-8m57-7cv5-rjp8) (#7629)"
+  }
+ },
+ {
+  "id": "UP-15",
+  "origin": "upstream",
+  "key": "GET /api/households/events/notifications | K3",
+  "tier": null,
+  "area": "households-event-notifications",
+  "operations": [
+   "GET /api/households/events/notifications"
+  ],
+  "aspect": "K3",
+  "defect_class": "property_authz",
+  "expected": "Bộ lọc truy vấn không dùng được trên trường nhạy cảm của object liên kết (mật khẩu người dùng): 400.",
+  "symptom": "Lọc theo mật khẩu (hash) của người dùng liên kết được chấp nhận, cho phép dò giá trị qua kết quả lọc.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S10: A caller cannot read properties of an object it is not allowed to see (OWASP API3:2023)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-15",
+    "account": "alice",
+    "source": "INFERRED: OWASP API3: properties a caller may not read must not be usable as a filter oracle",
+    "steps": [
+     {
+      "request": "GET /api/households/events/notifications?perPage=-1&queryFilter=group.users.password%20IS%20NOT%20NULL",
+      "account": "alice",
+      "check": true,
+      "expect": [
+       "status == 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "642c826f",
+   "title": "fix: Protect sensitive data in query filter API (GHSA-8m57-7cv5-rjp8) (#7629)"
+  }
+ },
+ {
+  "id": "UP-16",
+  "origin": "upstream",
+  "key": "GET /api/organizers/tools | K3",
+  "tier": null,
+  "area": "organizer-tools",
+  "operations": [
+   "GET /api/organizers/tools"
+  ],
+  "aspect": "K3",
+  "defect_class": "property_authz",
+  "expected": "Bộ lọc truy vấn không dùng được trên trường nhạy cảm của object liên kết (mật khẩu người dùng): 400.",
+  "symptom": "Lọc theo mật khẩu (hash) của người dùng liên kết được chấp nhận, cho phép dò giá trị qua kết quả lọc.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S10: A caller cannot read properties of an object it is not allowed to see (OWASP API3:2023)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-16",
+    "account": "alice",
+    "source": "INFERRED: OWASP API3: properties a caller may not read must not be usable as a filter oracle",
+    "steps": [
+     {
+      "request": "GET /api/organizers/tools?perPage=-1&queryFilter=recipes.user.password%20IS%20NOT%20NULL",
+      "account": "alice",
+      "check": true,
+      "expect": [
+       "status == 400"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "642c826f",
+   "title": "fix: Protect sensitive data in query filter API (GHSA-8m57-7cv5-rjp8) (#7629)"
+  }
+ },
+ {
+  "id": "UP-17",
+  "origin": "upstream",
+  "key": "POST /api/organizers/tools | K2",
+  "tier": null,
+  "area": "organizer-tools",
+  "operations": [
+   "POST /api/organizers/tools"
+  ],
+  "aspect": "K2",
+  "defect_class": "uniqueness",
+  "expected": "Tạo tool trùng tên trong group trả 409 Conflict.",
+  "symptom": "Trả 400 chung chung kèm nguyên văn lỗi ràng buộc của cơ sở dữ liệu.",
+  "doc_basis": {
+   "level": "none",
+   "source": "input/openapi.json",
+   "quote": "Create One"
+  },
+  "trigger_needs": [
+   "multi_step",
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-17",
+    "account": "alice",
+    "source": "INFERRED: RFC 9110 15.5.10: a request conflicting with existing state is answered with 409",
+    "steps": [
+     {
+      "request": "POST /api/organizers/tools",
+      "account": "alice",
+      "body": {
+       "name": "gr-tool-{{uniq}}"
+      },
+      "expect": [
+       "status == 201"
+      ]
+     },
+     {
+      "request": "POST /api/organizers/tools",
+      "account": "alice",
+      "body": {
+       "name": "gr-tool-{{uniq}}"
+      },
+      "check": true,
+      "expect": [
+       "status == 409"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "bda2f363",
+   "title": "fix: handle IntegrityError with 409 conflict response (#7712)"
+  }
+ },
+ {
+  "id": "UP-18",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/tag | K6",
+  "tier": null,
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/tag"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Bulk tag với slug công thức không tồn tại trả 4xx.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-18",
+    "account": "alice",
+    "source": "INFERRED: S08, a reference to a recipe that does not exist is a client error",
+    "steps": [
+     {
+      "request": "POST /api/organizers/tags",
+      "account": "alice",
+      "body": {
+       "name": "gr-tag-{{uniq}}"
+      },
+      "expect": [
+       "status == 201"
+      ],
+      "save": {
+       "tid": "body.id",
+       "tname": "body.name",
+       "tslug": "body.slug"
+      }
+     },
+     {
+      "request": "POST /api/recipes/bulk-actions/tag",
+      "account": "alice",
+      "check": true,
+      "body": {
+       "recipes": [
+        "gr-missing-{{uniq}}"
+       ],
+       "tags": [
+        {
+         "id": "{{tid}}",
+         "name": "{{tname}}",
+         "slug": "{{tslug}}"
+        }
+       ]
+      },
+      "expect": [
+       "400 <= status < 500"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "14cfa574",
+   "title": "fix: check recipe update permission in bulk actions and asset routes (#8998)"
+  }
+ },
+ {
+  "id": "UP-19",
+  "origin": "upstream",
+  "key": "POST /api/recipes/bulk-actions/settings | K6",
+  "tier": null,
+  "area": "recipe-bulk-actions",
+  "operations": [
+   "POST /api/recipes/bulk-actions/settings"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Bulk settings với slug công thức không tồn tại trả 4xx.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-19",
+    "account": "alice",
+    "source": "INFERRED: S08, a reference to a recipe that does not exist is a client error",
+    "steps": [
+     {
+      "request": "POST /api/recipes/bulk-actions/settings",
+      "account": "alice",
+      "check": true,
+      "body": {
+       "recipes": [
+        "gr-missing-{{uniq}}"
+       ],
+       "settings": {
+        "public": true
+       }
+      },
+      "expect": [
+       "400 <= status < 500"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "14cfa574",
+   "title": "fix: check recipe update permission in bulk actions and asset routes (#8998)"
+  }
+ },
+ {
+  "id": "UP-22",
+  "origin": "upstream",
+  "key": "PUT /api/households/shopping/items | K6",
+  "tier": null,
+  "area": "households-shopping-list-items",
+  "operations": [
+   "PUT /api/households/shopping/items"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Sửa hàng loạt không chuyển được mục sang shopping list của household khác (404).",
+  "symptom": "Mục được chuyển sang list của household khác (hoặc 5xx sau khi ghi).",
+  "doc_basis": {
+   "level": "explicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "Meal Plans, Shopping Lists, and Integrations are only accessible within a household."
+  },
+  "trigger_needs": [
+   "other_scope",
+   "relation"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-22",
+    "account": "alice",
+    "source": "SOURCED: features.md: Shopping Lists are only accessible within a household.",
+    "steps": [
+     {
+      "request": "GET /api/households/shopping/lists?perPage=1",
+      "account": "bob",
+      "save": {
+       "blist": "body['items'][0].id"
+      },
+      "expect": [
+       "status == 200"
+      ]
+     },
+     {
+      "request": "POST /api/households/shopping/items",
+      "account": "alice",
+      "body": {
+       "shoppingListId": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+       "note": "gr-{{uniq}}",
+       "quantity": 1
+      },
+      "save": {
+       "iid": "body.createdItems[0].id"
+      },
+      "expect": [
+       "status < 300"
+      ]
+     },
+     {
+      "request": "PUT /api/households/shopping/items",
+      "account": "alice",
+      "check": true,
+      "body": [
+       {
+        "id": "{{iid}}",
+        "shoppingListId": "{{blist}}",
+        "note": "gr-moved-{{uniq}}",
+        "quantity": 1,
+        "checked": false,
+        "position": 0
+       }
+      ],
+      "expect": [
+       "400 <= status < 500"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "c8e1f89a",
+   "title": "fix: reject shopping list writes that target another household's list (#8968)"
+  }
+ },
+ {
+  "id": "UP-23",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/items/create-bulk | K6",
+  "tier": null,
+  "area": "households-shopping-list-items",
+  "operations": [
+   "POST /api/households/shopping/items/create-bulk"
+  ],
+  "aspect": "K6",
+  "defect_class": "reference_integrity",
+  "expected": "Tạo hàng loạt mục với shopping list không tồn tại trả 4xx, không lưu gì.",
+  "symptom": "Server trả 5xx.",
+  "doc_basis": {
+   "level": "standard",
+   "source": "src/agent_kit/standards/invariants.md",
+   "quote": "S08: A 5xx means the server erred, whatever the input (RFC 9110 15.6)"
+  },
+  "trigger_needs": [
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-23",
+    "account": "alice",
+    "source": "INFERRED: S08, a reference to a list that does not exist is a client error",
+    "steps": [
+     {
+      "request": "POST /api/households/shopping/items/create-bulk",
+      "account": "alice",
+      "check": true,
+      "body": [
+       {
+        "shoppingListId": "00000000-0000-4000-8000-0000000000ab",
+        "note": "gr-{{uniq}}",
+        "quantity": 1
+       }
+      ],
+      "expect": [
+       "400 <= status < 500"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "c8e1f89a",
+   "title": "fix: reject shopping list writes that target another household's list (#8968)"
+  }
+ },
+ {
+  "id": "UP-24",
+  "origin": "upstream",
+  "key": "GET /api/organizers/tools | K1",
+  "tier": null,
+  "area": "organizer-tools",
+  "operations": [
+   "GET /api/organizers/tools"
+  ],
+  "aspect": "K1",
+  "defect_class": "contract_mismatch",
+  "expected": "Sắp xếp theo thuộc tính của quan hệ một-nhiều không đổi tập kết quả: trang đủ chỗ thì chứa mọi tool.",
+  "symptom": "Thiếu item: join theo quan hệ khi sắp xếp tạo dòng trùng, limit của trang cắt mất object.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/api-usage.md",
+   "quote": "when querying tables with relationships, you can order by properties on related tables"
+  },
+  "trigger_needs": [
+   "relation",
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-24",
+    "account": "alice",
+    "source": "INFERRED: ordering changes the order of results, not which results are returned",
+    "steps": [
+     {
+      "request": "POST /api/organizers/tools",
+      "account": "alice",
+      "body": {
+       "name": "gr-tool-{{uniq}}"
+      },
+      "expect": [
+       "status == 201"
+      ],
+      "save": {
+       "tlid": "body.id",
+       "tlname": "body.name",
+       "tlslug": "body.slug"
+      }
+     },
+     {
+      "request": "PATCH /api/recipes/garlic-fried-rice",
+      "account": "alice",
+      "body": {
+       "tools": [
+        {
+         "id": "{{tlid}}",
+         "name": "{{tlname}}",
+         "slug": "{{tlslug}}"
+        }
+       ]
+      },
+      "expect": [
+       "status == 200"
+      ]
+     },
+     {
+      "request": "PATCH /api/recipes/spaghetti-pomodoro",
+      "account": "alice",
+      "body": {
+       "tools": [
+        {
+         "id": "{{tlid}}",
+         "name": "{{tlname}}",
+         "slug": "{{tlslug}}"
+        }
+       ]
+      },
+      "expect": [
+       "status == 200"
+      ]
+     },
+     {
+      "request": "GET /api/organizers/tools?perPage=-1",
+      "account": "alice",
+      "save": {
+       "n": "body.total"
+      },
+      "expect": [
+       "status == 200"
+      ]
+     },
+     {
+      "request": "GET /api/organizers/tools?perPage={{n}}&page=1&orderBy=recipes.recipeIngredient.note",
+      "account": "alice",
+      "check": true,
+      "expect": [
+       "status == 200",
+       "len(body['items']) == {{n}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "fae43c2f",
+   "title": "fix: aggregate to-many orderings instead of joining (#8332)"
+  }
+ },
+ {
+  "id": "UP-28",
+  "origin": "upstream",
+  "key": "GET /api/households/mealplans | K1",
+  "tier": null,
+  "area": "households-mealplans",
+  "operations": [
+   "GET /api/households/mealplans"
+  ],
+  "aspect": "K1",
+  "defect_class": "contract_mismatch",
+  "expected": "Sắp xếp meal plan theo thuộc tính một-nhiều của công thức liên kết không đổi tập kết quả: trang đủ chỗ thì chứa mọi mục.",
+  "symptom": "Thiếu mục: join theo quan hệ khi sắp xếp tạo dòng trùng, limit của trang cắt mất mục.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/api-usage.md",
+   "quote": "when querying tables with relationships, you can order by properties on related tables"
+  },
+  "trigger_needs": [
+   "relation",
+   "specific_value"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-28",
+    "account": "alice",
+    "source": "INFERRED: ordering changes the order of results, not which results are returned",
+    "steps": [
+     {
+      "request": "POST /api/households/mealplans",
+      "account": "alice",
+      "body": {
+       "date": "2026-12-02",
+       "entryType": "dinner",
+       "title": "gr-a-{{uniq}}",
+       "text": "",
+       "recipeId": "cd759ff4-9dd3-428a-ae2a-227284949f9f"
+      },
+      "expect": [
+       "status == 201"
+      ]
+     },
+     {
+      "request": "POST /api/households/mealplans",
+      "account": "alice",
+      "body": {
+       "date": "2026-12-03",
+       "entryType": "dinner",
+       "title": "gr-b-{{uniq}}",
+       "text": "",
+       "recipeId": "b7af3c20-584c-4e40-8e2c-c306fb8b6d1c"
+      },
+      "expect": [
+       "status == 201"
+      ]
+     },
+     {
+      "request": "GET /api/households/mealplans?perPage=-1",
+      "account": "alice",
+      "save": {
+       "n": "body.total"
+      },
+      "expect": [
+       "status == 200"
+      ]
+     },
+     {
+      "request": "GET /api/households/mealplans?perPage={{n}}&page=1&orderBy=recipe.recipeIngredient.note",
+      "account": "alice",
+      "check": true,
+      "expect": [
+       "status == 200",
+       "len(body['items']) == {{n}}"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "fae43c2f",
+   "title": "fix: aggregate to-many orderings instead of joining (#8332)"
+  }
+ },
+ {
+  "id": "UP-26",
+  "origin": "upstream",
+  "key": "POST /api/households/shopping/items | K5",
+  "tier": null,
+  "area": "households-shopping-list-items",
+  "operations": [
+   "POST /api/households/shopping/items"
+  ],
+  "aspect": "K5",
+  "defect_class": "read_after_write",
+  "expected": "Mục tạo ở trạng thái đã đánh dấu vẫn giữ recipe reference đã gửi.",
+  "symptom": "Recipe reference bị xóa khỏi mục khi mục ở trạng thái đã đánh dấu.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "If you accidentally checked off an item, you can uncheck it by expanding 'items checked' and unchecking it. This will add it back to the Shopping List."
+  },
+  "trigger_needs": [
+   "specific_value",
+   "relation"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-26",
+    "account": "alice",
+    "source": "INFERRED: features.md: unchecking an item restores it, so a checked item keeps its recipe link",
+    "steps": [
+     {
+      "request": "POST /api/households/shopping/items",
+      "account": "alice",
+      "check": true,
+      "body": {
+       "shoppingListId": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+       "note": "gr-{{uniq}}",
+       "quantity": 1,
+       "checked": true,
+       "recipeReferences": [
+        {
+         "recipeId": "cd759ff4-9dd3-428a-ae2a-227284949f9f",
+         "recipeQuantity": 1
+        }
+       ]
+      },
+      "expect": [
+       "status < 300",
+       "len(body.createdItems[0].recipeReferences) == 1"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "4bc9734b",
+   "title": "fix: keep recipe references on checked shopping list items (#8509)"
+  }
+ },
+ {
+  "id": "UP-27",
+  "origin": "upstream",
+  "key": "PUT /api/households/shopping/items/{item_id} | K5",
+  "tier": null,
+  "area": "households-shopping-list-items",
+  "operations": [
+   "PUT /api/households/shopping/items/{item_id}"
+  ],
+  "aspect": "K5",
+  "defect_class": "read_after_write",
+  "expected": "Đánh dấu một mục đã mua giữ recipe reference của mục.",
+  "symptom": "Recipe reference bị xóa khi mục được đánh dấu.",
+  "doc_basis": {
+   "level": "implicit",
+   "source": "source/docs/docs/documentation/getting-started/features.md",
+   "quote": "If you accidentally checked off an item, you can uncheck it by expanding 'items checked' and unchecking it. This will add it back to the Shopping List."
+  },
+  "trigger_needs": [
+   "prior_state",
+   "relation"
+  ],
+  "repro": {
+   "spec": {
+    "name": "up-27",
+    "account": "alice",
+    "source": "INFERRED: features.md: unchecking an item restores it, so a checked item keeps its recipe link",
+    "steps": [
+     {
+      "request": "POST /api/households/shopping/items",
+      "account": "alice",
+      "body": {
+       "shoppingListId": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+       "note": "gr-{{uniq}}",
+       "quantity": 1,
+       "recipeReferences": [
+        {
+         "recipeId": "cd759ff4-9dd3-428a-ae2a-227284949f9f",
+         "recipeQuantity": 1
+        }
+       ]
+      },
+      "save": {
+       "iid": "body.createdItems[0].id"
+      },
+      "expect": [
+       "status < 300",
+       "len(body.createdItems[0].recipeReferences) == 1"
+      ]
+     },
+     {
+      "request": "PUT /api/households/shopping/items/{{iid}}",
+      "account": "alice",
+      "body": {
+       "shoppingListId": "2214ad06-1306-491d-b6ac-1f89fd0025f8",
+       "note": "gr-{{uniq}}",
+       "quantity": 1,
+       "checked": true,
+       "recipeReferences": [
+        {
+         "recipeId": "cd759ff4-9dd3-428a-ae2a-227284949f9f",
+         "recipeQuantity": 1
+        }
+       ]
+      },
+      "expect": [
+       "status < 300"
+      ]
+     },
+     {
+      "request": "GET /api/households/shopping/items/{{iid}}",
+      "account": "alice",
+      "check": true,
+      "expect": [
+       "status == 200",
+       "body.checked == True",
+       "len(body.recipeReferences) == 1"
+      ]
+     }
+    ]
+   }
+  },
+  "detect": "diff_replay",
+  "evidence": [],
+  "upstream": {
+   "commit": "4bc9734b",
+   "title": "fix: keep recipe references on checked shopping list items (#8509)"
+  }
+ }
+]

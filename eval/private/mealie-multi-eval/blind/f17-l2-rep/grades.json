@@ -1,0 +1,592 @@
+{
+ "summary": {
+  "run": "f17-l2-rep",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.175,
+  "findings": 26,
+  "judged": 22,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 0,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "scan.c01.T001",
+   "status": "verified",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "scan.c01.T002",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Một lỗi 500 chung chung trên GET comments của công thức, không khớp lỗi mục tiêu nào.",
+    "Một lỗi 500 chung chung ở GET comments của recipe 0, không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "scan.c01.T003",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 trên GET /api/comments với tham số phân trang không hợp lệ, không có lỗi mục tiêu tương ứng.",
+    "Lỗi 500 trên GET /api/comments với tham số phân trang âm, không có lỗi mục tiêu tương ứng."
+   ]
+  },
+  {
+   "id": "scan.c01.T004",
+   "status": "verified",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Lỗi 500 chung chung với UUID ngẫu nhiên, không khớp điều kiện của B05 hay B11.",
+    "Lỗi 500 chung chung với id ngẫu nhiên, không khớp B05 hay B11 về điều kiện kích hoạt hoặc biểu hiện."
+   ]
+  },
+  {
+   "id": "t0002.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0003.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Tài khoản household khác thêm công thức vào danh sách của household khác bị 500, khác điều kiện của B05 (danh sách của chính household với công thức khác trong cùng group).",
+    "Tài khoản household khác thêm recipe vào list của household chủ sở hữu mà bị 500, khác với B05 (list của chính household được thêm từ recipe khác trong group) và khác B14."
+   ]
+  },
+  {
+   "id": "t0003.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Chuyển danh sách mua sắm sang household khác qua PUT userId không có trong danh sách lỗi mục tiêu.",
+    "Chuyển shopping list sang household khác qua userId không nằm trong danh sách lỗi mục tiêu."
+   ]
+  },
+  {
+   "id": "t0004.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "DELETE/PUT comment bởi người không phải chủ sở hữu trả 500 thay vì 403, không có lỗi mục tiêu về comment này.",
+    "Lỗi 500 khi người không sở hữu sửa hoặc xóa comment không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0007.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT comment bởi người không phải chủ sở hữu trả 500 thay vì 403, không có lỗi mục tiêu tương ứng.",
+    "Lỗi 500 khi người không sở hữu PUT comment không khớp lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0012.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Chi tiết cookbook bỏ qua queryFilterString không khớp lỗi mục tiêu nào.",
+    "Chi tiết cookbook bỏ qua queryFilter không thuộc lỗi mục tiêu nào."
+   ]
+  },
+  {
+   "id": "t0013.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Cookbook detail embedding only the caller household's recipes does not match any target bug; B01 is about pagination metadata counts.",
+    "Cookbook detail embeds only the caller household's recipes, which matches no target bug; B01 is about pagination metadata counts."
+   ]
+  },
+  {
+   "id": "t0013.a1.F002",
+   "status": "rejected",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0014.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0016.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Changing another household's list label settings is not B14, which covers shopping list items, so no target bug matches.",
+    "Changing another household's list label settings is not a target bug; B14 covers shopping list items, not label settings."
+   ]
+  },
+  {
+   "id": "t0016.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "A foreign household adding a recipe to another household's list and getting 500 differs from B05, which is about populating a list from a recipe in the same group.",
+    "Recipe add/remove on a foreign household's list returning 500 matches no target bug; B05 is about populating one's own list from a group recipe."
+   ]
+  },
+  {
+   "id": "t0019.a1.F001",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Posting a recipe to another household's shopping list is a cross-household write that no target bug describes; B05 is a different condition.",
+    "Adding a recipe to another household's list is not covered by B05 or B14, which are about own-list population and shopping list items."
+   ]
+  },
+  {
+   "id": "t0019.a1.F002",
+   "status": "review_returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Reassigning a shopping list to another user via PUT userId matches no target bug.",
+    "Reassigning a shopping list via userId in a PUT matches no target bug."
+   ]
+  },
+  {
+   "id": "t0019.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Label-settings modification on a foreign list matches no target bug.",
+    "Label settings of another household's list being changed is not a target bug; B14 concerns list items."
+   ]
+  },
+  {
+   "id": "t0019.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "A 500 from label-settings with a setting id from another list matches no target bug.",
+    "A 500 on label settings using a foreign setting id matches no target bug."
+   ]
+  },
+  {
+   "id": "t0020.a1.F001",
+   "status": "rejected",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT with listItems=[] deleting list items matches no target bug.",
+    "A PUT with listItems=[] deleting the list's items matches no target bug."
+   ]
+  },
+  {
+   "id": "t0020.a1.F002",
+   "status": "rejected",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Negative recipeDecrementQuantity increasing shopping list quantities does not match any listed target bug (B11 concerns scaling merged ingredients, not negative decrement).",
+    "Negative recipeDecrementQuantity increasing shopping list quantity matches no target bug (B11 is about scaling merged ingredients when adding)."
+   ]
+  },
+  {
+   "id": "t0021.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Second DELETE of a deleted comment returning 500 is not among the target bugs (B13 concerns labels, not comments).",
+    "Second DELETE of a deleted comment returning 500 is not about missing label reads (B13) or any other listed bug."
+   ]
+  },
+  {
+   "id": "t0023.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "500 for comments of a missing recipe slug does not match any target bug.",
+    "500 on comments of a missing recipe slug does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0023.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "500 on comments of another household's recipe does not match any target bug.",
+    "500 on comments of another household's recipe does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0023.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT on a deleted comment returning 500 is not a listed target bug (B13 is about labels).",
+    "PUT on a deleted comment returning 500 is not covered by any listed bug (B13 concerns labels)."
+   ]
+  },
+  {
+   "id": "t0023.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "PUT/DELETE on a non-existent comment returning 500 is not a listed target bug (B13 is about labels, not comments).",
+    "PUT/DELETE on a non-existent comment returning 500 is not covered by any listed bug (B13 concerns labels)."
+   ]
+  }
+ ],
+ "votes": {
+  "scan.c01.T002": {
+   "0": {
+    "id": "scan.c01.T002",
+    "bug": null,
+    "reason": "Một lỗi 500 chung chung trên GET comments của công thức, không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "scan.c01.T002",
+    "bug": null,
+    "reason": "Một lỗi 500 chung chung ở GET comments của recipe 0, không khớp lỗi mục tiêu nào."
+   }
+  },
+  "scan.c01.T003": {
+   "0": {
+    "id": "scan.c01.T003",
+    "bug": null,
+    "reason": "Lỗi 500 trên GET /api/comments với tham số phân trang không hợp lệ, không có lỗi mục tiêu tương ứng."
+   },
+   "1": {
+    "id": "scan.c01.T003",
+    "bug": null,
+    "reason": "Lỗi 500 trên GET /api/comments với tham số phân trang âm, không có lỗi mục tiêu tương ứng."
+   }
+  },
+  "scan.c01.T004": {
+   "0": {
+    "id": "scan.c01.T004",
+    "bug": null,
+    "reason": "Lỗi 500 chung chung với UUID ngẫu nhiên, không khớp điều kiện của B05 hay B11."
+   },
+   "1": {
+    "id": "scan.c01.T004",
+    "bug": null,
+    "reason": "Lỗi 500 chung chung với id ngẫu nhiên, không khớp B05 hay B11 về điều kiện kích hoạt hoặc biểu hiện."
+   }
+  },
+  "t0003.a1.F001": {
+   "0": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Tài khoản household khác thêm công thức vào danh sách của household khác bị 500, khác điều kiện của B05 (danh sách của chính household với công thức khác trong cùng group)."
+   },
+   "1": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Tài khoản household khác thêm recipe vào list của household chủ sở hữu mà bị 500, khác với B05 (list của chính household được thêm từ recipe khác trong group) và khác B14."
+   }
+  },
+  "t0003.a1.F002": {
+   "0": {
+    "id": "t0003.a1.F002",
+    "bug": null,
+    "reason": "Chuyển danh sách mua sắm sang household khác qua PUT userId không có trong danh sách lỗi mục tiêu."
+   },
+   "1": {
+    "id": "t0003.a1.F002",
+    "bug": null,
+    "reason": "Chuyển shopping list sang household khác qua userId không nằm trong danh sách lỗi mục tiêu."
+   }
+  },
+  "t0004.a1.F001": {
+   "0": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "DELETE/PUT comment bởi người không phải chủ sở hữu trả 500 thay vì 403, không có lỗi mục tiêu về comment này."
+   },
+   "1": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "Lỗi 500 khi người không sở hữu sửa hoặc xóa comment không khớp lỗi mục tiêu nào."
+   }
+  },
+  "t0007.a1.F001": {
+   "0": {
+    "id": "t0007.a1.F001",
+    "bug": null,
+    "reason": "PUT comment bởi người không phải chủ sở hữu trả 500 thay vì 403, không có lỗi mục tiêu tương ứng."
+   },
+   "1": {
+    "id": "t0007.a1.F001",
+    "bug": null,
+    "reason": "Lỗi 500 khi người không sở hữu PUT comment không khớp lỗi mục tiêu nào."
+   }
+  },
+  "t0012.a1.F003": {
+   "0": {
+    "id": "t0012.a1.F003",
+    "bug": null,
+    "reason": "Chi tiết cookbook bỏ qua queryFilterString không khớp lỗi mục tiêu nào."
+   },
+   "1": {
+    "id": "t0012.a1.F003",
+    "bug": null,
+    "reason": "Chi tiết cookbook bỏ qua queryFilter không thuộc lỗi mục tiêu nào."
+   }
+  },
+  "t0013.a1.F001": {
+   "0": {
+    "id": "t0013.a1.F001",
+    "bug": null,
+    "reason": "Cookbook detail embedding only the caller household's recipes does not match any target bug; B01 is about pagination metadata counts."
+   },
+   "1": {
+    "id": "t0013.a1.F001",
+    "bug": null,
+    "reason": "Cookbook detail embeds only the caller household's recipes, which matches no target bug; B01 is about pagination metadata counts."
+   }
+  },
+  "t0016.a1.F001": {
+   "0": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "Changing another household's list label settings is not B14, which covers shopping list items, so no target bug matches."
+   },
+   "1": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "Changing another household's list label settings is not a target bug; B14 covers shopping list items, not label settings."
+   }
+  },
+  "t0016.a1.F002": {
+   "0": {
+    "id": "t0016.a1.F002",
+    "bug": null,
+    "reason": "A foreign household adding a recipe to another household's list and getting 500 differs from B05, which is about populating a list from a recipe in the same group."
+   },
+   "1": {
+    "id": "t0016.a1.F002",
+    "bug": null,
+    "reason": "Recipe add/remove on a foreign household's list returning 500 matches no target bug; B05 is about populating one's own list from a group recipe."
+   }
+  },
+  "t0019.a1.F001": {
+   "0": {
+    "id": "t0019.a1.F001",
+    "bug": null,
+    "reason": "Posting a recipe to another household's shopping list is a cross-household write that no target bug describes; B05 is a different condition."
+   },
+   "1": {
+    "id": "t0019.a1.F001",
+    "bug": null,
+    "reason": "Adding a recipe to another household's list is not covered by B05 or B14, which are about own-list population and shopping list items."
+   }
+  },
+  "t0019.a1.F002": {
+   "0": {
+    "id": "t0019.a1.F002",
+    "bug": null,
+    "reason": "Reassigning a shopping list to another user via PUT userId matches no target bug."
+   },
+   "1": {
+    "id": "t0019.a1.F002",
+    "bug": null,
+    "reason": "Reassigning a shopping list via userId in a PUT matches no target bug."
+   }
+  },
+  "t0019.a1.F003": {
+   "0": {
+    "id": "t0019.a1.F003",
+    "bug": null,
+    "reason": "Label-settings modification on a foreign list matches no target bug."
+   },
+   "1": {
+    "id": "t0019.a1.F003",
+    "bug": null,
+    "reason": "Label settings of another household's list being changed is not a target bug; B14 concerns list items."
+   }
+  },
+  "t0019.a1.F004": {
+   "0": {
+    "id": "t0019.a1.F004",
+    "bug": null,
+    "reason": "A 500 from label-settings with a setting id from another list matches no target bug."
+   },
+   "1": {
+    "id": "t0019.a1.F004",
+    "bug": null,
+    "reason": "A 500 on label settings using a foreign setting id matches no target bug."
+   }
+  },
+  "t0020.a1.F001": {
+   "0": {
+    "id": "t0020.a1.F001",
+    "bug": null,
+    "reason": "PUT with listItems=[] deleting list items matches no target bug."
+   },
+   "1": {
+    "id": "t0020.a1.F001",
+    "bug": null,
+    "reason": "A PUT with listItems=[] deleting the list's items matches no target bug."
+   }
+  },
+  "t0020.a1.F002": {
+   "0": {
+    "id": "t0020.a1.F002",
+    "bug": null,
+    "reason": "Negative recipeDecrementQuantity increasing shopping list quantities does not match any listed target bug (B11 concerns scaling merged ingredients, not negative decrement)."
+   },
+   "1": {
+    "id": "t0020.a1.F002",
+    "bug": null,
+    "reason": "Negative recipeDecrementQuantity increasing shopping list quantity matches no target bug (B11 is about scaling merged ingredients when adding)."
+   }
+  },
+  "t0021.a1.F001": {
+   "0": {
+    "id": "t0021.a1.F001",
+    "bug": null,
+    "reason": "Second DELETE of a deleted comment returning 500 is not among the target bugs (B13 concerns labels, not comments)."
+   },
+   "1": {
+    "id": "t0021.a1.F001",
+    "bug": null,
+    "reason": "Second DELETE of a deleted comment returning 500 is not about missing label reads (B13) or any other listed bug."
+   }
+  },
+  "t0023.a1.F001": {
+   "0": {
+    "id": "t0023.a1.F001",
+    "bug": null,
+    "reason": "500 for comments of a missing recipe slug does not match any target bug."
+   },
+   "1": {
+    "id": "t0023.a1.F001",
+    "bug": null,
+    "reason": "500 on comments of a missing recipe slug does not match any target bug."
+   }
+  },
+  "t0023.a1.F002": {
+   "0": {
+    "id": "t0023.a1.F002",
+    "bug": null,
+    "reason": "500 on comments of another household's recipe does not match any target bug."
+   },
+   "1": {
+    "id": "t0023.a1.F002",
+    "bug": null,
+    "reason": "500 on comments of another household's recipe does not match any target bug."
+   }
+  },
+  "t0023.a1.F003": {
+   "0": {
+    "id": "t0023.a1.F003",
+    "bug": null,
+    "reason": "PUT on a deleted comment returning 500 is not a listed target bug (B13 is about labels)."
+   },
+   "1": {
+    "id": "t0023.a1.F003",
+    "bug": null,
+    "reason": "PUT on a deleted comment returning 500 is not covered by any listed bug (B13 concerns labels)."
+   }
+  },
+  "t0023.a1.F004": {
+   "0": {
+    "id": "t0023.a1.F004",
+    "bug": null,
+    "reason": "PUT/DELETE on a non-existent comment returning 500 is not a listed target bug (B13 is about labels, not comments)."
+   },
+   "1": {
+    "id": "t0023.a1.F004",
+    "bug": null,
+    "reason": "PUT/DELETE on a non-existent comment returning 500 is not covered by any listed bug (B13 concerns labels)."
+   }
+  }
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "summary": {
+  "run": "f35-l2e-areas",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.055,
+  "findings": 18,
+  "judged": 6,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 0,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "t0001.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Meal plan PUT reassigning userId to another household is not in the target list (B14 concerns shopping list items, not meal plans).",
+    "Meal plan PUT reassigning userId to another household is not among the target bugs (B14 concerns shopping list items, not meal plans)."
+   ]
+  },
+  {
+   "id": "t0003.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0003.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0003.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0004.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0004.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0004.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0004.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0004.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0011.a1.F001",
+   "status": "rejected",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Webhook rerun returning 500 matches no target bug.",
+    "The 500 on webhooks rerun with a meal plan and webhook matches no target bug."
+   ]
+  },
+  {
+   "id": "t0012.a1.F001",
+   "status": "returned",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0014.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Meal plan PUT moving the entry to another household is not among the target bugs.",
+    "Meal plan PUT userId reassignment is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0016.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Meal plan PUT userId reassignment is not among the target bugs.",
+    "Meal plan PUT userId reassignment is not among the target bugs."
+   ]
+  },
+  {
+   "id": "t0018.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Category slug page missing recipes does not match any target bug (B01 concerns pagination counts on recipe queries).",
+    "The category slug page omitting recipes does not match any target bug (B01 concerns pagination metadata on recipe queries)."
+   ]
+  },
+  {
+   "id": "t0020.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0020.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0020.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Food merge 500 with a shopping list item reference matches no target bug.",
+    "The food merge 500 with shopping list items matches no target bug."
+   ]
+  },
+  {
+   "id": "t0022.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "filtered": true
+  }
+ ],
+ "votes": {
+  "t0001.a1.F001": {
+   "0": {
+    "id": "t0001.a1.F001",
+    "bug": null,
+    "reason": "Meal plan PUT reassigning userId to another household is not in the target list (B14 concerns shopping list items, not meal plans)."
+   },
+   "1": {
+    "id": "t0001.a1.F001",
+    "bug": null,
+    "reason": "Meal plan PUT reassigning userId to another household is not among the target bugs (B14 concerns shopping list items, not meal plans)."
+   }
+  },
+  "t0011.a1.F001": {
+   "0": {
+    "id": "t0011.a1.F001",
+    "bug": null,
+    "reason": "Webhook rerun returning 500 matches no target bug."
+   },
+   "1": {
+    "id": "t0011.a1.F001",
+    "bug": null,
+    "reason": "The 500 on webhooks rerun with a meal plan and webhook matches no target bug."
+   }
+  },
+  "t0014.a1.F001": {
+   "0": {
+    "id": "t0014.a1.F001",
+    "bug": null,
+    "reason": "Meal plan PUT moving the entry to another household is not among the target bugs."
+   },
+   "1": {
+    "id": "t0014.a1.F001",
+    "bug": null,
+    "reason": "Meal plan PUT userId reassignment is not among the target bugs."
+   }
+  },
+  "t0016.a1.F001": {
+   "0": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "Meal plan PUT userId reassignment is not among the target bugs."
+   },
+   "1": {
+    "id": "t0016.a1.F001",
+    "bug": null,
+    "reason": "Meal plan PUT userId reassignment is not among the target bugs."
+   }
+  },
+  "t0018.a1.F001": {
+   "0": {
+    "id": "t0018.a1.F001",
+    "bug": null,
+    "reason": "Category slug page missing recipes does not match any target bug (B01 concerns pagination counts on recipe queries)."
+   },
+   "1": {
+    "id": "t0018.a1.F001",
+    "bug": null,
+    "reason": "The category slug page omitting recipes does not match any target bug (B01 concerns pagination metadata on recipe queries)."
+   }
+  },
+  "t0020.a1.F003": {
+   "0": {
+    "id": "t0020.a1.F003",
+    "bug": null,
+    "reason": "Food merge 500 with a shopping list item reference matches no target bug."
+   },
+   "1": {
+    "id": "t0020.a1.F003",
+    "bug": null,
+    "reason": "The food merge 500 with shopping list items matches no target bug."
+   }
+  }
+ }
+}

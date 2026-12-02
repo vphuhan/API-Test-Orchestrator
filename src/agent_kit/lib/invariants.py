@@ -179,9 +179,17 @@ def i5_skip(field, sent, got, opts, spec_ro=(), spec_wo=()):
 PROTOCOL = {"I7", "I8"}  # cộng phần header của I2 (gắn riêng trên từng vi phạm)
 
 
+# F43: bất biến của kit ứng với standard invariant nào (/kit/standards/invariants.md); dùng mã này làm nguồn
+# (`kit finding add --expect-from standard`, quote của rule) khi xác minh vi phạm.
+STANDARD = {"I5": "S03", "I7": "S13", "I8": "S08", "I12": "S07"}
+
+
 def _v(code, title, req_ids, detail, cls=None):
-    return {"code": code, "class": cls or ("protocol" if code in PROTOCOL else "design"), "title": title,
-            "request_ids": req_ids, "detail": detail}
+    out = {"code": code, "class": cls or ("protocol" if code in PROTOCOL else "design"), "title": title,
+           "request_ids": req_ids, "detail": detail}
+    if code in STANDARD:
+        out["standard"] = STANDARD[code]
+    return out
 
 
 def check(entries, accts, literal_paths=(), rules=None):

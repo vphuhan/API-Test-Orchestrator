@@ -1,0 +1,1 @@
+{"name": "gr-p10", "account": "bob", "source": "SOURCED: spec PUT /labels/{id}: chỉ người tạo label sửa được", "steps": [{"request": "POST /api/v1/labels/1", "check": true, "body": {"title": "urgent", "hex_color": "e8445a"}, "expect": ["status == 403"]}]}

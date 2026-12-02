@@ -1,0 +1,2078 @@
+{
+  "n_operations": 133,
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/openid/{provider}/callback",
+      "tags": [
+        "auth"
+      ],
+      "secured": true,
+      "n_fields": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/backgrounds/unsplash/image/{image}",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/backgrounds/unsplash/image/{image}/thumb",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/backgrounds/unsplash/search",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/filters",
+      "tags": [
+        "filter"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/filters/{id}",
+      "tags": [
+        "filter"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/filters/{id}",
+      "tags": [
+        "filter"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/filters/{id}",
+      "tags": [
+        "filter"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/info",
+      "tags": [
+        "service"
+      ],
+      "secured": false,
+      "n_fields": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/labels",
+      "tags": [
+        "labels"
+      ],
+      "secured": true,
+      "n_fields": 3
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/labels",
+      "tags": [
+        "labels"
+      ],
+      "secured": true,
+      "n_fields": 13
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/labels/{id}",
+      "tags": [
+        "labels"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/labels/{id}",
+      "tags": [
+        "labels"
+      ],
+      "secured": true,
+      "n_fields": 14
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/labels/{id}",
+      "tags": [
+        "labels"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/login",
+      "tags": [
+        "auth"
+      ],
+      "secured": false,
+      "n_fields": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/migration/microsoft-todo/auth",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/migration/microsoft-todo/migrate",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/migration/microsoft-todo/status",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/migration/ticktick/migrate",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/migration/ticktick/status",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/migration/todoist/auth",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/migration/todoist/migrate",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/migration/todoist/status",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/migration/trello/auth",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/migration/trello/migrate",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/migration/trello/status",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/migration/vikunja-file/migrate",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/migration/vikunja-file/status",
+      "tags": [
+        "migration"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "tags": [
+        "subscriptions"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications",
+      "tags": [
+        "sharing"
+      ],
+      "secured": false,
+      "n_fields": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/{id}",
+      "tags": [
+        "subscriptions"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 4
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/projects",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 28
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{id}",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{id}",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 29
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/projects/{id}",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{id}/background",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/projects/{id}/background",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{id}/backgrounds/unsplash",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 6
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/projects/{id}/backgrounds/upload",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{id}/buckets",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 9
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/projects/{id}/buckets",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 79
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{id}/projectusers",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{id}/tasks",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 11
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/projects/{id}/tasks",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 80
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{id}/teams",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 4
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/projects/{id}/teams",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{id}/users",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 4
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/projects/{id}/users",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{id}/webhooks",
+      "tags": [
+        "webhooks"
+      ],
+      "secured": true,
+      "n_fields": 3
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/projects/{id}/webhooks",
+      "tags": [
+        "webhooks"
+      ],
+      "secured": true,
+      "n_fields": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{id}/webhooks/{webhookID}",
+      "tags": [
+        "webhooks"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/projects/{id}/webhooks/{webhookID}",
+      "tags": [
+        "webhooks"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{projectID}/buckets/{bucketID}",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 80
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/projects/{projectID}/buckets/{bucketID}",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/projects/{projectID}/duplicate",
+      "tags": [
+        "project"
+      ],
+      "secured": true,
+      "n_fields": 20
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{projectID}/teams/{teamID}",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 7
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/projects/{projectID}/teams/{teamID}",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{projectID}/users/{userID}",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 7
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/projects/{projectID}/users/{userID}",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project}/shares",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 4
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/projects/{project}/shares",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 16
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project}/shares/{share}",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/projects/{project}/shares/{share}",
+      "tags": [
+        "sharing"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/register",
+      "tags": [
+        "auth"
+      ],
+      "secured": false,
+      "n_fields": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/routes",
+      "tags": [
+        "api"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shares/{share}/auth",
+      "tags": [
+        "sharing"
+      ],
+      "secured": false,
+      "n_fields": 2
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/subscriptions/{entity}/{entityID}",
+      "tags": [
+        "subscriptions"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/subscriptions/{entity}/{entityID}",
+      "tags": [
+        "subscriptions"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/all",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 10
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tasks/bulk",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 80
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/{id}",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tasks/{id}",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 80
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/tasks/{id}",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/{id}/attachments",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 3
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tasks/{id}/attachments",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/{id}/attachments/{attachmentID}",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/tasks/{id}/attachments/{attachmentID}",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/{taskID}/assignees",
+      "tags": [
+        "assignees"
+      ],
+      "secured": true,
+      "n_fields": 4
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tasks/{taskID}/assignees",
+      "tags": [
+        "assignees"
+      ],
+      "secured": true,
+      "n_fields": 3
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tasks/{taskID}/assignees/bulk",
+      "tags": [
+        "assignees"
+      ],
+      "secured": true,
+      "n_fields": 8
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/tasks/{taskID}/assignees/{userID}",
+      "tags": [
+        "assignees"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/{taskID}/comments",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tasks/{taskID}/comments",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 12
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/{taskID}/comments/{commentID}",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tasks/{taskID}/comments/{commentID}",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/tasks/{taskID}/comments/{commentID}",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tasks/{taskID}/labels/bulk",
+      "tags": [
+        "labels"
+      ],
+      "secured": true,
+      "n_fields": 15
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tasks/{taskID}/relations",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 12
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/tasks/{taskID}/relations/{relationKind}/{otherTaskID}",
+      "tags": [
+        "task"
+      ],
+      "secured": true,
+      "n_fields": 14
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/{task}/labels",
+      "tags": [
+        "labels"
+      ],
+      "secured": true,
+      "n_fields": 4
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tasks/{task}/labels",
+      "tags": [
+        "labels"
+      ],
+      "secured": true,
+      "n_fields": 3
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/tasks/{task}/labels/{label}",
+      "tags": [
+        "labels"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/teams",
+      "tags": [
+        "team"
+      ],
+      "secured": true,
+      "n_fields": 3
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/teams",
+      "tags": [
+        "team"
+      ],
+      "secured": true,
+      "n_fields": 20
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/teams/{id}",
+      "tags": [
+        "team"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/teams/{id}",
+      "tags": [
+        "team"
+      ],
+      "secured": true,
+      "n_fields": 21
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/teams/{id}",
+      "tags": [
+        "team"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/teams/{id}/members",
+      "tags": [
+        "team"
+      ],
+      "secured": true,
+      "n_fields": 5
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/teams/{id}/members/{userID}",
+      "tags": [
+        "team"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/teams/{id}/members/{userID}/admin",
+      "tags": [
+        "team"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/test/{table}",
+      "tags": [
+        "testing"
+      ],
+      "secured": false,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tokens",
+      "tags": [
+        "api"
+      ],
+      "secured": true,
+      "n_fields": 3
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tokens",
+      "tags": [
+        "api"
+      ],
+      "secured": true,
+      "n_fields": 6
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/tokens/{tokenID}",
+      "tags": [
+        "api"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/user",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/confirm",
+      "tags": [
+        "user"
+      ],
+      "secured": false,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/deletion/cancel",
+      "tags": [
+        "user"
+      ],
+      "secured": false,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/deletion/confirm",
+      "tags": [
+        "user"
+      ],
+      "secured": false,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/deletion/request",
+      "tags": [
+        "user"
+      ],
+      "secured": false,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/export/download",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/export/request",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/password",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/password/reset",
+      "tags": [
+        "user"
+      ],
+      "secured": false,
+      "n_fields": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/password/token",
+      "tags": [
+        "user"
+      ],
+      "secured": false,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/user/settings/avatar",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/settings/avatar",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/user/settings/avatar/upload",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/settings/email",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/settings/general",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 11
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/user/settings/token/caldav",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/user/settings/token/caldav",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/user/settings/token/caldav/{id}",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/user/settings/totp",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/settings/totp/disable",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 4
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/settings/totp/enable",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/settings/totp/enroll",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/user/settings/totp/qrcode",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/user/timezones",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/token",
+      "tags": [
+        "user"
+      ],
+      "secured": false,
+      "n_fields": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users",
+      "tags": [
+        "user"
+      ],
+      "secured": true,
+      "n_fields": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/webhooks/events",
+      "tags": [
+        "webhooks"
+      ],
+      "secured": true,
+      "n_fields": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/{username}/avatar",
+      "tags": [
+        "user"
+      ],
+      "secured": false,
+      "n_fields": 2
+    }
+  ],
+  "enums": {},
+  "discriminators_without_enum": {
+    "repeat_mode": {
+      "operations": [
+        "POST /api/v1/projects/{projectID}/buckets/{bucketID}",
+        "POST /api/v1/tasks/bulk",
+        "POST /api/v1/tasks/{id}",
+        "PUT /api/v1/projects/{id}/buckets",
+        "PUT /api/v1/projects/{id}/tasks"
+      ],
+      "n_operations": 5,
+      "locations": [
+        "body"
+      ],
+      "description": "Can have three possible values which will trigger when the task is marked as done: 0 = repeats after the amount specified in repeat_after, 1 = repeats all dates each months (ignoring repeat_after), 3 = repeats from the current date rather than the last set date."
+    },
+    "filter_by": {
+      "operations": [
+        "GET /api/v1/projects/{id}/buckets",
+        "GET /api/v1/projects/{id}/tasks",
+        "GET /api/v1/tasks/all"
+      ],
+      "n_operations": 3,
+      "locations": [
+        "query"
+      ],
+      "description": "The name of the field to filter by. Allowed values are all task properties. Task properties which are their own object require passing in the id of that entity. Accepts an array for multiple filters which will be chanied together, all supplied filter must match."
+    },
+    "sort_by": {
+      "operations": [
+        "GET /api/v1/projects/{id}/tasks",
+        "GET /api/v1/tasks/all"
+      ],
+      "n_operations": 2,
+      "locations": [
+        "query"
+      ],
+      "description": "The sorting parameter. You can pass this multiple times to get the tasks ordered by multiple different parametes, along with `order_by`. Possible values to sort by are `id`, `title`, `description`, `done`, `done_at`, `due_date`, `created_by_id`, `project_id`, `repeat_after`, `priority`, `start_date`"
+    },
+    "order_by": {
+      "operations": [
+        "GET /api/v1/projects/{id}/tasks",
+        "GET /api/v1/tasks/all"
+      ],
+      "n_operations": 2,
+      "locations": [
+        "query"
+      ],
+      "description": "The ordering parameter. Possible values to order by are `asc` or `desc`. Default is `asc`."
+    },
+    "entity": {
+      "operations": [
+        "DELETE /api/v1/subscriptions/{entity}/{entityID}",
+        "PUT /api/v1/subscriptions/{entity}/{entityID}"
+      ],
+      "n_operations": 2,
+      "locations": [
+        "path"
+      ],
+      "description": "The entity the user subscribes to. Can be either `project` or `task`."
+    },
+    "relation_kind": {
+      "operations": [
+        "DELETE /api/v1/tasks/{taskID}/relations/{relationKind}/{otherTaskID}",
+        "PUT /api/v1/tasks/{taskID}/relations"
+      ],
+      "n_operations": 2,
+      "locations": [
+        "body"
+      ],
+      "description": "The kind of the relation."
+    },
+    "scope": {
+      "operations": [
+        "POST /api/v1/auth/openid/{provider}/callback"
+      ],
+      "n_operations": 1,
+      "locations": [
+        "body"
+      ],
+      "description": ""
+    },
+    "sharing_type": {
+      "operations": [
+        "PUT /api/v1/projects/{project}/shares"
+      ],
+      "n_operations": 1,
+      "locations": [
+        "body"
+      ],
+      "description": "The kind of this link. 0 = undefined, 1 = without password, 2 = with password."
+    },
+    "relationKind": {
+      "operations": [
+        "DELETE /api/v1/tasks/{taskID}/relations/{relationKind}/{otherTaskID}"
+      ],
+      "n_operations": 1,
+      "locations": [
+        "path"
+      ],
+      "description": "The kind of the relation. See the TaskRelation type for more info."
+    },
+    "permissions": {
+      "operations": [
+        "PUT /api/v1/tokens"
+      ],
+      "n_operations": 1,
+      "locations": [
+        "body"
+      ],
+      "description": "The permissions this token has. Possible values are available via the /routes endpoint and consist of the keys of the list from that endpoint. For example, if the token should be able to read all tasks as well as update existing tasks, you should add `{\"tasks\":[\"read_all\",\"update\"]}`."
+    },
+    "timezone": {
+      "operations": [
+        "POST /api/v1/user/settings/general"
+      ],
+      "n_operations": 1,
+      "locations": [
+        "body"
+      ],
+      "description": "The user's time zone. Used to send task reminders in the time zone of the user."
+    }
+  },
+  "type_id_pairs": [],
+  "shared_fields": {
+    "entity": [
+      "DELETE /api/v1/subscriptions/{entity}/{entityID}",
+      "POST /api/v1/projects/{id}",
+      "POST /api/v1/projects/{projectID}/buckets/{bucketID}",
+      "POST /api/v1/tasks/bulk",
+      "POST /api/v1/tasks/{id}",
+      "PUT /api/v1/projects",
+      "PUT /api/v1/projects/{id}/buckets",
+      "PUT /api/v1/projects/{id}/tasks",
+      "PUT /api/v1/subscriptions/{entity}/{entityID}"
+    ],
+    "filter_by": [
+      "GET /api/v1/projects/{id}/buckets",
+      "GET /api/v1/projects/{id}/tasks",
+      "GET /api/v1/tasks/all"
+    ],
+    "repeat_mode": [
+      "POST /api/v1/projects/{projectID}/buckets/{bucketID}",
+      "POST /api/v1/tasks/bulk",
+      "POST /api/v1/tasks/{id}",
+      "PUT /api/v1/projects/{id}/buckets",
+      "PUT /api/v1/projects/{id}/tasks"
+    ]
+  },
+  "query_params": [
+    "filter_by",
+    "filter_comparator",
+    "filter_concat",
+    "filter_include_nulls",
+    "filter_value",
+    "is_archived",
+    "order_by",
+    "p",
+    "page",
+    "per_page",
+    "s",
+    "size",
+    "sort_by"
+  ],
+  "header_params": [],
+  "truncated": false,
+  "collections": [
+    {
+      "path": "/api/v1/backgrounds/unsplash/search",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/info",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/labels",
+      "detail": "/api/v1/labels/{id}"
+    },
+    {
+      "path": "/api/v1/migration/microsoft-todo/auth",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/migration/microsoft-todo/status",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/migration/ticktick/status",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/migration/todoist/auth",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/migration/todoist/status",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/migration/trello/auth",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/migration/trello/status",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/migration/vikunja-file/status",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/notifications",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/projects",
+      "detail": "/api/v1/projects/{id}"
+    },
+    {
+      "path": "/api/v1/routes",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/tasks/all",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/teams",
+      "detail": "/api/v1/teams/{id}"
+    },
+    {
+      "path": "/api/v1/tokens",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/user",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/user/settings/avatar",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/user/settings/token/caldav",
+      "detail": "/api/v1/user/settings/token/caldav/{id}"
+    },
+    {
+      "path": "/api/v1/user/settings/totp",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/user/settings/totp/qrcode",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/user/timezones",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/users",
+      "detail": null
+    },
+    {
+      "path": "/api/v1/webhooks/events",
+      "detail": null
+    }
+  ],
+  "config_collections_with_data": [],
+  "enumeration_endpoints": [],
+  "snapshot": {
+    "alice": [
+      {
+        "path": "/api/v1/backgrounds/unsplash/search",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/info",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/labels",
+        "status": 200,
+        "n_items": 1,
+        "details": [
+          {
+            "id": "1",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/migration/microsoft-todo/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/microsoft-todo/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/ticktick/status",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/todoist/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/todoist/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/trello/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/trello/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/vikunja-file/status",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/notifications",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/projects",
+        "status": 200,
+        "n_items": 5,
+        "details": [
+          {
+            "id": "1",
+            "status": 200
+          },
+          {
+            "id": "5",
+            "status": 200
+          },
+          {
+            "id": "6",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/routes",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/tasks/all",
+        "status": 200,
+        "n_items": 6
+      },
+      {
+        "path": "/api/v1/teams",
+        "status": 200,
+        "n_items": 1,
+        "details": [
+          {
+            "id": "1",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/tokens",
+        "status": 200,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/user",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/avatar",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/token/caldav",
+        "status": 201,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/user/settings/totp",
+        "status": 412,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/totp/qrcode",
+        "status": 412,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/timezones",
+        "status": 200,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/users",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/webhooks/events",
+        "status": 200,
+        "n_items": 0
+      }
+    ],
+    "bob": [
+      {
+        "path": "/api/v1/backgrounds/unsplash/search",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/info",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/labels",
+        "status": 200,
+        "n_items": 2,
+        "details": [
+          {
+            "id": "1",
+            "status": 200
+          },
+          {
+            "id": "2",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/migration/microsoft-todo/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/microsoft-todo/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/ticktick/status",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/todoist/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/todoist/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/trello/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/trello/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/vikunja-file/status",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/notifications",
+        "status": 200,
+        "n_items": 3
+      },
+      {
+        "path": "/api/v1/projects",
+        "status": 200,
+        "n_items": 4,
+        "details": [
+          {
+            "id": "2",
+            "status": 200
+          },
+          {
+            "id": "5",
+            "status": 200
+          },
+          {
+            "id": "9",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/routes",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/tasks/all",
+        "status": 200,
+        "n_items": 4
+      },
+      {
+        "path": "/api/v1/teams",
+        "status": 200,
+        "n_items": 1,
+        "details": [
+          {
+            "id": "1",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/tokens",
+        "status": 200,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/user",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/avatar",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/token/caldav",
+        "status": 201,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/user/settings/totp",
+        "status": 412,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/totp/qrcode",
+        "status": 412,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/timezones",
+        "status": 200,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/users",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/webhooks/events",
+        "status": 200,
+        "n_items": 0
+      }
+    ],
+    "carol": [
+      {
+        "path": "/api/v1/backgrounds/unsplash/search",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/info",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/labels",
+        "status": 200,
+        "n_items": 1,
+        "details": [
+          {
+            "id": "1",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/migration/microsoft-todo/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/microsoft-todo/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/ticktick/status",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/todoist/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/todoist/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/trello/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/trello/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/vikunja-file/status",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/notifications",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/projects",
+        "status": 200,
+        "n_items": 4,
+        "details": [
+          {
+            "id": "3",
+            "status": 200
+          },
+          {
+            "id": "5",
+            "status": 403
+          },
+          {
+            "id": "6",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/routes",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/tasks/all",
+        "status": 200,
+        "n_items": 5
+      },
+      {
+        "path": "/api/v1/teams",
+        "status": 200,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/tokens",
+        "status": 200,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/user",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/avatar",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/token/caldav",
+        "status": 201,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/user/settings/totp",
+        "status": 412,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/totp/qrcode",
+        "status": 412,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/timezones",
+        "status": 200,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/users",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/webhooks/events",
+        "status": 200,
+        "n_items": 0
+      }
+    ],
+    "dave": [
+      {
+        "path": "/api/v1/backgrounds/unsplash/search",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/info",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/labels",
+        "status": 200,
+        "n_items": 1,
+        "details": [
+          {
+            "id": "1",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/migration/microsoft-todo/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/microsoft-todo/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/ticktick/status",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/todoist/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/todoist/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/trello/auth",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/trello/status",
+        "status": 404,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/migration/vikunja-file/status",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/notifications",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/projects",
+        "status": 200,
+        "n_items": 3,
+        "details": [
+          {
+            "id": "4",
+            "status": 200
+          },
+          {
+            "id": "5",
+            "status": 403
+          },
+          {
+            "id": "8",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/routes",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/tasks/all",
+        "status": 200,
+        "n_items": 3
+      },
+      {
+        "path": "/api/v1/teams",
+        "status": 200,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/tokens",
+        "status": 200,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/user",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/avatar",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/token/caldav",
+        "status": 201,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/user/settings/totp",
+        "status": 412,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/settings/totp/qrcode",
+        "status": 412,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/user/timezones",
+        "status": 200,
+        "n_items": 0
+      },
+      {
+        "path": "/api/v1/users",
+        "status": 200,
+        "n_items": null
+      },
+      {
+        "path": "/api/v1/webhooks/events",
+        "status": 200,
+        "n_items": 0
+      }
+    ]
+  }
+}

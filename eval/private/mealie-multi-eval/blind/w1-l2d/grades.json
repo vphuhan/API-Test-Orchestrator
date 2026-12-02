@@ -1,0 +1,249 @@
+{
+ "summary": {
+  "run": "w1-l2d",
+  "case": "mealie-multi-eval",
+  "model": "claude-sonnet-5-5",
+  "passes": 2,
+  "judge_usd": 0.057,
+  "findings": 10,
+  "judged": 9,
+  "prefilter": "related_op(planted card operations)",
+  "matched": 0,
+  "tool": "eval/private/mealie-multi-eval/tools/judge_planted.py"
+ },
+ "detail": [
+  {
+   "id": "t0001.a1.F001",
+   "status": "returned",
+   "bug": null,
+   "filtered": true
+  },
+  {
+   "id": "t0002.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Concerns a 500 on POST /recipe for an inaccessible shopping list; B05 is about populating a list from another group-visible recipe and B14 is about updating or deleting list items, so neither matches.",
+    "Returns 500 on POST of recipe to an inaccessible shopping list, whereas B05 concerns populating a list from another recipe visible in the same group, and no other target bug matches."
+   ]
+  },
+  {
+   "id": "t0002.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Concerns a 500 on the single-recipe POST for an inaccessible or non-existent shopping list, which matches no target bug.",
+    "Returns 500 for a cross-household or nonexistent shopping list, which differs from B05 (populating a list from a recipe visible in the group) and from B14 (updating or deleting items)."
+   ]
+  },
+  {
+   "id": "t0002.a1.F003",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Concerns a 500 on the recipe delete endpoint for an inaccessible or non-existent shopping list, which matches no target bug.",
+    "Returns 500 for deleting a recipe from an inaccessible shopping list, which does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0002.a1.F004",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Concerns a 500 when creating a shopping list with non-object extras, which matches no target bug.",
+    "Concerns a 500 on non-object extras when creating a shopping list, which no target bug covers."
+   ]
+  },
+  {
+   "id": "t0003.a1.F001",
+   "status": "returned",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Concerns a cross-household write to shopping list label-settings; B14 covers only shopping list items, not label settings.",
+    "A cross-household write to shopping list label-settings is not one of the listed bugs; B14 concerns shopping list items, not label settings."
+   ]
+  },
+  {
+   "id": "t0004.a1.F001",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Concerns a 500 when a non-owner updates a comment, which matches no target bug (B24 is about whitespace-only comments).",
+    "A 500 on comment update by a non-owner does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0004.a1.F002",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Concerns a 500 when a non-owner deletes a comment, which matches no target bug.",
+    "A 500 on comment deletion by a non-owner does not match any target bug."
+   ]
+  },
+  {
+   "id": "t0004.a1.F003",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Concerns a 500 when deleting an already deleted comment; B13 covers labels, not comments.",
+    "A 500 on deleting an already deleted comment does not match any target bug; B13 concerns labels, not comments."
+   ]
+  },
+  {
+   "id": "t0004.a1.F005",
+   "status": "accepted",
+   "bug": null,
+   "picks": [
+    null,
+    null
+   ],
+   "reasons": [
+    "Finding báo lỗi 500 khi liệt kê comment của recipe (cả recipe của household khác và recipe không tồn tại), không khớp lỗi mục tiêu nào trong danh sách (B13 là về label, không phải comments).",
+    "Finding reports a 500 on listing recipe comments (other household / missing recipe), which matches none of the target bugs (B13 concerns labels, not comments)."
+   ]
+  }
+ ],
+ "votes": {
+  "t0002.a1.F001": {
+   "0": {
+    "id": "t0002.a1.F001",
+    "bug": null,
+    "reason": "Concerns a 500 on POST /recipe for an inaccessible shopping list; B05 is about populating a list from another group-visible recipe and B14 is about updating or deleting list items, so neither matches."
+   },
+   "1": {
+    "id": "t0002.a1.F001",
+    "bug": null,
+    "reason": "Returns 500 on POST of recipe to an inaccessible shopping list, whereas B05 concerns populating a list from another recipe visible in the same group, and no other target bug matches."
+   }
+  },
+  "t0002.a1.F002": {
+   "0": {
+    "id": "t0002.a1.F002",
+    "bug": null,
+    "reason": "Concerns a 500 on the single-recipe POST for an inaccessible or non-existent shopping list, which matches no target bug."
+   },
+   "1": {
+    "id": "t0002.a1.F002",
+    "bug": null,
+    "reason": "Returns 500 for a cross-household or nonexistent shopping list, which differs from B05 (populating a list from a recipe visible in the group) and from B14 (updating or deleting items)."
+   }
+  },
+  "t0002.a1.F003": {
+   "0": {
+    "id": "t0002.a1.F003",
+    "bug": null,
+    "reason": "Concerns a 500 on the recipe delete endpoint for an inaccessible or non-existent shopping list, which matches no target bug."
+   },
+   "1": {
+    "id": "t0002.a1.F003",
+    "bug": null,
+    "reason": "Returns 500 for deleting a recipe from an inaccessible shopping list, which does not match any target bug."
+   }
+  },
+  "t0002.a1.F004": {
+   "0": {
+    "id": "t0002.a1.F004",
+    "bug": null,
+    "reason": "Concerns a 500 when creating a shopping list with non-object extras, which matches no target bug."
+   },
+   "1": {
+    "id": "t0002.a1.F004",
+    "bug": null,
+    "reason": "Concerns a 500 on non-object extras when creating a shopping list, which no target bug covers."
+   }
+  },
+  "t0003.a1.F001": {
+   "0": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "Concerns a cross-household write to shopping list label-settings; B14 covers only shopping list items, not label settings."
+   },
+   "1": {
+    "id": "t0003.a1.F001",
+    "bug": null,
+    "reason": "A cross-household write to shopping list label-settings is not one of the listed bugs; B14 concerns shopping list items, not label settings."
+   }
+  },
+  "t0004.a1.F001": {
+   "0": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "Concerns a 500 when a non-owner updates a comment, which matches no target bug (B24 is about whitespace-only comments)."
+   },
+   "1": {
+    "id": "t0004.a1.F001",
+    "bug": null,
+    "reason": "A 500 on comment update by a non-owner does not match any target bug."
+   }
+  },
+  "t0004.a1.F002": {
+   "0": {
+    "id": "t0004.a1.F002",
+    "bug": null,
+    "reason": "Concerns a 500 when a non-owner deletes a comment, which matches no target bug."
+   },
+   "1": {
+    "id": "t0004.a1.F002",
+    "bug": null,
+    "reason": "A 500 on comment deletion by a non-owner does not match any target bug."
+   }
+  },
+  "t0004.a1.F003": {
+   "0": {
+    "id": "t0004.a1.F003",
+    "bug": null,
+    "reason": "Concerns a 500 when deleting an already deleted comment; B13 covers labels, not comments."
+   },
+   "1": {
+    "id": "t0004.a1.F003",
+    "bug": null,
+    "reason": "A 500 on deleting an already deleted comment does not match any target bug; B13 concerns labels, not comments."
+   }
+  },
+  "t0004.a1.F005": {
+   "0": {
+    "id": "t0004.a1.F005",
+    "bug": null,
+    "reason": "Finding báo lỗi 500 khi liệt kê comment của recipe (cả recipe của household khác và recipe không tồn tại), không khớp lỗi mục tiêu nào trong danh sách (B13 là về label, không phải comments)."
+   },
+   "1": {
+    "id": "t0004.a1.F005",
+    "bug": null,
+    "reason": "Finding reports a 500 on listing recipe comments (other household / missing recipe), which matches none of the target bugs (B13 concerns labels, not comments)."
+   }
+  }
+ }
+}

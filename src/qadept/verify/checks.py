@@ -12,6 +12,7 @@ from pathlib import Path
 
 STATUS = re.compile(r"(?<![\w.])([1-5]\d\d)(?!\w|\.\d)")  # "500." cuối câu vẫn đọc; "1.500" thì không
 MAX_BYTES = 2_000_000
+STANDARDS_DIR = Path(__file__).resolve().parents[2] / "agent_kit" / "standards" / "sources"  # F43
 MIN_FRAGMENT = 12
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", ".mypy_cache", ".pytest_cache"}
 TEXT_EXT = {".md", ".rst", ".txt", ".adoc", ".html", ".htm", ".json", ".yaml", ".yml", ".py", ".ts", ".tsx", ".js",
@@ -96,8 +97,9 @@ class QuoteIndex:
     """Lập chỉ mục văn bản đã chuẩn hóa của các nguồn. `roots`: {nhóm: [thư mục hoặc file]}. Nhóm dùng để chọn nguồn
     theo `expect_from`: `docs` (input, docs chung, file tài liệu của repo), `tests` (repo), `spec` (spec)."""
 
-    def __init__(self, input_dir=None, docs_dir=None, repo_dir=None, spec_path=None):
+    def __init__(self, input_dir=None, docs_dir=None, repo_dir=None, spec_path=None, standards_dir=None):
         self.input_dir, self.docs_dir, self.repo_dir = input_dir, docs_dir, repo_dir
+        self.standards_dir = standards_dir or STANDARDS_DIR
         self.spec_path = spec_path
         self._cache = {}
 
@@ -131,6 +133,8 @@ class QuoteIndex:
         elif group == "tests":
             if self.repo_dir:
                 files += list(self._files(self.repo_dir, TEXT_EXT))
+        elif group == "standard":  # F43
+            files += list(self._files(self.standards_dir, {".txt", ".md"}))
         elif group == "spec":
             for r in (self.spec_path, self.input_dir):
                 if r:
@@ -147,7 +151,7 @@ class QuoteIndex:
     def find(self, quote, expect_from):
         """Trả {"result": found|near|not_found|unchecked, "file": ...}. `near`: không có nguyên văn nhưng có đoạn gần
         giống (tỷ lệ token từ NEAR_RATIO, ví dụ chép lệch một từ); kèm `excerpt` là đoạn trong nguồn."""
-        group = {"docs": "docs", "tests": "tests", "spec": "spec"}.get(expect_from)
+        group = {"docs": "docs", "tests": "tests", "spec": "spec", "standard": "standard"}.get(expect_from)
         if group is None:
             return {"result": "unchecked", "reason": f"nguồn `{expect_from}` không kiểm nguyên văn được"}
         variants = [fragments(v) for v in dict.fromkeys([quote, strip_location(quote)])]  # bản gốc, rồi bỏ tiền tố vị trí

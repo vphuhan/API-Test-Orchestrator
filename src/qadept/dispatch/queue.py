@@ -1,5 +1,6 @@
 """Gom work unit thành task và chọn task tiếp theo (docs/features/F07-dispatcher.md)."""
 import json
+from ..ledger.ids import last_task_seq
 
 OPEN = ("ready", "in_progress", "failed")
 
@@ -27,7 +28,7 @@ def make_tasks(ledger, campaign, task_units, budget, max_attempts, actor="dispat
     # cao nhất của task trên toàn campaign, để area nào cũng chạy phần tốt nhất trước khi hết ngân sách
     chunks = [(rs[i:i + task_units], area, i) for area, rs in by_area.items() for i in range(0, len(rs), task_units)]
     chunks.sort(key=lambda c: (-(c[0][0]["priority"] or 0), c[2], c[1]))
-    n = ledger.one("SELECT COUNT(*) AS n FROM tasks")["n"]
+    n = last_task_seq(ledger)
     new = []
     for rs, _, _ in chunks:
         n += 1
