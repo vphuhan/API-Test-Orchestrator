@@ -78,7 +78,7 @@ Năm ý được duyệt, xếp theo ước lợi ích trên chi phí của Code
 | Unit giá trị biên theo schema | `research/boundary-units` | `night-boundary` (stack chính) | đang chạy lúc 08:00 (107 unit so với 74; 4,36 USD) | chờ |
 | Tự chạy vòng tiếp theo | | vòng hai `night-base-1` làm bằng chứng | phần vòng hai 0,28 USD mỗi upstream fixed bug (1,86 lần vòng một) | đủ điều kiện build |
 | Kịch bản nhiều bước | | | thiết kế; vòng hai kích hoạt thêm 4 planted bug nhưng lỗi `multi_step` vẫn rơi ở G6 (4) | build sau |
-| Reviewer rà unit `passed` | `research/review-passed` | component run, rồi `night-review-passed` (stack B) | bước 1: 13/94 unit bị chê yếu, 2/13 có bước khác biệt (unit được cho là ổn: 16/81) | bước 2 đang chạy |
+| Reviewer rà unit `passed` | `research/review-passed` | component run, rồi `night-review-passed` (stack B) | bước 1: 13/94 unit bị chê yếu, 2/13 có bước khác biệt (unit được cho là ổn: 16/81) | bước 2 hỏng: relay báo hết credit cho Reviewer từ 08:34, phải chạy lại |
 
 Skill theo defect class (kiểu Strix): Codex soạn 6 nháp (`research_notes/skills-draft/`), session chính rà và đưa vào `validation_missing` (F53), `reference_integrity`, `object_ownership` (F52). Chưa đo riêng skill; tác động nằm trong số của F52, F53.
 
@@ -104,7 +104,8 @@ Trước lượt agent đầu tiên phải dọn network Docker: máy đã hết
 - Lượt holdout Vikunja đầu tiên chạy trên stack thiếu SUT (session chính đã `down` stack để đổi image); phát hiện sau 3 phút, dựng lại và chạy lại.
 - Worktree thiếu `source/` và `env/secret` của Mealie (không nằm trong git): lượt F52 đầu tiên dừng lại sau 2 phút, nối source và chạy lại.
 - Mất traffic log của lượt F53 (`night-boundary`): lượt chạy từ worktree nhưng dùng lại container proxy của checkout chính, nên traffic ghi vào `eval/results/night-boundary/` của checkout chính; khi nối symlink để chấm, session chính xóa thư mục đó vì tưởng là đồ thừa của lần chấm hỏng. Upstream fixed bug vẫn chấm được (test nằm trong ledger); planted bug kích hoạt và miss cause theo traffic của lượt này không còn. Cách tránh: trước khi xóa thư mục kết quả, kiểm kích thước và mount của proxy; khi chạy lượt từ worktree, dựng lại proxy (`env.cmd_down`) để mount đúng worktree.
-- Relay (không gặp 429): đo chuẩn 6,54 USD, vòng hai 8,03, holdout Vikunja 10,42, F52 6,20, F54 bước 1 0,80; grader Vikunja 11,7, grader Gitea 24,1. Cộng khoảng 67,8 USD lúc 08:00, chưa tính F53 và F54 bước 2 đang chạy.
+- Từ 08:34 relay trả `Credit balance is too low` cho session Reviewer (Sonnet) của lượt F54 bước 2 (25 session); ping nhỏ lúc 09:04 vẫn 200. Các lượt khác không bị. Lượt F54 bước 2 đã dừng, cần chạy lại.
+- Relay (không gặp 429 trước 08:34): đo chuẩn 6,54 USD, vòng hai 8,03, holdout Vikunja 10,42, F52 6,20, F54 bước 1 0,80; grader Vikunja 11,7, grader Gitea 24,1. Cộng khoảng 67,8 USD lúc 08:00, chưa tính F53 và F54 bước 2 đang chạy.
 
 ## 8. Việc còn lại
 1. Chấm `night-boundary` (F53) và `night-review-passed` (F54) khi xong: chạy `eval/results/grade-night-relation.sh` sửa run id và case; quyết định theo ngưỡng trong tài liệu tính năng; merge develop nếu đạt.
