@@ -92,6 +92,23 @@ PY
 
 Mỗi biến thể K6 có 4 unit. Biến thể ngoài phạm vi có thêm 4 unit K4. Tester giả đánh dấu 16/16 `blocked` vì chỉ thực thi GET không có tham số path. Kết quả xác nhận unit đã tới đúng role và được role kết luận.
 
+### Lượt full 02/12 (`night-relation`, stack B, relay)
+Cấu hình đo chuẩn cộng `--relation-units --relation-max-per-area 8`; so với `night-base-1` run r01 cùng 6 area. Scorecard: `eval/results/night-relation/mealie-multi-eval-b/scorecard.md`.
+
+| Độ đo | Đo chuẩn | Lượt này |
+| --- | --- | --- |
+| Upstream fixed bug | 44 | 42 |
+| Bug key | 30 | 28 |
+| Finding mỗi bug key | 1,47 | 1,50 |
+| Planted bug kích hoạt | 5 / 32 | 4 / 32 |
+| Miss cause G0, G6, G7 | 4, 1, 10 | 4, 1, 8 |
+| Unit `inconclusive` | 23,2 % | 17,8 % |
+| Operation có 2xx | 39 / 41 | 41 / 41 |
+| Finding không tái hiện | 3,3 % | 0 % |
+| Chi phí, thời gian | 6,54 USD, 82 phút | 6,20 USD, 91 phút |
+
+**Không đạt ngưỡng nhận** (upstream fixed bug cần tăng ít nhất 3; giảm 2, trong mức nhiễu khoảng ±2,6 giữa hai lượt cùng cấu hình). Chỉ số canh đều đạt và tốt hơn đo chuẩn: tỷ lệ `inconclusive` giảm 5,4 điểm, độ phủ operation đủ 41/41, không có finding không tái hiện.
+
 ## 6. Đánh giá theo phần
 
 - **Planner:** đạt về tạo unit, trần và tính ổn định trên spec mẫu và Mealie. Suy luận theo tên có thể bỏ qua quan hệ có tên khác nhau, trường lồng hoặc đích mơ hồ.
