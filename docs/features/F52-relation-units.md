@@ -1,6 +1,6 @@
 # F52. Unit theo quan hệ giữa object
 
-Trạng thái: kiểm · Mốc: W4 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1, `docs/tech/03-contracts.md` mục 2
+Trạng thái: không nhận (02/12) · Mốc: W4 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` mục 1, `docs/tech/03-contracts.md` mục 2
 
 ## 1. Mục tiêu
 
