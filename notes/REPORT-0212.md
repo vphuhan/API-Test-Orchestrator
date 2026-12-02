@@ -5,7 +5,7 @@ Kế hoạch: `notes/NIGHT-PLAN-0212.md`. Độ đo theo `docs/METRICS.md`; mỗ
 ## 1. Tóm tắt
 - **Đo chuẩn cấu hình tốt nhất trên Mealie bench 6 area:** 44 upstream fixed bug, so với 29,7 của 3 lượt đối chứng (+14,3); 30 bug key (đối chứng 21,7); 6,54 USD, 82 phút.
 - **Vòng hai** theo yêu cầu kiểu người dùng (luồng nhiều bước, quan hệ giữa object, unit chưa chắc): upstream fixed bug tích lũy 44 lên 73. Trên 6 area bench thêm 12 (lên 56); 17 còn lại ở 3 area intake mở thêm. Vòng hai tốn 8,03 USD (0,28 USD mỗi upstream fixed bug, vòng một 0,15).
-- **Holdout Vikunja** có 25 lỗi cài sẵn: …
+- **Holdout Vikunja** có 25 lỗi cài sẵn (cấu hình đo chuẩn, 10,42 USD, 147 phút): oracle thấy 20/25 lỗi bị kích hoạt trên traffic; upstream fixed bug đang chấm lúc 08:30.
 - **Cải tiến:** F52 (unit theo quan hệ) không nhận (42 so với 44). F53 (giá trị biên) và F54 bước 2 (Reviewer rà unit passed) đang chạy lúc 08:00. F55, F56 mới thiết kế; vòng hai cho thấy F56 đáng build.
 - **Slide báo cáo mentor:** https://claude.ai/artifact/3ew1UmSFcuMLgB8ASbhB71
 - **Repo mới (Gitea):** case `gitea-eval` do grader dựng qua relay: bản lỗi 1.24.0, 30 lỗi cài sẵn (7 aspect, kiểm hai chiều 30/30), catalog upstream 22 card tới 1.25.5. Chưa chạy agent.
@@ -53,8 +53,21 @@ Nhận xét:
 - Chi phí mỗi upstream fixed bug của phần vòng hai bằng 1,86 lần vòng một, dưới mức 2 lần trong điều kiện của F56 (tự chạy vòng tiếp), nên F56 đáng làm.
 - Scorecard tích lũy ở `eval/results/night-base-1/mealie-multi-eval/scorecard.md`; scorecard sau vòng một giữ ở `scorecard-r01.md`.
 
-## 4. Holdout Vikunja
-…
+## 4. Holdout Vikunja (`night-vk-base`)
+Grader qua relay cài 25 lỗi vào Vikunja 0.22.1 (image `m2-vikunja-planted:0.22.1`; K1 2, K2 3, K3 5, K4 5, K5 4, K6 4, K7 2; kiểm hai chiều 25/25). Lượt chạy cấu hình đo chuẩn trên 7 area, 10,42 USD, 147 phút, 94 session.
+
+| Độ đo | Kết quả |
+| --- | --- |
+| Planted bug kích hoạt (oracle trên traffic) | 20 / 25 |
+| Cùng oracle trên traffic của `vikunja-2-k2scan` (image không cài lỗi) | 0 / 25 (oracle không kích hoạt nhầm) |
+| Finding | 147 (accepted 103, verified 9, rejected 18, trả lại 17) |
+| Unit | defect 148, passed 201, inconclusive 34, blocked 36 |
+| Human queue | 12 câu |
+| Upstream fixed bug (bản vá 0.24.6) | đang chấm |
+
+Giới hạn:
+- "Kích hoạt" chưa phải "bắt được": cần judge so finding với mô tả lỗi. Oracle Vikunja chưa có trường `DESCRIPTION` cho judge (oracle Gitea có), nên đêm nay chưa chạy judge. `blind_grade.py` đã sửa để phần cơ học chạy được khi thiếu trường này.
+- Lượt chấm upstream đầu hỏng ở pha control (container image cài lỗi chưa nhận kết nối lúc init). Đang chạy lại với control là image gốc 0.22.1 (`eval/results/grade-night-vk-base-2.sh`).
 
 ## 5. Vòng cải tiến
 Năm ý được duyệt, xếp theo ước lợi ích trên chi phí của Codex (`research_notes/improvement-analysis-0212.md`). Mỗi ý có tài liệu trước khi đo, branch `research/`, một lượt full Mealie bench 6 area so với `night-base-1` r01 (44 upstream fixed bug, 30 bug key, 6,54 USD).
@@ -97,4 +110,5 @@ Trước lượt agent đầu tiên phải dọn network Docker: máy đã hết
 2. Holdout Vikunja cuối đêm với cấu hình cuối: chỉ chạy nếu F53 hoặc F54 đạt (nếu không, cấu hình cuối trùng `night-vk-base`).
 3. Build F56 (tự chạy vòng tiếp), rồi F55.
 4. Lượt agent đầu tiên trên Gitea (holdout mới).
-5. Anh duyệt: merge `develop` vào `main`; dùng QC Orchestrator design system cho slide hay giữ kiểu hiện tại.
+5. Grader bổ sung `DESCRIPTION` cho oracle Vikunja, rồi chạy judge cho `night-vk-base`; điền upstream fixed bug khi `grade-night-vk-base-2.sh` xong.
+6. Anh duyệt: merge `develop` vào `main`; dùng QC Orchestrator design system cho slide hay giữ kiểu hiện tại.

@@ -161,7 +161,7 @@ def main():
             if line.strip() and not line.startswith("#")} if core_f and core_f.exists() else set()
     bugs = oracle.BUGS
     label = {f"B{i:02d}": b for i, b in enumerate(bugs, 1)}
-    bug_text = "\n\n".join(f"[{k}] {b['DESCRIPTION'].strip()}" for k, b in label.items())
+    bug_text = "\n\n".join(f"[{k}] {(b.get('DESCRIPTION') or '').strip()}" for k, b in label.items())
 
     # phần cơ học: lỗi đã kích hoạt trong traffic
     traffic = load_traffic([RESULTS / r / a.case / "traffic.jsonl" for r in a.traffic_from] + [run_dir / "traffic.jsonl"])
