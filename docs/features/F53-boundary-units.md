@@ -1,6 +1,6 @@
 # F53. Unit giá trị biên theo schema
 
-Trạng thái: build · Mốc: W5 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` (aspect K2), `docs/features/F12-areas-aspects.md`, `docs/features/F52-relation-units.md`
+Trạng thái: đạt, chờ merge · Mốc: W5 · Kiến trúc liên quan: `docs/arch/05-work-and-state.md` (aspect K2), `docs/features/F12-areas-aspects.md`, `docs/features/F52-relation-units.md`
 
 ## 1. Mục tiêu
 Lỗi cần giá trị cụ thể (biên, định dạng, enum) chỉ bắt được 49%, rơi chủ yếu ở G0 và G2 (`notes/REPORT-0112.md`, bảng yêu cầu kích hoạt). `research_notes/improvement-analysis-0212.md` xếp ý này hạng 2 (2,50 lỗi ước cứu được trên mỗi USD tăng thêm). Hiện skeleton K2 chỉ có một unit cho mỗi operation ghi, liệt kê tên trường, không nói ràng buộc nào cần thử; Scanner thử giá trị ngẫu nhiên nhưng chỉ báo 5xx, không kiểm dữ liệu đã lưu.
@@ -37,7 +37,18 @@ Lỗi cần giá trị cụ thể (biên, định dạng, enum) chỉ bắt đư
 ## 5. Kiểm thử
 - **02/12, L0** (0 token): `tests/test_f53_boundary_units.py` 3/3 (ràng buộc required, enum, format, độ dài; bỏ readOnly; trần và xoay vòng; tắt thì không sinh; chạy lại không thêm; Tester nhận skill); `pytest tests` 248/248. **Tiêu chí 1, 2 đạt.**
 - **02/12, kiểm offline trên spec Mealie** (0 token): 108 operation ghi; ràng buộc tìm được: required 128, format 26, enum 21, minLength 4. Spec không khai báo maxLength, minimum, maximum.
-- **L1 giả:** chưa chạy (cả ba stack đang bận lượt thật); lượt thật đầu tiên dùng làm kiểm luồng.
+- **L1 giả:** không chạy riêng; lượt thật dùng làm kiểm luồng (107 unit, unit `boundary` được giao cho Tester). **Tiêu chí 3 đạt.**
+- **02/12, lượt full `night-boundary`** (stack Mealie chính, relay, 5,97 USD, 79 phút), so với `night-base-1` r01. Scorecard: `eval/results/night-boundary/mealie-multi-eval/scorecard.md`.
+
+| Độ đo | Đo chuẩn | Lượt này | Ngưỡng |
+| --- | --- | --- | --- |
+| Upstream fixed bug | 44 | 49 | tăng ít nhất 3: đạt (+5) |
+| Bug key | 30 | 31 | |
+| Finding mỗi bug key | 1,47 | 1,58 | tăng không quá 0,2: đạt (+0,11) |
+| USD mỗi upstream fixed bug | 0,15 | 0,12 | tăng không quá 30 %: đạt |
+| Unit `inconclusive` | 23,2 % | 18,0 % | tăng không quá 5 điểm: đạt |
+
+**Đạt ngưỡng nhận.** Giới hạn: một lượt, nhiễu khoảng ±2,6; traffic log của lượt bị session chính xóa nhầm khi chấm, nên planted bug kích hoạt (0/32) và miss cause (G5 8) của scorecard không đúng, không dùng.
 
 ## 6. Đánh giá theo phần
 (điền khi kiểm)
