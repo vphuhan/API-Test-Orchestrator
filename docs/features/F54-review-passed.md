@@ -22,7 +22,7 @@ Không thêm code. Bật `review_passed_sample` (0,3 mỗi area) cho Reviewer; u
 - **02/12, bước 1, component run** (`review_run.py --label f54-sonnet --passed-sample 0.3` trên ledger `night-base-1` sau vòng hai, Sonnet 5.5 qua relay, 0,80 USD): Reviewer rà 94 unit `passed`, chê yếu 13 (14 %). Lý do chê chủ yếu: test gọi sai operation của unit (5), không có kiểm tra dương đi kèm kiểm tra âm (3), tiền đề rỗng nên hành động không có tác dụng (3), test không đúng aspect (2).
 - Đối chiếu diff replay (`eval/results/diff-replay-v3.31.0/night-base-1.json`, vòng một): trong 13 unit bị chê, 3 có test được replay, 2 có bước khác biệt (15 %); trong 81 unit được cho là ổn, 39 có test được replay, 16 có bước khác biệt (20 %). **Đạt ngưỡng 10 % của bước 1**, nhưng tín hiệu "yếu" không tập trung vào unit đã chạm hành vi đổi giữa hai bản; Reviewer không nhận ra G7 qua test đã kích hoạt lỗi.
 - L0 sau khi nối cờ: `pytest tests` 239/239.
-- **Bước 2, lượt full** `night-review-passed` trên stack B (cấu hình đo chuẩn cộng `--review-passed-sample 0.3`): đang chạy.
+- **Bước 2, lượt full** `night-review-passed` trên stack B (cấu hình đo chuẩn cộng `--review-passed-sample 0.3`), **không dùng được**: từ 08:34 mọi session Reviewer (Sonnet qua relay) lỗi `Credit balance is too low` ngay lượt gọi đầu (25 session, 7 task `exhausted`); Tester trước đó chạy bình thường. Ping relay lúc 09:04 (Haiku, Sonnet) vẫn 200, nên lỗi có thể chỉ ở một số key hoặc yêu cầu lớn của relay. Session chính dừng lượt lúc 09:05 (6,18 USD). Vì Reviewer chính là phần cần đo, phải chạy lại cả lượt khi relay ổn định.
 
 ## 6. Đánh giá theo phần
 (điền khi kiểm)
