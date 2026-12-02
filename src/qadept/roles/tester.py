@@ -2,7 +2,12 @@
 import json
 from pathlib import Path
 
+from ..planning.boundaries import ORIGIN as BOUNDARY_ORIGIN
+from ..planning.relations import ORIGIN as RELATION_ORIGIN
+
 MAP_CHARS = 8000
+SKILL_DIR = Path(__file__).parent / "skills"
+RELATION_SKILLS = ("reference_integrity", "object_ownership")
 
 
 def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
@@ -11,6 +16,7 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
         raise ValueError(f"không có task {task_id}")
     unit_ids = json.loads(t["units"] or "[]")
     units = []
+    files = {}
     for uid in unit_ids:
         u = ledger.one("SELECT * FROM units WHERE id = ?", (uid,))
         if u is None:
@@ -18,6 +24,20 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
         item = {"id": uid, "subject_kind": u["subject_kind"], "subject": u["subject"], "aspect": u["aspect"]}
         if u["basis"]:
             item["basis"] = json.loads(u["basis"])
+        if u["origin"] == RELATION_ORIGIN:
+            relation = item["basis"]["relation"]
+            skill_paths = []
+            for name in RELATION_SKILLS:
+                if name in relation["defect_classes"]:
+                    path = f"skills/{name}.md"
+                    if path not in files:
+                        files[path] = (SKILL_DIR / f"{name}.md").read_text()
+                    skill_paths.append(f"/work/task/{path}")
+            relation["read_before_testing"] = skill_paths
+        if u["origin"] == BOUNDARY_ORIGIN:  # F53
+            path = "skills/validation_missing.md"
+            files.setdefault(path, (SKILL_DIR / "validation_missing.md").read_text())
+            item["basis"]["boundary"]["read_before_testing"] = [f"/work/task/{path}"]
         if u["expectation"]:
             ex = ledger.one("SELECT * FROM expectations WHERE id = ?", (u["expectation"],))
             if ex:
@@ -36,7 +56,6 @@ def build_task(ledger, task_id, data_zone=None, area_map=None, knowledge=None):
             item["notes"] = notes
         units.append(item)
     area = units and ledger.one("SELECT area FROM units WHERE id = ?", (unit_ids[0],))["area"]
-    files = {}
     if area_map is None and area:
         row = ledger.one("SELECT map_path FROM areas WHERE id = ?", (area,))
         if row and row["map_path"] and Path(row["map_path"]).exists():  # F13: area map của Analyst

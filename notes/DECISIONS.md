@@ -75,3 +75,6 @@
 - 02/12/2026 07:45: vòng hai theo yêu cầu đáng chạy (0,28 USD mỗi upstream fixed bug thêm, 1,86 lần vòng một); đủ điều kiện làm F56 (tự chạy vòng tiếp).
 - 02/12/2026 07:15: F54 bước 1 đạt ngưỡng 10 % nên chạy bước 2, dù tín hiệu "yếu" của Reviewer không tập trung vào unit đã chạm hành vi đổi (15 % so với 20 % ở unit được cho là ổn).
 
+
+- 02/12/2026 (F52): giữ tính năng thử nghiệm mặc định tắt. Dùng trần 4 work unit mỗi area và phát cả K4, K6 cho biến thể ngoài phạm vi khi hai aspect bật. Tài liệu theo defect class đi cùng task có unit tương ứng. Đo tác động trên branch `research/relation-units` theo ngưỡng F52.
+- 02/12/2026 09:40: F53 (unit giá trị biên) đạt ngưỡng (49 so với 44 upstream fixed bug), merge `research/boundary-units` vào develop. Branch này tách từ F52 nên code F52 vào theo, giữ mặc định tắt; tách riêng F53 bằng cherry-pick bị conflict ở 7 file.

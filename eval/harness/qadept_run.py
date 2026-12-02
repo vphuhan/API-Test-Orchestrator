@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "src" / "pipeline"))
 import backend_docker  # noqa: E402
 import claude_local  # noqa: E402
 import env  # noqa: E402
+from qadept.planning.relations import DEFAULT_MAX_PER_AREA  # noqa: E402
 
 
 def prepare_input(c, d):
@@ -72,6 +73,11 @@ def main():
     ap.add_argument("--health-url", help="F20: URL kiểm sức khỏe (gọi từ máy chạy qadept); bật circuit breaker")
     ap.add_argument("--fake-ask", action="store_true", help="F46, mode fake: Tester giả hỏi cho unit K3")
     ap.add_argument("--aspects", default="K3,K5", help="aspect sinh skeleton unit (F12), ví dụ K2,K3,K4,K5,K6")
+    ap.add_argument("--boundary-units", action="store_true", help="F53: sinh unit giá trị biên theo schema (aspect K2)")
+    ap.add_argument("--boundary-max-per-area", type=int, default=8, help="F53: trần số unit giá trị biên mỗi area")
+    ap.add_argument("--relation-units", action="store_true", help="F52: sinh unit quan hệ cho aspect K4 và K6 đang bật")
+    ap.add_argument("--relation-max-per-area", type=int, default=DEFAULT_MAX_PER_AREA,
+                    help="F52: trần số unit quan hệ mỗi area (mặc định %(default)s)")
     ap.add_argument("--sizing", action="store_true", help="gộp hoặc tách area cho vừa 5 đến 15 operation (F12)")
     ap.add_argument("--task-usd", type=float, default=3.0)
     ap.add_argument("--task-minutes", type=float, default=20)
@@ -88,6 +94,8 @@ def main():
     ap.add_argument("--traffic-review", action="store_true", help="F18: rà traffic cuối campaign (mặc định bật, giữ cho tương thích)")
     ap.add_argument("--no-traffic-review", action="store_true", help="F18: tắt rà traffic")
     a = ap.parse_args()
+    if a.relation_max_per_area <= 0:
+        ap.error("--relation-max-per-area phải là số nguyên dương")
     c = env.load_case(a.case)
     _lock = env.case_lock(c, a.run_id)  # F44: giữ tới khi tiến trình kết thúc
     started = not env.is_up(c)
@@ -124,6 +132,8 @@ def main():
         cfg = {
             "department": c["id"], "workspace": "ws", "spec": f"input/{c['spec']}", "areas": a.areas.split(","),
             "aspects": a.aspects.split(","), "area_sizing": a.sizing,
+            "relation_units": {"enabled": a.relation_units, "max_per_area": a.relation_max_per_area},
+            "boundary_units": {"enabled": a.boundary_units, "max_per_area": a.boundary_max_per_area},
             "sandbox": {"image": backend_docker.AGENT_IMAGE, "network": c["edge_net"],
                         "base_url": f"http://{env.TARGET_HOST}:8000",
                         "api_url": f"http://{env.TARGET_HOST}:8000{c.get('base_path', '')}", "spec_name": c["spec"],
