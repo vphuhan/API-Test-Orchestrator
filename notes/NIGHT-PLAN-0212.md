@@ -139,3 +139,4 @@ Yêu cầu vòng hai (điền sau khi đọc report vòng một): …
 - 07:15: F54 bước 1 (component run Reviewer, 0,80 USD): 13/94 unit passed bị chê yếu, 2/13 có bước khác biệt (đạt 10 %); chạy bước 2 `night-review-passed` trên stack B (branch `research/review-passed`). F52 xong.
 - 07:45: chấm vòng hai: tích lũy 73 upstream fixed bug (6 area bench 56, 3 area mới 17), +8,03 USD. Slide cập nhật. Dọn 16 network Docker thừa.
 - 07:55: F52 không nhận (42 so với 44). Holdout Vikunja xong, đang chấm. 08:00 dừng nhận việc mới; F53, F54 bước 2 chạy tiếp sau 08:30.
+- 08:20: F53 (`night-boundary`) chạy xong, đang chấm (`eval/results/grade-night-boundary.sh`). Holdout Vikunja: 20/25 lỗi cài sẵn kích hoạt; chấm upstream chạy lại với control 0.22.1 (`grade-night-vk-base-2.sh`). F54 bước 2 còn chạy trên stack B. Report, PLAN, HANDOFF, slide (bản 8) đã commit trên develop.
