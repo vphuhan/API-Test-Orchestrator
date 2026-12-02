@@ -1,14 +1,13 @@
 <section id="results">
 <p class="eyebrow">KẾT QUẢ · CẤU HÌNH TỐT NHẤT</p>
-<h2>Kết quả trên hai repo</h2>
+<h2>Kết quả trong các area đã chạy</h2>
 <table class="t">
-<tr><th style="width:34%">Độ đo</th><th style="width:22%">Mealie, vòng một<span class="h">6 area</span></th><th style="width:22%">Mealie, sau vòng hai<span class="h">9 area, cộng dồn</span></th><th style="width:22%">Vikunja, vòng một<span class="h">7 area</span></th></tr>
-<tr><td>Upstream fixed bug</td><td class="n">44</td><td class="n">73</td><td class="p">[đang chấm]</td></tr>
-<tr><td>Gốc lỗi khác nhau (bug key)</td><td class="n">30</td><td class="n">50</td><td class="p">[đang chấm]</td></tr>
-<tr><td>Finding grader chấm đúng / finding đã báo</td><td class="p">[chưa chấm] / 71</td><td class="p">[chưa chấm] / 129</td><td class="p">[chưa chấm] / 112</td></tr>
-<tr><td>Lỗi cài sẵn bị test kích hoạt</td><td class="n">5 / 32</td><td class="n">9 / 32</td><td class="n">20 / 25</td></tr>
+<tr><th style="width:34%">Độ đo</th><th style="width:22%">Mealie, vòng một<span class="h">6 area · 71 finding đã báo</span></th><th style="width:22%">Mealie, sau vòng hai<span class="h">cùng 6 area · 92 finding đã báo</span></th><th style="width:22%">Vikunja, vòng một<span class="h">7 area · 112 finding đã báo</span></th></tr>
+<tr><td>Upstream fixed bug</td><td class="n">44</td><td class="n">56</td><td class="n">7</td></tr>
+<tr><td>Gốc lỗi khác nhau (bug key)</td><td class="n">30</td><td class="n">34</td><td class="n">7</td></tr>
+<tr><td>Lỗi cài sẵn trong area bị test kích hoạt</td><td class="n">3 / 4</td><td class="n">4 / 4</td><td class="n">19 / 22</td></tr>
 <tr><td>Chi phí</td><td>6,54 USD</td><td>14,57 USD</td><td>10,42 USD</td></tr>
 </table>
-<p class="small">Vòng hai: người dùng yêu cầu kiểm thêm luồng nhiều bước và quan hệ giữa object; intake tự mở thêm 3 area. Trên đúng 6 area của vòng một, upstream fixed bug tăng từ 44 lên 56. Vikunja chưa chạy vòng hai. Kích hoạt nghĩa là test đã tạo đúng điều kiện lỗi (oracle trên traffic), chưa xét finding có báo đúng lỗi hay không.</p>
-<aside>Cấu hình: Analyst, Tester, Verifier, Reviewer; Analyst vòng hai sau Tester; Scanner chạy nền với id thật. Thời gian: Mealie vòng một 82 phút, Vikunja 147 phút. Vòng hai trên Mealie tốn thêm 8,03 USD, tức 0,28 USD mỗi upstream fixed bug thêm, so với 0,15 USD ở vòng một. 32 lỗi của Mealie chọn trên toàn service, phần lớn nằm ngoài các area đã đo.</aside>
+<p class="small">Chỉ tính các area đã chạy, kể cả lỗi cài sẵn. Chi phí vòng hai gồm cả 3 area intake mở thêm. Kích hoạt: test làm lộ hành vi lỗi, chưa xét có báo đúng hay không.</p>
+<aside>Lỗi cài sẵn trong area: Mealie 4 trên 32, Vikunja 22 trên 25. Vòng hai: người dùng yêu cầu kiểm thêm luồng nhiều bước và quan hệ giữa object; intake mở thêm 3 area, không tính vào bảng. Finding đã báo là finding qua Verifier và Reviewer. Kích hoạt đo bằng oracle trên traffic. Cấu hình: Analyst, Tester, Verifier, Reviewer; Analyst vòng hai sau Tester; Scanner chạy nền với id thật. Thời gian: Mealie vòng một 82 phút, Vikunja 147 phút. Vikunja chưa chạy vòng hai. Mealie chỉ có 4 lỗi cài sẵn trong 6 area, nên tỉ lệ kích hoạt của Mealie là mẫu rất nhỏ. Vikunja: 7 upstream fixed bug (Scanner 4, Analyst 3) trên 7 operation; trong 112 finding đã báo còn 57 FAIL ở cả bản vá (lỗi upstream chưa sửa hoặc finding sai) và 38 FAIL trên bản cài lỗi nhưng PASS trên bản gốc 0.22.1, tức phần lớn là finding về lỗi cài sẵn. Giữa 0.22.1 và 0.24.6 upstream sửa ít lỗi API (catalog 21 card), nên số upstream fixed bug của Vikunja thấp hơn Mealie nhiều.</aside>
 </section>

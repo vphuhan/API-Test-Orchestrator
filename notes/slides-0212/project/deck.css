@@ -56,3 +56,18 @@ table.t th, table.t td { text-align:left; padding:12px 16px; border-bottom:1px s
 table.t td.n { font-weight:700; font-size:36px; color:var(--accent); }
 table.t td.p { font-size:28px; font-weight:600; color:var(--soft); }
 table.t th .h { display:block; font-size:24px; font-weight:400; color:var(--soft); }
+table.t td .h { display:block; font-size:24px; font-weight:400; color:var(--soft); }
+.grid4 { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:24px; }
+.grid4 .card { padding:28px; gap:12px; }
+.grid4 .card h3 { font-size:30px; }
+.grid4 .card .txt { font-size:24px; }
+table.t.asp th { font-size:24px; vertical-align:bottom; }
+table.t.asp th b { display:block; font-size:28px; color:var(--blue); }
+.split { display:grid; grid-template-columns:760px 1fr; gap:40px; align-items:start; }
+.split .grid2 { gap:24px; }
+.split .card { padding:28px; gap:12px; }
+.split .card h3 { font-size:30px; }
+.split .card .txt { font-size:24px; }
+table.t.vt td, table.t.vt th { padding:10px 16px; }
+table.t.vt td.n { font-size:32px; }
+table.t.vt td.ex { font-size:24px; color:var(--soft); line-height:1.35; }
