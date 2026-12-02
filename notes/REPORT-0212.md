@@ -103,6 +103,7 @@ Trước lượt agent đầu tiên phải dọn network Docker: máy đã hết
 - Codex (`gpt-6.2-sol`) bị bộ lọc an ninh của OpenAI chặn giữa nhiệm vụ (sau khi đã commit F52); phần chấm của nhiệm vụ đó do session chính chạy bằng script.
 - Lượt holdout Vikunja đầu tiên chạy trên stack thiếu SUT (session chính đã `down` stack để đổi image); phát hiện sau 3 phút, dựng lại và chạy lại.
 - Worktree thiếu `source/` và `env/secret` của Mealie (không nằm trong git): lượt F52 đầu tiên dừng lại sau 2 phút, nối source và chạy lại.
+- Mất traffic log của lượt F53 (`night-boundary`): lượt chạy từ worktree nhưng dùng lại container proxy của checkout chính, nên traffic ghi vào `eval/results/night-boundary/` của checkout chính; khi nối symlink để chấm, session chính xóa thư mục đó vì tưởng là đồ thừa của lần chấm hỏng. Upstream fixed bug vẫn chấm được (test nằm trong ledger); planted bug kích hoạt và miss cause theo traffic của lượt này không còn. Cách tránh: trước khi xóa thư mục kết quả, kiểm kích thước và mount của proxy; khi chạy lượt từ worktree, dựng lại proxy (`env.cmd_down`) để mount đúng worktree.
 - Relay (không gặp 429): đo chuẩn 6,54 USD, vòng hai 8,03, holdout Vikunja 10,42, F52 6,20, F54 bước 1 0,80; grader Vikunja 11,7, grader Gitea 24,1. Cộng khoảng 67,8 USD lúc 08:00, chưa tính F53 và F54 bước 2 đang chạy.
 
 ## 8. Việc còn lại
