@@ -149,3 +149,11 @@
 - **Slide mentor:** https://claude.ai/artifact/3ew1UmSFcuMLgB8ASbhB71 (11 trang, bản 8; nguồn ở `notes/slides-0212/project/`).
 - **Việc tiếp:** mục 8 của `notes/REPORT-0212.md`.
 - **Cập nhật 09:45:** F53 merge develop (`6feee45`, kèm code F52 mặc định tắt), sửa đọc Swagger 2.0 (`e3d5bdb`); checkout chính detached ở `e3d5bdb`. Đang chạy: `night-vk-final` (Vikunja, cấu hình cuối, checkout chính) và `night-review-passed-2` (F54 bước 2 chạy lại, stack B, worktree review-passed). Chấm tự động theo `eval/results/chain-0212-morning.sh` (log `chain-0212-morning.log`, `grade-night-*.log`). Slide đã được một session khác sửa (thêm trang hai repo); bản trong `notes/slides-0212/` lấy theo bản live.
+- **Cập nhật 14:10:** `main` nhận develop (`9ad823c`, L0 252/252, chưa push). Cấu hình tốt nhất (K2 đến K6, Analyst vòng hai, Scanner id thật chạy nền, unit giá trị biên, unit chuỗi trạng thái) là mặc định ở `qadept init`, cấu hình mẫu hệ thống đích và `qadept_run.py` (RUNBOOK mục 5d). Còn chạy: F56 `night-auto-runs` (stack B), diff replay Vikunja cuối đêm.
+
+## Bàn giao 02/12 15:30
+- **Git:** `main` và `develop` trùng nhau, đã push. Branch `research/*` của đêm (relation, boundary, review-passed, multistep, auto-next-run) chỉ ở máy, mỗi cái một worktree trong `.claude/worktrees/`. Checkout chính detached, dùng chạy lượt.
+- **Kết quả:** `notes/REPORT-0212.md`. Nhận: giá trị biên (49), kịch bản nhiều bước (51), so với đo chuẩn 44; không nhận: quan hệ (42), rà unit passed (39). Holdout Vikunja: đầu đêm 19/25 lỗi cài sẵn báo đúng, cuối đêm 19/25 (kích hoạt 20 lên 23). Cấu hình tốt nhất là mặc định (RUNBOOK mục 5d).
+- **Đang chạy nền** (tự xong, không cần can thiệp): F56 `night-auto-runs` rồi chấm; diff replay và scorecard của `night-vk-final`. Việc tiếp: mục 8 của report.
+- **Bài học vận hành:** chạy lượt từ worktree thì xóa proxy của stack trước (`docker rm -f m2-<case>-proxy`) để traffic ghi vào worktree; kiểm kích thước và mount trước khi xóa thư mục kết quả; chấm song song thì dùng `--port-offset` khác nhau; image gốc Vikunja là `vikunja/api:0.22.1`; relay có lúc trả `Credit balance is too low` cho Sonnet (08:34 đến 09:05), canh session lỗi liên tục và dừng lượt.
+
