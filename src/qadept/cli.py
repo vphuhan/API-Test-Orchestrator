@@ -259,7 +259,7 @@ def sandbox_from(cfg, mode=None):
         model=sbc.get("model", "claude-opus-5-5"), effort=sbc.get("effort", "high"), mode=mode or sbc.get("mode", "claude"),
         prompt=render((PROMPTS / "tester.md").read_text(), fl),
         prompts={r: render((PROMPTS / f"{r}.md").read_text(), fl) for r in ("tester", "reviewer", "analyst", "analyst_followup", "analyst_clarify", "analyst_cross", "manager",
-                                                                 "intake")},
+                                                                 "intake", "next_run")},
         extra_env=sbc.get("extra_env") or {}, name_prefix=_name_prefix(cfg), extra_mounts=source_mounts(cfg))
 
 
@@ -629,6 +629,55 @@ def _spec_areas(cfg):
     return pa.size(built) if cfg.get("area_sizing") else built
 
 
+
+def run_request(cfg, request):
+    """F45: intake ra run brief cho campaign gần nhất; brief được duyệt thì chạy run mới."""
+    rc = cmd_intake(cfg, request, run=True)
+    if rc != 0:
+        return rc
+    from .roles.intake import briefs
+    led = Ledger(Path(cfg["workspace"]) / "ledger.db")
+    last = max(briefs(led).values(), key=lambda b: b["id"])
+    led.close()
+    if last["status"] != "approved":
+        return 0
+    return cmd_run(cfg, None, last["id"])
+
+
+def auto_next_request(cfg):
+    """F56: cổng 0 token rồi một session viết yêu cầu vòng sau. Trả yêu cầu hoặc None."""
+    from .roles import next_run as nr
+    st = nr.settings(cfg)
+    if not st.get("enabled"):
+        return None
+    ws = Path(cfg["workspace"])
+    led = Ledger(ws / "ledger.db")
+    row = led.one("SELECT id, status FROM campaigns ORDER BY started DESC")
+    if row is None or row["status"] != "done":
+        led.close()
+        print(f"auto_runs: dừng (campaign {row and row['status']})", flush=True)
+        return None
+    stats = nr.last_run_stats(led, row["id"])
+    go, why = nr.decide(stats, st, (cfg.get("budget") or {}).get("hard_usd", 100.0))
+    print(f"auto_runs: {'chạy tiếp' if go else 'dừng'}: {why}", flush=True)
+    if not go:
+        led.close()
+        return None
+    from .report.summary import campaign_summary
+    summary = campaign_summary(led, row["id"])
+    led.close()
+    cfg["_multi_run"] = True
+    sb = sandbox_from(cfg)
+    sb.network = "bridge"  # không gọi service
+    model = (cfg.get("role_models") or {}).get("analyst") or sb.model
+    req, cost, sdir, err = nr.write_request(DockerSessionBackend, sb, ws, summary, stats, model,
+                                            (cfg.get("budget") or {}).get("next_run"))
+    if not req:
+        print(f"auto_runs: session không ra request.json hợp lệ ({err or sdir}); chi phí {cost:.2f} USD", flush=True)
+        return None
+    print(f"auto_runs: yêu cầu vòng sau ({cost:.2f} USD): {req}", flush=True)
+    return req
+
 def cmd_intake(cfg, request, diff=None, ticket=None, refine=None, run=False):
     """F22: một session intake ra test brief (chờ người duyệt). `run` (F45): run brief cho campaign gần nhất."""
     from .roles import intake
@@ -955,17 +1004,15 @@ def main(argv=None):
             if a.request:  # F45: intake ra run brief; tự duyệt theo cấu hình thì chạy luôn
                 if a.new or a.brief:
                     raise RuntimeError("--request không dùng cùng --new hoặc --brief")
-                rc = cmd_intake(cfg, a.request, run=True)
-                if rc != 0:
-                    return rc
-                from .roles.intake import briefs
-                led = Ledger(Path(cfg["workspace"]) / "ledger.db")
-                last = max(briefs(led).values(), key=lambda b: b["id"])
-                led.close()
-                if last["status"] != "approved":
-                    return 0
-                return cmd_run(cfg, None, last["id"])
-            return cmd_run(cfg, a.new, a.brief)
+                rc = run_request(cfg, a.request)
+            else:
+                rc = cmd_run(cfg, a.new, a.brief)
+            while rc == 0:  # F56: tự chạy vòng tiếp khi bật auto_runs
+                req = auto_next_request(cfg)
+                if not req:
+                    break
+                rc = run_request(cfg, req)
+            return rc
         if a.cmd == "summary":
             return cmd_summary(cfg, a.campaign)
         if a.cmd == "intake":

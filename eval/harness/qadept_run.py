@@ -73,6 +73,7 @@ def main():
     ap.add_argument("--health-url", help="F20: URL kiểm sức khỏe (gọi từ máy chạy qadept); bật circuit breaker")
     ap.add_argument("--fake-ask", action="store_true", help="F46, mode fake: Tester giả hỏi cho unit K3")
     ap.add_argument("--aspects", default="K3,K5", help="aspect sinh skeleton unit (F12), ví dụ K2,K3,K4,K5,K6")
+    ap.add_argument("--auto-runs", type=int, default=0, help="F56: tự chạy tối đa N run trong campaign (Manager viết yêu cầu)")
     ap.add_argument("--boundary-units", action="store_true", help="F53: sinh unit giá trị biên theo schema (aspect K2)")
     ap.add_argument("--boundary-max-per-area", type=int, default=8, help="F53: trần số unit giá trị biên mỗi area")
     ap.add_argument("--relation-units", action="store_true", help="F52: sinh unit quan hệ cho aspect K4 và K6 đang bật")
@@ -144,7 +145,7 @@ def main():
             "auth": auth, "review": not a.no_review,
             "role_models": {k: v for k, v in (("reviewer", a.review_model), ("analyst", a.analyst_model)) if v},
             "analyst": a.analyst, "analyst_followup": a.analyst_followup, "cross_area": a.cross_area, "manager": a.manager, "standards": a.standards,
-            "run_brief_auto_approve": bool(a.request), "reopen_returned": a.rework, "clarify": a.clarify, **({"health": {"url": a.health_url, "interval_seconds": 5, "retry_seconds": 10}} if a.health_url else {}),
+            "run_brief_auto_approve": bool(a.request) or a.auto_runs > 1, **({"auto_runs": {"enabled": True, "max_runs": a.auto_runs}} if a.auto_runs > 1 else {}), "reopen_returned": a.rework, "clarify": a.clarify, **({"health": {"url": a.health_url, "interval_seconds": 5, "retry_seconds": 10}} if a.health_url else {}),
             "environment": {"reset_cmd": f"{sys.executable} {HERE / 'reset_case.py'} --case {a.case}"},
             "budget": {"task": {"usd": a.task_usd, "minutes": a.task_minutes}, "hard_usd": a.hard_usd, **({"soft_usd": a.soft_usd} if a.soft_usd else {}),
                        "task_units": 8, "poll_seconds": 2, "max_parallel": a.parallel, "review": {"usd": a.review_usd, "minutes": 10},
