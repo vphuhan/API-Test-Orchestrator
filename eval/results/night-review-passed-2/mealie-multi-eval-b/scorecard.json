@@ -1,0 +1,127 @@
+{
+ "run": "night-review-passed-2",
+ "case": "mealie-multi-eval-b",
+ "values": {
+  "Run id": "`night-review-passed-2`",
+  "Case, area": "mealie-multi-eval-b; 6 area: recipe-bulk-actions, households-recipe-actions, households-mealplans, households-shopping-list-items, households-event-notifications, organizer-tools",
+  "Cấu hình (mô tả ngắn)": "Đo chuẩn cộng Reviewer rà mẫu 30 % unit passed",
+  "Khác đối chứng ở đâu": "thêm review_passed_sample 0,3 so với đo chuẩn night-base-1 r01",
+  "Branch, commit": "60ec5b8",
+  "Model theo role": "mặc định claude-haiku-5-5, analyst claude-sonnet-5-5, reviewer claude-sonnet-5-5",
+  "Số session song song": 2,
+  "Ngày chạy": "2026-12-02",
+  "Trạng thái campaign": "c01 done",
+  "Total finding": 90,
+  "Reported finding": 78,
+  "Chi phí": "6,51 USD (analyst 1,59, analyst_followup 1,54, reviewer 1,77, tester 1,61)",
+  "Thời gian": "105 phút (đứng chờ 0 phút)",
+  "Session": "analyst 6, analyst_followup 6, reviewer 13, tester 59",
+  "Human queue": 20,
+  "Finding không tái hiện": "0,0 % (0 / 90)",
+  "Unit `inconclusive`": "20,7 % (69 / 333)",
+  "Operation có 2xx": "40 / 41",
+  "Operation có kết luận": "40 / 41",
+  "Unit theo trạng thái": "passed 165, defect 88, inconclusive 69, blocked 11, dropped 0, chưa làm 0",
+  "Upstream fixed bug caught": "39 (bản upstream `v3.31.0`)",
+  "Nghi vấn (`still_fails`)": "30 finding (21 bug key)",
+  "Lỗi thật bị bỏ": 0,
+  "Bug key": 30,
+  "Finding mỗi bug key": "1,30",
+  "USD mỗi upstream fixed bug": "0,17",
+  "Planted bug kích hoạt": "4 / 32",
+  "Recall theo catalog": "0 / 60",
+  "`found_alias`": 47,
+  "Miss cause": "G0 4, G1 0, G2 0, G3 0, G4 0, G5 0, G6 4, G7 5, G8 0",
+  "Nhiễu replay": "2,3 % (33 / 1425 bước)"
+ },
+ "status": {
+  "`upstream_check.py`": [
+   "có",
+   "nhãn `v3.31.0`"
+  ],
+  "`bench_score.py`": [
+   "có",
+   "tính lại trong scorecard từ upstream_check"
+  ],
+  "`diff_replay.py`, `miss_attrib.py`": [
+   "có",
+   ""
+  ],
+  "`process_metrics.py`, `qadept coverage`": [
+   "có",
+   "coverage tính trong scorecard"
+  ],
+  "`blind_grade.py` phần oracle (0 token)": [
+   "có",
+   ""
+  ],
+  "Judge: planted bug báo đúng": [
+   "chưa",
+   "cần anh duyệt chi phí"
+  ],
+  "Grader session: precision": [
+   "chưa",
+   "cần anh duyệt chi phí"
+  ]
+ },
+ "compare": {},
+ "upstream": {
+  "label": "v3.31.0",
+  "upstream_fixed": 39,
+  "bug_keys": 30,
+  "suspect": 21,
+  "suspect_findings": 30,
+  "missed_by_review": 0,
+  "unchecked": 0,
+  "classes": {
+   "still_fails": 30,
+   "fixed_upstream": 39,
+   "drift": 6,
+   "unstable": 3
+  }
+ },
+ "planted": {
+  "caught": null,
+  "total": 32,
+  "triggered": 4,
+  "judge": false
+ },
+ "ledger": {
+  "campaign_status": "c01 done",
+  "runs": 1,
+  "date": "2026-12-02",
+  "minutes": 105,
+  "paused_minutes": 0,
+  "findings_total": 90,
+  "findings_by_status": {
+   "accepted": 72,
+   "review_returned": 2,
+   "rejected": 9,
+   "verified": 6,
+   "returned": 1
+  },
+  "reported": 78,
+  "cost": {
+   "analyst": 1.59,
+   "tester": 1.61,
+   "analyst_followup": 1.54,
+   "reviewer": 1.77
+  },
+  "cost_total": 6.51,
+  "sessions": {
+   "analyst": 6,
+   "tester": 59,
+   "analyst_followup": 6,
+   "reviewer": 13
+  },
+  "decisions_open": 20,
+  "verifier_judged": 90,
+  "not_reproduced": 0
+ },
+ "units": {
+  "defect": 88,
+  "passed": 165,
+  "inconclusive": 69,
+  "blocked": 11
+ }
+}

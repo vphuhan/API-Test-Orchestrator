@@ -1,6 +1,6 @@
 # F54. Rà unit `passed` để bắt lỗi đã kích hoạt mà không được nhận ra
 
-Trạng thái: đo · Mốc: W5 · Kiến trúc liên quan: `docs/arch/09-quality.md` mục 3.3, `docs/features/F15-reviewer.md` mục 5
+Trạng thái: không nhận (02/12) · Mốc: W5 · Kiến trúc liên quan: `docs/arch/09-quality.md` mục 3.3, `docs/features/F15-reviewer.md` mục 5
 
 ## 1. Mục tiêu
 Khâu rơi nhiều nhất trên các lượt Mealie là G7: test đã kích hoạt lỗi nhưng Tester coi hành vi sai là đúng (`research_notes/improvement-analysis-0212.md`: G7 22 cặp trên 5 lượt; `night-base-1`: G7 10 trên 15 lỗi bỏ sót có nhãn). Reviewer đã có chế độ rà mẫu unit `passed` (F15, `review_passed_sample`) nhưng mặc định tắt và chưa đo trên bench v2.
@@ -29,3 +29,18 @@ Không thêm code. Bật `review_passed_sample` (0,3 mỗi area) cho Reviewer; u
 
 ## 7. Còn mở
 - `research_notes/improvement-analysis-0212.md` ước lợi ích trên chi phí thấp nhất trong 5 ý (0,05); bước 1 dùng để kiểm ước lượng đó trước khi tốn một lượt full.
+
+### Lượt full chạy lại 02/12 (`night-review-passed-2`, stack B, relay, không lỗi credit)
+So với `night-base-1` r01. Scorecard: `eval/results/night-review-passed-2/mealie-multi-eval-b/scorecard.md`.
+
+| Độ đo | Đo chuẩn | Lượt này |
+| --- | --- | --- |
+| Upstream fixed bug | 44 | 39 |
+| Bug key | 30 | 30 |
+| Finding mỗi bug key | 1,47 | 1,30 |
+| Miss cause G6, G7 | 1, 10 | 4, 5 |
+| Unit `inconclusive` | 23,2 % | 20,7 % |
+| Chi phí Reviewer | 1,60 USD | 1,77 USD (+11 %) |
+| Chi phí, thời gian | 6,54 USD, 82 phút | 6,51 USD, 105 phút |
+
+**Không đạt ngưỡng nhận:** G7 giảm 5 nhưng upstream fixed bug giảm 5 (ngưỡng: tăng ít nhất 3, hoặc G7 giảm ít nhất 3 mà upstream fixed bug không giảm). Bug key giữ 30, finding mỗi bug key giảm (ít báo trùng hơn), nên phần giảm upstream fixed bug chủ yếu là bớt finding trùng; vẫn nằm trong tiêu chí bỏ. Lỗi chuyển từ G7 sang G6 (test làm lại sau khi bị chê yếu không còn chạm hành vi lỗi), khớp nhận xét ở bước 1 rằng tín hiệu "yếu" không nhắm đúng G7.
