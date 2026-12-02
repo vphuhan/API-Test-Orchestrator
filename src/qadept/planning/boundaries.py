@@ -42,6 +42,12 @@ def probes(spec, raw_op):
     """List (trường, ràng buộc, quy tắc, giá trị thử, giá trị đối chứng) theo thứ tự ORDER."""
     body = _resolve(spec, raw_op.get("requestBody") or {})
     sch = _media_schema(body.get("content"))
+    if not sch:  # Swagger 2.0: body là tham số `in: body` có `schema`
+        for prm in raw_op.get("parameters") or []:
+            prm = _resolve(spec, prm) or prm
+            if isinstance(prm, dict) and prm.get("in") == "body" and prm.get("schema"):
+                sch = prm["schema"]
+                break
     if not sch:
         return []
     props, required = _props(spec, sch)

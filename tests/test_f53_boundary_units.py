@@ -30,6 +30,16 @@ def test_probes_theo_rang_buoc():
     assert "21" in mx[3] and "20" in mx[4]
 
 
+def test_probes_swagger2_body_param():
+    spec = {"swagger": "2.0", "paths": {"/items": {"put": {"parameters": [
+        {"in": "path", "name": "id", "type": "integer"},
+        {"in": "body", "name": "item", "schema": {"$ref": "#/definitions/Item"}}]}}},
+        "definitions": {"Item": {"type": "object", "properties": {
+            "title": {"type": "string", "minLength": 1, "maxLength": 250}, "prio": {"type": "integer", "maximum": 5}}}}}
+    kinds = [(f, k) for f, k, *_ in boundaries.probes(spec, spec["paths"]["/items"]["put"])]
+    assert ("title", "minLength") in kinds and ("title", "maxLength") in kinds and ("prio", "maximum") in kinds
+
+
 def test_tran_xoay_vong_va_tat(tmp_path):
     ops = operations(SPEC)
     us = boundaries.units("d", "items", ops, SPEC, ("K2",), 3)

@@ -50,6 +50,8 @@ Lỗi cần giá trị cụ thể (biên, định dạng, enum) chỉ bắt đư
 
 **Đạt ngưỡng nhận.** Giới hạn: một lượt, nhiễu khoảng ±2,6; traffic log của lượt bị session chính xóa nhầm khi chấm, nên planted bug kích hoạt (0/32) và miss cause (G5 8) của scorecard không đúng, không dùng.
 
+- **02/12, sửa sau khi merge:** lượt holdout Vikunja đầu tiên với cờ bật không sinh unit nào (69 unit, bằng lượt không cờ) vì `boundaries.py` chỉ đọc `requestBody` (OpenAPI 3), còn spec Vikunja là Swagger 2.0 (body là tham số `in: body`). Đã thêm đường đọc Swagger 2.0 và test `test_probes_swagger2_body_param`; L0 249/249. Spec Vikunja nay cho 42 phép thử trên 65 operation ghi (minLength 15, maxLength 19, minimum 2, maximum 6). Lượt đó bị dừng sau 1 phút, chạy lại với code đã sửa.
+
 ## 6. Đánh giá theo phần
 (điền khi kiểm)
 
