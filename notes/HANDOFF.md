@@ -146,5 +146,5 @@
 - **Đang chạy lúc 08:00:** `night-boundary` (F53, stack chính, từ worktree boundary), `night-review-passed` (F54 bước 2, stack B, từ worktree review-passed), chấm `night-vk-base` (`eval/results/grade-night-vk-base.sh`, log cùng tên). Chấm F53, F54 theo mẫu `eval/results/grade-night-relation.sh` (case B: bỏ `--baseline` vì scorecard tìm lượt đối chứng trong thư mục case B).
 - **Grader:** `eval/harness/grader_relay.py` chạy `claude -p` qua relay với config riêng (bỏ mọi biến `CLAUDE*`, `ANTHROPIC*` của app). Tóm tắt grader ở `eval/results/grader/<tên>.md`; chi tiết ở `eval/private/`, session phát triển không đọc.
 - **Gitea:** case `gitea-eval` sẵn sàng, chưa chạy agent. Máy hay hết pool địa chỉ network Docker; chạy `docker network prune -f` trước lượt.
-- **Slide mentor:** https://claude.ai/artifact/3ew1UmSFcuMLgB8ASbhB71 (11 trang, bản 7; nguồn trong scratchpad của session, có thể mất).
+- **Slide mentor:** https://claude.ai/artifact/3ew1UmSFcuMLgB8ASbhB71 (11 trang, bản 8; nguồn ở `notes/slides-0212/project/`).
 - **Việc tiếp:** mục 8 của `notes/REPORT-0212.md`.

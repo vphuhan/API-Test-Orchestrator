@@ -1,0 +1,12 @@
+<section id="method">
+<p class="eyebrow">QUY TRÌNH ĐÁNH GIÁ</p>
+<h2>Mỗi lượt có scorecard, người chấm tách khỏi người làm</h2>
+<div class="row">
+<div class="step in" style="--i:0"><p class="sn">CHẠY</p><p class="st">Một campaign</p><p class="sd">Cấu hình mô tả trong scorecard, code đóng băng bằng tag git</p></div>
+<div class="step in" style="--i:1"><p class="sn">CHẤM 0 TOKEN</p><p class="st">Upstream check, replay</p><p class="sd">Chạy lại test trên bản lỗi và bản vá; miss analysis theo detection funnel</p></div>
+<div class="step in" style="--i:2"><p class="sn">CHẤM MÙ</p><p class="st">Grader session</p><p class="sd">Session riêng đọc đáp án, chỉ trả số đếm; judge không thấy phán quyết hay số đo</p></div>
+<div class="step in" style="--i:3"><p class="sn">SCORECARD</p><p class="st">Một file mỗi lượt</p><p class="sd">Kết quả chính, chất lượng báo, chẩn đoán, độ phủ, chi phí, so với đối chứng</p></div>
+</div>
+<div class="band"><p class="bt"><b>Chống overfit:</b> prompt, kit, role không mang tên trường hay path của case; session phát triển không đọc đáp án; holdout chỉ đo, không tune; cải tiến chỉ nhận khi vượt nhiễu đã đo (khoảng ±2,6 bug key giữa hai lượt cùng cấu hình).</p></div>
+<aside>Mọi cải tiến đi theo bốn bước: viết thiết kế và ngưỡng nhận trước, build trên branch riêng, đo và ghi cả lần không đạt, rồi mới merge.</aside>
+</section>

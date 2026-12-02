@@ -1,0 +1,15 @@
+<section id="bench" class="paper">
+<p class="eyebrow">CÁCH BENCHMARK</p>
+<h2>Hai loại lỗi đã biết, hai độ đo chính</h2>
+<div class="grid2">
+<div class="card in" style="--i:0"><h3>Upstream fixed bug</h3><p class="txt">Chạy agent trên bản cũ của service. Test của mỗi finding được chạy lại trên bản cũ và bản mới hơn: FAIL ở bản cũ, PASS ở bản mới nghĩa là upstream đã sửa đúng hành vi đó, tức là lỗi thật. Mỗi finding như vậy tính một bug.</p></div>
+<div class="card in" style="--i:1"><h3>Planted bug</h3><p class="txt">Lỗi cài sẵn bằng patch nhỏ, trải đều các aspect. Oracle trên traffic cho biết lỗi đã bị kích hoạt chưa; judge mù khớp finding với lỗi để biết báo đúng chưa.</p></div>
+</div>
+<table class="t">
+<tr><th style="width:22%">Case</th><th style="width:26%">Bản lỗi và bản vá</th><th style="width:22%">Lỗi cài sẵn</th><th style="width:30%">Vai trò</th></tr>
+<tr><td>Mealie, 6 area</td><td>v3.0.0 và v3.31.0</td><td>32</td><td>Bench, quyết định cải tiến</td></tr>
+<tr><td>Vikunja</td><td>0.22.1 và 0.24.6</td><td>25 (mới, K1 đến K7)</td><td>Holdout chống overfit</td></tr>
+<tr><td>Gitea</td><td>đang chọn cặp</td><td>khoảng 30 (đang dựng)</td><td>Repo mới, đo lần cuối</td></tr>
+</table>
+<aside>Upstream fixed bug là cận dưới: lỗi thật mà bản mới chưa sửa không được tính. Chấm mù trên Vikunja cho thấy phần lớn finding còn FAIL ở bản mới cũng là lỗi thật.</aside>
+</section>
