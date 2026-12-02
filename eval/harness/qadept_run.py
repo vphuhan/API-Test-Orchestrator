@@ -84,6 +84,7 @@ def main():
     ap.add_argument("--scan-minutes", type=float, default=2, help="F17: phút quét mỗi area")
     ap.add_argument("--scan-stateful-minutes", type=float, default=2, help="F42: phút pha stateful mỗi area, 0 là tắt")
     ap.add_argument("--scan-no-real-ids", action="store_true", help="F42: không điền id thật lấy từ GET")
+    ap.add_argument("--review-passed-sample", type=float, default=0.0, help="F54: tỷ lệ unit passed mỗi area cho Reviewer rà")
     ap.add_argument("--scan-foreground", action="store_true", help="F50: quét xong mới giao task (hành vi cũ)")
     ap.add_argument("--traffic-review", action="store_true", help="F18: rà traffic cuối campaign (mặc định bật, giữ cho tương thích)")
     ap.add_argument("--no-traffic-review", action="store_true", help="F18: tắt rà traffic")
@@ -133,7 +134,7 @@ def main():
                                       **({"QA_FAKE_ASK": "1"} if a.fake_ask else {})}},
             "auth": auth, "review": not a.no_review,
             "role_models": {k: v for k, v in (("reviewer", a.review_model), ("analyst", a.analyst_model)) if v},
-            "analyst": a.analyst, "analyst_followup": a.analyst_followup, "cross_area": a.cross_area, "manager": a.manager, "standards": a.standards,
+            "analyst": a.analyst, "analyst_followup": a.analyst_followup, "review_passed_sample": a.review_passed_sample, "cross_area": a.cross_area, "manager": a.manager, "standards": a.standards,
             "run_brief_auto_approve": bool(a.request), "reopen_returned": a.rework, "clarify": a.clarify, **({"health": {"url": a.health_url, "interval_seconds": 5, "retry_seconds": 10}} if a.health_url else {}),
             "environment": {"reset_cmd": f"{sys.executable} {HERE / 'reset_case.py'} --case {a.case}"},
             "budget": {"task": {"usd": a.task_usd, "minutes": a.task_minutes}, "hard_usd": a.hard_usd, **({"soft_usd": a.soft_usd} if a.soft_usd else {}),

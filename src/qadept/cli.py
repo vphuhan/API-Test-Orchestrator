@@ -376,6 +376,7 @@ def cmd_run(cfg, goal, brief=None):
                                       analyst_roots=analyst_roots(cfg, sb),
                                       analyst_aspects=allowed_aspects(cfg.get("aspects")), end_hook=end_hook,
                                       analyst_followup=bool(cfg.get("analyst_followup")),
+                                      review_passed_sample=float(cfg.get("review_passed_sample") or 0.0),
                                       cross_area=bool(cfg.get("cross_area")),
                                       manager=bool(cfg.get("manager")),
                                       clarify=bool(cfg.get("clarify")),
