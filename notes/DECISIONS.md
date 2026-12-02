@@ -78,3 +78,4 @@
 
 - 02/12/2026 (F52): giữ tính năng thử nghiệm mặc định tắt. Dùng trần 4 work unit mỗi area và phát cả K4, K6 cho biến thể ngoài phạm vi khi hai aspect bật. Tài liệu theo defect class đi cùng task có unit tương ứng. Đo tác động trên branch `research/relation-units` theo ngưỡng F52.
 - 02/12/2026 09:40: F53 (unit giá trị biên) đạt ngưỡng (49 so với 44 upstream fixed bug), merge `research/boundary-units` vào develop. Branch này tách từ F52 nên code F52 vào theo, giữ mặc định tắt; tách riêng F53 bằng cherry-pick bị conflict ở 7 file.
+- 02/12/2026 12:35: F54 (Reviewer rà unit passed) không nhận: lượt chạy lại 39 upstream fixed bug so với 44; G7 giảm 10 xuống 5 nhưng lỗi chuyển sang G6. Giữ branch `research/review-passed`, không merge.
