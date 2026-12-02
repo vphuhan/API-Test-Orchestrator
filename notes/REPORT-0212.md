@@ -5,7 +5,7 @@ Kế hoạch: `notes/NIGHT-PLAN-0212.md`. Độ đo theo `docs/METRICS.md`; mỗ
 ## 1. Tóm tắt
 - **Đo chuẩn cấu hình tốt nhất trên Mealie bench 6 area:** 44 upstream fixed bug, so với 29,7 của 3 lượt đối chứng (+14,3); 30 bug key (đối chứng 21,7); 6,54 USD, 82 phút.
 - **Vòng hai** theo yêu cầu kiểu người dùng (luồng nhiều bước, quan hệ giữa object, unit chưa chắc): upstream fixed bug tích lũy 44 lên 73. Trên 6 area bench thêm 12 (lên 56); 17 còn lại ở 3 area intake mở thêm. Vòng hai tốn 8,03 USD (0,28 USD mỗi upstream fixed bug, vòng một 0,15).
-- **Holdout Vikunja** có 25 lỗi cài sẵn (cấu hình đo chuẩn, 10,42 USD, 147 phút): oracle thấy 20/25 lỗi bị kích hoạt trên traffic; upstream fixed bug đang chấm lúc 08:30.
+- **Holdout Vikunja** có 25 lỗi cài sẵn: đầu đêm (cấu hình đo chuẩn) kích hoạt 20/25, báo đúng 19/25, 7 upstream fixed bug; cuối đêm (cộng giá trị biên) kích hoạt 23/25, báo đúng 19/25, 6 upstream fixed bug.
 - **Cải tiến:** F52 (unit theo quan hệ) không nhận (42 so với 44). F53 (giá trị biên) và F54 bước 2 (Reviewer rà unit passed) đang chạy lúc 08:00. F55, F56 mới thiết kế; vòng hai cho thấy F56 đáng build.
 - **Slide báo cáo mentor:** https://claude.ai/artifact/3ew1UmSFcuMLgB8ASbhB71
 - **Repo mới (Gitea):** case `gitea-eval` do grader dựng qua relay: bản lỗi 1.24.0, 30 lỗi cài sẵn (7 aspect, kiểm hai chiều 30/30), catalog upstream 22 card tới 1.25.5. Chưa chạy agent.
@@ -65,6 +65,20 @@ Grader qua relay cài 25 lỗi vào Vikunja 0.22.1 (image `m2-vikunja-planted:0.
 | Human queue | 12 câu |
 | Upstream fixed bug (bản vá 0.24.6, control `vikunja/api:0.22.1`) | 7 (lượt `vikunja-2-k2scan` trên image không cài lỗi: 9); 44 finding không tái hiện trên bản gốc vì do lỗi cài sẵn |
 | Planted bug báo đúng (judge mù, Sonnet, 0,84 USD) | 19 / 25 distinct (18 qua Reviewer); 1 báo đúng mà oracle không thấy kích hoạt |
+
+### Cuối đêm (`night-vk-final`, cấu hình đo chuẩn cộng unit giá trị biên, chạy 09:42 đến 13:14)
+
+| Độ đo | Đầu đêm | Cuối đêm |
+| --- | --- | --- |
+| Planted bug kích hoạt (oracle) | 20 / 25 | 23 / 25 |
+| Planted bug báo đúng (judge mù) | 19 / 25 (18 qua Reviewer) | 19 / 25 (18 qua Reviewer) |
+| Upstream fixed bug (control `vikunja/api:0.22.1`) | 7 | 6 |
+| Nghi vấn `still_fails` (bug key) | 48 | 41 |
+| Finding | 147 | 161 |
+| Unit (tổng, trong đó giá trị biên) | 419 | 431 (30; 12 defect) |
+| Chi phí | 10,42 USD | 10,94 USD |
+
+Nhận xét: trên holdout, cấu hình cuối kích hoạt thêm 3 lỗi cài sẵn nhưng số lỗi được báo đúng không đổi; upstream fixed bug giảm 1, trong mức nhiễu. Giá trị biên không chuyển thành lợi ích rõ trên Vikunja như trên Mealie (+5). Kịch bản nhiều bước nhận sau lượt này nên chưa đo trên holdout.
 
 Giới hạn:
 - Oracle Vikunja ban đầu thiếu `DESCRIPTION` cho judge; grader qua relay bổ sung sáng 02/12 (0,56 USD), judge chạy được.
