@@ -75,10 +75,10 @@ Năm ý được duyệt, xếp theo ước lợi ích trên chi phí của Code
 | Ý | Branch | Lượt | Kết quả | Quyết định |
 | --- | --- | --- | --- | --- |
 | Unit theo quan hệ giữa object | `research/relation-units` | `night-relation` (stack B) | 42 upstream fixed bug, 28 bug key, 6,20 USD; `inconclusive` 17,8 % (đo chuẩn 23,2 %), độ phủ 41/41 | Không nhận (ngưỡng +3) |
-| Unit giá trị biên theo schema | `research/boundary-units` | `night-boundary` (stack chính) | đang chạy lúc 08:00 (107 unit so với 74; 4,36 USD) | chờ |
+| Unit giá trị biên theo schema | `research/boundary-units` | `night-boundary` (stack chính) | 49 upstream fixed bug, 31 bug key, 5,97 USD; `inconclusive` 18,0 % | Nhận, merge develop (`6feee45`, kèm code của ý quan hệ để tắt) |
 | Tự chạy vòng tiếp theo | | vòng hai `night-base-1` làm bằng chứng | phần vòng hai 0,28 USD mỗi upstream fixed bug (1,86 lần vòng một) | đủ điều kiện build |
 | Kịch bản nhiều bước | | | thiết kế; vòng hai kích hoạt thêm 4 planted bug nhưng lỗi `multi_step` vẫn rơi ở G6 (4) | build sau |
-| Reviewer rà unit `passed` | `research/review-passed` | component run, rồi `night-review-passed` (stack B) | bước 1: 13/94 unit bị chê yếu, 2/13 có bước khác biệt (unit được cho là ổn: 16/81) | bước 2 hỏng: relay báo hết credit cho Reviewer từ 08:34, phải chạy lại |
+| Reviewer rà unit `passed` | `research/review-passed` | component run, rồi `night-review-passed` (stack B) | bước 1: 13/94 unit bị chê yếu, 2/13 có bước khác biệt (unit được cho là ổn: 16/81) | bước 2 hỏng do relay (08:34); chạy lại `night-review-passed-2` từ 09:43 |
 
 Skill theo defect class (kiểu Strix): Codex soạn 6 nháp (`research_notes/skills-draft/`), session chính rà và đưa vào `validation_missing` (F53), `reference_integrity`, `object_ownership` (F52). Chưa đo riêng skill; tác động nằm trong số của F52, F53.
 
@@ -108,8 +108,8 @@ Trước lượt agent đầu tiên phải dọn network Docker: máy đã hết
 - Relay (không gặp 429 trước 08:34): đo chuẩn 6,54 USD, vòng hai 8,03, holdout Vikunja 10,42, F52 6,20, F54 bước 1 0,80; grader Vikunja 11,7, grader Gitea 24,1. Cộng khoảng 67,8 USD lúc 08:00, chưa tính F53 và F54 bước 2 đang chạy.
 
 ## 8. Việc còn lại
-1. Chấm `night-boundary` (F53) và `night-review-passed` (F54) khi xong: chạy `eval/results/grade-night-relation.sh` sửa run id và case; quyết định theo ngưỡng trong tài liệu tính năng; merge develop nếu đạt.
-2. Holdout Vikunja cuối đêm với cấu hình cuối: chỉ chạy nếu F53 hoặc F54 đạt (nếu không, cấu hình cuối trùng `night-vk-base`).
+1. Chấm `night-review-passed-2` (F54 bước 2) và `night-vk-final` (holdout cuối đêm, cấu hình đo chuẩn cộng giá trị biên, 99 unit, chạy từ 09:42): đã xếp hàng tự chấm bằng `eval/results/chain-0212-morning.sh`; còn quyết F54 theo ngưỡng và điền bảng holdout đầu và cuối đêm.
+2. Khi đưa giá trị biên sang Vikunja phát hiện `boundaries.py` không đọc body Swagger 2.0; đã sửa (`e3d5bdb`), lượt Mealie không ảnh hưởng (OpenAPI 3).
 3. Build F56 (tự chạy vòng tiếp), rồi F55.
 4. Lượt agent đầu tiên trên Gitea (holdout mới).
 5. Grader bổ sung `DESCRIPTION` cho oracle Vikunja, rồi chạy judge cho `night-vk-base`; điền upstream fixed bug khi `grade-night-vk-base-2.sh` xong.

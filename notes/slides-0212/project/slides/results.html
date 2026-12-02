@@ -1,16 +1,14 @@
 <section id="results">
-<p class="eyebrow">KẾT QUẢ · MEALIE, 6 AREA</p>
-<h2>Cấu hình tốt nhất: 44 upstream fixed bug, 56 sau vòng hai</h2>
+<p class="eyebrow">KẾT QUẢ · CẤU HÌNH TỐT NHẤT</p>
+<h2>Kết quả trên hai repo</h2>
 <table class="t">
-<tr><th style="width:46%">Cấu hình</th><th style="width:18%">Upstream fixed bug</th><th style="width:18%">Gốc lỗi (bug key)</th><th style="width:18%">Chi phí</th></tr>
-<tr><td>Đối chứng: cấu hình cơ bản (trung bình 3 lượt)</td><td>29,7</td><td>21,7</td><td>3,64 USD</td></tr>
-<tr><td>Thêm Analyst vòng hai sau Tester</td><td>42,0</td><td>27,0</td><td>đo bằng chạy lại một phần</td></tr>
-<tr><td>Thêm kỳ vọng chung từ tài liệu chuẩn</td><td>25,5</td><td>23,0</td><td>đo bằng chạy lại một phần</td></tr>
-<tr><td>Thêm Scanner dùng id thật</td><td>31,0</td><td>21,0</td><td>3,78 USD</td></tr>
-<tr style="background:#FBE3D2"><td><b>Cấu hình tốt nhất: Analyst vòng hai, thêm K2, Scanner chạy nền</b></td><td><b>44</b></td><td><b>30</b></td><td>6,54 USD</td></tr>
-<tr><td>Cộng vòng hai theo yêu cầu kiểu người dùng (tích lũy)</td><td>56</td><td>34</td><td>+8,03 USD</td></tr>
+<tr><th style="width:34%">Độ đo</th><th style="width:22%">Mealie, vòng một<span class="h">6 area</span></th><th style="width:22%">Mealie, sau vòng hai<span class="h">9 area, cộng dồn</span></th><th style="width:22%">Vikunja, vòng một<span class="h">7 area</span></th></tr>
+<tr><td>Upstream fixed bug</td><td class="n">44</td><td class="n">73</td><td class="p">[đang chấm]</td></tr>
+<tr><td>Gốc lỗi khác nhau (bug key)</td><td class="n">30</td><td class="n">50</td><td class="p">[đang chấm]</td></tr>
+<tr><td>Finding grader chấm đúng / finding đã báo</td><td class="p">[chưa chấm] / 71</td><td class="p">[chưa chấm] / 129</td><td class="p">[chưa chấm] / 112</td></tr>
+<tr><td>Lỗi cài sẵn bị test kích hoạt</td><td class="n">5 / 32</td><td class="n">9 / 32</td><td class="n">20 / 25</td></tr>
+<tr><td>Chi phí</td><td>6,54 USD</td><td>14,57 USD</td><td>10,42 USD</td></tr>
 </table>
-<p class="lead">+14,3 upstream fixed bug so với đối chứng (+48%), 0,15 USD mỗi bug. Độ phủ: 39/41 operation có response 2xx, 40/41 có kết luận.</p>
-<p class="small">Mỗi cấu hình mới chạy 1 đến 2 lượt; nhiễu giữa hai lượt cùng cấu hình khoảng ±2,6 gốc lỗi, nên chênh lệch nhỏ chỉ là tín hiệu.</p>
-<aside>Một phần mức tăng của Analyst vòng hai là báo trùng: 1,47 finding mỗi gốc lỗi ở cấu hình tốt nhất so với 1,37 ở đối chứng. Gốc lỗi vẫn tăng từ 21,7 lên 30.</aside>
+<p class="small">Vòng hai: người dùng yêu cầu kiểm thêm luồng nhiều bước và quan hệ giữa object; intake tự mở thêm 3 area. Trên đúng 6 area của vòng một, upstream fixed bug tăng từ 44 lên 56. Vikunja chưa chạy vòng hai. Kích hoạt nghĩa là test đã tạo đúng điều kiện lỗi (oracle trên traffic), chưa xét finding có báo đúng lỗi hay không.</p>
+<aside>Cấu hình: Analyst, Tester, Verifier, Reviewer; Analyst vòng hai sau Tester; Scanner chạy nền với id thật. Thời gian: Mealie vòng một 82 phút, Vikunja 147 phút. Vòng hai trên Mealie tốn thêm 8,03 USD, tức 0,28 USD mỗi upstream fixed bug thêm, so với 0,15 USD ở vòng một. 32 lỗi của Mealie chọn trên toàn service, phần lớn nằm ngoài các area đã đo.</aside>
 </section>

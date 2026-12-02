@@ -148,3 +148,4 @@
 - **Gitea:** case `gitea-eval` sẵn sàng, chưa chạy agent. Máy hay hết pool địa chỉ network Docker; chạy `docker network prune -f` trước lượt.
 - **Slide mentor:** https://claude.ai/artifact/3ew1UmSFcuMLgB8ASbhB71 (11 trang, bản 8; nguồn ở `notes/slides-0212/project/`).
 - **Việc tiếp:** mục 8 của `notes/REPORT-0212.md`.
+- **Cập nhật 09:45:** F53 merge develop (`6feee45`, kèm code F52 mặc định tắt), sửa đọc Swagger 2.0 (`e3d5bdb`); checkout chính detached ở `e3d5bdb`. Đang chạy: `night-vk-final` (Vikunja, cấu hình cuối, checkout chính) và `night-review-passed-2` (F54 bước 2 chạy lại, stack B, worktree review-passed). Chấm tự động theo `eval/results/chain-0212-morning.sh` (log `chain-0212-morning.log`, `grade-night-*.log`). Slide đã được một session khác sửa (thêm trang hai repo); bản trong `notes/slides-0212/` lấy theo bản live.

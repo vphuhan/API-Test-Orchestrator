@@ -1,10 +1,10 @@
 <section id="lessons">
-<p class="eyebrow">BÀI HỌC</p>
-<h2>Cái gì giúp, cái gì chưa</h2>
-<div class="grid2">
-<div class="card in" style="--i:0"><h3>Giúp rõ</h3><ul class="l"><li>Analyst đọc kết quả Tester rồi đặt giả thuyết mới</li><li>Chạy thêm vòng trong cùng campaign</li><li>Scanner với id thật, chạy nền không tốn thời gian</li><li>Verifier tất định: chỉ 3% finding không tái hiện</li></ul></div>
-<div class="card in" style="--i:1"><h3>Chưa giúp hoặc còn yếu</h3><ul class="l"><li>Kỳ vọng chung từ chuẩn: giảm số lỗi</li><li>Tester hỏi Analyst: câu hỏi vẫn lên người</li><li>Lỗi cần chuỗi nhiều bước: gần như chưa bắt</li><li>23% unit kết thúc không chắc chắn</li></ul></div>
+<p class="eyebrow">HẠN CHẾ HIỆN TẠI</p>
+<h2>Mới đo trên bench, chưa đo trên dự án thật</h2>
+<div class="grid3">
+<div class="card in" style="--i:0"><h3>Chưa đo trên hệ thống đích</h3><p class="txt">Chưa truy cập được repo và chưa dựng được service của hệ thống đích, nên chưa có số đo trên dự án thật với tài liệu thật.</p></div>
+<div class="card in" style="--i:1"><h3>Mới có hai repo</h3><p class="txt">Chỉ đo trên hai repo GitHub chính là Mealie và Vikunja, do tài nguyên máy có hạn: mỗi lượt dựng service, proxy và nhiều session agent chạy song song.</p></div>
+<div class="card in" style="--i:2"><h3>Bắt lỗi cài sẵn còn thấp</h3><p class="txt">Mealie kích hoạt 5/32 lỗi ở vòng một, 9/32 sau vòng hai. Vikunja kích hoạt 20/25 nhưng kích hoạt chưa phải bắt được: số lỗi được báo thành finding đúng còn chờ judge chấm.</p></div>
 </div>
-<p class="lead">Đo theo detection funnel cho biết sửa ở đâu: phần lớn lỗi bỏ sót đã được kích hoạt nhưng không được nhận ra (G7).</p>
-<aside>Thất bại cũng được ghi lại trong tài liệu tính năng, kèm số đo, để không lặp lại.</aside>
+<aside>Hạn chế thứ ba là chỗ cải tiến tiếp theo nhắm tới: detection funnel cho biết lỗi bỏ sót rơi ở khâu nào.</aside>
 </section>
