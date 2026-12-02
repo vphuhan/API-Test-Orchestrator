@@ -151,6 +151,21 @@ Kết quả:
 - **Cờ thử nghiệm, mặc định tắt:** `analyst_followup` (F40, Analyst vòng hai), `standards` (F43, kỳ vọng chung có nguồn RFC, OWASP), `clarify` (F46, Tester hỏi Analyst), `cross_area` (F29, Analyst xuyên area). Số đo ở `notes/REPORT-0112.md`.
 - **Bí mật** (F27): agent nhìn thấy token model (cần để chạy); không thấy tài khoản của target (proxy giữ). Dùng token relay có hạn mức và thu hồi được.
 
+## 5d. Cấu hình khuyến nghị (02/12)
+Cấu hình tốt nhất đã đo trên bench Mealie (`notes/REPORT-0212.md`) là mặc định của `qadept init`, `targets/example/qadept.full.example.json`, các `qadept.analyze.json` của hệ thống đích và `eval/harness/qadept_run.py`:
+
+| Khóa | Giá trị | Tác dụng đo được |
+| --- | --- | --- |
+| `aspects` | `[K2, K3, K4, K5, K6]` | K2 cho Analyst và Tester kiểm luật giá trị |
+| `analyst_followup` | `true` | Analyst vòng hai đọc kết quả Tester rồi viết giả thuyết mới (+12 upstream fixed bug khi đo riêng) |
+| `scanner` | `{enabled: true, real_ids: true, background: true}` | Schemathesis chạy nền với id thật, đẩy tín hiệu thành unit cho Tester |
+| `boundary_units` | `{enabled: true, max_per_area: 8}` | Unit giá trị biên theo ràng buộc của spec (OpenAPI 3 và Swagger 2.0): 49 so với 44 |
+| `sequence_units` | `{enabled: true}` | Unit K5 dạng chuỗi trạng thái, skill `state_transition`: 51 so với 44 |
+
+- Trên môi trường thật, Scanner gửi request ngẫu nhiên (cả ghi); chỉ bật khi được phép quét, nếu không đặt `scanner.enabled: false`.
+- Với `qadept_run.py`, tắt từng phần bằng `--no-scanner`, `--no-analyst-followup`, `--no-boundary-units`, `--no-sequence-units`; `--aspects K3,K5` cho cấu hình cũ (lượt đối chứng `f41-cal`).
+- Chưa bật mặc định: `relation_units` (F52, không nhận), `review_passed_sample` (F54, không nhận), `auto_runs` (F56, đang đo).
+
 ## 6. Chi phí tham khảo (case thử Mealie, 28/11)
 | Việc | Chi phí |
 | --- | --- |

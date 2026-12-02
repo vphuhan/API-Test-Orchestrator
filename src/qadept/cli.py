@@ -131,8 +131,14 @@ department: {name}
 mode: analyze                 # analyze (chỉ Analyst, không gọi service) hoặc full
 workspace: ws
 spec: input/openapi.json      # chép spec của service vào đây
-aspects: [K3, K4, K5, K6]
+# Cấu hình tốt nhất đã đo (02/12/2026, notes/REPORT-0212.md): aspect K2 đến K6, Analyst vòng hai sau Tester,
+# unit giá trị biên theo schema, unit K5 dạng chuỗi trạng thái, Scanner (Schemathesis) chạy nền với id thật
+aspects: [K2, K3, K4, K5, K6]
 analyst: true
+analyst_followup: true
+boundary_units: {{enabled: true, max_per_area: 8}}
+sequence_units: {{enabled: true}}
+scanner: {{enabled: true, real_ids: true, background: true}}   # môi trường thật: chỉ bật khi được phép quét
 review: true
 sources:
   repos: {{{name}: ../repo}}  # repo của service, chỉ đọc
