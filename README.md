@@ -140,3 +140,7 @@ Only test environments you are allowed to test. The default configuration also r
 | `notes/` | Plan, decisions and run reports |
 | `targets/example/` | Sample configuration files |
 | `tests/` | Offline tests, no model calls: `python3 -m pytest tests` |
+
+## License
+
+qadept is released under the [MIT License](LICENSE). Material copied or derived from other projects keeps its own license: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
