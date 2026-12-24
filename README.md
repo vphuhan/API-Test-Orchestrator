@@ -28,6 +28,22 @@ There are two modes. **Analyze mode** runs only the Analyst and never calls your
 
 ## Results
 
+### Real projects
+
+qadept was run on four actively maintained open-source projects, and 18 of its findings were reported to their maintainers as GitHub issues, each approved by me before posting. Status on 24 December 2026, 15 days after posting:
+
+| Project | Reported | Closed as completed | Declined | Still open |
+| --- | --- | --- | --- | --- |
+| NocoDB | 5 | 5 | 0 | 0 |
+| Kimai | 4 | 3 | 0 | 1 |
+| Shlink | 5 | 2 | 3 | 0 |
+| Gotify | 4 | 1 | 0 | 3 |
+| **Total** | **18** | **11** | **3** | **4** |
+
+"Closed as completed" does not always mean a code change: at least one was resolved by correcting the documentation.
+
+### Benchmarks
+
 All numbers come from single runs on open-source services. Run-to-run noise is large, so read them as signals, not benchmarks.
 
 | Test | Setup | Result | Model cost |
