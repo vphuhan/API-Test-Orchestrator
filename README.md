@@ -1,183 +1,126 @@
-# qadept: department kiểm thử API bằng agent
+# qadept: an agent-based API testing department
 
-qadept đọc spec OpenAPI, code và tài liệu của một service, rồi viết và chạy test API để tìm lỗi trước khi QA test end to end. Nó tập trung vào loại lỗi mà tool quét theo spec (Schemathesis và tương tự) thường bỏ sót: quyền theo vai trò và chủ sở hữu, cô lập dữ liệu giữa tổ chức, chuyển trạng thái, nhất quán giữa các operation, luật nghiệp vụ trong tài liệu.
+[Tiếng Việt](README.vi.md)
 
-Mỗi lỗi tìm được (finding) ra dưới dạng bug ticket có script `curl` tái hiện. **Người vẫn phải đọc lại từng finding trước khi gửi cho dev**: trên case thử Mealie, khoảng một nửa finding được chứng minh là lỗi thật (bản mới của dự án đã sửa), phần còn lại chưa rõ.
+qadept reads a service's OpenAPI spec, source code and documentation, then writes and runs API tests to find bugs before end-to-end QA does. It targets the bugs that spec-based scanners (Schemathesis and similar) tend to miss: role and ownership permissions, data isolation between organizations, state transitions, consistency across operations and business rules stated in the docs.
 
-Hướng dẫn chi tiết cho người chạy: [`docs/RUNBOOK.md`](docs/RUNBOOK.md). Thuật ngữ: [`docs/GLOSSARY.md`](docs/GLOSSARY.md).
+Each finding comes as a bug ticket with a `curl` script that reproduces it. **A person still has to review every finding**: not all of them are real bugs.
 
-## 1. Cách hoạt động
-qadept tổ chức như một phòng kiểm thử nhỏ. Mỗi role là một session LLM chạy trong một container Docker riêng; code Python điều phối và ghi mọi thứ vào một ledger (SQLite, chỉ ghi nối).
+This is a research project, not a supported product. Apart from this page, the documentation, prompts, reports and command output are mostly in Vietnamese.
 
-| Role | Việc | Model mặc định |
+## How it works
+
+Each role is an LLM session in its own Docker container. Python code coordinates them and records everything in an append-only SQLite ledger.
+
+| Role | Job | Default model |
 | --- | --- | --- |
-| Analyst | Đọc spec, code, tài liệu của một area; ghi area map, kỳ vọng có trích dẫn nguyên văn, và giả thuyết lỗi (rule unit) | Sonnet |
-| Tester | Nhận một nhóm unit, viết test, chạy qua proxy, kết luận `passed`, `defect` hoặc `inconclusive` | Haiku |
-| Verifier | Code, không dùng LLM: chạy lại test của finding hai lần, kiểm câu trích có trong nguồn | |
-| Reviewer | Duyệt finding theo lô: chấp nhận, loại, hoặc trả về kèm lý do | Sonnet |
+| Analyst | Reads the spec, code and docs for one area; writes an area map, expectations with verbatim quotes, and bug hypotheses | Sonnet |
+| Tester | Takes a group of work units, writes tests, runs them and concludes `passed`, `defect` or `inconclusive` | Haiku |
+| Verifier | Plain code, no LLM: reruns each finding's test twice and checks that quotes exist in the source | |
+| Reviewer | Reviews findings in batches: accepts, rejects or returns them | Sonnet |
 
-Các khái niệm cần biết:
-- **Area:** một nhóm 5 đến 15 operation liên quan, chia tự động theo tag và path của spec.
-- **Aspect:** khía cạnh kiểm, K1 đến K8 (ví dụ K3 quyền theo vai trò, K4 cô lập dữ liệu). Mặc định chạy K3 đến K6 và luật nghiệp vụ K7; K1, K2 (hợp đồng, đầu vào sai) để cho tool quét.
-- **Unit:** một việc kiểm cụ thể (area, aspect, giả thuyết). **Finding:** lỗi đã có test tái hiện.
-- **Campaign:** một lượt chạy, có trần chi phí, dừng giữa chừng được và chạy tiếp được.
+- **Area:** a group of related operations, split automatically by the spec's tags and paths.
+- **Aspect:** the angle being tested, for example role permissions or data isolation.
+- **Work unit:** one concrete check (area, aspect, hypothesis).
+- **Campaign:** one run, with a cost cap, that can be paused and resumed.
 
-Hai chế độ:
-- **Analyze mode:** chỉ Analyst, không gọi service. Ra analysis report để chọn area đáng kiểm.
-- **Full mode:** đủ các role, gọi service qua proxy của qadept. Proxy giữ tài khoản test (agent không thấy token hay mật khẩu), chỉ cho ghi lên object do chính lượt chạy tạo, chặn thao tác toàn hệ thống và giới hạn tốc độ.
+There are two modes. **Analyze mode** runs only the Analyst and never calls your service. **Full mode** runs every role and calls a test environment. For an environment that can't be reset, a proxy holds the test accounts (agents never see tokens or passwords), only allows writes to objects the run created, blocks system-wide operations and limits the request rate.
 
-## 2. Cài đặt (một lần)
-Cần Python 3.11 trở lên và Docker Desktop đang chạy. Không cần biết Docker.
+## Results
+
+All numbers come from single runs on open-source services. Run-to-run noise is large, so read them as signals, not benchmarks.
+
+| Test | Setup | Result | Model cost |
+| --- | --- | --- | --- |
+| [Mealie](https://github.com/mealie-recipes/mealie) v3.0.0, 6 areas | Older release, compared against a later one | 44 findings whose test fails on the old release and passes on the new one (30 distinct by operation and aspect), out of 71 reported. Average of 3 earlier baseline runs: 29.7 | USD 6.54 |
+| [Vikunja](https://github.com/go-vikunja/vikunja) 0.22.1, 7 areas, held out during development | 25 bugs planted on purpose | 19 of the 25 planted bugs correctly reported | USD 10.42 |
+
+Details, including what did not work: [`notes/REPORT-0212.md`](notes/REPORT-0212.md). Metric definitions: [`docs/METRICS.md`](docs/METRICS.md).
+
+## Quickstart
+
+You need Python 3.11 or later, Docker Desktop running, and access to Claude models.
 
 ```bash
 ./scripts/setup.sh
 ```
 
-Lệnh này tạo môi trường Python ở `.venv`, cài lệnh `qadept`, và build image agent `bench-agent:3` (khoảng 1,7 GB, lần đầu 5 đến 10 phút). Chạy lại không sao.
-
-Mỗi terminal mới:
+This creates `.venv`, installs the `qadept` command and builds the agent image (about 1.7 GB, 5 to 10 minutes the first time).
 
 ```bash
 source .venv/bin/activate
 ```
 
-Đặt xác thực model, **một** trong ba bộ biến môi trường:
+Set **one** of these:
 
-| Cách | Biến |
+| Method | Environment variables |
 | --- | --- |
-| Relay hoặc egress proxy | `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN` |
 | API key | `ANTHROPIC_API_KEY` |
-| Subscription | `CLAUDE_CODE_OAUTH_TOKEN` (tạo bằng `claude setup-token`) |
+| Relay or egress proxy | `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN` |
+| Claude subscription | `CLAUDE_CODE_OAUTH_TOKEN` (create it with `claude setup-token`) |
 
-Code và tài liệu Analyst đọc sẽ được gửi tới endpoint model. Kiểm chính sách dữ liệu của dự án trước.
+The code and docs you give qadept are sent to the model endpoint. Check your project's data policy first.
 
-## 3. Luồng chạy chuẩn trên một service
-Ví dụ với một service tên `service-a`. Tạo cấu hình bằng `qadept init --dir targets/example/service-a --name service-a`.
-
-### Bước 1. Chuẩn bị nguồn đọc
-- Spec: đặt file OpenAPI của service vào `targets/example/service-a/input/openapi.yaml` (repo không kèm spec).
-- Repo code: clone về máy, khai trong `sources.repos` của file cấu hình.
-- Tài liệu: đặt vào `targets/example/docs/wiki/` (repo không kèm). Confluence, Jira xuất ra thư mục rồi chuyển sang văn bản:
+### Try it on the bundled example spec
 
 ```bash
-qadept prepare-docs <thư mục xuất> targets/example/docs/confluence
+qadept init --dir targets/example/vampi --name vampi
 ```
-
-### Bước 2. Kiểm cấu hình (0 token)
 
 ```bash
-qadept preflight --config targets/example/service-a/qadept.yaml
+cp eval/cases/vampi-eval/agent_input/openapi.json targets/example/vampi/input/
 ```
 
-Preflight in từng mục `ok`, `warn`, `fail`, số area và ước chi phí, và cho biết đang chạy được ở mức nào (A: analyze; C: full mode qua proxy).
+Then edit `targets/example/vampi/qadept.yaml`:
 
-### Bước 3. Analyze mode (khoảng 0,3 USD mỗi area)
+- set `repos: {}` under `sources`, or point it at a clone of your service's code;
+- add the variable you use to `auth.vars` (the template lists only the relay pair).
+
+Check the setup (no model calls):
 
 ```bash
-qadept run --config targets/example/service-a/qadept.yaml --new "Phân tích service-a"
+qadept preflight --config targets/example/vampi/qadept.yaml
 ```
 
-Đọc `targets/example/service-a/ws/reports/c01-analysis.html` (hoặc `.md`). Mục "Xếp hạng area" gợi ý area có nhiều giả thuyết rủi ro cao. Chọn 2 đến 3 area.
-
-### Bước 4. Full mode qua proxy
-1. Chép `targets/example/accounts.example.json` ra ngoài repo (ví dụ `~/.qadept/app-stg/accounts.json`, `chmod 600`), điền tài khoản test: ít nhất hai vai trò, và hai tổ chức. Mật khẩu để dạng `{"env": "TÊN_BIẾN"}`.
-2. Chép `targets/example/qadept.full.example.json` thành `targets/example/service-a/qadept.full.json`, điền `areas` (đã chọn ở bước 3), `target.upstream` (URL môi trường test), `sources.repos`. Giữ `"workspace": "ws"` để dùng lại kết quả analyze.
-3. Chạy:
+Run analyze mode (this costs money, about USD 0.3 per area):
 
 ```bash
-qadept preflight --config targets/example/service-a/qadept.full.json
-qadept run --config targets/example/service-a/qadept.full.json --new "Kiểm roles, role-assignments trên stg"
+qadept run --config targets/example/vampi/qadept.yaml --new "Analyze VAmPI"
 ```
 
-Ba area mất khoảng 25 đến 55 phút, khoảng 2 USD.
+The report is written to `targets/example/vampi/ws/reports/`.
 
-### Bước 5. Đọc kết quả
+### Full mode on your own service
 
-```bash
-qadept serve --config targets/example/service-a/qadept.full.json
-```
+Start from [`targets/example/qadept.full.example.json`](targets/example/qadept.full.example.json) and [`targets/example/accounts.example.json`](targets/example/accounts.example.json), and follow [`docs/RUNBOOK.md`](docs/RUNBOOK.md). Keep the accounts file outside the repo.
 
-Mở http://127.0.0.1:8780. Hoặc đọc thẳng `ws/reports/c02.html`, `c02.md`. Report gồm:
-- Lỗi logic trước, rồi lỗi 5xx gom theo nhóm.
-- Mỗi finding: bước tái hiện, response thấy được, nguồn của kỳ vọng, kết luận của Verifier và Reviewer, script `bash` tái hiện (dán được vào Jira).
-- Câu hỏi chờ người: các unit không kết luận được vì tài liệu không nói hành vi đúng.
+Only test environments you are allowed to test. The default configuration also runs a scanner that sends generated requests, including writes; set `scanner.enabled: false` if that isn't permitted.
 
-### Bước 6. Sau campaign
+## Commands
 
-```bash
-qadept queue --config <cfg>
-qadept decide --config <cfg> Q001 "Viewer không được xóa role"
-qadept cleanup --config <cfg>
-qadept cleanup --config <cfg> --apply
-```
-
-- `queue` và `decide`: xem và trả lời câu hỏi chờ người. Câu trả lời thành nguồn kỳ vọng cho campaign sau. Trả lời được cả trong UI.
-- `cleanup`: liệt kê object lượt chạy đã tạo trên môi trường test; thêm `--apply` để xóa.
-
-## 4. Luồng cho dev: từ yêu cầu ra test brief
-Dev không viết plan, chỉ nêu đã sửa gì. Intake (một session LLM, khoảng 0,1 USD) đọc spec, area map và diff, rồi viết test brief: phạm vi, luật cần kiểm (có nguồn), điều không kiểm, câu hỏi cho dev.
-
-```bash
-qadept intake --config <cfg full> "Sửa quyền xóa comment: chỉ người viết hoặc admin" --diff change.diff
-qadept brief --config <cfg full> show B001
-qadept intake --config <cfg full> --refine B001 "Manager không được xóa; admin chỉ trong group của mình"
-qadept brief --config <cfg full> approve B002
-qadept run --config <cfg full> --new "Kiểm MR sửa quyền comment" --brief B002
-```
-
-`--refine` nhận câu trả lời của dev và ra brief mới. Campaign chạy theo brief chỉ kiểm area trong brief và ưu tiên các luật trong đó. Duyệt brief làm được cả trong UI.
-
-## 5. Các lệnh
-| Lệnh | Việc | Tốn token |
+| Command | What it does | Uses the model |
 | --- | --- | --- |
-| `qadept preflight --config C` | Kiểm môi trường, cấu hình, mức chạy được | Không |
-| `qadept run --config C --new "mục tiêu" [--brief B]` | Campaign mới | Có |
-| `qadept run --config C` | Chạy tiếp campaign đang dở (sau Ctrl+C, hết hạn mức) | Có |
-| `qadept status --config C` | Tiến độ | Không |
-| `qadept report --config C [--campaign c02]` | Dựng lại report | Không |
-| `qadept serve --config C [--port 8780]` | UI web, chỉ nghe `127.0.0.1` | Không |
-| `qadept intake`, `qadept brief` | Test brief (mục 4) | Intake có |
-| `qadept queue`, `qadept decide` | Câu hỏi chờ người | Không |
-| `qadept retest --config C --label v1.2.3` | Chạy lại test của finding cũ trên bản mới; `fixed` là lỗi đã được sửa | Không |
-| `qadept cleanup --config C [--apply]` | Dọn object đã tạo trên môi trường test | Không |
-| `qadept prepare-docs IN OUT` | Chuyển tài liệu HTML thành văn bản | Không |
+| `qadept preflight` | Checks environment and configuration, estimates cost | No |
+| `qadept run` | Starts a campaign (`--new`) or resumes one | Yes |
+| `qadept status`, `qadept report` | Progress and reports | No |
+| `qadept serve` | Local web UI | Its assistant and campaign runs do |
+| `qadept retest` | Reruns old findings' tests against a new version | No |
+| `qadept cleanup` | Removes objects created on the test environment | No |
 
-Tùy chọn trong file cấu hình:
+## Known limits
 
-| Khóa | Mặc định | Ý nghĩa |
-| --- | --- | --- |
-| `budget.hard_usd` | | Trần chi phí campaign; chạm thì dừng |
-| `budget.max_parallel` | 1 | Số session chạy cùng lúc; 2 rút thời gian khoảng một nửa |
-| `traffic_review.enabled` | bật | Cuối campaign, lỗi 5xx trong traffic chưa ai báo thành unit cho Tester xem lại (0 token) |
-| `scanner.enabled` | tắt | Chạy Schemathesis trước Tester. Trên case thử không tăng lỗi thật, nhiều báo nhầm |
-| `target.cleanup` | tắt | Tự dọn object đã tạo khi campaign kết thúc |
-| `target.guard.write_scope` | `own` | Chỉ ghi lên object do lượt chạy tạo |
+- Full mode has not been run against a real production-like system; the proxy was tested with Mealie standing in for one.
+- Bugs that span two areas may be missed.
+- The test environment must be reachable from inside a Docker container.
 
-## 6. Kết quả trên các case thử
-Đo bằng cách chạy test của finding trên bản vá mới nhất của dự án: FAIL trên bản cũ và PASS trên bản mới thì là lỗi thật.
+## Repository layout
 
-| Case | Phạm vi | Finding được chấp nhận | Lỗi thật | Chi phí |
-| --- | --- | --- | --- | --- |
-| Mealie v3.0.0, so với v3.31.0 | 3 area, hai lượt | 24 và 25 | 12 và 12 | khoảng 2,1 USD mỗi lượt |
-| Mealie | 4 area khác | 16 | 12 | 2,01 USD |
-| VAmPI (lỗi bảo mật công bố) | cả service | 13 đến 14 | 6 đến 7; 2 đến 3 trong 9 lỗi công bố | khoảng 0,75 USD |
-
-Chi tiết: [`notes/REPORT-3011.md`](notes/REPORT-3011.md). Hai lượt cùng cấu hình chênh nhau khoảng 5 lỗi thật, nên kết quả một lượt chỉ là tín hiệu.
-
-## 7. Giới hạn đã biết
-- Chưa chạy trên hệ thống đích thật; analyze mode đã chạy trên Superset, full mode qua proxy đã chạy trên Mealie đóng vai môi trường không reset.
-- Lỗi nằm giữa hai area chưa có ai phụ trách.
-- Môi trường test phải gọi được từ trong container Docker (VPN của máy host có thể không áp vào container; preflight kiểm điểm này).
-- Docker giới hạn khoảng 30 mạng trên một máy; mạng của lượt chạy cũ nên dọn (`docker network prune`).
-
-## 8. Cấu trúc repo
-| Thư mục | Nội dung |
+| Folder | Contents |
 | --- | --- |
-| `src/qadept/` | Code chính: điều phối (`dispatch/`), ledger, các role (`roles/`, prompt ở `roles/prompts/`), Verifier, proxy, Scanner, report, UI, CLI |
-| `src/agent_kit/` | Công cụ agent dùng trong container (`kit test`, `kit scenario`, `kit cross-account`, `kit st-scan`, ...) |
-| `targets/example/` | Mẫu cấu hình full mode, file tài khoản và lệnh đăng nhập |
-| `docs/` | `RUNBOOK.md` (cách chạy), `GLOSSARY.md`, `arch/` (kiến trúc department), `tech/` (kiến trúc kỹ thuật), `features/` (mỗi tính năng một file: thiết kế, kiểm thử, đánh giá) |
-| `notes/` | `PLAN.md` (tiến độ), `DECISIONS.md`, `HANDOFF.md`, báo cáo các lượt chạy |
-| `eval/` | Case thử (Mealie, Superset, VAmPI), harness chạy và chấm, kết quả ở `eval/results/`. `eval/private/` là đáp án, agent không đọc |
-| `tests/` | Test L0, không tốn token: `python3 -m pytest tests` |
-| `scripts/setup.sh`, `docker/` | Cài đặt và image agent |
+| `src/qadept/` | Core: dispatcher, ledger, roles and prompts, verifier, proxy, scanner, reports, UI, CLI |
+| `src/agent_kit/` | Tools the agents use inside their containers |
+| `eval/` | Benchmark cases, run and grading scripts. `eval/private/` holds the answer keys, which agents never see |
+| `docs/` | Runbook, glossary, architecture and one file per feature |
+| `notes/` | Plan, decisions and run reports |
+| `targets/example/` | Sample configuration files |
+| `tests/` | Offline tests, no model calls: `python3 -m pytest tests` |

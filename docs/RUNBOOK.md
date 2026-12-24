@@ -48,7 +48,7 @@ Cấu trúc gợi ý cho một service (ví dụ `targets/example/service-a/`):
 targets/example/
   docs/wiki/                    tài liệu của hệ thống đích, dạng văn bản (tự thêm)
   service-a/                    tạo bằng `qadept init --dir targets/example/service-a --name service-a`
-    input/openapi.yaml          spec của service (tự thêm)
+    input/openapi.json          spec của service (tự thêm)
     input/service.md            mô tả service, vai trò, tài khoản
     qadept.yaml                 cấu hình department
   qadept.full.example.json      mẫu cấu hình full mode
