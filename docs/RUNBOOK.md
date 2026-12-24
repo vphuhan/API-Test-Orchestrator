@@ -46,12 +46,14 @@ Tên biến phải có trong `auth.vars` của file cấu hình (các mẫu đã
 Cấu trúc gợi ý cho một service (ví dụ `targets/example/service-a/`):
 ```
 targets/example/
-  docs/wiki/                    wiki hệ thống đích đã chuyển sang văn bản (có sẵn, bản 11/11/2026)
-  service-a/
-    input/openapi.yaml          spec (có sẵn, lấy từ wiki; nên thay bằng bản mới nhất)
-    input/service.md            mô tả service, vai trò, tài khoản (điền thêm)
-    qadept.analyze.json         cấu hình analyze mode (có sẵn)
-  examples/                     mẫu cấu hình full mode, file tài khoản, lệnh đăng nhập
+  docs/wiki/                    tài liệu của hệ thống đích, dạng văn bản (tự thêm)
+  service-a/                    tạo bằng `qadept init --dir targets/example/service-a --name service-a`
+    input/openapi.yaml          spec của service (tự thêm)
+    input/service.md            mô tả service, vai trò, tài khoản
+    qadept.yaml                 cấu hình department
+  qadept.full.example.json      mẫu cấu hình full mode
+  accounts.example.json         mẫu file tài khoản
+  login_portal.example.py       mẫu lệnh đăng nhập
 ```
 - **Repo GitLab:** clone về máy (ngoài thư mục này), khai trong `sources.repos` của cấu hình: `{"service-a": "/đường/dẫn/clone"}`. Nhiều repo thì thêm nhiều dòng; mỗi repo mount chỉ đọc ở `/work/repo/<tên>`.
 - **Confluence, Jira, wiki:** xuất ra thư mục (Confluence: Space export dạng HTML; Jira: xuất issue ra CSV, JSON hoặc copy user story dạng văn bản như `US-1.txt`). HTML nên chuyển sang văn bản:
@@ -64,8 +66,8 @@ targets/example/
 
 ## 4. Analyze mode
 ```bash
-qadept preflight --config targets/example/service-a/qadept.analyze.json
-qadept run --config targets/example/service-a/qadept.analyze.json --new "Phân tích service-a"
+qadept preflight --config targets/example/service-a/qadept.yaml
+qadept run --config targets/example/service-a/qadept.yaml --new "Phân tích service-a"
 ```
 - Preflight in từng mục `ok`, `warn`, `fail`, số area và ước chi phí; mã thoát 0 khi mức A chạy được. `fail` ở `auth` nghĩa là chưa đặt biến ở mục 2.
 - Chạy thử ít area trước: đặt `"areas": ["roles", "role-assignments"]` (tên area in trong preflight).
@@ -152,7 +154,7 @@ Kết quả:
 - **Bí mật** (F27): agent nhìn thấy token model (cần để chạy); không thấy tài khoản của target (proxy giữ). Dùng token relay có hạn mức và thu hồi được.
 
 ## 5d. Cấu hình khuyến nghị (02/12)
-Cấu hình tốt nhất đã đo trên bench Mealie (`notes/REPORT-0212.md`) là mặc định của `qadept init`, `targets/example/qadept.full.example.json`, các `qadept.analyze.json` của hệ thống đích và `eval/harness/qadept_run.py`:
+Cấu hình tốt nhất đã đo trên bench Mealie (`notes/REPORT-0212.md`) là mặc định của `qadept init`, `targets/example/qadept.full.example.json` và `eval/harness/qadept_run.py`:
 
 | Khóa | Giá trị | Tác dụng đo được |
 | --- | --- | --- |

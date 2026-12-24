@@ -52,12 +52,12 @@ source .venv/bin/activate
 Code và tài liệu Analyst đọc sẽ được gửi tới endpoint model. Kiểm chính sách dữ liệu của dự án trước.
 
 ## 3. Luồng chạy chuẩn trên một service
-Ví dụ với `service-a` của hệ thống đích; service khác làm giống vậy với thư mục riêng trong `targets/`.
+Ví dụ với một service tên `service-a`. Tạo cấu hình bằng `qadept init --dir targets/example/service-a --name service-a`.
 
 ### Bước 1. Chuẩn bị nguồn đọc
-- Spec: `targets/example/service-a/input/openapi.yaml` (có sẵn, bản 11/11/2026; nên thay bằng bản đang deploy).
+- Spec: đặt file OpenAPI của service vào `targets/example/service-a/input/openapi.yaml` (repo không kèm spec).
 - Repo code: clone về máy, khai trong `sources.repos` của file cấu hình.
-- Tài liệu: wiki có sẵn ở `targets/example/docs/wiki/`. Confluence, Jira xuất ra thư mục rồi chuyển sang văn bản:
+- Tài liệu: đặt vào `targets/example/docs/wiki/` (repo không kèm). Confluence, Jira xuất ra thư mục rồi chuyển sang văn bản:
 
 ```bash
 qadept prepare-docs <thư mục xuất> targets/example/docs/confluence
@@ -66,7 +66,7 @@ qadept prepare-docs <thư mục xuất> targets/example/docs/confluence
 ### Bước 2. Kiểm cấu hình (0 token)
 
 ```bash
-qadept preflight --config targets/example/service-a/qadept.analyze.json
+qadept preflight --config targets/example/service-a/qadept.yaml
 ```
 
 Preflight in từng mục `ok`, `warn`, `fail`, số area và ước chi phí, và cho biết đang chạy được ở mức nào (A: analyze; C: full mode qua proxy).
@@ -74,7 +74,7 @@ Preflight in từng mục `ok`, `warn`, `fail`, số area và ước chi phí, v
 ### Bước 3. Analyze mode (khoảng 0,3 USD mỗi area)
 
 ```bash
-qadept run --config targets/example/service-a/qadept.analyze.json --new "Phân tích service-a"
+qadept run --config targets/example/service-a/qadept.yaml --new "Phân tích service-a"
 ```
 
 Đọc `targets/example/service-a/ws/reports/c01-analysis.html` (hoặc `.md`). Mục "Xếp hạng area" gợi ý area có nhiều giả thuyết rủi ro cao. Chọn 2 đến 3 area.
@@ -175,7 +175,7 @@ Chi tiết: [`notes/REPORT-3011.md`](notes/REPORT-3011.md). Hai lượt cùng c�
 | --- | --- |
 | `src/qadept/` | Code chính: điều phối (`dispatch/`), ledger, các role (`roles/`, prompt ở `roles/prompts/`), Verifier, proxy, Scanner, report, UI, CLI |
 | `src/agent_kit/` | Công cụ agent dùng trong container (`kit test`, `kit scenario`, `kit cross-account`, `kit st-scan`, ...) |
-| `targets/example/` | Đầu vào cho hệ thống đích: spec, wiki, cấu hình analyze, mẫu cấu hình full mode và tài khoản |
+| `targets/example/` | Mẫu cấu hình full mode, file tài khoản và lệnh đăng nhập |
 | `docs/` | `RUNBOOK.md` (cách chạy), `GLOSSARY.md`, `arch/` (kiến trúc department), `tech/` (kiến trúc kỹ thuật), `features/` (mỗi tính năng một file: thiết kế, kiểm thử, đánh giá) |
 | `notes/` | `PLAN.md` (tiến độ), `DECISIONS.md`, `HANDOFF.md`, báo cáo các lượt chạy |
 | `eval/` | Case thử (Mealie, Superset, VAmPI), harness chạy và chấm, kết quả ở `eval/results/`. `eval/private/` là đáp án, agent không đọc |

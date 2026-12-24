@@ -39,5 +39,6 @@ Xong. Mỗi lần mở terminal mới:
 Đặt xác thực model (một trong các bộ, xem docs/RUNBOOK.md mục 2), ví dụ:
   export ANTHROPIC_API_KEY=...
 Rồi kiểm và chạy theo docs/RUNBOOK.md mục 4:
-  qadept preflight --config targets/example/service-a/qadept.analyze.json
+  qadept init --dir targets/example/service-a --name service-a
+  qadept preflight --config targets/example/service-a/qadept.yaml
 MSG
